@@ -91,6 +91,11 @@ What the choice means:
   CC BY assigns no copyright, so JMD stays open. The preprint policies of
   the journals now under consideration are compared in
   [`reviews/2026-11-28-journal-comparison/`](../reviews/2026-11-28-journal-comparison/README.md).
+  In short: Digital Discovery (RSC) and the npj journals (Springer Nature)
+  accept a preprint under any licence; IEEE (T-ASE, TMECH) accepts arXiv
+  preprints but has no rule for CC BY ones, and asks for a notice on the
+  preprint at submission; Wiley would rather preprints carry no-reuse
+  licences but does not reject them.
 
 ## Other fields
 
