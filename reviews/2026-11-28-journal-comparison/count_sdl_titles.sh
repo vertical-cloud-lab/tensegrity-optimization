@@ -11,7 +11,7 @@
 # titles count once: Wiley registers cover art under its own DOI with the
 # article's title, and RSC "Commit" notes repeat the title they comment on.
 #
-# Usage: bash count_sdl_titles.sh > sdl-title-counts.csv
+# Usage: ./count_sdl_titles.sh > sdl-title-counts.csv
 # Needs curl and jq. Writes the raw hits to $OUT (default /tmp/jcount).
 set -euo pipefail
 
