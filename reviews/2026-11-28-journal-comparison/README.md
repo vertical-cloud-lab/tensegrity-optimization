@@ -184,8 +184,8 @@ content) and in the issue and PR discussion; there was none.
   responsive materials and smart sensing
   (Wiley-VCH listings in [German](https://www.wiley-vch.de/de/shop/journals/1197-advanced-intelligent-systems-2501-de)
   and [English](https://www.wiley-vch.de/en/shop/journals/1198-advanced-intelligent-systems-2501-en)).
-  **Fit: partial.** Machine-learning-driven design of a physical structure
-  is in scope, but the journal leans toward robots, sensors and smart
+  **Fit: partial to good.** Machine-learning-driven design of a physical structure
+  is in scope with no chemistry anchor, but the journal leans toward robots, sensors and smart
   materials, and the paper adds no new learning method.
 - **SDL and closed-loop papers it has published** (Crossref-checked):
   - Abdel-Latif et al. 2020, "Self-Driven Multistep Quantum Dot Synthesis
@@ -203,7 +203,7 @@ content) and in the issue and PR discussion; there was none.
     [10.1002/aisy.202501149](https://doi.org/10.1002/aisy.202501149)
 - **Visibility.** Impact factor not confirmed from Wiley (third-party sites give 6.7
   to 7.6 for 2025). Known in the SDL community mainly through Abolhasani's
-  flow-chemistry SDLs;5 SDL-titled papers since 2020 out of about
+  flow-chemistry SDLs; 5 SDL-titled papers since 2020 out of about
   2,500 articles (`sdl-title-counts.csv`).
 - **Open access.** Gold open access only, published under CC BY 4.0
   (Crossref licence metadata of
@@ -212,18 +212,23 @@ content) and in the issue and PR discussion; there was none.
   price page blocked automated access, so confirm it.
 - **Length and format.** No word or page limit found (Wiley's author-guideline pages
   returned HTTP 403 to automated access); research articles, reviews and
-  perspectives are the accepted types.
-- **CC BY arXiv preprint: yes, against Wiley's stated preference.** Wiley
-  "encourages authors to submit manuscripts that they have already made
-  available as a preprint", and a preprint is not a reason to reject, but
-  it asks that authors preferably grant only "no re-use" licences to
-  preprints ([Wiley ethics guidelines](https://authors.wiley.com/ethics-guidelines/index.html)).
-  A CC BY preprint is allowed; it is just not what Wiley prefers.
-- **Generative AI: allowed with disclosure.** Authors "may only use AI
-  Technology as an additional tool in their writing process", AI "may be
-  used for creating data visualizations and illustrations", and use must be
-  disclosed in the manuscript and at submission
-  ([Wiley ethics guidelines](https://authors.wiley.com/ethics-guidelines/index.html)).
+  perspectives are the accepted types. Single-anonymous review
+  ([DOAJ record](https://doaj.org/toc/2640-4567)).
+- **CC BY arXiv preprint: yes, against Wiley's stated preference.** "Wiley
+  encourages authors to submit manuscripts that they have already made
+  available as a preprint where permissible by journal policy", but
+  "Preferably, authors should only grant 'no re-use' licenses to their
+  preprints" ([Wiley ethics guidelines](https://authors.wiley.com/ethics-guidelines/index.html)).
+  A CC BY preprint is allowed; it is just not what Wiley prefers. AIS's
+  own preprint terms (Wiley's Author Compliance Tool) were not checked.
+- **Generative AI: allowed with disclosure.** "Authors may only use AI
+  Technology as an additional tool in their writing process, not a
+  replacement for their own expertise and judgement"; AI "may be used for
+  creating data visualizations and illustrations"; and authors "should
+  document all AI Technology used, including its purpose, whether it
+  influenced key arguments or conclusions, and how they personally
+  reviewed and verified any AI-generated content", disclosing it at
+  submission ([Wiley ethics guidelines](https://authors.wiley.com/ethics-guidelines/index.html)).
   **Compatible, with care:** "an additional tool in their writing process"
   is narrower wording than RSC's or IEEE's.
 
