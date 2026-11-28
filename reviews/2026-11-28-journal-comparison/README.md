@@ -13,21 +13,28 @@ would need to change. Nothing has been submitted.
 **Submit to Digital Discovery (Royal Society of Chemistry). Runner-up:
 IEEE Transactions on Automation Science and Engineering (T-ASE).**
 
-Digital Discovery is the one candidate where the paper is squarely in
-scope and in front of the SDL readership. It is the field's own journal
-and has published more SDL papers than the other five candidates combined
-(38 SDL-titled papers since its 2022 launch), including mechanics and
-3D-printing loops and three papers from the Brown group, whose work is the
-closest prior art. Its rules suit the paper as it stands:
+Digital Discovery is the candidate where the paper is most in front of the
+SDL readership. It is the field's own journal and has published more SDL
+papers than the other five candidates combined (38 SDL-titled papers
+since its 2022 launch), including mechanics and 3D-printing loops and
+three papers from the Brown group, whose work is the closest prior art.
+Its rules suit the paper as it stands:
 
 - no page limit, so the main text of about 9,000 words and the 25-page SI
   go in without cuts, in the arXiv layout;
-- a CC BY preprint on arXiv is fine;
+- a CC BY preprint on arXiv is fine (disclose it at submission, and do not
+  replace it with a revised version during review: RSC allows that only on
+  ChemRxiv);
 - RSC permits AI-assisted text, code and figures with disclosure, which
   removes the obstacle that stopped JMD;
 - the lowest mandatory charge of the gold journals, £2,200.
 
-The cost is packaging: a data reviewer runs the code, so the six branches
+Two costs. First, scope: Digital Discovery wants work "anchored in
+chemistry". Its mechanics and 3D-printing papers show the door is open,
+and Bayesian optimization and design of experiments are listed topics,
+but the cover letter has to argue the polymer-materials and
+BO-methods angle, and a desk rejection on scope is the main risk.
+Second, packaging: a data reviewer runs the code, so the six branches
 the code lives on have to become one runnable release before submission
 (the first list below). The modest optimization gains matter less here than
 at the other candidates, because this readership values what the paper does
@@ -52,8 +59,12 @@ npj Computational Materials has the highest impact factor (13.1) and a real
 SDL readership, but its scope is computational materials, its format
 (Methods in the main text, a 150-word abstract) would undo the 2026-10-25
 move of methods to the SI, and it costs US$3,590. Advanced Intelligent
-Systems is a reasonable fit but carries a higher fee, a narrower AI-writing
-clause, and a publisher that prefers preprints under no-reuse licences.
+Systems has the cleanest scope fit for an engineering paper (no chemistry
+anchor, single-anonymous review, no length limit found) and would be the
+pick if the team wants to avoid both the scope argument and IEEE's
+anonymization and page cuts; against it are the highest fee (up to
+US$4,010), a narrower AI-writing clause, and a publisher that prefers
+preprints under no-reuse licences.
 TMECH and Device are not recommended: neither has published SDL work, TMECH
 caps submissions at 11 pages, and TMECH's ASME co-sponsorship reopens the AI
 question.
@@ -66,12 +77,12 @@ and this campaign's honestly reported, modest gains make them a long shot.
 
 | | Digital Discovery | IEEE T-ASE | npj Computational Materials | Advanced Intelligent Systems | IEEE/ASME TMECH | Device |
 |---|---|---|---|---|---|---|
-| Scope fit | **Good** | Partial | Partial | Partial | Poor | Poor |
+| Scope fit | **Good**, though its scope says "anchored in chemistry" | Partial | Partial | Partial to good | Poor | Poor |
 | SDL-titled papers, 2020 to 2026 | **38** | 3 | 4 | 5 | 0 | 0 |
 | Impact factor (2025) | 7.1 | 7.9 | **13.1** | not confirmed | 6.3 | Not confirmed |
 | Open access and fee | Gold, £2,200 | Hybrid: free, or US$2,800 for open access | Gold, US$3,590 | Gold, up to US$4,010 | Hybrid: free, or US$2,800 for open access | Hybrid; fee not confirmed |
 | Length | No page limit | 12 pages, then $175 a page; Note to Practitioners | No strict limit; 150-word abstract; Methods in the main text | No limit found | 11-page cap at submission | Not confirmed |
-| Review | Single-anonymised, plus a data reviewer who runs the code | Double-anonymous | Not stated on the pages read | Not stated on the pages read | Single-anonymous | Not confirmed |
+| Review | Single-anonymised, plus a data reviewer who runs the code; first decision in about 40 days | Double-anonymous | Not stated on the pages read | Single-anonymous ([DOAJ](https://doaj.org/toc/2640-4567)) | Single-anonymous | Not confirmed |
 | CC BY arXiv preprint | Yes | Allowed; IEEE silent on the licence | Yes, any licence | Yes, though Wiley prefers no-reuse licences | As T-ASE | Yes (Cell Press accepts arXiv preprints) |
 | Generative-AI policy | Compatible: disclose in cover letter, Methods (with prompts) and Acknowledgements | Compatible: disclose in acknowledgments | Compatible with care | Compatible with care | Unclear: IEEE allows, ASME co-sponsor prohibits | Probably compatible (Elsevier policy); Device's wording not confirmed |
 
@@ -93,9 +104,20 @@ content) and in the issue and PR discussion; there was none.
   AI" that "welcomes both experimental and computational work on all topics
   related to the acceleration of discovery"
   ([journal page](https://www.rsc.org/journals-books-databases/about-journals/digital-discovery/)).
-  **Fit: good.** An experiment-driven optimization loop with a
-  repeatability study and a surrogate audit is its core subject matter,
-  and it already publishes mechanics and 3D-printing loops.
+  The fuller statement narrows it: topics "such as screening, robotics,
+  databases and advanced data analytics, broadly defined, but anchored in
+  chemistry", with "Methods for Bayesian optimization and design of
+  experiments" and "Papers at the interface of chemistry and other
+  sciences" among the listed topics
+  ([journal scope](https://www.rsc.org/publishing/journals/digital-discovery)).
+  **Fit: good, with one scope risk.** An experiment-driven optimization
+  loop with a repeatability study and a surrogate audit is its core
+  subject matter, and it already publishes mechanics and 3D-printing
+  loops (below). But a mechanics paper is not "anchored in chemistry", so
+  the cover letter has to make the case: Bayesian optimization and design
+  of experiments are listed topics, and the paper sits at the polymer
+  materials interface (PLA and TPU co-printing, moisture and nozzle
+  effects on printed properties).
 - **SDL and closed-loop papers it has published** (Crossref-checked; all
   four are mechanics or additive manufacturing):
   - Snapp and Brown 2023, "Driving school for self-driving labs",
@@ -112,10 +134,19 @@ content) and in the issue and PR discussion; there was none.
     et al. 2024 on human-in-the-loop SDLs
     ([10.1039/d4dd00040d](https://doi.org/10.1039/d4dd00040d)).
 - **Visibility.** The SDL field's dedicated journal. Editor-in-chief Alán
-  Aspuru-Guzik; impact factor 7.1 (2025, journal page). 38 SDL-titled
-  papers since its 2022 launch, more than the other five candidates
-  combined (`sdl-title-counts.csv`).
-- **Open access.** Gold open access only, APC £2,200 (journal page); no
+  Aspuru-Guzik; associate editors include Milad Abolhasani and Joshua
+  Schrier, and the advisory board Conor Coley, Shyue Ping Ong, Heather
+  Kulik and Ian Foster
+  ([boards](https://www.rsc.org/publishing/journals/boards-and-teams/digital-discovery)).
+  Its 2026 AI4X Accelerate Conference themed collection, run with the
+  Acceleration Consortium, closed on 2026-10-31. Impact factor 7.1 (2025,
+  journal page); first decision in 40 days on average (46 for papers sent
+  to review). 38 SDL-titled papers since its 2022 launch, more than the
+  other five candidates combined (`sdl-title-counts.csv`).
+- **Open access.** Gold open access only: £2,200 plus local taxes for
+  submissions from 2026-01-01, 15% off for RSC members or member
+  institutions, waivers for Research4Life countries; CC BY or CC BY-NC
+  ([author guidelines](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/digital-discovery)). No
   agreement covering BYU turned up, so ask the BYU library. Recent
   articles carry CC BY 3.0 (Crossref licence metadata, e.g.
   [10.1039/d5dd00337g](https://doi.org/10.1039/d5dd00337g)).
@@ -130,6 +161,12 @@ content) and in the issue and PR discussion; there was none.
   repositories (e.g. ArXiv, ChemRxiv)" and state no restriction on the
   preprint's licence
   ([processes and policies](https://www.rsc.org/publishing/journals/processes-and-policies)).
+  Two conditions: "full disclosure should be made at the time of
+  submission" ([author responsibilities](https://www.rsc.org/publishing/journals/processes-and-policies/author-responsibilities)),
+  and only ChemRxiv may host a revised version ("We allow preprints
+  deposited in ChemRxiv (only) to be the revised version"), so the arXiv
+  copy should not be replaced with a revised version while the paper is
+  under review.
 - **Generative AI: allowed with disclosure.** Use for "drafting text ...
   creating or editing figures, visualising results, refining code" must be
   declared in the cover letter, described in Methods "including prompts",
@@ -471,13 +508,22 @@ page, both read on 2026-11-28.
    co-author, with no logos or brand names (so no Bambu Lab branding), plus
    one or two sentences of at most 250 characters.
 6. **Cover letter:** "a succinct statement about the importance and/or
-   impact of your work", plus the AI declaration. `manuscript/cover-letter.md`
-   was written for JMD and needs rewriting for this audience.
+   impact of your work", the AI declaration, and the arXiv preprint
+   ("full disclosure should be made at the time of submission"). It also
+   has to answer the scope question, since the journal wants work
+   "anchored in chemistry": point to its listed topic "Methods for
+   Bayesian optimization and design of experiments", to the polymer
+   side of the paper (PLA and TPU co-printing, moisture, nozzle and
+   print-to-print effects), and to the mechanics and 3D-printing loops it
+   has already published. `manuscript/cover-letter.md` was written for
+   JMD and needs rewriting for this audience.
 7. **Format:** "there is no page limit for Full papers" and the template is
    optional, so the arXiv layout can be submitted as it is, with the SI as
    the Supplementary Information file. The abstract must be 50 to 250 words
    (ours is 200). Review is single-anonymised, so the arXiv preprint causes
-   no conflict, and transparent peer review is optional.
+   no conflict, and transparent peer review is optional. While the paper
+   is under review, leave the arXiv version as it is: RSC allows a revised
+   pre-acceptance version only on ChemRxiv.
 8. **Smaller items.** The Nomenclature and keywords are JMD conventions;
    drop them or move the nomenclature to the SI. The guidelines ask that
    "Figures should include error bars where appropriate": the batch-4
