@@ -56,15 +56,37 @@ two rows: `cond-mat.mtrl-sci` primary, `physics.app-ph` cross-list.
 
 ## Licence
 
-**arXiv.org perpetual, non-exclusive license 1.0**
-(<http://arxiv.org/licenses/nonexclusive-distrib/1.0/>). It gives arXiv the
-right to distribute the paper and nothing else, so the authors keep the
-copyright and can transfer it to a journal later. ASME says that posting a
-preprint is not considered prior publication and advises authors not to
-assign copyright at the preprint stage
-([ASME, Open Access](https://www.asme.org/publications-submissions/journals/information-for-authors/open-access)).
-A Creative Commons licence would also be allowed, but it cannot be withdrawn
-and some publishers object to it.
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**
+(<https://creativecommons.org/licenses/by/4.0/>), the authors' choice as of
+2026-11-28. On arXiv's licence step, pick the option labelled "CC BY 4.0"
+(Creative Commons Attribution), not the arXiv non-exclusive licence this
+file named before.
+
+What the choice means:
+
+- Anyone may copy, share and adapt the preprint, its figures and the
+  ancillary SI, for any purpose, as long as they credit the authors. The
+  authors keep the copyright.
+- It cannot be taken back. arXiv says "The license chosen is irrevocable and
+  cannot be changed", although "different versions of the work can have
+  different licenses"
+  ([arXiv, licence help](https://info.arxiv.org/help/license/index.html)).
+  Every version posted under CC BY stays under it, whatever a journal later
+  does with the published version.
+- The submitter certifies that they have the right to grant the licence for
+  everything uploaded, the SI included. The photographs were all taken by
+  the lab (sources in `figures/photos/README.md` and
+  `figures/photos/overview/README.md`). One panel needs confirming before
+  posting: the Bayesian-optimization plot in Fig. 1 is cropped from the
+  proposal overview (`figures/overview-updated.png`, added 2026-03-14). If it
+  was drawn for the proposal, nothing changes. If it is reproduced from a
+  published paper or someone else's slides, redraw it or get permission.
+- ASME says only that a preprint is not prior publication and that authors
+  "should be careful not to assign copyright during the preprint process"
+  ([ASME, Open Access](https://www.asme.org/publications-submissions/journals/information-for-authors/open-access)).
+  CC BY assigns no copyright, so JMD stays open. The preprint policies of
+  the journals now under consideration are compared in
+  [`reviews/2026-11-28-journal-comparison/`](../reviews/2026-11-28-journal-comparison/README.md).
 
 ## Other fields
 

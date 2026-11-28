@@ -22,8 +22,8 @@ items differ (listed below). Nothing has been submitted.
 
 1. Get every co-author's agreement to post (arXiv's submission agreement
    asks the submitter to have it).
-2. On arxiv.org, start a new submission, choose the licence and the primary
-   category from `METADATA.md`, and upload
+2. On arxiv.org, start a new submission, choose the licence (CC BY 4.0) and
+   the primary category from `METADATA.md`, and upload
    `tensegrity-bo-arxiv-source.tar.gz` as it is.
 3. Fill in the metadata from `METADATA.md`.
 4. Check arXiv's compiled PDF against `tensegrity-bo-preprint.pdf` (page
