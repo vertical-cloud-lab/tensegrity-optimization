@@ -78,9 +78,13 @@ What the choice means:
   the lab (sources in `figures/photos/README.md` and
   `figures/photos/overview/README.md`). One panel needs confirming before
   posting: the Bayesian-optimization plot in Fig. 1 is cropped from the
-  proposal overview (`figures/overview-updated.png`, added 2026-03-14). If it
-  was drawn for the proposal, nothing changes. If it is reproduced from a
-  published paper or someone else's slides, redraw it or get permission.
+  proposal overview (`figures/overview-updated.png`, added 2026-03-14). That
+  overview also holds panels taken from other sources (a test panel credited
+  to Khatri et al. 2024, a Bambu Lab product image, a published drawing of
+  three- to seven-bar tensegrity cells), none of which is in the preprint.
+  If the plot was drawn for the proposal, nothing changes. If it comes from
+  a published paper or someone else's slides, redraw it (a few lines of
+  plotting code) or get permission.
 - ASME says only that a preprint is not prior publication and that authors
   "should be careful not to assign copyright during the preprint process"
   ([ASME, Open Access](https://www.asme.org/publications-submissions/journals/information-for-authors/open-access)).
