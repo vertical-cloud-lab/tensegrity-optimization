@@ -8,7 +8,84 @@ community where it meets mechanical engineering. Compare four to six
 candidates, recommend one and a runner-up, and list what the manuscript
 would need to change. Nothing has been submitted.
 
-(Work in progress in run 46179970225: the comparison table, the other five journals and the recommendation are being added.)
+## Recommendation
+
+**Submit to Digital Discovery (Royal Society of Chemistry). Runner-up:
+IEEE Transactions on Automation Science and Engineering (T-ASE).**
+
+Digital Discovery is the one candidate where the paper is squarely in
+scope and in front of the SDL readership. It is the field's own journal
+and has published more SDL papers than the other five candidates combined
+(38 SDL-titled papers since its 2022 launch), including mechanics and
+3D-printing loops and three papers from the Brown group, whose work is the
+closest prior art. Its rules suit the paper as it stands:
+
+- no page limit, so the main text of about 9,000 words and the 25-page SI
+  go in without cuts, in the arXiv layout;
+- a CC BY preprint on arXiv is fine;
+- RSC permits AI-assisted text, code and figures with disclosure, which
+  removes the obstacle that stopped JMD;
+- the lowest mandatory charge of the gold journals, £2,200.
+
+The cost is packaging: a data reviewer runs the code, so the six branches
+the code lives on have to become one runnable release before submission
+(the first list below). The modest optimization gains matter less here than
+at the other candidates, because this readership values what the paper does
+deliver: how large print-to-print noise is, how the noise model changes the
+surrogate, a data-quality gate, and a simulated benchmark of the strategy.
+
+**Runner-up: IEEE T-ASE**, the strongest bridge between automation and
+mechanical engineering among the candidates: impact factor 7.9, mechanical
+engineering named in its scope, and no charge unless open access is chosen
+(US$2,800). It has begun publishing SDL papers (three since 2025), and
+IEEE allows AI-generated text, figures and code with disclosure. Against it:
+
+- double-anonymous review, so the repository link and SI must be
+  anonymized for review;
+- a required Note to Practitioners;
+- a cut of about a quarter, or $175 to $700 in overlength charges;
+- no automation hardware in the paper;
+- no IEEE ruling on CC BY preprints, worth a question to
+  copyrights@ieee.org (publishing open access under CC BY sidesteps it).
+
+npj Computational Materials has the highest impact factor (13.1) and a real
+SDL readership, but its scope is computational materials, its format
+(Methods in the main text, a 150-word abstract) would undo the 2026-10-25
+move of methods to the SI, and it costs US$3,590. Advanced Intelligent
+Systems is a reasonable fit but carries a higher fee, a narrower AI-writing
+clause, and a publisher that prefers preprints under no-reuse licences.
+TMECH and Device are not recommended: neither has published SDL work, TMECH
+caps submissions at 11 pages, and TMECH's ASME co-sponsorship reopens the AI
+question.
+
+The closest prior work appeared in Science Advances and Nature
+Communications (table below). Those journals select for large advances,
+and this campaign's honestly reported, modest gains make them a long shot.
+
+## Summary
+
+| | Digital Discovery | IEEE T-ASE | npj Computational Materials | Advanced Intelligent Systems | IEEE/ASME TMECH | Device |
+|---|---|---|---|---|---|---|
+| Scope fit | **Good** | Partial | Partial | Partial | Poor | Poor |
+| SDL-titled papers, 2020 to 2026 | **38** | 3 | 4 | 5 | 0 | 0 |
+| Impact factor (2025) | 7.1 | 7.9 | **13.1** | not confirmed | 6.3 | Not confirmed |
+| Open access and fee | Gold, £2,200 | Hybrid: free, or US$2,800 for open access | Gold, US$3,590 | Gold, up to US$4,010 | Hybrid: free, or US$2,800 for open access | Hybrid; fee not confirmed |
+| Length | No page limit | 12 pages, then $175 a page; Note to Practitioners | No strict limit; 150-word abstract; Methods in the main text | No limit found | 11-page cap at submission | Not confirmed |
+| Review | Single-anonymised, plus a data reviewer who runs the code | Double-anonymous | Not stated on the pages read | Not stated on the pages read | Single-anonymous | Not confirmed |
+| CC BY arXiv preprint | Yes | Allowed; IEEE silent on the licence | Yes, any licence | Yes, though Wiley prefers no-reuse licences | As T-ASE | Yes (Cell Press accepts arXiv preprints) |
+| Generative-AI policy | Compatible: disclose in cover letter, Methods (with prompts) and Acknowledgements | Compatible: disclose in acknowledgments | Compatible with care | Compatible with care | Unclear: IEEE allows, ASME co-sponsor prohibits | Probably compatible (Elsevier policy); Device's wording not confirmed |
+
+How the evidence was gathered: author guidelines and policy pages read on
+2026-11-28 (linked in each section; a few IEEE and TMECH pages were read
+from Internet Archive copies because the live pages block automated
+access), every cited paper checked against Crossref, and one Crossref
+title count per journal as a like-for-like measure of how often each
+publishes SDL work (`count_sdl_titles.sh`, output in
+`sdl-title-counts.csv`). Before writing this, I searched for an earlier
+comparison on this branch, on all 109 branches (including deleted
+content) and in the issue and PR discussion; there was none.
+
+## The six candidates
 
 ### Digital Discovery (Royal Society of Chemistry)
 
@@ -60,6 +137,289 @@ would need to change. Nothing has been submitted.
   alter images", which our crops and down-scaling do not do
   ([author responsibilities](https://www.rsc.org/publishing/journals/processes-and-policies/author-responsibilities)).
   **Compatible.**
+
+### Advanced Intelligent Systems (Wiley)
+
+- **Scope.** "An open access home for high-quality scientific and
+  engineering research on artificial systems that recognize, process, and
+  respond to stimuli/instructions and learn from experience", covering
+  robotics, automation, AI and machine learning, control, smart and
+  responsive materials and smart sensing
+  (Wiley-VCH listings in [German](https://www.wiley-vch.de/de/shop/journals/1197-advanced-intelligent-systems-2501-de)
+  and [English](https://www.wiley-vch.de/en/shop/journals/1198-advanced-intelligent-systems-2501-en)).
+  **Fit: partial.** Machine-learning-driven design of a physical structure
+  is in scope, but the journal leans toward robots, sensors and smart
+  materials, and the paper adds no new learning method.
+- **SDL and closed-loop papers it has published** (Crossref-checked):
+  - Abdel-Latif et al. 2020, "Self-Driven Multistep Quantum Dot Synthesis
+    Enabled by Autonomous Robotic Experimentation in Flow",
+    [10.1002/aisy.202000245](https://doi.org/10.1002/aisy.202000245)
+  - Bettahar et al. 2023, "Rapid Improvement of Fiber Tensile Properties via
+    In Situ Biomimetic Robotic Pulling and Bayesian Optimization"
+    (mechanical properties), [10.1002/aisy.202300610](https://doi.org/10.1002/aisy.202300610)
+  - Dahms et al. 2026, "A Self-Driving Lab for Solution-Processed
+    Electrochromic Thin Films",
+    [10.1002/aisy.202600008](https://doi.org/10.1002/aisy.202600008)
+  - Also: He et al. 2026, "Bayesian Optimisation for the Experimental
+    Sciences: A Practical Guide to Data-Efficient Optimisation of
+    Laboratory Workflows",
+    [10.1002/aisy.202501149](https://doi.org/10.1002/aisy.202501149)
+- **Visibility.** Impact factor not confirmed from Wiley (third-party sites give 6.7
+  to 7.6 for 2025). Known in the SDL community mainly through Abolhasani's
+  flow-chemistry SDLs;5 SDL-titled papers since 2020 out of about
+  2,500 articles (`sdl-title-counts.csv`).
+- **Open access.** Gold open access only, published under CC BY 4.0
+  (Crossref licence metadata of
+  [10.1002/aisy.202600008](https://doi.org/10.1002/aisy.202600008)). The APC is listed as up to US$4,010 / £2,950 / €3,390 with a
+  waiver policy ([DOAJ](https://doaj.org/toc/2640-4567)); Wiley's own
+  price page blocked automated access, so confirm it.
+- **Length and format.** No word or page limit found (Wiley's author-guideline pages
+  returned HTTP 403 to automated access); research articles, reviews and
+  perspectives are the accepted types.
+- **CC BY arXiv preprint: yes, against Wiley's stated preference.** Wiley
+  "encourages authors to submit manuscripts that they have already made
+  available as a preprint", and a preprint is not a reason to reject, but
+  it asks that authors preferably grant only "no re-use" licences to
+  preprints ([Wiley ethics guidelines](https://authors.wiley.com/ethics-guidelines/index.html)).
+  A CC BY preprint is allowed; it is just not what Wiley prefers.
+- **Generative AI: allowed with disclosure.** Authors "may only use AI
+  Technology as an additional tool in their writing process", AI "may be
+  used for creating data visualizations and illustrations", and use must be
+  disclosed in the manuscript and at submission
+  ([Wiley ethics guidelines](https://authors.wiley.com/ethics-guidelines/index.html)).
+  **Compatible, with care:** "an additional tool in their writing process"
+  is narrower wording than RSC's or IEEE's.
+
+### npj Computational Materials (Springer Nature)
+
+Of the npj titles, npj Computational Materials is the one the SDL community
+reads: 4 SDL-titled and 23 Bayesian-optimization-titled papers since 2020,
+against 0 and 1 for npj Advanced Manufacturing and 1 and 0 for npj
+Robotics (`sdl-title-counts.csv`). npj Advanced Manufacturing fits the
+topic but is two years old and has published almost no SDL work.
+
+- **Scope.** It "considers research that explores all aspects of applied
+  computational approaches for the design of new materials, and for
+  enhancing our understanding of existing materials", including
+  "Integrative studies combining computational findings with experimental
+  validation" and "Design of materials using machine learning and
+  artificial intelligence"
+  ([aims and scope](https://www.nature.com/npjcompumats/aims)).
+  **Fit: partial.** The design loop is computational, but the paper is an
+  experimental campaign on a printed structure rather than a material,
+  so an editor could call it out of scope.
+- **SDL and closed-loop papers it has published** (Crossref-checked; none
+  on mechanics):
+  - Liang et al. 2021, "Benchmarking the performance of Bayesian
+    optimization across multiple experimental materials science domains",
+    [10.1038/s41524-021-00656-9](https://doi.org/10.1038/s41524-021-00656-9)
+  - Harris et al. 2025, "Active oversight and quality control in standard
+    Bayesian optimization for autonomous experiments" (close to our seat
+    gauge and replicate screening),
+    [10.1038/s41524-024-01485-2](https://doi.org/10.1038/s41524-024-01485-2)
+  - Choi et al. 2026, "Self-driving manufacturing: accelerating materials
+    discovery with adaptive closed-loop processing",
+    [10.1038/s41524-026-02204-9](https://doi.org/10.1038/s41524-026-02204-9)
+  - Also: Low et al. 2024, evolution-guided Bayesian optimization in SDLs
+    ([10.1038/s41524-024-01274-x](https://doi.org/10.1038/s41524-024-01274-x)),
+    already cited in the manuscript, and S. G. Baird's Honegumi paper
+    (2026, [10.1038/s41524-026-02156-0](https://doi.org/10.1038/s41524-026-02156-0)).
+- **Visibility.** Impact factor 13.1 (2025), the highest of the six
+  ([journal impact](https://www.nature.com/npjcompumats/journal-impact)).
+  Widely read in materials informatics; SDL papers appear but are a small
+  share of its output.
+- **Open access.** Gold. APC for original research £2,790 / US$3,590 /
+  €3,090, set by the acceptance date; CC BY or CC BY-NC-ND
+  ([open access](https://www.nature.com/npjcompumats/open-access)).
+- **Length and format.** "We do not impose strict limits on word count or
+  page numbers", but: a title of up to 15 words; an abstract of up to 150
+  words (ours is 200); Introduction without subheadings; Discussion with
+  no limitations or conclusions section; Methods after the Discussion,
+  and "All descriptions of Methods should be provided in the main
+  manuscript file and not in the Supplementary Information"; about 60
+  references; legends up to 350 words
+  ([content types](https://www.nature.com/npjcompumats/content-types)).
+  The paper would need restructuring, and the methods moved to the SI on
+  2026-10-25 would have to come back.
+- **CC BY arXiv preprint: yes.** Springer Nature lets authors choose any
+  licence for a preprint, Creative Commons included, without effect on
+  editorial consideration, and asks that the preprint's DOI and licence be
+  declared at submission
+  ([Nature Portfolio licence and self-archiving](https://www.nature.com/authors/policies/license.html),
+  [Springer preprint sharing](https://www.springer.com/de/open-access/preprint-sharing/16718886)).
+- **Generative AI: allowed with oversight and disclosure.** Springer
+  Nature's framework permits "Drafting explanatory summaries", "Extensive
+  copy editing or writing support" and similar uses "with human oversight,
+  verification, and transparency through disclosure", and forbids
+  "Generating hypotheses, analyses or conclusions and presenting them as
+  human-derived" and "Using an LLM to generate core research reasoning
+  without disclosure"
+  ([Nature Portfolio AI policy](https://www.nature.com/nature-portfolio/editorial-policies/ai)).
+  **Compatible, with care:** the disclosure has to make clear that the
+  scientific judgement stayed with the authors.
+
+### IEEE Transactions on Automation Science and Engineering (T-ASE)
+
+- **Scope.** T-ASE "publishes fundamental papers on Automation, emphasizing
+  scientific results that advance efficiency, quality, productivity, and
+  reliability" and "encourages interdisciplinary approaches from computer
+  science, control systems, electrical engineering, mathematics, mechanical
+  engineering, operations research, and other fields"; each paper carries
+  a Note to Practitioners
+  ([IEEE Xplore](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8856)).
+  **Fit: partial.** A loop that automates which designs get printed and
+  tested is an automation-science case study, but the paper contributes
+  no automation hardware, uses Ax and BoTorch as they come, and reports
+  modest gains, so the Note to Practitioners has to carry the case.
+- **SDL and closed-loop papers it has published** (Crossref-checked; none
+  on mechanics or 3D printing):
+  - Ahmed et al. 2025, "Toward Futuristic Autonomous Experimentation: A
+    Surprise-Reacting Sequential Experiment Policy" (compared against
+    Bayesian-optimization acquisition functions),
+    [10.1109/tase.2024.3474549](https://doi.org/10.1109/tase.2024.3474549)
+  - Ma et al. 2026, "Toward a High-Throughput Automated Materials
+    Experimentation Platform: Hybrid-Automata-Inspired Modeling and
+    Equipment Configuration Optimization",
+    [10.1109/tase.2026.3702087](https://doi.org/10.1109/tase.2026.3702087)
+  - Xue et al. 2026, "Environment-Aware Multi-Agent Framework for
+    Self-Driving Laboratories",
+    [10.1109/tase.2026.3659028](https://doi.org/10.1109/tase.2026.3659028)
+  - Also: Yang et al. 2026 on anomaly handling in multi-robot SDLs
+    ([10.1109/tase.2026.3726436](https://doi.org/10.1109/tase.2026.3726436))
+    and Lim et al. 2021, a robotic organic-synthesis system
+    ([10.1109/tase.2020.3036055](https://doi.org/10.1109/tase.2020.3036055)).
+- **Visibility.** Impact factor 7.9 (2025, released 2026); editor-in-chief
+  Mariagrazia Dotoli; sponsored by the IEEE Robotics and Automation Society
+  ([RAS T-ASE page](https://www.ieee-ras.org/publications/t-ase),
+  [editorial board](https://www.ieee-ras.org/publications/t-ase/editorial-board/)).
+  Central to the automation community (CASE, ICRA, IROS), but SDL papers
+  are rare: 3 SDL-titled papers since 2020 out of about 5,000 articles,
+  all from 2025 and 2026 (`sdl-title-counts.csv`), and no SDL special
+  issue.
+- **Open access.** Hybrid. Open access under CC BY or CC BY-NC-ND costs
+  US$2,800 for articles accepted from 2026-01-01, chosen after acceptance
+  ([T-ASE information for authors](https://www.ieee-ras.org/publications/t-ase/information-for-authors-t-ase),
+  [2026 IEEE APC list](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/2026-07-30-IEEE-Article-Processing-Charges-List.pdf)).
+  Subscription publication is free apart from overlength charges.
+- **Length and format.** No hard limit at submission, but "Submitted papers
+  should be close to the intended length". A mandatory $175 per page
+  beyond 12 typeset pages (the author page once says ten; the
+  [FAQ](https://www.ieee-ras.org/publications/t-ase/frequently-asked-questions/)
+  and the APC list say 12). Abstract at most 200 words, plus a 100 to 300
+  word Note to Practitioners. IEEE two-column template. **Double-anonymous
+  review**: no identifying GitHub links (RAS suggests anonymous.4open.science)
+  and no acknowledgments until acceptance, though posting on arXiv is
+  allowed
+  ([RAS double-anonymous rules](https://www.ieee-ras.org/publications/rules-for-the-double-anonymous-review-process/)).
+  The paper would run to about 13 to 16 IEEE pages, so $175 to $700 in
+  overlength charges or a cut of up to a quarter (estimate).
+- **CC BY arXiv preprint: allowed, but IEEE has not addressed the licence.**
+  IEEE lets authors keep preprints on arXiv and "does not consider this to
+  be a form of prior publication"
+  ([post-publication policies](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/post-publication-policies/)).
+  At submission the preprint must carry the notice "This work has been
+  submitted to the IEEE for possible publication. Copyright may be
+  transferred without notice, after which this version may no longer be
+  accessible"; at acceptance, IEEE's copyright notice; at publication, the
+  citation or the accepted manuscript
+  ([submission policies](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/)).
+  No IEEE text deals with a preprint already under CC BY. CC BY transfers
+  no copyright, so the authors can still transfer it to IEEE, but the
+  CC BY versions on arXiv stay up regardless. Publishing open access under
+  CC BY removes the tension, since the notice rules "do not apply to
+  articles published under IEEE open access conditions"
+  ([PSPB Operations Manual](https://pspb.ieee.org/images/files/PSPB/opsmanual.pdf)
+  §8.1.9.A.1). Ask copyrights@ieee.org before submitting.
+- **Generative AI: allowed with disclosure.** "The use of content generated
+  by artificial intelligence (AI) in an article (including but not limited
+  to text, figures, images, and code) shall be disclosed in the
+  acknowledgments section", naming the system, the sections and the level
+  of use ([submission policies](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/)).
+  The Robotics and Automation Society adds that "the use of AI tools is
+  allowed and even encouraged in the process of paper writing and
+  revising, within limits"
+  ([RAS AI guidelines](https://www.ieee-ras.org/publications/guidelines-for-generative-ai-usage/)).
+  **Compatible.** Under anonymous review the disclosure goes in a separate
+  AI-use statement, since acknowledgments wait until acceptance.
+
+### IEEE/ASME Transactions on Mechatronics (TMECH)
+
+- **Scope.** "The synergetic integration of mechanical engineering with
+  electronic and intelligent computer control in the design and manufacture
+  of industrial products and processes", with mandatory experimental
+  verification on hardware
+  ([journal site, archived 2026-08-08](https://web.archive.org/web/20260808161735/http://www.ieee-asme-mechatronics.info/);
+  the live site's certificate had expired on 2026-11-28). **Fit: poor.**
+  The drop tower satisfies the hardware rule, but passive printed
+  structures optimized offline contain no sensing, actuation or control.
+- **SDL and closed-loop papers it has published.** None with an SDL or
+  autonomous-experimentation title since 2020 (`sdl-title-counts.csv`).
+  The closest (Crossref-checked):
+  - Moya-Lasheras and Sagues 2020, "Run-to-Run Control With Bayesian
+    Optimization for Soft Landing of Short-Stroke Reluctance Actuators"
+    (Bayesian optimization on physical hardware),
+    [10.1109/tmech.2020.2987942](https://doi.org/10.1109/tmech.2020.2987942)
+  - Inyang-Udoh et al. 2022, "A Learn-and-Control Strategy for Jet-Based
+    Additive Manufacturing",
+    [10.1109/tmech.2022.3175949](https://doi.org/10.1109/tmech.2022.3175949)
+  - Zha et al. 2024, "Design and Control of a Collision-Resilient Aerial
+    Vehicle With an Icosahedron Tensegrity Structure" (tensegrity under
+    impact, not the method),
+    [10.1109/tmech.2023.3346749](https://doi.org/10.1109/tmech.2023.3346749)
+- **Visibility.** Impact factor 6.3 (2025); editor-in-chief Xiaobo Tan
+  ([IEEE Xplore](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=3516)).
+  Strong in mechatronics and tensegrity robotics; absent from SDL work.
+- **Open access.** Hybrid, US$2,800 on the 2026 IEEE APC list (the
+  journal's own page still says US$2,345). Overlength charge US$200 per
+  page for pages 9 to 12.
+- **Length and format.** Regular papers that "exceed the 11 IEEE double
+  column page limit (including all references and authors bios) will be
+  returned without review"; 8 pages free, 12 at most in final form;
+  abstract at most 200 words; single-anonymous review
+  ([information for authors, archived](https://web.archive.org/web/20260808165259/https://www.ieee-asme-mechatronics.info/information-for-authors/)).
+  The paper would have to lose a quarter to a third of its length.
+- **CC BY arXiv preprint:** the same IEEE policy as T-ASE.
+- **Generative AI: needs care.** IEEE's policy governs, since IEEE publishes
+  the journal, but ASME co-sponsors it, and ASME's position statement, the
+  reason JMD is on hold, "prohibits the use of generative AI in the
+  creation of content for journal submissions"
+  ([ASME](https://www.asme.org/publications-submissions/journals/information-for-authors/ai-position-statement)).
+  Whether TMECH's editors apply it is not stated anywhere; ask first.
+
+### Device (Cell Press)
+
+- **Scope.** Device's own pages (cell.com and ScienceDirect) returned HTTP
+  403 to automated access on 2026-11-28, so its scope statement is not
+  quoted here. Its papers, judging from the Crossref search hits, are
+  engineered devices: wearables, implantables, soft actuators, robotic
+  sensing platforms and energy devices. **Fit: poor.** A design-optimization
+  campaign on passive printed cells is not a device paper.
+- **SDL and closed-loop papers it has published.** None found: no SDL or
+  autonomous-experimentation title among its 672 articles since its 2023
+  launch (`sdl-title-counts.csv`); its "closed-loop" papers are medical and
+  catalytic devices.
+- **Visibility.** A Cell Press journal launched in 2023, with no SDL
+  presence found; impact factor not confirmed.
+- **Open access.** Hybrid: Crossref lists Elsevier's user licence, not a
+  Creative Commons one, on a 2026 article
+  ([10.1016/j.device.2026.101049](https://doi.org/10.1016/j.device.2026.101049)).
+  The open-access fee could not be confirmed.
+- **Length and format.** Not confirmed (pages blocked).
+- **CC BY arXiv preprint: probably yes.** Cell Press considers papers
+  already posted on arXiv and similar servers
+  ([Weizmann Institute OA FAQ](https://weizmann.libanswers.com/oajournals/faq/358280),
+  [Cell Press CrossTalk](https://crosstalk.cell.com/blog/lets-talk-about-preprint-servers));
+  no licence restriction turned up, but Device's own policy was not
+  readable.
+- **Generative AI: probably compatible.** Cell Press belongs to Elsevier,
+  whose policy (updated June 2026) says authors "can use AI tools to
+  support them" in writing, with a separate AI declaration, allows AI in
+  "code development and data analysis" if the Methods describe it, and
+  bars AI "to create or alter images that represent primary observed or
+  experimental data"
+  ([Elsevier](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals)).
+  It adds that "the range of AI use varies depending on the journal", and
+  Device's own wording was not readable, so confirm.
 
 ## What the manuscript would need for Digital Discovery
 
