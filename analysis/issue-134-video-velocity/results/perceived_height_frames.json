@@ -1,0 +1,380 @@
+[
+ {
+  "specimen": "corny1",
+  "reference_clip": "corny1-10th.MP4",
+  "frame": 2757,
+  "n_frames": 2760,
+  "x_top_px": 1128,
+  "x_bottom_px": 1512,
+  "perceived_height_px": 384,
+  "tip_px": [
+   1160,
+   192
+  ],
+  "true_height_mm": 98.11
+ },
+ {
+  "specimen": "corny2",
+  "reference_clip": "corny2-10th.MP4",
+  "frame": 2997,
+  "n_frames": 3000,
+  "x_top_px": 1133,
+  "x_bottom_px": 1513,
+  "perceived_height_px": 380,
+  "tip_px": [
+   1170,
+   220
+  ],
+  "true_height_mm": 100.99
+ },
+ {
+  "specimen": "corny3",
+  "reference_clip": "corny3-10th.MP4",
+  "frame": 2967,
+  "n_frames": 2970,
+  "x_top_px": 1109,
+  "x_bottom_px": 1528,
+  "perceived_height_px": 419,
+  "tip_px": [
+   1150,
+   218
+  ],
+  "true_height_mm": 107.6
+ },
+ {
+  "specimen": "corny4",
+  "reference_clip": "corny4-10th.MP4",
+  "frame": 3387,
+  "n_frames": 3390,
+  "x_top_px": 976,
+  "x_bottom_px": 1370,
+  "perceived_height_px": 394,
+  "tip_px": [
+   1013,
+   308
+  ],
+  "true_height_mm": 113.06
+ },
+ {
+  "specimen": "corny5",
+  "reference_clip": "corny5-10th.MP4",
+  "frame": 2637,
+  "n_frames": 2640,
+  "x_top_px": 971,
+  "x_bottom_px": 1360,
+  "perceived_height_px": 389,
+  "tip_px": [
+   1000,
+   290
+  ],
+  "true_height_mm": 113.17
+ },
+ {
+  "specimen": "corny6",
+  "reference_clip": "corny6-10th.MP4",
+  "frame": 2217,
+  "n_frames": 2220,
+  "x_top_px": 1055,
+  "x_bottom_px": 1372,
+  "perceived_height_px": 317,
+  "tip_px": [
+   1095,
+   231
+  ],
+  "true_height_mm": 87.18
+ },
+ {
+  "specimen": "corny7",
+  "reference_clip": "corny7-10th.MP4",
+  "frame": 2247,
+  "n_frames": 2250,
+  "x_top_px": 1057,
+  "x_bottom_px": 1376,
+  "perceived_height_px": 319,
+  "tip_px": [
+   1093,
+   227
+  ],
+  "true_height_mm": 87.29
+ },
+ {
+  "specimen": "corny8",
+  "reference_clip": "corny8-10th.MP4",
+  "frame": 2277,
+  "n_frames": 2280,
+  "x_top_px": 1053,
+  "x_bottom_px": 1378,
+  "perceived_height_px": 325,
+  "tip_px": [
+   1090,
+   236
+  ],
+  "true_height_mm": 88.45
+ },
+ {
+  "specimen": "corny9",
+  "reference_clip": "corny9-10th.MP4",
+  "frame": 2217,
+  "n_frames": 2220,
+  "x_top_px": 1059,
+  "x_bottom_px": 1374,
+  "perceived_height_px": 315,
+  "tip_px": [
+   1100,
+   210
+  ],
+  "true_height_mm": 86.22
+ },
+ {
+  "specimen": "drran1",
+  "reference_clip": "drran1-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1372,
+  "x_bottom_px": 1698,
+  "perceived_height_px": 326,
+  "tip_px": [
+   1405,
+   228
+  ],
+  "true_height_mm": 83.97
+ },
+ {
+  "specimen": "drran2",
+  "reference_clip": "drran2-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1394,
+  "x_bottom_px": 1698,
+  "perceived_height_px": 304,
+  "tip_px": [
+   1425,
+   222
+  ],
+  "true_height_mm": 77.7
+ },
+ {
+  "specimen": "drran3",
+  "reference_clip": "drran3-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1361,
+  "x_bottom_px": 1680,
+  "perceived_height_px": 319,
+  "tip_px": [
+   1395,
+   240
+  ],
+  "true_height_mm": 85.93
+ },
+ {
+  "specimen": "drran4",
+  "reference_clip": "drran4-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1322,
+  "x_bottom_px": 1688,
+  "perceived_height_px": 366,
+  "tip_px": [
+   1355,
+   233
+  ],
+  "true_height_mm": 96.85
+ },
+ {
+  "specimen": "drran5",
+  "reference_clip": "drran5-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1388,
+  "x_bottom_px": 1684,
+  "perceived_height_px": 296,
+  "tip_px": [
+   1420,
+   245
+  ],
+  "true_height_mm": 78.13
+ },
+ {
+  "specimen": "drran6",
+  "reference_clip": "drran6-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1396,
+  "x_bottom_px": 1676,
+  "perceived_height_px": 280,
+  "tip_px": [
+   1430,
+   248
+  ],
+  "true_height_mm": 74.0
+ },
+ {
+  "specimen": "drran7",
+  "reference_clip": "drran7-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1360,
+  "x_bottom_px": 1671,
+  "perceived_height_px": 311,
+  "tip_px": [
+   1395,
+   248
+  ],
+  "true_height_mm": 81.37
+ },
+ {
+  "specimen": "drran8",
+  "reference_clip": "drran8-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1167,
+  "x_bottom_px": 1486,
+  "perceived_height_px": 319,
+  "tip_px": [
+   1215,
+   194
+  ],
+  "true_height_mm": 82.46
+ },
+ {
+  "specimen": "drran9",
+  "reference_clip": "drran9-2.MP4",
+  "frame": 3987,
+  "n_frames": 3990,
+  "x_top_px": 1161,
+  "x_bottom_px": 1460,
+  "perceived_height_px": 299,
+  "tip_px": [
+   1205,
+   252
+  ],
+  "true_height_mm": 77.52
+ },
+ {
+  "specimen": "2dran1",
+  "reference_clip": "2dran1-2.MP4",
+  "frame": 3297,
+  "n_frames": 3300,
+  "x_top_px": 1083,
+  "x_bottom_px": 1405,
+  "perceived_height_px": 322,
+  "tip_px": [
+   1115,
+   240
+  ],
+  "true_height_mm": 83.97
+ },
+ {
+  "specimen": "2dran2",
+  "reference_clip": "2dran2-2.MP4",
+  "frame": 3777,
+  "n_frames": 3780,
+  "x_top_px": 1121,
+  "x_bottom_px": 1415,
+  "perceived_height_px": 294,
+  "tip_px": [
+   1150,
+   252
+  ],
+  "true_height_mm": 77.7
+ },
+ {
+  "specimen": "2dran3",
+  "reference_clip": "2dran3-2.MP4",
+  "frame": 2637,
+  "n_frames": 2640,
+  "x_top_px": 1075,
+  "x_bottom_px": 1376,
+  "perceived_height_px": 301,
+  "tip_px": [
+   1110,
+   280
+  ],
+  "true_height_mm": 85.93
+ },
+ {
+  "specimen": "2dran4",
+  "reference_clip": "2dran4-2.MP4",
+  "frame": 2787,
+  "n_frames": 2790,
+  "x_top_px": 1039,
+  "x_bottom_px": 1393,
+  "perceived_height_px": 354,
+  "tip_px": [
+   1078,
+   285
+  ],
+  "true_height_mm": 96.85
+ },
+ {
+  "specimen": "2dran5",
+  "reference_clip": "2dran5-2.MP4",
+  "frame": 2277,
+  "n_frames": 2280,
+  "x_top_px": 1076,
+  "x_bottom_px": 1396,
+  "perceived_height_px": 320,
+  "tip_px": [
+   1110,
+   226
+  ],
+  "true_height_mm": 78.13
+ },
+ {
+  "specimen": "2dran6",
+  "reference_clip": "2dran6-2.MP4",
+  "frame": 2277,
+  "n_frames": 2280,
+  "x_top_px": 1086,
+  "x_bottom_px": 1383,
+  "perceived_height_px": 297,
+  "tip_px": [
+   1118,
+   226
+  ],
+  "true_height_mm": 74.0
+ },
+ {
+  "specimen": "2dran7",
+  "reference_clip": "2dran7-2.MP4",
+  "frame": 2457,
+  "n_frames": 2460,
+  "x_top_px": 1071,
+  "x_bottom_px": 1400,
+  "perceived_height_px": 329,
+  "tip_px": [
+   1100,
+   215
+  ],
+  "true_height_mm": 81.37
+ },
+ {
+  "specimen": "2dran8",
+  "reference_clip": "2dran8-2.MP4",
+  "frame": 1707,
+  "n_frames": 1710,
+  "x_top_px": 1077,
+  "x_bottom_px": 1405,
+  "perceived_height_px": 328,
+  "tip_px": [
+   1120,
+   205
+  ],
+  "true_height_mm": 82.46
+ },
+ {
+  "specimen": "2dran9",
+  "reference_clip": "2dran9-2.MP4",
+  "frame": 2997,
+  "n_frames": 3000,
+  "x_top_px": 1081,
+  "x_bottom_px": 1395,
+  "perceived_height_px": 314,
+  "tip_px": [
+   1112,
+   228
+  ],
+  "true_height_mm": 77.52
+ }
+]

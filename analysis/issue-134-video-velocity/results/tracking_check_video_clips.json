@@ -1,0 +1,47 @@
+{
+ "seed": 134,
+ "clips": [
+  {
+   "specimen": "2dran6",
+   "clip": "2dran6-2.MP4"
+  },
+  {
+   "specimen": "corny9",
+   "clip": "corny9-10th.MP4"
+  },
+  {
+   "specimen": "drran6",
+   "clip": "drran6-2.MP4"
+  },
+  {
+   "specimen": "2dran1",
+   "clip": "2dran1-3.MP4"
+  },
+  {
+   "specimen": "2dran4",
+   "clip": "2dran4-2.MP4"
+  },
+  {
+   "specimen": "2dran9",
+   "clip": "2dran9-1.MP4"
+  },
+  {
+   "specimen": "drran4",
+   "clip": "drran4-1.MP4"
+  },
+  {
+   "specimen": "drran2",
+   "clip": "drran2-3.MP4"
+  },
+  {
+   "specimen": "2dran2",
+   "clip": "2dran2-1.MP4"
+  },
+  {
+   "specimen": "drran1",
+   "clip": "drran1-2.MP4"
+  }
+ ],
+ "video": "09_tracking_check_10_clips.mp4",
+ "fps_out": 30
+}
