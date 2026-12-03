@@ -50,6 +50,12 @@ BATCHES = ["corny", "drran", "2dran"]
 def load() -> pd.DataFrame:
     d = pd.read_csv(RES / "ballistic_and_pulse_only_summary.csv")
     d = d[d.batch.isin(BATCHES)].copy()
+    # campaign values at full precision (the summary CSV keeps 4 decimals)
+    bal = pd.concat([pd.read_csv(HERE / "inputs" / "ballistic" / f"t3-prism-bo-{r}-drop-results.csv")
+                     for r in ("round4", "round3", "round3-reprint")])
+    cols = ["in_dv_ms_mean", "in_dv_ms_sd", "t_second_ms_mean", "t_second_ms_sd", "e_rebound_mean", "e_rebound_sd"]
+    d = d.drop(columns=cols).merge(bal[["specimen"] + cols], on="specimen", how="left")
+    assert d[cols].notna().all().all(), "a specimen is missing from the campaign tables"
     d["v0"] = -d.v_initial_z_mean                      # m/s, down, mean of the 3 filmed drops
     d["v0_sd"] = d.v_initial_z_sd
     d["vf"] = d.v_final_z_mean                         # m/s, up
