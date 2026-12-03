@@ -16,6 +16,12 @@ accelerometer integrated over the impact pulse only. They are in
 [Follow-up: ballistic ratio and pulse-only integration](#follow-up-ballistic-ratio-and-pulse-only-integration)
 below.
 
+A third request (2026-12-03) asked for checks of these findings: a video of
+10 tracked clips with the tracked point drawn on, the frames the perceived
+heights were measured on, an explanation of the base Δv comparison, and the
+ballistic ratio with the video initial velocity in place of Δv. They are in
+[Follow-up 2: tracking check, height frames, and the ballistic ratio with the video initial velocity](#follow-up-2-tracking-check-height-frames-and-the-ballistic-ratio-with-the-video-initial-velocity).
+
 ## Results in short
 
 - **27 specimens tracked, 81 filmed drops:** corny1 to corny9, drran1 to
@@ -369,6 +375,194 @@ Other outputs of the script:
 - [`results/ballistic_and_pulse_only_stats.json`](results/ballistic_and_pulse_only_stats.json):
   every number quoted in this section.
 
+## Follow-up 2: tracking check, height frames, and the ballistic ratio with the video initial velocity
+
+Justin's third request on issue #134 (2026-12-03):
+
+1. A video of 10 randomly chosen tracked clips, from 10 different specimens,
+   with the tracked point drawn on, to check the tracking by eye.
+2. The frame used to measure each specimen's perceived height, with the
+   measured line drawn on it.
+3. An explanation of the statement that the base Δv and the video's whole
+   change of velocity agree to 1.4 %.
+4. The ballistic ratio with the video initial velocity in place of Δv,
+   compared with the video ratio.
+
+### 1. Tracking check video
+
+[`figures/09_tracking_check_10_clips.mp4`](figures/09_tracking_check_10_clips.mp4)
+(14.6 MB, 79 s), made by [`tracking_check_video.py`](tracking_check_video.py).
+
+- **Which clips.** 10 of the 27 tracked specimens, drawn at random with seed
+  134, and one of each specimen's three filmed drops, also drawn at random:
+  2dran6-2, corny9-10th, drran6-2, 2dran1-3, 2dran4-2, 2dran9-1, drran4-1,
+  drran2-3, 2dran2-1 and drran1-2
+  ([`results/tracking_check_video_clips.json`](results/tracking_check_video_clips.json)).
+  The draw gave one corny clip, four drran and five 2dran.
+- **What is drawn.**
+  - The red dot with a white ring is the position stored in
+    [`results/tracks/`](results/tracks/) for that frame: the same positions
+    the velocities were computed from. The frames are read the way
+    `run_tracking.py` read them.
+  - The inset at the lower left is the region around the dot, enlarged 3
+    times.
+  - The black band above the frame gives the frame number, the time from
+    impact (t50), the vertical velocity from that frame to the next, and
+    whether that velocity went into the initial average, went into the final
+    average, was dropped as a glitch (red text) or was not used.
+- **Playback.** 30 frames/s, which is 32 times slower than real time. Each
+  clip starts 15 frames before the tracker's first position and ends about
+  90 ms after impact. A 1.5 s title card before each clip names it and gives
+  its initial and final velocity.
+- **What I see in it.**
+  - From about 40 ms before impact to the end of each clip, the dot stays on
+    the same spot of the wired tip's housing in all 10 clips. That covers the
+    impact and both averaging windows.
+  - Before that, while the tip is still crossing the light-gray background at
+    the left of the frame, the tracker sits on a neighboring strut or joint
+    for some frames. On corny9 this lasts from its first tracked frame to
+    about 45 ms before impact. These frames are in neither average.
+  - Only one of the 10 clips has frames dropped as glitches (drran1-2, 2
+    frames in the final window).
+
+### 2. Frames used for the perceived height
+
+One sheet per batch,
+[`figures/10_perceived_height_corny.jpg`](figures/10_perceived_height_corny.jpg),
+[`figures/10_perceived_height_drran.jpg`](figures/10_perceived_height_drran.jpg)
+and [`figures/10_perceived_height_2dran.jpg`](figures/10_perceived_height_2dran.jpg),
+and one image per specimen in [`figures/height_frames/`](figures/height_frames/).
+Made by [`perceived_height_frames.py`](perceived_height_frames.py); the values
+are in [`results/perceived_height_frames.json`](results/perceived_height_frames.json).
+
+![](figures/10_perceived_height_corny.jpg)
+
+- **Which frame.** For each specimen, frame n − 3 of its reference clip, with
+  the specimen at rest on the carriage after the drop. This is the frame that
+  was marked. The other two clips of each specimen use the same height; only
+  the camera shift between clips is applied to them.
+- **What is drawn.**
+  - Two cyan lines at the two marked levels: x_top, the outer end of the top
+    tips, and x_bottom, the outer edge of the bottom joints where they meet
+    the carriage.
+  - The yellow arrow between them is the measured line, labeled with its
+    length: the perceived height in pixels.
+  - The red dot is the tracked tip. The text at the bottom gives the true
+    height and the resulting scale in mm per pixel.
+- **Two levels, not two points.** The height is the distance along the drop
+  direction, so only the two levels were recorded
+  ([`annotations.json`](annotations.json) stores x_top and x_bottom). The
+  arrow is therefore drawn between the levels, above the specimen, rather than
+  between two particular points on it. The camera is turned a quarter turn, so
+  the arrow is horizontal in the frame.
+
+### 3. What "the base Δv and the video's whole change agree to 1.4 %" means
+
+- **The ballistic ratio has two parts.** e_rebound = (g × t_second / 2) / Δv.
+  The numerator stands for the final (rebound) velocity and the denominator
+  for the initial (impact) velocity.
+- **Δv is the base's whole change of velocity.** It is the integral of the
+  base sensor (CH5) over the impact pulse. The base arrives moving down at
+  about 4.6 m/s and leaves moving up at about 0.6 m/s, so its change is the
+  sum of the two, about 5.2 m/s. Δv is therefore the initial plus the final
+  velocity, not the initial velocity alone. It is 13 % larger than the video
+  initial velocity on average (figure 11b, open circles).
+- **The check.** If that reading is right, Δv should match the tip's initial
+  plus final velocity from the video. It does, to 1.4 % on average (mean
+  difference +0.07 m/s, SD 0.16 m/s; figure 11b, filled circles). The base
+  sensor and the video were never fitted to each other, so this is evidence
+  that the video's mm-per-pixel scale is right to within a few percent. That
+  was the purpose of the comparison.
+- **What it means for the ballistic method: little.** It only shows that the
+  denominator is about 13 % too large for a final/initial ratio, which makes
+  the ballistic ratio about 13 % too small. Correcting that (section 4) moves
+  the ballistic ratio from 0.24 to 0.27 of the video ratio. The rest of the
+  gap, a factor of about 3.7, is in the numerator g × t_second / 2. That
+  formula assumes the tip leaves its seat at impact and then flies under
+  gravity alone, and the position/time traces of figure 8 show it does not.
+  So the ballistic estimate cannot be brought into line by changing its
+  denominator.
+- **What the agreement could be used for.** Δv minus the video initial
+  velocity is the base's own rebound speed. On average it matches the tip's
+  final velocity (+0.07 m/s), but specimen by specimen it scatters by
+  0.16 m/s, which is about 30 % of the 0.42 to 0.70 m/s being measured, and it
+  follows the video only loosely (Pearson r = 0.43; figure 11c, open
+  diamonds). The 1.4 % sounds small because it is a share of the 5.2 m/s
+  change. On the scale of the final velocity the same error is large. This
+  estimate is integration of the base sensor, not the ballistic method.
+- **A consequence worth checking.** That the base's rebound speed matches the
+  tip's final velocity on average suggests that, over the final window, the
+  specimen is mostly riding up with the carriage as it comes off the
+  compressed mat. If so, part of what the video ratio measures is the
+  carriage. Tracking the carriage in the same clips would settle it; I have
+  not done that.
+
+### 4. Ballistic ratio with the video initial velocity
+
+[`ballistic_video_vinit.py`](ballistic_video_vinit.py) computes
+
+e = (g × t_second / 2) / v0
+
+where v0 is the specimen's mean video initial velocity over its 3 filmed drops
+(vertical component, as in figure 6). This is the campaign's e_rebound with Δv
+replaced by v0. t_second is the campaign's mean over drops 3 to 20, as before.
+
+![](figures/11_ratio_ballistic_video_v0_vs_video.png)
+
+- **The ballistic ratio rises by 13 % on average** (by the factor Δv / v0,
+  1.04 to 1.20), to 0.016 to 0.075. It is still about a quarter of the video
+  ratio: ballistic / video has a median of 0.27 (range 0.14 to 0.57), against
+  0.24 (0.12 to 0.50) with Δv. No specimen comes near the equality line.
+- **The ranking agrees a little better:** Spearman ρ = 0.57 (p = 0.002),
+  against 0.52 (p = 0.005) with Δv.
+- **With the same denominator in both ratios, the comparison is one of final
+  velocities.** Ballistic ratio / video ratio = (g × t_second / 2) / video
+  final velocity, so figure 11a and 11c show the same gap in two different
+  units. To match the video, g × t_second / 2 would have to be a median 3.7
+  times larger.
+- **One initial velocity for every specimen.** All drops are from 60 in, so
+  the spread of the video initial velocity between specimens (4.47 to
+  4.92 m/s) is probably mostly scale error. Using the mean of all 27
+  (4.64 m/s) for every specimen changes each ballistic ratio by at most 6 %,
+  and the median ballistic / video becomes 0.28. Both versions are in the
+  table.
+
+Mean ± SD per specimen. The ballistic values are over drops 3 to 20, the video
+values over the 3 filmed drops. Also as CSV,
+[`results/ballistic_video_v0_summary.csv`](results/ballistic_video_v0_summary.csv);
+every number quoted in this section is in
+[`results/ballistic_video_v0_stats.json`](results/ballistic_video_v0_stats.json).
+
+| specimen | video ratio, vertical | ballistic, Δv (campaign) | ballistic, video initial velocity | ballistic, mean video initial velocity of all 27 | g t_second / 2 (m/s) | base Δv, CH5 (m/s) | video initial, down (m/s) | video final, up (m/s) |
+|---|---|---|---|---|---|---|---|---|
+| corny1 | 0.118 ± 0.016 | 0.029 ± 0.002 | 0.032 ± 0.002 | 0.033 ± 0.002 | 0.151 ± 0.008 | 5.26 ± 0.06 | 4.72 ± 0.01 | 0.557 ± 0.076 |
+| corny2 | 0.091 ± 0.007 | 0.030 ± 0.001 | 0.032 ± 0.001 | 0.034 ± 0.001 | 0.156 ± 0.002 | 5.10 ± 0.11 | 4.92 ± 0.01 | 0.449 ± 0.033 |
+| corny3 | 0.091 ± 0.007 | 0.029 ± 0.001 | 0.031 ± 0.001 | 0.033 ± 0.001 | 0.151 ± 0.003 | 5.20 ± 0.03 | 4.84 ± 0.00 | 0.443 ± 0.035 |
+| corny4 | 0.115 ± 0.008 | 0.014 ± 0.000 | 0.016 ± 0.000 | 0.016 ± 0.000 | 0.075 ± 0.001 | 5.36 ± 0.04 | 4.74 ± 0.03 | 0.545 ± 0.034 |
+| corny5 | 0.118 ± 0.004 | 0.028 ± 0.003 | 0.030 ± 0.003 | 0.031 ± 0.003 | 0.146 ± 0.014 | 5.28 ± 0.05 | 4.81 ± 0.00 | 0.567 ± 0.019 |
+| corny6 | 0.130 ± 0.004 | 0.020 ± 0.008 | 0.023 ± 0.009 | 0.022 ± 0.009 | 0.102 ± 0.043 | 5.19 ± 0.03 | 4.52 ± 0.01 | 0.587 ± 0.019 |
+| corny7 | 0.151 ± 0.008 | 0.032 ± 0.013 | 0.037 ± 0.015 | 0.036 ± 0.014 | 0.167 ± 0.066 | 5.21 ± 0.02 | 4.51 ± 0.01 | 0.682 ± 0.037 |
+| corny8 | 0.152 ± 0.004 | 0.060 ± 0.017 | 0.070 ± 0.019 | 0.068 ± 0.019 | 0.313 ± 0.087 | 5.24 ± 0.02 | 4.48 ± 0.01 | 0.682 ± 0.019 |
+| corny9 | 0.154 ± 0.001 | 0.062 ± 0.012 | 0.072 ± 0.014 | 0.070 ± 0.014 | 0.325 ± 0.063 | 5.23 ± 0.02 | 4.51 ± 0.01 | 0.696 ± 0.005 |
+| drran1 | 0.144 ± 0.001 | 0.063 ± 0.001 | 0.075 ± 0.000 | 0.073 ± 0.000 | 0.339 ± 0.001 | 5.41 ± 0.05 | 4.51 ± 0.02 | 0.649 ± 0.008 |
+| drran2 | 0.103 ± 0.001 | 0.041 ± 0.001 | 0.048 ± 0.001 | 0.047 ± 0.001 | 0.218 ± 0.002 | 5.35 ± 0.01 | 4.53 ± 0.02 | 0.465 ± 0.006 |
+| drran3 | 0.103 ± 0.004 | 0.014 ± 0.001 | 0.016 ± 0.001 | 0.016 ± 0.001 | 0.075 ± 0.004 | 5.30 ± 0.05 | 4.73 ± 0.00 | 0.489 ± 0.017 |
+| drran4 | 0.138 ± 0.009 | 0.031 ± 0.000 | 0.034 ± 0.000 | 0.034 ± 0.000 | 0.160 ± 0.001 | 5.22 ± 0.01 | 4.63 ± 0.03 | 0.640 ± 0.042 |
+| drran5 | 0.104 ± 0.006 | 0.017 ± 0.001 | 0.019 ± 0.001 | 0.019 ± 0.001 | 0.087 ± 0.006 | 5.20 ± 0.05 | 4.62 ± 0.02 | 0.483 ± 0.028 |
+| drran6 | 0.107 ± 0.003 | 0.017 ± 0.001 | 0.019 ± 0.001 | 0.019 ± 0.001 | 0.090 ± 0.003 | 5.41 ± 0.02 | 4.64 ± 0.02 | 0.495 ± 0.011 |
+| drran7 | 0.121 ± 0.004 | 0.027 ± 0.001 | 0.032 ± 0.002 | 0.032 ± 0.001 | 0.148 ± 0.006 | 5.41 ± 0.02 | 4.55 ± 0.09 | 0.548 ± 0.007 |
+| drran8 | 0.123 ± 0.006 | 0.039 ± 0.009 | 0.044 ± 0.010 | 0.045 ± 0.010 | 0.207 ± 0.047 | 5.33 ± 0.06 | 4.72 ± 0.01 | 0.582 ± 0.026 |
+| drran9 | 0.115 ± 0.001 | 0.018 ± 0.000 | 0.020 ± 0.000 | 0.020 ± 0.000 | 0.095 ± 0.001 | 5.26 ± 0.02 | 4.63 ± 0.01 | 0.533 ± 0.004 |
+| 2dran1 | 0.104 ± 0.006 | 0.025 ± 0.001 | 0.028 ± 0.001 | 0.029 ± 0.001 | 0.133 ± 0.003 | 5.28 ± 0.04 | 4.68 ± 0.01 | 0.485 ± 0.026 |
+| 2dran2 | 0.088 ± 0.004 | 0.015 ± 0.003 | 0.016 ± 0.003 | 0.017 ± 0.003 | 0.078 ± 0.014 | 5.16 ± 0.21 | 4.78 ± 0.02 | 0.418 ± 0.018 |
+| 2dran3 | 0.105 ± 0.005 | 0.031 ± 0.021 | 0.034 ± 0.023 | 0.035 ± 0.023 | 0.160 ± 0.109 | 5.11 ± 0.06 | 4.76 ± 0.04 | 0.502 ± 0.031 |
+| 2dran4 | 0.140 ± 0.003 | 0.037 ± 0.001 | 0.044 ± 0.001 | 0.042 ± 0.001 | 0.197 ± 0.006 | 5.30 ± 0.04 | 4.49 ± 0.03 | 0.630 ± 0.007 |
+| 2dran5 | 0.091 ± 0.007 | 0.017 ± 0.002 | 0.019 ± 0.003 | 0.019 ± 0.003 | 0.088 ± 0.012 | 5.32 ± 0.03 | 4.58 ± 0.01 | 0.418 ± 0.034 |
+| 2dran6 | 0.111 ± 0.009 | 0.026 ± 0.011 | 0.030 ± 0.012 | 0.029 ± 0.012 | 0.136 ± 0.056 | 5.14 ± 0.07 | 4.56 ± 0.04 | 0.509 ± 0.045 |
+| 2dran7 | 0.126 ± 0.004 | 0.038 ± 0.000 | 0.044 ± 0.001 | 0.042 ± 0.000 | 0.196 ± 0.002 | 5.13 ± 0.02 | 4.47 ± 0.03 | 0.566 ± 0.018 |
+| 2dran8 | 0.121 ± 0.003 | 0.034 ± 0.000 | 0.037 ± 0.000 | 0.037 ± 0.000 | 0.174 ± 0.001 | 5.11 ± 0.02 | 4.73 ± 0.01 | 0.573 ± 0.015 |
+| 2dran9 | 0.103 ± 0.001 | 0.051 ± 0.001 | 0.059 ± 0.001 | 0.058 ± 0.001 | 0.267 ± 0.004 | 5.19 ± 0.06 | 4.53 ± 0.01 | 0.467 ± 0.004 |
+
 ## How the tip is tracked
 
 - **Clips.** Sony RX100 IV high-frame-rate clips at 959.04 frames/s (one frame
@@ -510,4 +704,7 @@ python velocity_analysis.py                       # tables -> results/
 python make_figures.py                            # figures -> figures/
 python ballistic_and_short_window.py              # follow-up: figures 6 to 8, ballistic and pulse-only tables
 python qa_montage.py --videos /tmp/vid            # tracking check sheets
+python tracking_check_video.py --videos /tmp/vid  # follow-up 2: figure 9, video of 10 tracked clips
+python perceived_height_frames.py --videos /tmp/vid  # follow-up 2: figure 10, height frames
+python ballistic_video_vinit.py                   # follow-up 2: figure 11, ballistic ratio with the video v0
 ```
