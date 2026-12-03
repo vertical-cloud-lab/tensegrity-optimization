@@ -424,6 +424,19 @@ Justin's third request on issue #134 (2026-12-03):
     about 45 ms before impact. These frames are in neither average.
   - Only one of the 10 clips has frames dropped as glitches (drran1-2, 2
     frames in the final window).
+- **Still version.** [`figures/09_tracking_check_insets.jpg`](figures/09_tracking_check_insets.jpg)
+  shows the inset of each clip at 10 times from 45 ms before to 40 ms after
+  impact. The shaded column headers are the two averaging windows.
+- **All 81 clips, by numbers.** Before impact the tip moves along the frame's
+  x axis, so a jump sideways means the tracker has moved to another feature.
+  [`results/tracking_offpath_per_clip.csv`](results/tracking_offpath_per_clip.csv)
+  counts the frames more than 8 px sideways off the tip's path. Every clip has
+  some at the start; the last one is 33 to 56 ms before impact, so always
+  before the initial window opens at 25 ms. Inside the initial window one
+  frame of drran3-3 crosses the 8 px line, through a smooth sideways drift of
+  the tip rather than a jump.
+
+![](figures/09_tracking_check_insets.jpg)
 
 ### 2. Frames used for the perceived height
 

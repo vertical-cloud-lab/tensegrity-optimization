@@ -160,7 +160,60 @@ def render_clip(path: Path, spec: str, clip: str, kc: int, n: int, t50: float, t
         text(out, "red dot: tracked point of the wired top tip", (OUT_W - 560, 68), 0.55, (200, 200, 200), 1)
         text(out, "camera turned a quarter turn: the drop runs left to right", (OUT_W - 560, 102), 0.55,
              (200, 200, 200), 1)
-        yield out
+        yield out, t_ms, inset
+
+
+GRID_TIMES_MS = (-45, -35, -25, -15, -5, 0, 5, 15, 25, 40)
+
+
+def inset_grid(rows, out: Path, cell: int = 150):
+    """One row per clip, one column per time from impact: the zoomed inset
+    around the tracked point, as it appears in the video."""
+    head_h, lab_w = 34, 150
+    W = lab_w + cell * len(GRID_TIMES_MS)
+    img = np.full((head_h + cell * len(rows), W, 3), 255, np.uint8)
+    for j, T in enumerate(GRID_TIMES_MS):
+        x = lab_w + j * cell
+        if -VA.GAP_MS - VA.WIN_MS <= T <= -VA.GAP_MS:
+            cv2.rectangle(img, (x, 0), (x + cell - 1, head_h - 1), (255, 228, 200), -1)
+        elif VA.GAP_MS <= T <= VA.GAP_MS + VA.WIN_MS:
+            cv2.rectangle(img, (x, 0), (x + cell - 1, head_h - 1), (210, 245, 210), -1)
+        cv2.putText(img, f"{T:+d} ms", (x + 38, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (20, 20, 20), 1, cv2.LINE_AA)
+    for i, (spec, clip, best) in enumerate(rows):
+        y = head_h + i * cell
+        cv2.putText(img, spec, (8, y + 66), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (20, 20, 20), 2, cv2.LINE_AA)
+        cv2.putText(img, Path(clip).stem, (8, y + 92), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (80, 80, 80), 1, cv2.LINE_AA)
+        for j, T in enumerate(GRID_TIMES_MS):
+            x = lab_w + j * cell
+            if T in best:
+                img[y:y + cell, x:x + cell] = cv2.resize(best[T][1], (cell, cell), interpolation=cv2.INTER_AREA)
+            cv2.rectangle(img, (x, y), (x + cell - 1, y + cell - 1), (255, 255, 255), 1)
+    cv2.imwrite(str(out), img, [cv2.IMWRITE_JPEG_QUALITY, 85])
+
+
+def offpath_check(per_clip: pd.DataFrame, tol_px: float = 8.0) -> pd.DataFrame:
+    """All 81 clips: frames where the tracked point is more than tol_px
+    sideways (frame y) off the tip's path, taken as the median y from 35 to
+    5 ms before impact. Before impact the tip moves along the frame x axis, so
+    a sideways jump means the tracker is on another feature (it happens while
+    the tip crosses the light background at the left of the frame)."""
+    rows = []
+    dt = 1000.0 / FPS_CAPTURE
+    for c in per_clip[per_clip["status"] == "ok"].itertuples():
+        stem = Path(c.clip).stem
+        tr = pd.read_csv(TRACKS / f"{stem}_track.csv")
+        t = (tr["frame"].to_numpy() - c.t50_frame) * dt
+        x, y = tr["x_px"].to_numpy(), tr["y_px"].to_numpy()
+        ok = np.isfinite(x)
+        ref = np.median(y[ok & (t > -35) & (t < -5)])
+        off = ok & (np.abs(y - ref) > tol_px)
+        early = off & (t < -VA.GAP_MS - VA.WIN_MS)
+        inwin = off & (t >= -VA.GAP_MS - VA.WIN_MS) & (t <= -VA.GAP_MS)
+        rows.append(dict(specimen=c.specimen, clip=c.clip, first_tracked_ms=round(float(t[ok].min()), 1),
+                         n_offpath_before_window=int(early.sum()),
+                         last_offpath_before_window_ms=round(float(t[early].max()), 1) if early.any() else np.nan,
+                         n_offpath_in_initial_window=int(inwin.sum())))
+    return pd.DataFrame(rows)
 
 
 def main():
@@ -172,6 +225,7 @@ def main():
 
     per_clip = pd.read_csv(HERE / "results" / "video_per_clip.csv")
     sel = pick_clips(per_clip)
+    offpath_check(per_clip).to_csv(HERE / "results" / "tracking_offpath_per_clip.csv", index=False)
     (HERE / "results" / "tracking_check_video_clips.json").write_text(json.dumps(
         {"seed": SEED, "clips": [{"specimen": s, "clip": c} for s, c in sel],
          "video": args.out.name, "fps_out": FPS_OUT}, indent=1))
@@ -182,6 +236,7 @@ def main():
            "-movflags", "+faststart", str(args.out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = len(sel)
+    grid_rows = []
     for k, (spec, clip) in enumerate(sel, 1):
         row = per_clip[(per_clip["specimen"] == spec) & (per_clip["clip"] == clip)].iloc[0]
         card = title_card([f"Clip {k} of {n}: {spec}", f"file {clip} on Box ({batch_of(spec)} folder)",
@@ -191,12 +246,18 @@ def main():
             proc.stdin.write(card.tobytes())
         path = args.videos / batch_of(spec) / clip
         nfr = 0
-        for fr in render_clip(path, spec, clip, k, n, float(row.t50_frame), float(row.true_height_mm)):
+        best = {}
+        for fr, t_ms, inset in render_clip(path, spec, clip, k, n, float(row.t50_frame), float(row.true_height_mm)):
             proc.stdin.write(fr.tobytes())
             nfr += 1
+            for T in GRID_TIMES_MS:
+                if abs(t_ms - T) < 0.53 and (T not in best or abs(t_ms - T) < best[T][0]):
+                    best[T] = (abs(t_ms - T), inset.copy())
+        grid_rows.append((spec, clip, best))
         print(f"{k}/{n} {spec} {clip}: {nfr} frames", flush=True)
     proc.stdin.close()
     proc.wait()
+    inset_grid(grid_rows, args.out.with_name("09_tracking_check_insets.jpg"))
     print("wrote", args.out, args.out.stat().st_size / 1e6, "MB")
 
 
