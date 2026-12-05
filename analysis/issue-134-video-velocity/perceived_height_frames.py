@@ -9,7 +9,9 @@ track_tip.last_frame), cropped around the specimen. Drawn on it:
   joints where they meet the carriage;
 - the measured line between them, along the drop direction, with its length
   in pixels (the perceived height);
-- the wired tip that was tracked (red dot).
+- the wired tip that was tracked (red dot): since round 4, the tip the small
+  white accelerometer cable enters. The tip tracked in rounds 1 to 3 (the
+  wrong one) is marked with a grey cross.
 
 The camera is turned a quarter turn, so the drop runs left to right and the
 height is a horizontal distance in the frame.
@@ -53,8 +55,9 @@ def tile(ref: str, videos: Path) -> tuple[np.ndarray, dict]:
     im, n = T.last_frame(videos / batch / f"{ref}.MP4")
     xt, xb = a["x_top"], a["x_bottom"]
     tx, ty = a["tip"]
+    ox, oy = a.get("tip_upper_rounds1_3", a["tip"])   # top of the specimen in the frame
     x0, x1 = max(0, xt - 140), min(1920, xb + 120)
-    y0, y1 = max(0, ty - 170), min(1080, ty + 290)
+    y0, y1 = max(0, oy - 170), min(1080, max(oy + 290, ty + 150))
     c = cv2.resize(im[y0:y1, x0:x1], None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC)
     P = lambda x, y: (int(round((x - x0) * Z)), int(round((y - y0) * Z)))
     h, w = c.shape[:2]
@@ -63,11 +66,14 @@ def tile(ref: str, videos: Path) -> tuple[np.ndarray, dict]:
     cv2.line(c, P(xt, y0), P(xt, y1), cyan, 2, cv2.LINE_AA)
     cv2.line(c, P(xb, y0), P(xb, y1), cyan, 2, cv2.LINE_AA)
     # the measured line, along the drop direction, above the specimen
-    ym = ty - 120
+    ym = oy - 120
     arrow_both(c, P(xt, ym), P(xb, ym), yellow, 2)
     px = xb - xt
     text(c, f"perceived height = {px} px", (P(xt, ym)[0] + 10, P(xt, ym)[1] - 12), 0.65, yellow, 2)
-    # the tracked tip
+    # the tip tracked in rounds 1 to 3, then the tracked tip
+    if (ox, oy) != (tx, ty):
+        cv2.drawMarker(c, P(ox, oy), (170, 170, 170), cv2.MARKER_TILTED_CROSS, 16, 2, cv2.LINE_AA)
+        text(c, "rounds 1-3", (P(ox, oy)[0] + 12, P(ox, oy)[1] - 10), 0.5, (170, 170, 170), 1)
     cv2.circle(c, P(tx, ty), 6, (255, 255, 255), -1, cv2.LINE_AA)
     cv2.circle(c, P(tx, ty), 4, red, -1, cv2.LINE_AA)
     true_mm = SPECS[spec]["true_height_mm"] if isinstance(SPECS, dict) else None

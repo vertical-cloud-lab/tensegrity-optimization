@@ -9,12 +9,16 @@
  ],
  "shift_ncc": 0.985,
  "tip_rest_px": [
-  1412.5,
-  233.4
+  1409.5,
+  358.4
  ],
  "x_top_px": 1380.5,
  "x_bottom_px": 1676.5,
  "impact_keyframe": 959,
  "window_start": 789,
- "n_tracked": 178
+ "n_tracked": 226,
+ "fwd_start_frame_idx": 94,
+ "near_rest_frame_idx": 126,
+ "bwd_fwd_px_at_fwd_start": 0.0,
+ "joined": false
 }

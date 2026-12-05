@@ -1,5 +1,5 @@
-"""Track the wired top tip (the one that houses the top accelerometer) through a
-slow-motion drop clip.
+"""Track the wired top tip (the one that houses the top accelerometer, where the
+small white cable enters) through a slow-motion drop clip.
 
 Each clip is a Sony RX100 IV high-frame-rate recording at 959.04 frames/s,
 stored as a 59.94 frame/s MP4 (16 times slower than real time). The camera is
@@ -172,6 +172,60 @@ def track(frames: np.ndarray, rest_img: np.ndarray, tip_rest: tuple[float, float
         if half <= xi < frames.shape[2] - half and half <= yi < frames.shape[1] - half:
             prev_tpl = frames[i][yi - half:yi + half, xi - half:xi + half].copy()
     # drop the trailing interpolated (lost) points
+    bad = sc < 0.35
+    x[bad] = np.nan; y[bad] = np.nan
+    return x, y, sc
+
+
+def track_forward(frames: np.ndarray, rest_img: np.ndarray, tip_rest: tuple[float, float],
+                  k0: int, x_init: float, half: int = 32, y_tol: int = 25):
+    """Track forward in time from frame k0 to the end of `frames`.
+
+    Added in round 4. The backward pass (track) starts from the rest frame. On
+    the 80-degree designs the middle top tip folds down over the wired tip
+    within a few ms of impact, and the backward pass can jump to it. This pass
+    starts in free fall, where the top tips are apart, so it begins on the
+    right housing: at frame k0 the tip is searched within x_init +- 25 px
+    (every top tip is at about the same x) and within y_tol px of the wired
+    tip's rest y (the middle tip is 75 px or more away in y).
+    """
+    n = len(frames)
+    tx, ty = tip_rest
+    tpl0 = rest_img[int(ty) - half:int(ty) + half, int(tx) - half:int(tx) + half].copy()
+    x = np.full(n, np.nan); y = np.full(n, np.nan); sc = np.full(n, np.nan)
+    pos, s = match(frames[k0], tpl0, (x_init, ty), rx=25, ry=y_tol)
+    if pos is None or s < 0.4:
+        return x, y, sc
+    x[k0], y[k0], sc[k0] = pos[0], pos[1], s
+    prev_tpl = None
+    v = (0.0, 0.0)
+    lost = 0
+    for i in range(k0 + 1, n):
+        px, py = x[i - 1] + v[0], y[i - 1] + v[1]
+        rx = int(18 + 0.6 * abs(v[0])); ry = int(14 + 0.6 * abs(v[1]))
+        p0, s0 = match(frames[i], tpl0, (px, py), rx, ry)
+        p1, s1 = (None, -1.0)
+        if prev_tpl is not None:
+            p1, s1 = match(frames[i], prev_tpl, (px, py), rx, ry)
+        if p0 is not None and (s0 >= 0.55 or s0 >= s1 - 0.05):
+            pos, s = p0, s0
+        else:
+            pos, s = p1, s1
+        if pos is None or s < 0.35:
+            lost += 1
+            if lost > 2:
+                break
+            x[i], y[i] = px, py
+            sc[i] = s
+            continue
+        lost = 0
+        x[i], y[i], sc[i] = pos[0], pos[1], s
+        j = max(i - 3, k0)
+        if i > j:
+            v = ((x[i] - x[j]) / (i - j), (y[i] - y[j]) / (i - j))
+        xi, yi = int(round(x[i])), int(round(y[i]))
+        if half <= xi < frames.shape[2] - half and half <= yi < frames.shape[1] - half:
+            prev_tpl = frames[i][yi - half:yi + half, xi - half:xi + half].copy()
     bad = sc < 0.35
     x[bad] = np.nan; y[bad] = np.nan
     return x, y, sc

@@ -1,245 +1,380 @@
 {
  "corny1-10th": {
   "tip": [
-   1160,
-   192
+   1151,
+   289
   ],
   "x_top": 1128,
   "x_bottom": 1512,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1160,
+   192
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "corny2-10th": {
   "tip": [
-   1170,
-   220
+   1157,
+   321
   ],
   "x_top": 1133,
   "x_bottom": 1513,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1170,
+   220
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "corny3-10th": {
   "tip": [
-   1150,
-   218
+   1140,
+   327
   ],
   "x_top": 1109,
   "x_bottom": 1528,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1150,
+   218
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "corny4-10th": {
   "tip": [
-   1013,
-   308
+   1008,
+   408
   ],
   "x_top": 976,
   "x_bottom": 1370,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1013,
+   308
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "corny5-10th": {
   "tip": [
-   1000,
-   290
+   994,
+   391
   ],
   "x_top": 971,
   "x_bottom": 1360,
-  "note": "cable passes between the two visible tips; upper tip assumed"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1000,
+   290
+  ],
+  "note_rounds1_3": "cable passes between the two visible tips; upper tip assumed (wrong tip: followed a dark background cable)"
  },
  "corny6-10th": {
   "tip": [
-   1095,
-   231
+   1090,
+   424
   ],
   "x_top": 1055,
   "x_bottom": 1372,
-  "note": "top of three visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1095,
+   231
+  ],
+  "note_rounds1_3": "top of three visible tips (wrong tip: followed a dark background cable)"
  },
  "corny7-10th": {
   "tip": [
-   1093,
-   227
+   1084,
+   425
   ],
   "x_top": 1057,
   "x_bottom": 1376,
-  "note": "top of three visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1093,
+   227
+  ],
+  "note_rounds1_3": "top of three visible tips (wrong tip: followed a dark background cable)"
  },
  "corny8-10th": {
   "tip": [
-   1090,
-   236
+   1087,
+   436
   ],
   "x_top": 1053,
   "x_bottom": 1378,
-  "note": "top of three visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1090,
+   236
+  ],
+  "note_rounds1_3": "top of three visible tips (wrong tip: followed a dark background cable)"
  },
  "corny9-10th": {
   "tip": [
-   1100,
-   210
+   1094,
+   422
   ],
   "x_top": 1059,
   "x_bottom": 1374,
-  "note": "top of three visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1100,
+   210
+  ],
+  "note_rounds1_3": "top of three visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran5-2": {
   "tip": [
-   1110,
-   226
+   1104,
+   358
   ],
   "x_top": 1076,
   "x_bottom": 1396,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1110,
+   226
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran6-2": {
   "tip": [
-   1118,
-   226
+   1115,
+   348
   ],
   "x_top": 1086,
   "x_bottom": 1383,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1118,
+   226
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran7-2": {
   "tip": [
    1100,
-   215
+   376
   ],
   "x_top": 1071,
   "x_bottom": 1400,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1100,
+   215
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran1-2": {
   "tip": [
-   1115,
-   240
+   1109,
+   379
   ],
   "x_top": 1083,
   "x_bottom": 1405,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1115,
+   240
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran2-2": {
   "tip": [
-   1150,
-   252
+   1147,
+   377
   ],
   "x_top": 1121,
   "x_bottom": 1415,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1150,
+   252
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran3-2": {
   "tip": [
-   1110,
-   280
+   1102,
+   384
   ],
   "x_top": 1075,
   "x_bottom": 1376,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1110,
+   280
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran4-2": {
   "tip": [
-   1078,
-   285
+   1068,
+   422
   ],
   "x_top": 1039,
   "x_bottom": 1393,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1078,
+   285
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "2dran8-2": {
   "tip": [
-   1120,
-   205
+   1107,
+   360
   ],
   "x_top": 1077,
   "x_bottom": 1405,
-  "note": "three tips visible; cable ends between the top two, top one assumed (uncertain)"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1120,
+   205
+  ],
+  "note_rounds1_3": "three tips visible; cable ends between the top two, top one assumed (uncertain) (wrong tip: followed a dark background cable)"
  },
  "2dran9-2": {
   "tip": [
-   1112,
-   228
+   1111,
+   354
   ],
   "x_top": 1081,
   "x_bottom": 1395,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1112,
+   228
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran1-2": {
   "tip": [
-   1405,
-   228
+   1407,
+   367
   ],
   "x_top": 1372,
   "x_bottom": 1698,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1405,
+   228
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran2-2": {
   "tip": [
    1425,
-   222
+   343
   ],
   "x_top": 1394,
   "x_bottom": 1698,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1425,
+   222
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran3-2": {
   "tip": [
-   1395,
-   240
+   1392,
+   350
   ],
   "x_top": 1361,
   "x_bottom": 1680,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1395,
+   240
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran4-2": {
   "tip": [
-   1355,
-   233
+   1357,
+   373
   ],
   "x_top": 1322,
   "x_bottom": 1688,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1355,
+   233
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran5-2": {
   "tip": [
-   1420,
-   245
+   1417,
+   370
   ],
   "x_top": 1388,
   "x_bottom": 1684,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1420,
+   245
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran6-2": {
   "tip": [
-   1430,
-   248
+   1427,
+   356
   ],
   "x_top": 1396,
   "x_bottom": 1676,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1430,
+   248
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran7-2": {
   "tip": [
-   1395,
-   248
+   1392,
+   406
   ],
   "x_top": 1360,
   "x_bottom": 1671,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1395,
+   248
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  },
  "drran8-2": {
   "tip": [
-   1215,
-   194
+   1197,
+   345
   ],
   "x_top": 1167,
   "x_bottom": 1486,
-  "note": "three tips visible; cable ends between the top two, top one assumed (uncertain)"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1215,
+   194
+  ],
+  "note_rounds1_3": "three tips visible; cable ends between the top two, top one assumed (uncertain) (wrong tip: followed a dark background cable)"
  },
  "drran9-2": {
   "tip": [
-   1205,
-   252
+   1197,
+   362
   ],
   "x_top": 1161,
   "x_bottom": 1460,
-  "note": "upper of two visible tips"
+  "note": "white accelerometer cable enters this tip: the lowest of the left-hand (top) tips in the image, the upper-left tip with the video upright",
+  "tip_upper_rounds1_3": [
+   1205,
+   252
+  ],
+  "note_rounds1_3": "upper of two visible tips (wrong tip: followed a dark background cable)"
  }
 }

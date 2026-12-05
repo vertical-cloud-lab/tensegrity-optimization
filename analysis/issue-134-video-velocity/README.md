@@ -1,5 +1,11 @@
 # Issue #134: velocity of the accelerometer tip from the drop videos
 
+> **Work in progress (2026-12-05).** Round 4 re-tracked every clip on the tip
+> the small white accelerometer cable enters, and the figures and tables in
+> this folder have been regenerated from it. The text below still describes
+> rounds 1 to 3 (which tracked the wrong tip) and is being rewritten. The
+> round 1 to 3 write-up is kept in [README_rounds1-3_upper_tip.md](README_rounds1-3_upper_tip.md).
+
 Justin asked on [issue #134](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/134)
 (2026-11-16) for three things:
 

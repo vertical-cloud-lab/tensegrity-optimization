@@ -1,8 +1,12 @@
-"""Tracking check video for issue #134 (round 3).
+"""Tracking check video for issue #134 (rounds 3 and 4).
 
 Picks 10 of the 27 tracked specimens at random (seed 134), one filmed drop
 each, and draws the tracked point of the wired top tip on every frame of the
-tracked window. The 10 clips are joined into one MP4.
+tracked window. Round 4 keeps the same 10 clips, so the video can be compared
+with round 3's, and adds one clip of each 80-degree design the draw left out
+(corny6 to corny9), because those are the clips where the tracker has to get
+past the middle tip folding over the wired tip. The clips are joined into one
+MP4.
 
 The frames are read exactly as run_tracking.py read them (seek to the window
 start, then read in order), and the point drawn on each frame is the position
@@ -10,7 +14,7 @@ stored in results/tracks/<clip>_track.csv for that frame, i.e. the same
 positions the velocities were computed from.
 
 Usage:
-    python tracking_check_video.py --videos /tmp/vid [--out figures/09_tracking_check_10_clips.mp4]
+    python tracking_check_video.py --videos /tmp/vid [--out figures/09_tracking_check_clips.mp4]
 
 --videos must hold <batch>/<clip>.MP4 (the layout run_tracking.py uses).
 """
@@ -55,6 +59,13 @@ def pick_clips(per_clip: pd.DataFrame, n: int = 10, seed: int = SEED) -> list[tu
     for s in chosen:
         clips = sorted(ok[ok["specimen"] == s]["clip"])
         out.append((str(s), clips[rng.integers(len(clips))]))
+    # round 4: one clip of each 80-degree design not already drawn
+    rng4 = np.random.default_rng(seed + 4)
+    for s in ("corny6", "corny7", "corny8", "corny9"):
+        if s in chosen or s not in set(ok["specimen"]):
+            continue
+        clips = sorted(ok[ok["specimen"] == s]["clip"])
+        out.append((s, clips[rng4.integers(len(clips))]))
     return out
 
 
@@ -118,6 +129,7 @@ def render_clip(path: Path, spec: str, clip: str, kc: int, n: int, t50: float, t
         f = start + i
         t_ms = (f - t50) / FPS_CAPTURE * 1e3
         x, y = tr["x_px"].iloc[i], tr["y_px"].iloc[i]
+        src = str(tr["source"].iloc[i]) if "source" in tr and isinstance(tr["source"].iloc[i], str) else ""
         k = min(i, len(vz) - 1)                  # velocity from this frame to the next
         frame = cv2.resize(im, (OUT_W, OUT_H), interpolation=cv2.INTER_AREA)
         out = np.zeros((OUT_H + HEAD, OUT_W, 3), np.uint8)
@@ -154,10 +166,13 @@ def render_clip(path: Path, spec: str, clip: str, kc: int, n: int, t50: float, t
             lab, col = "outside the two averaging windows (not used)", (180, 180, 180)
         if dropped[k]:
             lab, col = lab.replace("in the", "dropped from the") + ": glitch", (60, 60, 255)
+        if meta.get("joined") and src:
+            lab += "  [forward pass]" if src == "fwd" else "  [backward pass]"
         text(out, lab, (20, 136), 0.7, col)
         text(out, f"played at {FPS_OUT} frames/s ({FPS_CAPTURE / FPS_OUT:.0f} times slower than real time)",
              (OUT_W - 560, 34), 0.55, (200, 200, 200), 1)
-        text(out, "red dot: tracked point of the wired top tip", (OUT_W - 560, 68), 0.55, (200, 200, 200), 1)
+        text(out, "red dot: tracked point of the wired top tip (white cable)", (OUT_W - 560, 68), 0.55,
+             (200, 200, 200), 1)
         text(out, "camera turned a quarter turn: the drop runs left to right", (OUT_W - 560, 102), 0.55,
              (200, 200, 200), 1)
         yield out, t_ms, inset
@@ -219,7 +234,7 @@ def offpath_check(per_clip: pd.DataFrame, tol_px: float = 8.0) -> pd.DataFrame:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--videos", type=Path, required=True)
-    ap.add_argument("--out", type=Path, default=HERE / "figures" / "09_tracking_check_10_clips.mp4")
+    ap.add_argument("--out", type=Path, default=HERE / "figures" / "09_tracking_check_clips.mp4")
     ap.add_argument("--crf", type=int, default=28)
     args = ap.parse_args()
 

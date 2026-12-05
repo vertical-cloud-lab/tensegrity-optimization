@@ -35,7 +35,7 @@ ORDER = {
     "1sne": [f"1sne{i}" for i in (21, 22, 23, 71, 72, 73, 81, 82, 83)],
 }
 NOTE = {"seed": "no video", "r2d2c": "no video",
-        "dran3": "video exists; wired tip not identified (black struts)", "1sne": "video exists; wired tip not identified (black struts)"}
+        "dran3": "video exists; not tracked yet (see README)", "1sne": "video exists; not tracked yet (see README)"}
 
 
 def fig_ratio(summ: pd.DataFrame, clips: pd.DataFrame):
