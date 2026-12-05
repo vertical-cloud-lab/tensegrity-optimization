@@ -40,8 +40,20 @@
   {
    "specimen": "drran1",
    "clip": "drran1-2.MP4"
+  },
+  {
+   "specimen": "corny6",
+   "clip": "corny6-1st.MP4"
+  },
+  {
+   "specimen": "corny7",
+   "clip": "corny7-1st.MP4"
+  },
+  {
+   "specimen": "corny8",
+   "clip": "corny8-20th.MP4"
   }
  ],
- "video": "09_tracking_check_10_clips.mp4",
+ "video": "09_tracking_check_clips.mp4",
  "fps_out": 30
 }

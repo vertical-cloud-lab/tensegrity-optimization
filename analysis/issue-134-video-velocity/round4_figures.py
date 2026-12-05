@@ -86,8 +86,8 @@ def fig_energy(d: pd.DataFrame) -> dict:
     ax.grid(color=GRID, lw=0.8)
     ax.legend(frameon=False, fontsize=8.5, loc="upper right")
     ax.set_title(f"Specimen mass times the squared rebound ratio, against T180 ({len(d)} specimens)\n"
-                 f"Spearman ρ = {rho:.2f} (p = {p:.2g}), Pearson r = {r_p:.2f} (p = {p_p:.2g}); "
-                 f"bars: ±1 SD over the 3 filmed drops",
+                 f"Spearman ρ = {rho:.2f} (p = {p:.2g}), Pearson r = {r_p:.2f} (p = {p_p:.2g})\n"
+                 f"bars: ±1 SD over the 3 filmed drops (m · ratio²) and over drops 3 to 20 (T180)",
                  loc="left", color=INK, fontsize=10)
     fig.tight_layout()
     fig.savefig(FIG / "12_mass_times_ratio_squared_vs_T180.png", dpi=160)
@@ -224,6 +224,43 @@ def fig_passes(clips: pd.DataFrame) -> dict:
     return dict(join_ms=[r["join_ms_after_t50"] for r in rows])
 
 
+def subset_stats(summ: pd.DataFrame, sw: pd.DataFrame, e: pd.DataFrame) -> dict:
+    """The main numbers with and without the 80-degree designs, whose final
+    window mostly falls where the wired tip and the middle tip overlap in the
+    image."""
+    out = {}
+    for name, keep in (("all_27", lambda d: d), ("40deg_23", lambda d: d[~d.specimen.isin(SOFT)])):
+        d = keep(summ)
+        rho, p = stats.spearmanr(d.T180_mean, d.ratio_mean)
+        r, pr = stats.pearsonr(d.T180_mean, d.ratio_mean)
+        k = keep(e)
+        rho2, p2 = stats.spearmanr(k.T180_mean, k.m_ratio2_mean)
+        w = keep(sw)
+        v0 = -w.v_initial_z_mean
+        full = w.acc_vf_z_full_mean / v0 - w.ratio_z_mean
+        pulse = w.acc_v_pulse_mean / v0 - w.ratio_z_mean
+        fv = w.acc_vf_z_full_mean - w.v_final_z_mean
+        pv = w.acc_v_pulse_mean - w.v_final_z_mean
+        out[name] = dict(n=len(d), ratio_min=float(d.ratio_mean.min()), ratio_max=float(d.ratio_mean.max()),
+                         ratio_vs_T180_spearman=float(rho), ratio_vs_T180_spearman_p=float(p),
+                         ratio_vs_T180_pearson=float(r), ratio_vs_T180_pearson_p=float(pr),
+                         m_ratio2_vs_T180_spearman=float(rho2), m_ratio2_vs_T180_spearman_p=float(p2),
+                         int_full_ratio_err_mean=float(full.mean()), int_full_ratio_err_sd=float(full.std()),
+                         int_pulse_ratio_err_mean=float(pulse.mean()), int_pulse_ratio_err_sd=float(pulse.std()),
+                         int_full_vf_err_mean=float(fv.mean()), int_full_vf_err_sd=float(fv.std()),
+                         int_full_vf_err_min=float(fv.min()), int_full_vf_err_max=float(fv.max()),
+                         int_full_vf_rms=float(np.sqrt((fv ** 2).mean())),
+                         int_pulse_vf_err_mean=float(pv.mean()), int_pulse_vf_err_sd=float(pv.std()),
+                         int_pulse_vf_err_min=float(pv.min()), int_pulse_vf_err_max=float(pv.max()),
+                         int_pulse_vf_rms=float(np.sqrt((pv ** 2).mean())),
+                         int_full_median_ratio=float((w.acc_vf_z_full_mean / w.v_final_z_mean).median()),
+                         vi_mean=float(d.v_initial_mean.mean()), vi_min=float(d.v_initial_mean.min()),
+                         vi_max=float(d.v_initial_mean.max()), vi_sd=float(d.v_initial_mean.std()),
+                         vf_min=float(d.v_final_mean.min()), vf_max=float(d.v_final_mean.max()),
+                         max_within_specimen_ratio_sd=float(d.ratio_sd.max()))
+    return out
+
+
 def main():
     summ = pd.read_csv(RES / "specimen_summary.csv")
     clips = pd.read_csv(RES / "video_per_clip.csv")
@@ -231,7 +268,7 @@ def main():
     sw = pd.read_csv(RES / "ballistic_and_pulse_only_summary.csv")
     e = energy_table(summ, clips)
     st = dict(energy=fig_energy(e), old_vs_new=fig_old_new(summ, old), ratio_integral=fig_ratio_integral(sw),
-              passes=fig_passes(clips))
+              passes=fig_passes(clips), subsets=subset_stats(summ, sw, e))
     e[["specimen", "batch", "mass_g", "ratio_mean", "ratio_sd", "m_ratio2_mean", "m_ratio2_sd",
        "m_ratio_z2_mean", "m_ratio_z2_sd", "T180_mean", "T180_sd"]].to_csv(
         RES / "mass_times_ratio_squared.csv", index=False, float_format="%.4f")

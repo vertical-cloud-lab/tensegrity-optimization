@@ -83,6 +83,9 @@ def fig_ratio_vs_t180(summ: pd.DataFrame):
         d = summ[summ.batch == b]
         ax.errorbar(d.T180_mean, d.ratio_mean, xerr=d.T180_sd, yerr=d.ratio_sd, fmt="o", ms=7,
                     color=c, mec="white", mew=1.2, capsize=2.5, elinewidth=1.1, label=BATCH_LABEL[b])
+    soft = summ[summ.specimen.isin(["corny6", "corny7", "corny8", "corny9"])]
+    ax.scatter(soft.T180_mean, soft.ratio_mean, s=170, facecolors="none", edgecolors=INK, lw=1.0, zorder=4,
+               label="80° designs: the wired tip overlaps the\nmiddle tip in the final window (less certain)")
     for _, r in summ.iterrows():
         if r.T180_mean < 0.96 or r.T180_mean > 1.15 or r.ratio_mean > 0.15:
             ax.annotate(r.specimen, (r.T180_mean, r.ratio_mean), xytext=(5, 4), textcoords="offset points",

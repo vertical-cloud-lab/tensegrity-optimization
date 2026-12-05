@@ -8,8 +8,8 @@
   "x_bottom_px": 1512,
   "perceived_height_px": 384,
   "tip_px": [
-   1160,
-   192
+   1151,
+   289
   ],
   "true_height_mm": 98.11
  },
@@ -22,8 +22,8 @@
   "x_bottom_px": 1513,
   "perceived_height_px": 380,
   "tip_px": [
-   1170,
-   220
+   1157,
+   321
   ],
   "true_height_mm": 100.99
  },
@@ -36,8 +36,8 @@
   "x_bottom_px": 1528,
   "perceived_height_px": 419,
   "tip_px": [
-   1150,
-   218
+   1140,
+   327
   ],
   "true_height_mm": 107.6
  },
@@ -50,8 +50,8 @@
   "x_bottom_px": 1370,
   "perceived_height_px": 394,
   "tip_px": [
-   1013,
-   308
+   1008,
+   408
   ],
   "true_height_mm": 113.06
  },
@@ -64,8 +64,8 @@
   "x_bottom_px": 1360,
   "perceived_height_px": 389,
   "tip_px": [
-   1000,
-   290
+   994,
+   391
   ],
   "true_height_mm": 113.17
  },
@@ -78,8 +78,8 @@
   "x_bottom_px": 1372,
   "perceived_height_px": 317,
   "tip_px": [
-   1095,
-   231
+   1090,
+   424
   ],
   "true_height_mm": 87.18
  },
@@ -92,8 +92,8 @@
   "x_bottom_px": 1376,
   "perceived_height_px": 319,
   "tip_px": [
-   1093,
-   227
+   1084,
+   425
   ],
   "true_height_mm": 87.29
  },
@@ -106,8 +106,8 @@
   "x_bottom_px": 1378,
   "perceived_height_px": 325,
   "tip_px": [
-   1090,
-   236
+   1087,
+   436
   ],
   "true_height_mm": 88.45
  },
@@ -120,8 +120,8 @@
   "x_bottom_px": 1374,
   "perceived_height_px": 315,
   "tip_px": [
-   1100,
-   210
+   1094,
+   422
   ],
   "true_height_mm": 86.22
  },
@@ -134,8 +134,8 @@
   "x_bottom_px": 1698,
   "perceived_height_px": 326,
   "tip_px": [
-   1405,
-   228
+   1407,
+   367
   ],
   "true_height_mm": 83.97
  },
@@ -149,7 +149,7 @@
   "perceived_height_px": 304,
   "tip_px": [
    1425,
-   222
+   343
   ],
   "true_height_mm": 77.7
  },
@@ -162,8 +162,8 @@
   "x_bottom_px": 1680,
   "perceived_height_px": 319,
   "tip_px": [
-   1395,
-   240
+   1392,
+   350
   ],
   "true_height_mm": 85.93
  },
@@ -176,8 +176,8 @@
   "x_bottom_px": 1688,
   "perceived_height_px": 366,
   "tip_px": [
-   1355,
-   233
+   1357,
+   373
   ],
   "true_height_mm": 96.85
  },
@@ -190,8 +190,8 @@
   "x_bottom_px": 1684,
   "perceived_height_px": 296,
   "tip_px": [
-   1420,
-   245
+   1417,
+   370
   ],
   "true_height_mm": 78.13
  },
@@ -204,8 +204,8 @@
   "x_bottom_px": 1676,
   "perceived_height_px": 280,
   "tip_px": [
-   1430,
-   248
+   1427,
+   356
   ],
   "true_height_mm": 74.0
  },
@@ -218,8 +218,8 @@
   "x_bottom_px": 1671,
   "perceived_height_px": 311,
   "tip_px": [
-   1395,
-   248
+   1392,
+   406
   ],
   "true_height_mm": 81.37
  },
@@ -232,8 +232,8 @@
   "x_bottom_px": 1486,
   "perceived_height_px": 319,
   "tip_px": [
-   1215,
-   194
+   1197,
+   345
   ],
   "true_height_mm": 82.46
  },
@@ -246,8 +246,8 @@
   "x_bottom_px": 1460,
   "perceived_height_px": 299,
   "tip_px": [
-   1205,
-   252
+   1197,
+   362
   ],
   "true_height_mm": 77.52
  },
@@ -260,8 +260,8 @@
   "x_bottom_px": 1405,
   "perceived_height_px": 322,
   "tip_px": [
-   1115,
-   240
+   1109,
+   379
   ],
   "true_height_mm": 83.97
  },
@@ -274,8 +274,8 @@
   "x_bottom_px": 1415,
   "perceived_height_px": 294,
   "tip_px": [
-   1150,
-   252
+   1147,
+   377
   ],
   "true_height_mm": 77.7
  },
@@ -288,8 +288,8 @@
   "x_bottom_px": 1376,
   "perceived_height_px": 301,
   "tip_px": [
-   1110,
-   280
+   1102,
+   384
   ],
   "true_height_mm": 85.93
  },
@@ -302,8 +302,8 @@
   "x_bottom_px": 1393,
   "perceived_height_px": 354,
   "tip_px": [
-   1078,
-   285
+   1068,
+   422
   ],
   "true_height_mm": 96.85
  },
@@ -316,8 +316,8 @@
   "x_bottom_px": 1396,
   "perceived_height_px": 320,
   "tip_px": [
-   1110,
-   226
+   1104,
+   358
   ],
   "true_height_mm": 78.13
  },
@@ -330,8 +330,8 @@
   "x_bottom_px": 1383,
   "perceived_height_px": 297,
   "tip_px": [
-   1118,
-   226
+   1115,
+   348
   ],
   "true_height_mm": 74.0
  },
@@ -345,7 +345,7 @@
   "perceived_height_px": 329,
   "tip_px": [
    1100,
-   215
+   376
   ],
   "true_height_mm": 81.37
  },
@@ -358,8 +358,8 @@
   "x_bottom_px": 1405,
   "perceived_height_px": 328,
   "tip_px": [
-   1120,
-   205
+   1107,
+   360
   ],
   "true_height_mm": 82.46
  },
@@ -372,8 +372,8 @@
   "x_bottom_px": 1395,
   "perceived_height_px": 314,
   "tip_px": [
-   1112,
-   228
+   1111,
+   354
   ],
   "true_height_mm": 77.52
  }
