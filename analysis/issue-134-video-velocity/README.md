@@ -306,6 +306,9 @@ corny6 to corny9 are the 80° designs, whose final velocities are less certain
   per accelerometer drop.
 - [`results/ratio_integral_vs_video.csv`](results/ratio_integral_vs_video.csv):
   the ratios of figure 14.
+- [`results/round4_ratio_table.md`](results/round4_ratio_table.md): every
+  ratio per specimen in one table (video, m·ratio², integral whole record and
+  pulse only, ballistic with Δv and with the video initial velocity).
 
 | specimen | clips | initial speed (m/s) | final speed (m/s) | final vertical (m/s, + up) | ratio final/initial | T180 | integral, final vertical (m/s) | integral, final 3-axis speed (m/s) |
 |---|---|---|---|---|---|---|---|---|
