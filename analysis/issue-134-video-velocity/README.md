@@ -120,8 +120,8 @@ the round 1 to 3 write-up is in
 | corny8 | 0.569 | 0.670 | 0.126 | 0.148 |
 | corny9 | 0.812 | 1.297 | 0.178 | 0.285 |
 
-- **The repeat drops agree:** the largest SD of the ratio within a 80°
-  specimen is 0.024 (corny8 and corny9).
+- **The repeat drops agree:** the largest SD of the ratio within an 80°
+  specimen is 0.025 (corny8).
 - **Ratio against T180 is much stronger:** Spearman ρ = −0.65 (p = 0.0003),
   Pearson r = −0.75 (p = 7 × 10⁻⁶), all 27 specimens. Round 4 gave ρ = −0.48.
   The 80° designs have the lowest T180 and now the highest ratios. Without

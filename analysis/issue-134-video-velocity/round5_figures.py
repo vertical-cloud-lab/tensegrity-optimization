@@ -248,14 +248,15 @@ def fig_carriage(cv: pd.DataFrame, summ: pd.DataFrame) -> dict:
     soft = a.specimen.isin(SOFT)
     d40 = (a.tip - a.carr)[~soft]
     d80 = (a.tip - a.carr)[soft]
-    ax.text(0.03, 0.97, f"tip − carriage, 40° designs: mean {d40.mean():+.2f} m/s "
+    ax.text(0.40, 0.64, f"tip − carriage, 40° designs:\nmean {d40.mean():+.2f} m/s "
                         f"(range {d40.min():+.2f} to {d40.max():+.2f})\n"
-                        f"tip − carriage, 80° designs: mean {d80.mean():+.2f} m/s "
+                        f"tip − carriage, 80° designs:\nmean {d80.mean():+.2f} m/s "
                         f"(range {d80.min():+.2f} to {d80.max():+.2f})",
             transform=ax.transAxes, va="top", fontsize=8.3, color=INK2)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
-    ax.set_title("How much of the tip's final velocity is the carriage\n(each point: one specimen, mean ± SD over "
-                 "its 3 filmed drops; same window for both)", loc="left", color=INK, fontsize=10)
+    ax.set_title("How much of the tip's final velocity is the carriage\n(each point: one specimen, mean ± SD "
+                 "over its 3 filmed drops;\nsame window for the tip and the carriage)", loc="left", color=INK,
+                 fontsize=10)
     fig.tight_layout()
     fig.savefig(FIG / "18_tip_vs_carriage_final_velocity.png", dpi=160)
     plt.close(fig)
