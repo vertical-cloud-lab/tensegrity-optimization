@@ -15,13 +15,19 @@ Video (per clip):
   its free-fall value (linear interpolation between frames). Initial velocity:
   mean over t50-25 ms to t50-5 ms. Final velocity: mean over t50+5 ms to
   t50+25 ms. The 5 ms gaps keep the impact itself out of both averages.
+  Round 5: for the specimens that deform significantly (the 80-degree designs),
+  the final window is instead a 6 ms window centred on the moment the
+  specimen is back to its rest shape, from results/final_windows.csv
+  (rebound_window.py). The others keep 5 to 25 ms.
 
 Accelerometer (per drop, drops 1 to 20):
   v(t) = v0 + integral of the top accelerometer (CH2, CH3, CH4) from the start
   of the record, with gravity taken out of the vertical axis (an accelerometer
   reads 0 g in free fall). v0 is straight down, equal to the specimen's mean
   video initial velocity carried forward in free fall to the start of the
-  record. The impact time and windows are defined exactly as for the video.
+  record. The impact time and windows are defined exactly as for the video;
+  for the specimens with a round-5 window, the final window is the mean of
+  their clips' windows (the filmed drops are not the integrated drops).
 
 Usage: python velocity_analysis.py
 """
@@ -42,6 +48,16 @@ G = 9.81
 DT_MS = 1000.0 / 959.04
 GAP_MS = 5.0
 WIN_MS = 20.0
+WINDOWS_CSV = RES / "final_windows.csv"
+
+
+def final_windows() -> dict:
+    """Final window (lo, hi) in ms after t50, per clip; 5 to 25 ms unless
+    rebound_window.py gave the clip a window around its restored moment."""
+    if not WINDOWS_CSV.exists():
+        return {}
+    w = pd.read_csv(WINDOWS_CSV)
+    return {r["clip"]: (float(r.post_lo_ms), float(r.post_hi_ms), r.rule) for _, r in w.iterrows()}
 
 
 def load_inputs():
@@ -98,12 +114,12 @@ def window_mean(t, v, lo, hi, robust=False):
     if robust and m.sum() > 3:
         med = np.median(v[m])
         m &= np.abs(v - med) <= 0.25 * abs(med)
-    if m.sum() < 0.6 * WIN_MS / DT_MS:
+    if m.sum() < 0.6 * (hi - lo) / DT_MS:
         return np.nan, np.nan, int(m.sum())
     return float(np.mean(v[m])), float(np.std(v[m], ddof=1)), int(m.sum())
 
 
-def video_clip(track_csv: Path, meta: dict, spec: dict) -> dict:
+def video_clip(track_csv: Path, meta: dict, spec: dict, post_win=(GAP_MS, GAP_MS + WIN_MS)) -> dict:
     tr = pd.read_csv(track_csv)
     perceived_px = meta["x_bottom_px"] - meta["x_top_px"]
     m_per_px = spec["true_height_mm"] * 1e-3 / perceived_px
@@ -126,12 +142,12 @@ def video_clip(track_csv: Path, meta: dict, spec: dict) -> dict:
         out["status"] = "no impact found in the tracked frames"
         return out
     pre = (t50 - GAP_MS - WIN_MS, t50 - GAP_MS)
-    post = (t50 + GAP_MS, t50 + GAP_MS + WIN_MS)
+    post = (t50 + post_win[0], t50 + post_win[1])
     vz = -v_down                                     # + up
     # tracking glitches after impact (template switches) give single-frame
     # spikes; blank them in the final window only (the impact itself is a
     # real 5 m/s change within a few frames and stays out of both windows)
-    post_m = (t >= t50 + GAP_MS - 3 * DT_MS) & (t <= t50 + GAP_MS + WIN_MS + 3 * DT_MS)
+    post_m = (t >= post[0] - 3 * DT_MS) & (t <= post[1] + 3 * DT_MS)
     vz_h, vy_h = hampel(np.where(post_m, vz, np.nan)), hampel(np.where(post_m, vy, np.nan))
     n_glitch = int(np.sum(np.isfinite(np.where(post_m, vz, np.nan)) & ~np.isfinite(vz_h)))
     vz = np.where(post_m & np.isfinite(vz), vz_h, vz)
@@ -150,7 +166,8 @@ def video_clip(track_csv: Path, meta: dict, spec: dict) -> dict:
     vf_s, vf_s_sd, _ = window_mean(t, sp, *post)
     out.update(status="ok" if np.isfinite(vi_z) and np.isfinite(vf_z) else
                "track too short for a full window",
-               t50_frame=round(t50 / DT_MS, 2), n_pre=ni, n_post=nf, n_post_glitches=n_glitch,
+               t50_frame=round(t50 / DT_MS, 2), post_lo_ms=post_win[0], post_hi_ms=post_win[1],
+               n_pre=ni, n_post=nf, n_post_glitches=n_glitch,
                v_initial_z=vi_z, v_initial_z_sd=vi_z_sd, v_final_z=vf_z, v_final_z_sd=vf_z_sd,
                v_initial_y=vi_y, v_final_y=vf_y,
                v_initial=np.hypot(vi_z, vi_y), v_final=np.hypot(vf_z, vf_y),
@@ -163,7 +180,7 @@ def video_clip(track_csv: Path, meta: dict, spec: dict) -> dict:
 
 
 # --------------------------------------------------------- accelerometer ----
-def accel_drop(t_ms, a_g, v0_down, t_pre_center_rel):
+def accel_drop(t_ms, a_g, v0_down, t_pre_center_rel, post_win=(GAP_MS, GAP_MS + WIN_MS)):
     """Integrate the 3-axis top accelerometer for one drop.
 
     a_g: (n, 3) array of CH2, CH3, CH4 in G (CH4 vertical, + up).
@@ -193,7 +210,7 @@ def accel_drop(t_ms, a_g, v0_down, t_pre_center_rel):
         dt_ff = (0.0 - (t50 + t_pre_center_rel)) * 1e-3
         v_start = -(v0_down + G * dt_ff)
     v = np.column_stack([dv[:, 0], dv[:, 1], v_start + dv[:, 2]])
-    m = (t_ms >= t50 + GAP_MS) & (t_ms <= t50 + GAP_MS + WIN_MS)
+    m = (t_ms >= t50 + post_win[0]) & (t_ms <= t50 + post_win[1])
     vm = v[m].mean(axis=0)
     return dict(t50_ms=t50, v_start_z=v_start, vf_x=vm[0], vf_y=vm[1], vf_z=vm[2],
                 vf_speed=float(np.linalg.norm(vm)), vf_xz=float(np.hypot(vm[0], vm[2])),
@@ -209,10 +226,13 @@ def main():
     specs = load_inputs()
     RES.mkdir(exist_ok=True)
     rows, traces = [], {}
+    wins = final_windows()
     for meta_path in sorted(TRACKS.glob("*_meta.json")):
         meta = json.loads(meta_path.read_text())
         spec = specs[meta["specimen"]]
-        r = video_clip(TRACKS / meta_path.name.replace("_meta.json", "_track.csv"), meta, spec)
+        lo, hi, rule = wins.get(meta["clip"], (GAP_MS, GAP_MS + WIN_MS, "5 to 25 ms"))
+        r = video_clip(TRACKS / meta_path.name.replace("_meta.json", "_track.csv"), meta, spec, (lo, hi))
+        r["final_window_rule"] = rule
         tr = r.pop("_trace", None)
         if tr is not None:
             traces[meta["clip"]] = tr
@@ -224,6 +244,8 @@ def main():
     ok = clips[clips.status == "ok"]
     agg = ok.groupby("specimen").agg(
         n_clips=("clip", "count"),
+        final_window_rule=("final_window_rule", "first"),
+        post_lo_ms=("post_lo_ms", "mean"), post_hi_ms=("post_hi_ms", "mean"),
         v_initial_mean=("v_initial", "mean"), v_initial_sd=("v_initial", "std"),
         v_final_mean=("v_final", "mean"), v_final_sd=("v_final", "std"),
         v_initial_z_mean=("v_initial_z", "mean"), v_initial_z_sd=("v_initial_z", "std"),
@@ -242,12 +264,13 @@ def main():
         v0 = -s.v_initial_z_mean                     # downward speed, m/s
         for drop, g in wf.groupby("drop_number"):
             r = accel_drop(g.time_ms.to_numpy(), g[["ch2_g", "ch3_g", "ch4_g"]].to_numpy(float),
-                           v0, -(GAP_MS + WIN_MS / 2))
+                           v0, -(GAP_MS + WIN_MS / 2), (s.post_lo_ms, s.post_hi_ms))
             if r is None:
                 continue
             tr = r.pop("trace")
             mg = r.pop("mean_g_post")
-            acc_rows.append(dict(specimen=sp, drop=int(drop), v0_video=v0, **r,
+            acc_rows.append(dict(specimen=sp, drop=int(drop), v0_video=v0,
+                                 post_lo_ms=s.post_lo_ms, post_hi_ms=s.post_hi_ms, **r,
                                  ch2_mean_g_post=mg[0], ch3_mean_g_post=mg[1], ch4_mean_g_post=mg[2]))
             if drop in (10, 11):
                 acc_traces[(sp, int(drop))] = tr

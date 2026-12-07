@@ -27,7 +27,7 @@ import pandas as pd  # noqa: E402
 from scipy import stats  # noqa: E402
 
 import track_tip as T  # noqa: E402
-from make_figures import BATCH_COLOR, BATCH_LABEL, GRID, INK, INK2, MUTED  # noqa: E402
+from make_figures import BATCH_COLOR, BATCH_LABEL, GRID, INK, INK2, MUTED, R4, SOFT_LABEL  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / "results"
@@ -41,7 +41,7 @@ def masses() -> pd.Series:
     return d.set_index("specimen_id")["mass_g"]
 
 
-def _scatter(ax, d, x, xs, y, ys, label=True, soft_ring=False):
+def _scatter(ax, d, x, xs, y, ys, label=True, soft_ring=False, ring_label=SOFT_LABEL):
     for b, c in BATCH_COLOR.items():
         e = d[d.batch == b]
         ax.errorbar(e[x], e[y], xerr=None if xs is None else e[xs], yerr=None if ys is None else e[ys],
@@ -50,7 +50,7 @@ def _scatter(ax, d, x, xs, y, ys, label=True, soft_ring=False):
     if soft_ring:
         e = d[d.specimen.isin(SOFT)]
         ax.scatter(e[x], e[y], s=170, facecolors="none", edgecolors=INK, lw=1.0, zorder=4,
-                   label="80° designs (corny6 to corny9)" if label else None)
+                   label=ring_label if label else None)
 
 
 def _equal(ax, lo, hi, note="equal"):
@@ -103,7 +103,8 @@ def fig_old_new(new: pd.DataFrame, old: pd.DataFrame) -> dict:
               ("v_final_z_mean", "v_final_z_sd", "c. Final vertical velocity (m/s, + up)", 0.2, 0.85)]
     out = {}
     for k, (ax, (col, sd, title, lo, hi)) in enumerate(zip(axes, panels)):
-        _scatter(ax, d, col + "_old" if False else f"{col}_old", f"{sd}_old", col, sd, label=k == 0, soft_ring=True)
+        _scatter(ax, d, f"{col}_old", f"{sd}_old", col, sd, label=k == 0, soft_ring=True,
+                 ring_label="80° designs (corny6 to corny9)")
         _equal(ax, lo, hi)
         ax.set_xlabel("upper tip (rounds 1 to 3, wrong tip)")
         ax.set_ylabel("tip the white cable enters (this round)")
@@ -122,8 +123,9 @@ def fig_old_new(new: pd.DataFrame, old: pd.DataFrame) -> dict:
                         rel_mean_diff_40=float((diff / d[f"{col}_old"])[~soft].mean()),
                         rel_mean_diff_80=float((diff / d[f"{col}_old"])[soft].mean()))
     axes[0].legend(frameon=False, fontsize=8, loc="lower right")
-    fig.suptitle("Re-tracked tip against the tip tracked in rounds 1 to 3 (each point: one specimen, "
-                 "mean ± SD over its 3 filmed drops)", x=0.01, ha="left", color=INK, fontsize=11)
+    fig.suptitle("Re-tracked tip (round 4) against the tip tracked in rounds 1 to 3, both with the 5 to 25 ms "
+                 "final window\n(each point: one specimen, mean ± SD over its 3 filmed drops)", x=0.01, ha="left",
+                 color=INK, fontsize=11)
     fig.tight_layout()
     fig.savefig(FIG / "13_new_tip_vs_old_tip.png", dpi=160)
     plt.close(fig)
@@ -141,12 +143,13 @@ def fig_ratio_integral(sw: pd.DataFrame) -> dict:
     d["int_pulse_ratio"] = d.acc_v_pulse_mean / v0
     d["int_pulse_ratio_sd"] = d.acc_v_pulse_sd / v0
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.4))
-    panels = [("int_full_ratio", "int_full_ratio_sd", "a. Whole record: mean over t50 + 5 to t50 + 25 ms"),
+    panels = [("int_full_ratio", "int_full_ratio_sd", "a. Whole record: mean over the video's final window\n"
+                                                        "(5 to 25 ms; 80° designs: 6 ms around the restored moment)"),
               ("int_pulse_ratio", "int_pulse_ratio_sd", "b. Pulse only: velocity where the pulse ends")]
     out = {}
     for k, (ax, (col, sd, title)) in enumerate(zip(axes, panels)):
         _scatter(ax, d, "video_ratio_z", "video_ratio_z_sd", col, sd, label=k == 0, soft_ring=True)
-        _equal(ax, -0.05, 0.45)
+        _equal(ax, -0.28, 0.45)
         ax.axhline(0, color=MUTED, lw=0.7)
         ax.set_xlabel("video: final / initial vertical velocity")
         ax.set_ylabel("accelerometer integral (CH4) / video initial velocity")
@@ -265,9 +268,12 @@ def main():
     summ = pd.read_csv(RES / "specimen_summary.csv")
     clips = pd.read_csv(RES / "video_per_clip.csv")
     old = pd.read_csv(OLD / "specimen_summary.csv")
+    # figure 13 compares the two tips over the same 5 to 25 ms window, so it
+    # uses the round-4 summary (before the round-5 window of the 80-degree designs)
+    summ_r4 = pd.read_csv(R4 / "specimen_summary.csv")
     sw = pd.read_csv(RES / "ballistic_and_pulse_only_summary.csv")
     e = energy_table(summ, clips)
-    st = dict(energy=fig_energy(e), old_vs_new=fig_old_new(summ, old), ratio_integral=fig_ratio_integral(sw),
+    st = dict(energy=fig_energy(e), old_vs_new=fig_old_new(summ_r4, old), ratio_integral=fig_ratio_integral(sw),
               passes=fig_passes(clips), subsets=subset_stats(summ, sw, e))
     e[["specimen", "batch", "mass_g", "ratio_mean", "ratio_sd", "m_ratio2_mean", "m_ratio2_sd",
        "m_ratio_z2_mean", "m_ratio_z2_sd", "T180_mean", "T180_sd"]].to_csv(

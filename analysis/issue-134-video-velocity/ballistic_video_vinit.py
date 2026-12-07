@@ -37,7 +37,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy import stats  # noqa: E402
 
-from make_figures import BATCH_COLOR, BATCH_LABEL, GRID, INK, INK2, MUTED  # noqa: E402
+from make_figures import BATCH_COLOR, BATCH_LABEL, GRID, INK, INK2, MUTED, SOFT, SOFT_LABEL  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / "results"
@@ -132,6 +132,10 @@ def _scatter(ax, d, x, xs, y, ys, label=True, **kw):
         ax.errorbar(e[x], e[y], xerr=e[xs] if xs else None, yerr=e[ys] if ys else None,
                     fmt=MARK[b], ms=7, color=BATCH_COLOR[b], mec="white", mew=1.2, capsize=2.5,
                     elinewidth=1.1, label=BATCH_LABEL[b] if label else None, zorder=3, **kw)
+    if x != "v_initial_down" and "specimen" in d:
+        e = d[d.specimen.isin(SOFT)]
+        ax.scatter(e[x], e[y], s=170, facecolors="none", edgecolors=INK, lw=1.0, zorder=4,
+                   label=SOFT_LABEL if label else None)
 
 
 def _equal(ax, lim, note="equal"):
@@ -153,7 +157,7 @@ def figure(d: pd.DataFrame, st: dict):
     ax.scatter(d.video_ratio, d.e_dv, s=26, facecolor="white", edgecolor=MUTED, lw=1.0, zorder=2,
                label="campaign e_rebound (Δv of the base sensor)")
     _scatter(ax, d, "video_ratio", "video_ratio_sd", "e_v0", "e_v0_sd")
-    _equal(ax, (0, 0.18))
+    _equal(ax, (0, 0.32))
     ax.set_xlabel("video: final / initial vertical velocity of the wired tip")
     ax.set_ylabel("ballistic: (g t_second / 2) / video initial velocity")
     ax.set_title("a. Ratio, with the video initial velocity in place of Δv", loc="left", color=INK,
@@ -195,7 +199,7 @@ def figure(d: pd.DataFrame, st: dict):
     ax.errorbar(d.vf, d.dv - d.v0, xerr=d.vf_sd, fmt="D", ms=5.5, mfc="white", mec=INK2, ecolor=MUTED,
                 mew=1.2, elinewidth=0.9, capsize=2, zorder=2,
                 label="Δv − video initial velocity\n(base sensor; not the ballistic method)")
-    _equal(ax, (0, 1.0))
+    _equal(ax, (0, 1.45))
     ax.set_xlabel("video: vertical velocity after impact (m/s, + up)")
     ax.set_ylabel("final velocity from the other method (m/s, + up)")
     ax.set_title("c. Numerator: final velocity (the swap does not touch it)", loc="left", color=INK,

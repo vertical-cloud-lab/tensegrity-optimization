@@ -34,15 +34,27 @@ ORDER = {
     "corny": [f"corny{i}" for i in range(1, 10)],
     "1sne": [f"1sne{i}" for i in (21, 22, 23, 71, 72, 73, 81, 82, 83)],
 }
+SOFT = ["corny6", "corny7", "corny8", "corny9"]       # 80-degree designs
+SOFT_LABEL = "80° designs: final velocity at the moment\nthe shape is restored (round 5)"
+R4 = RES / "round4_window_5_25ms"                     # round 4: 5 to 25 ms window for every specimen
+NEW_WIN = "#1baf7a"                                   # colour of the round-5 window in the figures
 NOTE = {"seed": "no video", "r2d2c": "no video",
         "dran3": "video exists; not tracked yet (see README)", "1sne": "video exists; not tracked yet (see README)"}
 
 
 def fig_ratio(summ: pd.DataFrame, clips: pd.DataFrame):
     rows = [(b, s) for b in ["corny", "drran", "2dran", "dran3", "1sne", "seed", "r2d2c"] for s in ORDER[b]]
-    fig, ax = plt.subplots(figsize=(7.2, 13.5))
+    fig, ax = plt.subplots(figsize=(7.6, 13.5))
     y = np.arange(len(rows))[::-1]
     s_idx = summ.set_index("specimen")
+    r4 = pd.read_csv(R4 / "specimen_summary.csv").set_index("specimen") if (R4 / "specimen_summary.csv").exists() \
+        else None
+    first = True
+    for yi, (b, s) in zip(y, rows):
+        if r4 is not None and s in SOFT and s in r4.index:
+            ax.scatter(r4.loc[s, "ratio_mean"], yi, s=46, facecolors="none", edgecolors=MUTED, lw=1.2, zorder=2,
+                       label="80° designs, round 4 (5 to 25 ms window)" if first else None)
+            first = False
     for yi, (b, s) in zip(y, rows):
         if s in s_idx.index:
             r = s_idx.loc[s]
@@ -51,7 +63,7 @@ def fig_ratio(summ: pd.DataFrame, clips: pd.DataFrame):
             ax.scatter(pts, np.full(len(pts), yi), s=14, color=c, alpha=0.45, lw=0, zorder=2)
             ax.errorbar(r.ratio_mean, yi, xerr=r.ratio_sd if np.isfinite(r.ratio_sd) else None,
                         fmt="o", ms=7, color=c, mec="white", mew=1.2, capsize=3, elinewidth=1.4, zorder=3)
-            ax.text(0.205, yi, f"{r.ratio_mean:.3f}" + (f" ± {r.ratio_sd:.3f}" if np.isfinite(r.ratio_sd) else ""),
+            ax.text(0.315, yi, f"{r.ratio_mean:.3f}" + (f" ± {r.ratio_sd:.3f}" if np.isfinite(r.ratio_sd) else ""),
                     va="center", fontsize=8, color=INK2)
         else:
             ax.text(0.003, yi, NOTE[b], va="center", fontsize=8, color=MUTED, style="italic")
@@ -63,14 +75,17 @@ def fig_ratio(summ: pd.DataFrame, clips: pd.DataFrame):
         n = len(ORDER[b])
         top = y[pos] + 0.5
         ax.axhline(top, color=GRID, lw=1, zorder=0)
-        ax.text(0.245, y[pos] - (n - 1) / 2, b, rotation=270, va="center", ha="left", fontsize=9, color=INK2)
+        ax.text(0.375, y[pos] - (n - 1) / 2, b, rotation=270, va="center", ha="left", fontsize=9, color=INK2)
         pos += n
-    ax.set_xlim(0, 0.25)
+    ax.set_xlim(0, 0.38)
+    if not first:
+        ax.legend(frameon=False, fontsize=8, loc="lower right")
     ax.set_ylim(-0.7, len(rows) - 0.3)
     ax.set_xlabel("final / initial speed of the wired top tip (video)")
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_title("Rebound ratio of the accelerometer tip, by specimen\n"
-                 "large dot: mean of the filmed drops (bar: ±1 SD); small dots: each drop",
+                 "large dot: mean of the filmed drops (bar: ±1 SD); small dots: each drop\n"
+                 "corny6 to corny9: final velocity at the moment the shape is restored",
                  loc="left", color=INK)
     fig.tight_layout()
     fig.savefig(FIG / "01_ratio_by_specimen.png", dpi=160)
@@ -78,14 +93,21 @@ def fig_ratio(summ: pd.DataFrame, clips: pd.DataFrame):
 
 
 def fig_ratio_vs_t180(summ: pd.DataFrame):
-    fig, ax = plt.subplots(figsize=(7.0, 5.0))
+    fig, ax = plt.subplots(figsize=(7.4, 5.6))
     for b, c in BATCH_COLOR.items():
         d = summ[summ.batch == b]
         ax.errorbar(d.T180_mean, d.ratio_mean, xerr=d.T180_sd, yerr=d.ratio_sd, fmt="o", ms=7,
                     color=c, mec="white", mew=1.2, capsize=2.5, elinewidth=1.1, label=BATCH_LABEL[b])
-    soft = summ[summ.specimen.isin(["corny6", "corny7", "corny8", "corny9"])]
+    soft = summ[summ.specimen.isin(SOFT)]
     ax.scatter(soft.T180_mean, soft.ratio_mean, s=170, facecolors="none", edgecolors=INK, lw=1.0, zorder=4,
-               label="80° designs: the wired tip overlaps the\nmiddle tip in the final window (less certain)")
+               label=SOFT_LABEL)
+    if (R4 / "specimen_summary.csv").exists():
+        r4 = pd.read_csv(R4 / "specimen_summary.csv").set_index("specimen")
+        for k, (_, r) in enumerate(soft.iterrows()):
+            y4 = r4.loc[r.specimen, "ratio_mean"]
+            ax.plot([r.T180_mean, r.T180_mean], [y4, r.ratio_mean], color=MUTED, lw=0.9, ls=":", zorder=1)
+            ax.scatter(r.T180_mean, y4, s=46, facecolors="none", edgecolors=MUTED, lw=1.2, zorder=2,
+                       label="same, round 4 (5 to 25 ms window)" if k == 0 else None)
     for _, r in summ.iterrows():
         if r.T180_mean < 0.96 or r.T180_mean > 1.15 or r.ratio_mean > 0.15:
             ax.annotate(r.specimen, (r.T180_mean, r.ratio_mean), xytext=(5, 4), textcoords="offset points",
@@ -119,6 +141,9 @@ def fig_parity(summ: pd.DataFrame):
             d = summ[summ.batch == b]
             ax.errorbar(d[vx], d[ay], xerr=d[vxs], yerr=d[ays], fmt="o", ms=7, color=c, mec="white",
                         mew=1.2, capsize=2.5, elinewidth=1.1, label=BATCH_LABEL[b])
+        e = summ[summ.specimen.isin(SOFT)]
+        ax.scatter(e[vx], e[ay], s=170, facecolors="none", edgecolors=INK, lw=1.0, zorder=4,
+                   label=SOFT_LABEL)
         lim = (0, float(np.nanmax(summ[ay] + summ[ays].fillna(0))) * 1.08)
         ax.plot(lim, lim, color=MUTED, lw=1.2, ls="--", zorder=0)
         ax.text(lim[1] * 0.97, lim[1] * 0.92, "equal", color=MUTED, ha="right", fontsize=8)
@@ -133,9 +158,10 @@ def fig_parity(summ: pd.DataFrame):
                             f"range {err.min():+.2f} to {err.max():+.2f}",
                 transform=ax.transAxes, va="top", fontsize=8.5, color=INK2)
     axes[0].legend(frameon=False, fontsize=8.5, loc="lower right")
-    fig.suptitle("Final velocity of the wired top tip: integrated accelerometer vs video "
-                 "(each point: one specimen; bars: ±1 SD over drops)", x=0.01, ha="left",
-                 color=INK, fontsize=11)
+    fig.suptitle("Final velocity of the wired top tip: integrated accelerometer vs video, both over the "
+                 "same window\n(each point: one specimen; bars: ±1 SD over drops; 5 to 25 ms after impact, "
+                 "80° designs: 6 ms around the moment the shape is restored)", x=0.01, ha="left",
+                 color=INK, fontsize=10.5)
     fig.tight_layout()
     fig.savefig(FIG / "03_final_velocity_integral_vs_video.png", dpi=160)
     plt.close(fig)
@@ -147,11 +173,20 @@ def fig_traces(summ: pd.DataFrame, traces: dict, examples):
         v = traces["video"].get(clip)
         a = traces["accel"].get((spec, drop))
         ax.axvspan(-25, -5, color="#f0efec", zorder=0)
-        ax.axvspan(5, 25, color="#f0efec", zorder=0)
         ax.text(-15, 0.92, "initial\nwindow", ha="center", va="top", fontsize=8, color=INK2,
                 transform=ax.get_xaxis_transform())
-        ax.text(15, 0.92, "final\nwindow", ha="center", va="top", fontsize=8, color=INK2,
-                transform=ax.get_xaxis_transform())
+        r_ = summ.set_index("specimen").loc[spec]
+        if spec in SOFT:
+            ax.axvspan(5, 25, color="#f0efec", zorder=0, hatch="///", edgecolor="#d6d4cf", lw=0)
+            ax.text(15, 0.92, "round 4\nfinal window", ha="center", va="top", fontsize=8, color=MUTED,
+                    transform=ax.get_xaxis_transform())
+            ax.axvspan(r_.post_lo_ms, r_.post_hi_ms, color=NEW_WIN, alpha=0.25, zorder=0)
+            ax.text((r_.post_lo_ms + r_.post_hi_ms) / 2, 0.70, "shape\nrestored", ha="center", va="top",
+                    fontsize=8, color=INK2, transform=ax.get_xaxis_transform())
+        else:
+            ax.axvspan(5, 25, color="#f0efec", zorder=0)
+            ax.text(15, 0.92, "final\nwindow", ha="center", va="top", fontsize=8, color=INK2,
+                    transform=ax.get_xaxis_transform())
         if a is not None:
             t, vv = a
             ax.plot(t, vv[:, 2], color="#eb6834", lw=2, label=f"accelerometer integral (drop {drop}), vertical")
@@ -161,8 +196,8 @@ def fig_traces(summ: pd.DataFrame, traces: dict, examples):
         if v is not None:
             ax.plot(v["t_rel_ms"], v["vz"], "o", ms=3.5, color="#2a78d6", label=f"video ({clip}), vertical")
         ax.axhline(0, color=MUTED, lw=0.8)
-        ax.set_xlim(-30, 45)
-        ax.set_ylim(-5.6, 2.2)
+        ax.set_xlim(-30, 55)
+        ax.set_ylim(-5.6, 3.6)
         ax.set_xlabel("time from impact t50 (ms)")
         ax.grid(color=GRID, lw=0.8)
         r = summ.set_index("specimen").loc[spec]

@@ -44,7 +44,8 @@ import pandas as pd  # noqa: E402
 from scipy import stats  # noqa: E402
 from scipy.ndimage import uniform_filter1d  # noqa: E402
 
-from make_figures import BATCH_COLOR, BATCH_LABEL, GRID, INK, INK2, MUTED, ORDER  # noqa: E402
+from make_figures import (BATCH_COLOR, BATCH_LABEL, GRID, INK, INK2, MUTED, NEW_WIN, ORDER, SOFT,  # noqa: E402
+                          SOFT_LABEL)
 from velocity_analysis import GAP_MS, WIN_MS, accel_drop, load_waveforms  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -102,7 +103,10 @@ def short_window(summ: pd.DataFrame):
             vz = v[:, 2]
             k4 = pulse_end(t, a3[:, 2])
             k5 = pulse_end(t, g.ch5_g.to_numpy(float))
-            fin = (t_rel >= GAP_MS) & (t_rel <= GAP_MS + WIN_MS)
+            # the video's final window: 5 to 25 ms, or (round 5, the 80-degree
+            # designs) the mean of the specimen's 6 ms windows around the
+            # moment its shape is restored
+            fin = (t_rel >= s.post_lo_ms) & (t_rel <= s.post_hi_ms)
             rows.append(dict(specimen=sp, drop=int(drop), t50_ms=r["t50_ms"], v_start_z=r["v_start_z"],
                              ch4_peak_g=float(uniform_filter1d(a3[:, 2], 25).max()),
                              pulse_end_ms=float(t_rel[k4]), v_pulse_z=float(vz[k4]),
@@ -131,12 +135,16 @@ def video_at(traces: dict, clips: pd.DataFrame, xs: np.ndarray) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ plots ----
-def _scatter(ax, d, x, xs, y, ys, label=True):
+def _scatter(ax, d, x, xs, y, ys, label=True, ring=True):
     for b in ["corny", "drran", "2dran"]:
         e = d[d.batch == b]
         ax.errorbar(e[x], e[y], xerr=e[xs] if xs else None, yerr=e[ys] if ys else None,
                     fmt=MARK[b], ms=7, color=BATCH_COLOR[b], mec="white", mew=1.2, capsize=2.5,
                     elinewidth=1.1, label=BATCH_LABEL[b] if label else None)
+    if ring:
+        e = d[d.specimen.isin(SOFT)]
+        ax.scatter(e[x], e[y], s=170, facecolors="none", edgecolors=INK, lw=1.0, zorder=4,
+                   label=SOFT_LABEL if label else None)
 
 
 def _equal(ax, lim):
@@ -152,7 +160,7 @@ def fig_ballistic(d: pd.DataFrame, st: dict):
     fig, axes = plt.subplots(1, 3, figsize=(16.5, 5.6))
     ax = axes[0]
     _scatter(ax, d, "ratio_z_mean", "ratio_z_sd", "e_rebound_mean", "e_rebound_sd")
-    _equal(ax, (0, 0.18))
+    _equal(ax, (0, 0.32))
     ax.set_xlabel("video: final / initial vertical velocity of the wired tip")
     ax.set_ylabel("ballistic (issue #94): e_rebound = g t_second / (2 Δv)")
     ax.set_title("a. Ratio of final to initial velocity", loc="left", color=INK, fontsize=10)
@@ -164,7 +172,7 @@ def fig_ballistic(d: pd.DataFrame, st: dict):
 
     ax = axes[1]
     _scatter(ax, d, "v_final_z_mean", "v_final_z_sd", "v_sep_mean", "v_sep_sd", label=False)
-    _equal(ax, (0, 0.8))
+    _equal(ax, (0, 1.45))
     ax.set_xlabel("video: vertical velocity after impact (m/s, + up)")
     ax.set_ylabel("ballistic: v_sep = g t_second / 2 (m/s)")
     ax.set_title("b. Numerator: final velocity", loc="left", color=INK, fontsize=10)
@@ -174,7 +182,7 @@ def fig_ballistic(d: pd.DataFrame, st: dict):
 
     ax = axes[2]
     d = d.assign(v_initial_down=-d.v_initial_z_mean)
-    _scatter(ax, d, "v_initial_down", "v_initial_z_sd", "in_dv_ms_mean", "in_dv_ms_sd", label=False)
+    _scatter(ax, d, "v_initial_down", "v_initial_z_sd", "in_dv_ms_mean", "in_dv_ms_sd", label=False, ring=False)
     _equal(ax, (4.3, 5.7))
     ax.axhline(5.47, color=MUTED, lw=0.8, ls=":")
     ax.text(5.68, 5.485, "free fall from 60 in: 5.47 m/s", color=MUTED, fontsize=8, va="bottom", ha="right")
@@ -197,7 +205,7 @@ def fig_short(sw: pd.DataFrame, sweep_err: pd.DataFrame, pulse_iqr, st: dict):
     fig = plt.figure(figsize=(16.5, 5.8))
     gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.25])
     axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
-    lim = (-0.9, 1.7)
+    lim = (-0.9, 1.95)
     panels = [("acc_vf_z_full_mean", "acc_vf_z_full_sd", "a. Whole record: integrated through the final window",
                "full"),
               ("acc_v_pulse_mean", "acc_v_pulse_sd", "b. Pulse only: integration stops when CH4 < 10 % of peak",
@@ -222,8 +230,8 @@ def fig_short(sw: pd.DataFrame, sweep_err: pd.DataFrame, pulse_iqr, st: dict):
 
     ax = axes[2]
     ax.axvspan(GAP_MS, GAP_MS + WIN_MS, color="#f0efec", zorder=0)
-    ax.text(GAP_MS + WIN_MS / 2, 0.97, "video final window", ha="center", va="top", fontsize=8, color=INK2,
-            transform=ax.get_xaxis_transform())
+    ax.text(GAP_MS + WIN_MS / 2, 0.97, "video final window\n(80° designs: later, from 25.7 ms)", ha="center",
+            va="top", fontsize=8, color=INK2, transform=ax.get_xaxis_transform())
     ax.axvspan(*pulse_iqr, color="#dcdad5", zorder=0)
     ax.text(np.mean(pulse_iqr), 0.03, "pulse ends\n(middle half\nof drops)", ha="center", va="bottom",
             fontsize=7.5, color=INK2, transform=ax.get_xaxis_transform())
@@ -253,6 +261,23 @@ def fig_short(sw: pd.DataFrame, sweep_err: pd.DataFrame, pulse_iqr, st: dict):
     plt.close(fig)
 
 
+def carriage_height(clip: pd.Series) -> tuple[np.ndarray, np.ndarray]:
+    """Time after t50 (ms) and height of the carriage above its position at
+    t50 (mm, + up), from the carriage track (track_carriage.py). The carriage
+    patch is nearer the camera than the tip, so its pixels are divided by k
+    (rebound_window.py) to put them on the tip's scale."""
+    stem = clip["clip"].replace(".MP4", "")
+    ca = pd.read_csv(RES / "tracks" / f"{stem}_carriage.csv")
+    sh = pd.read_csv(RES / "shape_per_clip.csv").set_index("clip")
+    k = float(sh.loc[clip["clip"], "k"])
+    t = (ca.frame.to_numpy() - clip.t50_frame) * DT_MS
+    x = ca.xc_px.to_numpy().copy()
+    x[ca.ncc_c.to_numpy() < 0.6] = np.nan
+    ok = np.isfinite(x)
+    x0 = np.interp(0.0, t[ok], x[ok])
+    return t, -(x - x0) * clip.mm_per_px / k
+
+
 def tip_height(clip: pd.Series) -> tuple[np.ndarray, np.ndarray]:
     """Time after t50 (ms) and height of the tracked tip above its position at
     t50 (mm, + up), from the video track of one clip."""
@@ -278,7 +303,15 @@ def fig_height(d: pd.DataFrame, clips: pd.DataFrame, examples):
         for k, (_, c) in enumerate(c_all.iterrows()):
             t, up = tip_height(c)
             ax.plot(t, up, "-", lw=1.5, color=shades[k % 3],
-                    label="video, each filmed drop (one shade per drop)" if k == 0 else None)
+                    label="video, wired tip, each filmed drop (one shade per drop)" if k == 0 else None)
+            if (RES / "tracks" / f"{c['clip'].replace('.MP4', '')}_carriage.csv").exists():
+                tc, uc = carriage_height(c)
+                ax.plot(tc, uc, "--", lw=1.0, color=INK2, alpha=0.8,
+                        label="video, carriage (round 5), each filmed drop" if k == 0 else None)
+        if sp in SOFT:
+            lo, hi = c_all.post_lo_ms.mean(), c_all.post_hi_ms.mean()
+            ax.axvspan(lo, hi, color=NEW_WIN, alpha=0.3, zorder=0,
+                       label="80° designs: final window, around the moment the shape is restored")
         ts = b.loc[sp, "t_second_ms_mean"]
         vs = b.loc[sp, "v_sep_mean"]
         tt = np.linspace(0, ts, 200)
@@ -297,11 +330,15 @@ def fig_height(d: pd.DataFrame, clips: pd.DataFrame, examples):
     for ax in axes[:, 0]:
         ax.set_ylabel("height of the wired tip above\nits position at impact (mm)")
     h, lab = axes[0, 0].get_legend_handles_labels()
+    for ax in axes.ravel()[1:]:                      # the round-5 window appears only on the 80-degree panels
+        for hh, ll in zip(*ax.get_legend_handles_labels()):
+            if ll not in lab:
+                h.append(hh); lab.append(ll)
     fig.legend(h, lab, loc="lower left", ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(0.01, 0.0))
     fig.suptitle("Where the wired tip goes after impact (video) and the hop the ballistic model assumes "
                  "(gray band: the 15 to 70 ms window in which t_second is searched)",
                  x=0.01, ha="left", color=INK, fontsize=11)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(FIG / "08_tip_height_after_impact.png", dpi=160, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
 
@@ -399,7 +436,7 @@ def main():
         st.update(_err_stats(d[col] - d.v_final_z_mean, d[col], d.v_final_z_mean, key))
     st["pulse_end_ms_median"] = float(per.pulse_end_ms.median())
     st["pulse_end_ms_q25"], st["pulse_end_ms_q75"] = map(float, per.pulse_end_ms.quantile([0.25, 0.75]))
-    soft = d.specimen.isin(["corny6", "corny7", "corny8", "corny9"])
+    soft = d.specimen.isin(SOFT)
     for key, col in [("full", "acc_vf_z_full_mean"), ("pulse", "acc_v_pulse_mean")]:
         st[f"{key}_mean_soft"] = float((d[col] - d.v_final_z_mean)[soft].mean())
         st[f"{key}_mean_rest"] = float((d[col] - d.v_final_z_mean)[~soft].mean())
