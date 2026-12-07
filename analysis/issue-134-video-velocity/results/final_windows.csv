@@ -1,0 +1,82 @@
+clip,specimen,rule,t_restored_ms,post_lo_ms,post_hi_ms
+2dran1-1.MP4,2dran1,5 to 25 ms,,5.000,25.000
+2dran1-2.MP4,2dran1,5 to 25 ms,,5.000,25.000
+2dran1-3.MP4,2dran1,5 to 25 ms,,5.000,25.000
+2dran2-1.MP4,2dran2,5 to 25 ms,,5.000,25.000
+2dran2-2.MP4,2dran2,5 to 25 ms,,5.000,25.000
+2dran2-3.MP4,2dran2,5 to 25 ms,,5.000,25.000
+2dran3-1.MP4,2dran3,5 to 25 ms,,5.000,25.000
+2dran3-2.MP4,2dran3,5 to 25 ms,,5.000,25.000
+2dran3-3.MP4,2dran3,5 to 25 ms,,5.000,25.000
+2dran4-1.MP4,2dran4,5 to 25 ms,,5.000,25.000
+2dran4-2.MP4,2dran4,5 to 25 ms,,5.000,25.000
+2dran4-3.MP4,2dran4,5 to 25 ms,,5.000,25.000
+2dran5-1.MP4,2dran5,5 to 25 ms,,5.000,25.000
+2dran5-2.MP4,2dran5,5 to 25 ms,,5.000,25.000
+2dran5-3.MP4,2dran5,5 to 25 ms,,5.000,25.000
+2dran6-1.MP4,2dran6,5 to 25 ms,,5.000,25.000
+2dran6-2.MP4,2dran6,5 to 25 ms,,5.000,25.000
+2dran6-3.MP4,2dran6,5 to 25 ms,,5.000,25.000
+2dran7-1.MP4,2dran7,5 to 25 ms,,5.000,25.000
+2dran7-2.MP4,2dran7,5 to 25 ms,,5.000,25.000
+2dran7-3.MP4,2dran7,5 to 25 ms,,5.000,25.000
+2dran8-1.MP4,2dran8,5 to 25 ms,,5.000,25.000
+2dran8-2.MP4,2dran8,5 to 25 ms,,5.000,25.000
+2dran8-3.MP4,2dran8,5 to 25 ms,,5.000,25.000
+2dran9-1.MP4,2dran9,5 to 25 ms,,5.000,25.000
+2dran9-2.MP4,2dran9,5 to 25 ms,,5.000,25.000
+2dran9-3.MP4,2dran9,5 to 25 ms,,5.000,25.000
+corny1-10th.MP4,corny1,5 to 25 ms,,5.000,25.000
+corny1-1st.MP4,corny1,5 to 25 ms,,5.000,25.000
+corny1-20th.MP4,corny1,5 to 25 ms,,5.000,25.000
+corny2-10th.MP4,corny2,5 to 25 ms,,5.000,25.000
+corny2-1st.MP4,corny2,5 to 25 ms,,5.000,25.000
+corny2-20th.MP4,corny2,5 to 25 ms,,5.000,25.000
+corny3-10th.MP4,corny3,5 to 25 ms,,5.000,25.000
+corny3-1st.MP4,corny3,5 to 25 ms,,5.000,25.000
+corny3-20th.MP4,corny3,5 to 25 ms,,5.000,25.000
+corny4-10th.MP4,corny4,5 to 25 ms,,5.000,25.000
+corny4-1st.MP4,corny4,5 to 25 ms,,5.000,25.000
+corny4-20th.MP4,corny4,5 to 25 ms,,5.000,25.000
+corny5-10th.MP4,corny5,5 to 25 ms,,5.000,25.000
+corny5-1st.MP4,corny5,5 to 25 ms,,5.000,25.000
+corny5-20th.MP4,corny5,5 to 25 ms,,5.000,25.000
+corny6-10th.MP4,corny6,restored,32.846,29.846,35.846
+corny6-1st.MP4,corny6,restored,34.462,31.462,37.462
+corny6-20th.MP4,corny6,restored,33.029,30.029,36.029
+corny7-10th.MP4,corny7,restored,40.031,37.031,43.031
+corny7-1st.MP4,corny7,restored,41.587,38.587,44.587
+corny7-20th.MP4,corny7,restored,40.251,37.251,43.251
+corny8-10th.MP4,corny8,restored,40.506,37.506,43.506
+corny8-1st.MP4,corny8,restored,40.654,37.654,43.654
+corny8-20th.MP4,corny8,restored,39.635,36.635,42.635
+corny9-10th.MP4,corny9,restored,28.942,25.942,31.942
+corny9-1st.MP4,corny9,restored,28.004,25.004,31.004
+corny9-20th.MP4,corny9,restored,29.209,26.209,32.209
+drran1-1.MP4,drran1,5 to 25 ms,,5.000,25.000
+drran1-2.MP4,drran1,5 to 25 ms,,5.000,25.000
+drran1-3.MP4,drran1,5 to 25 ms,,5.000,25.000
+drran2-1.MP4,drran2,5 to 25 ms,,5.000,25.000
+drran2-2.MP4,drran2,5 to 25 ms,,5.000,25.000
+drran2-3.MP4,drran2,5 to 25 ms,,5.000,25.000
+drran3-1.MP4,drran3,5 to 25 ms,,5.000,25.000
+drran3-2.MP4,drran3,5 to 25 ms,,5.000,25.000
+drran3-3.MP4,drran3,5 to 25 ms,,5.000,25.000
+drran4-1.MP4,drran4,5 to 25 ms,,5.000,25.000
+drran4-2.MP4,drran4,5 to 25 ms,,5.000,25.000
+drran4-3.MP4,drran4,5 to 25 ms,,5.000,25.000
+drran5-1.MP4,drran5,5 to 25 ms,,5.000,25.000
+drran5-2.MP4,drran5,5 to 25 ms,,5.000,25.000
+drran5-3.MP4,drran5,5 to 25 ms,,5.000,25.000
+drran6-1.MP4,drran6,5 to 25 ms,,5.000,25.000
+drran6-2.MP4,drran6,5 to 25 ms,,5.000,25.000
+drran6-3.MP4,drran6,5 to 25 ms,,5.000,25.000
+drran7-1.MP4,drran7,5 to 25 ms,,5.000,25.000
+drran7-2.MP4,drran7,5 to 25 ms,,5.000,25.000
+drran7-3.MP4,drran7,5 to 25 ms,,5.000,25.000
+drran8-1.MP4,drran8,5 to 25 ms,,5.000,25.000
+drran8-2.MP4,drran8,5 to 25 ms,,5.000,25.000
+drran8-3.MP4,drran8,5 to 25 ms,,5.000,25.000
+drran9-1.MP4,drran9,5 to 25 ms,,5.000,25.000
+drran9-2.MP4,drran9,5 to 25 ms,,5.000,25.000
+drran9-3.MP4,drran9,5 to 25 ms,,5.000,25.000
