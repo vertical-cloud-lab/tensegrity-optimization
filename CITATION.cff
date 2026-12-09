@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures"
+authors:
+  - family-names: "Madsen"
+    given-names: "Marcus E."
+    affiliation: "Brigham Young University"
+  - family-names: "Christiansen"
+    given-names: "Audrey K."
+    affiliation: "Brigham Young University"
+  - family-names: "Han"
+    given-names: "Jinkwan"
+    affiliation: "Brigham Young University"
+  - family-names: "Hill"
+    given-names: "Jeffrey R."
+    affiliation: "Brigham Young University"
+  - family-names: "Baird"
+    given-names: "Sterling G."
+    affiliation: "Brigham Young University"
+    orcid: "https://orcid.org/0000-0002-4491-6876"
+abstract: "Experiment-driven Bayesian optimization of the impact response of multi-material 3D-printed tensegrity-inspired structures."
+repository-code: "https://github.com/vertical-cloud-lab/tensegrity-optimization"
+url: "https://vertical-cloud-lab.github.io/tensegrity-optimization/"
+license: MIT
