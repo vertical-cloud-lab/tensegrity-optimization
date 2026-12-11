@@ -1,5 +1,7 @@
 # Bayesian optimization of 3D-printed tensegrity structures for energy absorption
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25076911.svg)](https://doi.org/10.5281/zenodo.25076911)
+
 We print tensegrity-inspired structures in one piece from rigid PLA and flexible TPU on a dual-nozzle 3D printer, drop-test them on an instrumented drop tower, and let a Bayesian optimizer choose the next batch of designs. The paper, its figures, Marcus Madsen's IDETC-CIE 2026 talk, the videos, and the TMS 2027 abstracts are all on the project page:
 
 <p align="center"><a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/"><b>vertical-cloud-lab.github.io/tensegrity-optimization</b></a></p>
@@ -14,10 +16,10 @@ The journal manuscript is drafted on [PR #76](https://github.com/vertical-cloud-
 
 ## Citation
 
-Until the paper is out, please cite the repository:
+Until the paper is out, please cite the software archive on Zenodo, [doi:10.5281/zenodo.25076911](https://doi.org/10.5281/zenodo.25076911). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff).
 
 ```bibtex
-@misc{madsen2026tensegrity,
+@software{madsen2026tensegrity,
   title        = {Experiment-Driven Bayesian Optimization of the Impact
                   Response of Multi-Material {3D}-Printed
                   Tensegrity-Inspired Structures},
@@ -26,6 +28,8 @@ Until the paper is out, please cite the repository:
   year         = {2026},
   note         = {Manuscript in preparation for the ASME Journal of
                   Mechanical Design},
-  howpublished = {\url{https://github.com/vertical-cloud-lab/tensegrity-optimization}}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25076911},
+  url          = {https://doi.org/10.5281/zenodo.25076911}
 }
 ```
