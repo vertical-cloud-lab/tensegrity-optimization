@@ -527,12 +527,12 @@ def fig_carriage(d: pd.DataFrame, st: dict):
     ax.set_xlabel("carriage: peak upward velocity after impact (m/s)")
     ax.set_ylabel("wired tip: peak upward velocity after impact (m/s)")
     s = st["tip_minus_carriage"]
-    ax.text(0.03, 0.97, f"tip − carriage, 40° designs: mean {s['mean_40']:+.2f} m/s "
-                        f"(range {s['min_40']:+.2f} to {s['max_40']:+.2f})\n"
-                        f"tip − carriage, 80° designs: mean {s['mean_80']:+.2f} m/s "
-                        f"(range {s['min_80']:+.2f} to {s['max_80']:+.2f})\n"
-                        f"drran2 (carriage {d.set_index('specimen').loc['drran2', 'carr_peak_mean']:.2f} m/s): "
-                        f"its carriage track oscillates, see figure 20",
+    ax.text(0.53, 0.47, f"tip − carriage, 40° designs:\nmean {s['mean_40']:+.2f} m/s "
+                        f"({s['min_40']:+.2f} to {s['max_40']:+.2f})\n"
+                        f"tip − carriage, 80° designs:\nmean {s['mean_80']:+.2f} m/s "
+                        f"({s['min_80']:+.2f} to {s['max_80']:+.2f})\n"
+                        f"drran2 (carriage {d.set_index('specimen').loc['drran2', 'carr_peak_mean']:.2f} m/s):\n"
+                        f"its carriage track oscillates (figure 20)",
             transform=ax.transAxes, va="top", fontsize=8.3, color=INK2)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     ax.set_title("a. Peak upward velocity, each body's own peak", loc="left", color=INK, fontsize=10)
