@@ -1,0 +1,24 @@
+{
+ "specimen": "2dran8",
+ "clip": "2dran8-3.MP4",
+ "reference_clip": "2dran8-2",
+ "n_frames": 2370,
+ "shift_px": [
+  -2.69,
+  -3.34
+ ],
+ "shift_ncc": 0.991,
+ "tip_rest_px": [
+  1104.3,
+  356.7
+ ],
+ "x_top_px": 1074.3,
+ "x_bottom_px": 1402.3,
+ "impact_keyframe": 1079,
+ "window_start": 909,
+ "n_tracked": 144,
+ "fwd_start_frame_idx": 141,
+ "near_rest_frame_idx": 173,
+ "bwd_fwd_px_at_fwd_start": 0.0,
+ "joined": false
+}

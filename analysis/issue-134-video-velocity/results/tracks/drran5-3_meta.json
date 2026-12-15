@@ -1,0 +1,24 @@
+{
+ "specimen": "drran5",
+ "clip": "drran5-3.MP4",
+ "reference_clip": "drran5-2",
+ "n_frames": 3990,
+ "shift_px": [
+  -7.49,
+  -11.62
+ ],
+ "shift_ncc": 0.985,
+ "tip_rest_px": [
+  1409.5,
+  358.4
+ ],
+ "x_top_px": 1380.5,
+ "x_bottom_px": 1676.5,
+ "impact_keyframe": 959,
+ "window_start": 789,
+ "n_tracked": 226,
+ "fwd_start_frame_idx": 94,
+ "near_rest_frame_idx": 126,
+ "bwd_fwd_px_at_fwd_start": 0.0,
+ "joined": false
+}

@@ -1,0 +1,24 @@
+{
+ "specimen": "corny3",
+ "clip": "corny3-20th.MP4",
+ "reference_clip": "corny3-10th",
+ "n_frames": 2940,
+ "shift_px": [
+  -1.79,
+  -3.22
+ ],
+ "shift_ncc": 0.982,
+ "tip_rest_px": [
+  1138.2,
+  323.8
+ ],
+ "x_top_px": 1107.2,
+ "x_bottom_px": 1526.2,
+ "impact_keyframe": 1079,
+ "window_start": 909,
+ "n_tracked": 172,
+ "fwd_start_frame_idx": 116,
+ "near_rest_frame_idx": 148,
+ "bwd_fwd_px_at_fwd_start": 0.0,
+ "joined": false
+}

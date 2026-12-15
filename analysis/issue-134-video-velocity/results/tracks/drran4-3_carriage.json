@@ -1,0 +1,61 @@
+{
+ "clip": "drran4-3.MP4",
+ "patch": "plate_label_cut",
+ "template_box": [
+  1703,
+  218,
+  1820,
+  418
+ ],
+ "carriage_rest_px": [
+  1761.5,
+  318.0
+ ],
+ "tip_rest_px": [
+  1357.1,
+  367.7
+ ],
+ "n_tracked": 260,
+ "ncc_median_impact": 0.945,
+ "candidates": {
+  "plate_label_cut": {
+   "box": [
+    1703,
+    218,
+    1820,
+    418
+   ],
+   "ncc_median_impact": 0.945,
+   "rest_px": [
+    1761.5,
+    318.0
+   ]
+  },
+  "plate_below": {
+   "box": [
+    1658,
+    498,
+    1798,
+    698
+   ],
+   "ncc_median_impact": 0.708,
+   "rest_px": [
+    1728.0,
+    598.0
+   ]
+  },
+  "plate_above": {
+   "box": [
+    1658,
+    38,
+    1798,
+    238
+   ],
+   "ncc_median_impact": 0.895,
+   "rest_px": [
+    1728.0,
+    138.0
+   ]
+  }
+ }
+}
