@@ -23,8 +23,8 @@ STOP_REPLY = ("Filled in with your description: press the stop button on the con
 KEYS_OUT_REPLY = ("I could not find a photo or video of the control box screen with a key out: every photo of the "
                   "console in the records shows the screen off. I wrote the check the way you describe it (the box "
                   "shows a message until the key is back in, then the message is cleared), with placeholders for "
-                  "the wording and how to clear it. A photo of the screen with a key out would be worth adding. The "
-                  "training videos might show it, but I couldn't open YouTube from here.")
+                  "the wording and how to clear it. A photo of the screen with a key out would be worth adding. I did "
+                  "not go through the training videos, which might show it.")
 
 HOIST_REPLY = ("\"Hoist\" is the chain lift at the top of the frame that raises the drop block. A crosshead on its "
                "chain carries the release hook: it is lowered onto the drop block, the hook closes onto the post on "
