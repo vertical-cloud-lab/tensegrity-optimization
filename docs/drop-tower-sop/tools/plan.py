@@ -399,6 +399,10 @@ items += [
       "before leaving the tower (16.3)."),
 ]
 new53 = d.add_paragraphs_after(anchor, items)
+# Marcus deleted the old "Bungee cords" bullet's text and paragraph mark but left the label, which would
+# end up in front of the 5.4 heading once his changes are accepted
+_bl = P("Bungee cords:", exact=True)
+d.delete_text(_bl, "Bungee cords: ")
 # MM deleted bullets that followed; nothing else to do.
 d.reply(63, "Rewrote 5.3 as \"Setup types\": fixed to the drop block, loose to imitate a free drop (with bungee "
         "cords), and in a cage. Each says why you would choose it, with an example from past tests, and the "
@@ -535,6 +539,7 @@ d.comment_on(frag[0].find(w("ins")), frag[0].find(w("ins")), "New section, as Ma
 # --------------------------------------------------------------------------
 h = P("7.1 Safety key procedure")
 R(h, "Safety key procedure", "Safety keys")
+R(P("7. Safety key and the raised mass", exact=True), "Safety key and", "Safety keys and")
 p = P("safety keys from [the System Power key switch on the console")
 R(p, "Remove one of the safety keys from [the System Power key switch on the console (Figure 4), confirm] before any "
   "work on the machine: mounting a specimen or sensor, adjusting cables, changing the absorber mat, inspecting, "
