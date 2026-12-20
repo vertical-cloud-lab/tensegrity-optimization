@@ -22,6 +22,20 @@ list paragraphs consistently, rebuild the table of contents, and update the
 header, footer and document properties). [`tools/pages.py`](tools/pages.py)
 reads the heading page numbers for the table of contents from the rendered PDF.
 
+The sensor ratings in section 9.2 come from the manufacturers' data sheets:
+
+- Dytran 3133A4, revision M (2021-06-25): 5000 g pk range, 7000 g pk shock,
+  0.7 mV/g ±25 %
+  ([archived copy](https://web.archive.org/web/20220327024630/https://www.dytran.com/images/product_pdf/3133A4_ds.pdf)).
+  The 2012 revision A sheet describes an earlier 1 mV/g version with a 3000 g pk
+  shock limit; the lab's unit (0.67 to 0.73 mV/g) matches the 0.7 mV/g version.
+- PCB 350C04, revision D (2026-01-06): ±5,000 g pk range, ±50,000 g pk overload
+  (shock), 1.0 mV/g ±30 %, the same in revisions A to C
+  ([spec sheet](https://www.pcb.com/contentStore/docs/pcb_corporate/vibration/products/specsheets/350c04_d.pdf)).
+  The team called the CH5 sensor the "10,000 g" accelerometer; the 9,442.9 G
+  "Full Scale" in the TP4 is the recorder's 10 V input range divided by the
+  sensitivity, not the sensor's rating.
+
 ## Revision 0.2 review draft
 
 Files for the drop tower standard operating procedure review in

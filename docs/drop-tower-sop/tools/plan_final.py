@@ -200,9 +200,14 @@ R("Set the TP4 so the expected peak stays below", "[80 %]", "80 %")
 R("Set the TP4 so the expected peak stays below", " [check its data sheet],", " (see its data sheet),")
 R("After each drop, the peak is below", "[80 %]", "80 %")
 sens = doc.table_of(P("Shock survival (± g)", exact=True))
-for r_ in (1, 2, 3, 4):
-    set_cell(sens, r_, 4, "See data sheet")
-    set_cell(sens, r_, 5, "See data sheet")
+# ratings from the manufacturers' data sheets: Dytran 3133A4 rev M (2021-06-25):
+# 5000 g pk range, 7000 g pk shock; PCB 350C04 rev D (2026-01-06, same in rev A to C):
+# +/-5,000 g pk range, +/-50,000 g pk overload (shock)
+for r_ in (1, 2, 3):
+    set_cell(sens, r_, 4, "5,000")
+    set_cell(sens, r_, 5, "7,000")
+set_cell(sens, 4, 4, "5,000")
+set_cell(sens, 4, 5, "50,000")
 set_cell(sens, 2, 6, "Appendix E")
 set_cell(sens, 3, 6, "Appendix E")
 set_cell(sens, 4, 1, "PCB 350C04")
@@ -374,6 +379,19 @@ R("Past incidents are listed there with the preventive step for each, which the 
   ", which the SOP request requires.", ".")
 R("Each item from the SOP request and the section that covers it.", None,
   "Each item this SOP is required to cover, and the section that covers it.")
+
+# the CH5 sensor is rated 5,000 g, not 10,000 g (PCB 350C04 data sheet)
+R("Record each sensor's model, serial number, sensitivity, range, shock survival",
+  "calibration date in the table below.",
+  "calibration date in the table below. The ranges and shock ratings in it are from the manufacturers' "
+  "data sheets (Dytran 3133A4, revision M, 2021; PCB 350C04, revision D, 2026).")
+p = P("It is not the sensor")
+doc.replace(p, seg(p, "It is not the sensor", "shock survival."),
+            "It is not the sensor's rated range (5,000 g for each sensor in the table below) or its shock survival.")
+R("(b) The CH5 (10,000 g single-axis) accelerometer cable", "(10,000 g single-axis)", "(single-axis, PCB 350C04)")
+R("Single-axis, 10,000 g class. Case label: PCB 350C04, SN 73149",
+  "Single-axis, 10,000 g class. Case label: PCB 350C04, SN 73149",
+  "Single-axis PCB 350C04 (from its case label), SN 73149, 5,000 g range")
 
 # empty "[ ]" cells left in the forms (calibration due dates and the like)
 for p in [p for p in doc.paragraphs() if ptext(p).strip() == "[ ]"]:
