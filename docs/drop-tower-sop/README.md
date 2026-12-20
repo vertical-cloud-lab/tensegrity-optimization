@@ -1,4 +1,28 @@
-# Drop tower SOP (CB 152A), revision 0.2 review draft
+# Drop tower SOP (CB 152A)
+
+**Revision 1.0, 2026-12-20: the release version is
+[`drop-tower-sop-rev1.0.docx`](drop-tower-sop-rev1.0.docx).** It has no
+comments and no tracked changes. It is the 2026-12-19 review copy below with
+every suggested change accepted, every comment removed, and the blanks that were
+left filled in from the review comments and project records or removed. It
+still needs the signatures in section 19 before use.
+
+| File | What it is |
+| --- | --- |
+| [`drop-tower-sop-rev1.0.docx`](drop-tower-sop-rev1.0.docx) | The SOP to release (34 pages). The table of contents was rebuilt from the headings; in Word, right-click it and choose Update Field if the page numbers differ. |
+| [`drop-tower-sop-rev1.0-preview.pdf`](drop-tower-sop-rev1.0-preview.pdf) | The same document rendered with LibreOffice, for a quick look. Word may break pages a little differently. |
+| [`drop-tower-sop-rev1.0-release-edits-tracked.docx`](drop-tower-sop-rev1.0-release-edits-tracked.docx) | Not for release. The 2026-12-19 copy with all earlier changes accepted, and the 2026-12-20 release edits shown as tracked changes by "Claude", so each one can be checked. |
+| [`preview-rev1.0-pages.png`](preview-rev1.0-pages.png) | Pages 1, 4 and 23 of the preview. |
+
+The release edits are applied by [`tools/plan_final.py`](tools/plan_final.py)
+(text edits, as tracked changes) and [`tools/finalize.py`](tools/finalize.py)
+(accept everything, remove the comment parts, remove the gray placeholder
+highlighting, drop the emptied "Past problem" column in section 10, number the
+list paragraphs consistently, rebuild the table of contents, and update the
+header, footer and document properties). [`tools/pages.py`](tools/pages.py)
+reads the heading page numbers for the table of contents from the rendered PDF.
+
+## Revision 0.2 review draft
 
 Files for the drop tower standard operating procedure review in
 [issue #115](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/115).
