@@ -51,7 +51,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from scipy import integrate  # noqa: E402
+from scipy import integrate, stats  # noqa: E402
 from scipy.ndimage import uniform_filter1d  # noqa: E402
 
 import round6_peak_velocity as R6  # noqa: E402
@@ -66,6 +66,7 @@ W = 0.5                                   # share of the mass that moves with th
 W_SENS = (0.4, 0.5, 0.6)
 N = R6.N_FRAMES
 SEARCH = R6.SEARCH
+END_MS = (80.0, 99.9)                     # record time (ms) treated as "back at rest" in the drift test
 COM_C = "#7b3fbf"
 REL_C = "#d62728"
 SPECS = R6.SPECS
@@ -114,6 +115,13 @@ def video(clips: pd.DataFrame, shape: pd.DataFrame) -> tuple[pd.DataFrame, dict]
         # free-fall check: tip minus carriage before impact should be ~0
         ff = (tt >= -25) & (tt <= -5)
         r["v_rel_freefall"] = float(np.nanmean(vrel[ff]))
+        # how fast the carriage slows after its own peak (straight-line fit over the next 20 ms):
+        # if faster than g, a specimen held down only by contact would leave it at its peak
+        okb = np.isfinite(vb) & (tt >= r["t_bottom_peak"]) & (tt <= r["t_bottom_peak"] + 20.0)
+        r["carriage_decel_g"] = float(-np.polyfit(tt[okb] * 1e-3, vb[okb], 1)[0] / G) if okb.sum() > 5 else np.nan
+        # the carriage's share of the COM peak: v_com = v_bottom + W * (v_top - v_bottom)
+        r["v_bottom_at_com_peak"] = float(np.interp(r["t_com_peak"], tt[np.isfinite(vb)], vb[np.isfinite(vb)]))
+        r["carriage_share_of_com_peak"] = r["v_bottom_at_com_peak"] / r["v_com_peak"]
         rows.append(r)
         traces[c["clip"]] = dict(t=tt, vt=vt, vb=vb, vcom=W * vt + (1 - W) * vb, vrel=vrel)
     return pd.DataFrame(rows), traces
@@ -150,6 +158,17 @@ def accel(spec: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
             row["int_vrel_at_t50_minus_1ms"] = float(np.interp(-1.0, tr, sm["vrel"]))
             # the base sensor's whole velocity change over the pulse, to compare with the video carriage
             row["int_vb_change"] = row["int_vb_max"] - r["v_start_z"]
+            # drift: by 80 to 100 ms of the record everything is close to rest, so the
+            # integrals should be close to zero there. Test: remove a constant offset
+            # that starts at t50 and brings the late mean to zero, then read again.
+            late = (t >= END_MS[0]) & (t <= END_MS[1])
+            ramp = np.clip(tr, 0, None)
+            for k, x in (("vt", vt), ("vb", vb), ("vrel", vrel)):
+                end = float(x[late].mean())
+                row[f"int_{k}_end"] = end
+                row[f"int_{k}_offset_g"] = end / (ramp[late].mean() * 1e-3) / G
+                xc = uniform_filter1d(x - end / ramp[late].mean() * ramp, ns)
+                row[f"int_{k}_detrend_first_peak"] = R6.first_peak(tr, xc)[0]
             rows.append(row)
         med[s.specimen] = {k: (grid, np.nanmedian(np.array(v), axis=0)) for k, v in curves.items()}
     return pd.DataFrame(rows), med
@@ -201,7 +220,7 @@ def fig_traces(d: pd.DataFrame, vp: pd.DataFrame, traces: dict):
             ax.plot(tr["t"], tr["vrel"], ":", lw=1.3, color=REL_C)
             ax.plot(c.t_com_peak, c.v_com_peak, "o", ms=6, color=COM_C, mec="white", mew=0.8, zorder=6)
         r = d.set_index("specimen").loc[sp]
-        ax.set_title(f"{sp}{' (deforms)' if r.significant_deformation else ''}: COM peak {r.v_com_peak_mean:.2f} m/s",
+        ax.set_title(f"{sp}{' *' if r.significant_deformation else ''}: COM peak {r.v_com_peak_mean:.2f} m/s",
                      loc="left", fontsize=9.5, color=INK,
                      fontweight="bold" if r.significant_deformation else "normal")
         ax.set_xlim(-10, 60)
@@ -221,7 +240,8 @@ def fig_traces(d: pd.DataFrame, vp: pd.DataFrame, traces: dict):
                    "tip minus carriage (the specimen's own motion)"],
                loc="lower center", ncol=5, frameon=False, fontsize=10)
     fig.suptitle("Round 7: centre-of-mass velocity of every filmed drop (one line per drop; grey band: the "
-                 "peak search, 0 to 50 ms)", x=0.01, ha="left", color=INK, fontsize=12)
+                 "peak search, 0 to 50 ms; * = 80° design that deforms significantly)", x=0.01, ha="left",
+                 color=INK, fontsize=12)
     fig.tight_layout(rect=(0, 0.04, 1, 0.97))
     fig.savefig(FIG / "26_com_velocity_traces.png", dpi=130)
     plt.close(fig)
@@ -367,6 +387,49 @@ def main():
     st["int_vrel_first_peak_missing_drops"] = int(acc.int_vrel_first_peak.isna().sum())
     st["int_vrel_at_t50_minus_1ms"] = dict(mean=float(acc.int_vrel_at_t50_minus_1ms.mean()),
                                            sd=float(acc.int_vrel_at_t50_minus_1ms.std()))
+    # pairs of specimens put in the same order by the integral and by the video (Kendall)
+    for key, x, y in [("tip_first", "v_top_peak", "int_vt_first_peak"), ("rel_first", "v_rel_peak", "int_vrel_first_peak")]:
+        for lab, msk in (("all", np.ones(len(d), bool)), ("40", ~soft)):
+            tau = float(stats.kendalltau(d[f"{x}_mean"][msk], d[f"{y}_mean"][msk]).statistic)
+            st[f"integral_{key}"][f"kendall_tau_{lab}"] = tau
+            st[f"integral_{key}"][f"pairs_same_order_{lab}"] = (1 + tau) / 2
+    st["video_tip_peak_between_sd_40"] = float(d.v_top_peak_mean[~soft].std(ddof=1))
+    # the same integral started from one initial velocity for every specimen (the mean of all 27)
+    vbar = float(d.v_top_initial_mean.mean())
+    ic = d.int_vt_first_peak_mean + (d.v_top_initial_mean - vbar)
+    st["integral_tip_first_constant_v0"] = dict(
+        v0=vbar, v_initial_sd=float(d.v_top_initial_mean.std(ddof=1)),
+        **corr(d.v_top_peak_mean, ic),
+        r_40=corr(d.v_top_peak_mean[~soft], ic[~soft])["r"], rho_40=corr(d.v_top_peak_mean[~soft], ic[~soft])["rho"],
+        kendall_tau_40=float(stats.kendalltau(d.v_top_peak_mean[~soft], ic[~soft]).statistic))
+    # drift test: offset needed to bring each integral to zero at 80 to 100 ms, and the detrended reading
+    st["integral_end_of_record"] = {k: dict(v_end_mean=float(acc[f"int_{k}_end"].mean()),
+                                            v_end_sd=float(acc[f"int_{k}_end"].std()),
+                                            offset_g_mean=float(acc[f"int_{k}_offset_g"].mean()))
+                                    for k in ("vt", "vb", "vrel")}
+    for key, x, y in [("tip_detrend", "v_top_peak", "int_vt_detrend_first_peak"),
+                      ("rel_detrend", "v_rel_peak", "int_vrel_detrend_first_peak")]:
+        X, Y = d[f"{x}_mean"], d[f"{y}_mean"]
+        s = {**corr(X, Y), **R6.diff_stats(Y, X)}
+        s.update(r_40=corr(X[~soft], Y[~soft])["r"], rho_40=corr(X[~soft], Y[~soft])["rho"],
+                 mean_40=float((Y - X)[~soft].mean()), mean_80=float((Y - X)[soft].mean()))
+        st[f"integral_{key}"] = s
+    # carriage: deceleration after its peak, and its share of the COM peak
+    st["carriage_decel_g"] = dict(median=float(vp.carriage_decel_g.median()),
+                                  q10=float(vp.carriage_decel_g.quantile(0.1)),
+                                  q90=float(vp.carriage_decel_g.quantile(0.9)))
+    sh = d.carriage_share_of_com_peak_mean
+    st["carriage_share_of_com_peak"] = dict(mean40=float(sh[~soft].mean()), min40=float(sh[~soft].min()),
+                                            max40=float(sh[~soft].max()), mean80=float(sh[soft].mean()),
+                                            min80=float(sh[soft].min()), max80=float(sh[soft].max()))
+    st["e_tip_vs_e_carriage_40"] = corr(d.e_tip_mean[~soft], d.e_carriage_mean[~soft])
+    st["e_carriage_between_sd_40"] = float(d.e_carriage_mean[~soft].std(ddof=1))
+    for k in ("e_tip", "e_com", "e_rel", "e_carriage"):
+        x2 = d[f"{k}_mean"] ** 2
+        st[f"range_{k}_squared"] = dict(deg40=[float(x2[~soft].min()), float(x2[~soft].max())],
+                                        deg80=[float(x2[soft].min()), float(x2[soft].max())])
+    bound = 1 + 2 * d.v_bottom_peak_mean / d.v_top_initial_mean
+    st["elastic_bound_1_plus_2vr_over_vi"] = [float(bound.min()), float(bound.max())]
     # the integral ratio on the specimen-alone scale
     d["int_e_rel"] = d.int_vrel_first_peak_mean / d.int_vb_change_mean
     st["integral_e_rel_vs_video"] = {**corr(d.e_rel_mean, d.int_e_rel), **R6.diff_stats(d.int_e_rel, d.e_rel_mean)}
