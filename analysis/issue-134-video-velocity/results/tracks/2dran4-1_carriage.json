@@ -1,0 +1,61 @@
+{
+ "clip": "2dran4-1.MP4",
+ "patch": "plate_label",
+ "template_box": [
+  1395,
+  267,
+  1595,
+  467
+ ],
+ "carriage_rest_px": [
+  1495.0,
+  367.0
+ ],
+ "tip_rest_px": [
+  1054.9,
+  416.7
+ ],
+ "n_tracked": 190,
+ "ncc_median_impact": 0.97,
+ "candidates": {
+  "plate_label": {
+   "box": [
+    1395,
+    267,
+    1595,
+    467
+   ],
+   "ncc_median_impact": 0.97,
+   "rest_px": [
+    1495.0,
+    367.0
+   ]
+  },
+  "plate_below": {
+   "box": [
+    1350,
+    547,
+    1490,
+    747
+   ],
+   "ncc_median_impact": 0.852,
+   "rest_px": [
+    1420.0,
+    647.0
+   ]
+  },
+  "plate_above": {
+   "box": [
+    1350,
+    87,
+    1490,
+    287
+   ],
+   "ncc_median_impact": 0.885,
+   "rest_px": [
+    1420.0,
+    187.0
+   ]
+  }
+ }
+}
