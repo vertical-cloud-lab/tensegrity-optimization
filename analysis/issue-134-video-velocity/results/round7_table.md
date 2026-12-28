@@ -1,4 +1,4 @@
-Round 7: tip, carriage, centre of mass and the specimen alone (mean ± SD over the 3 filmed drops; integrals over drops 1 to 20; * = 80° design that deforms significantly). Velocities are vertical, + up; COM = (tip + carriage) / 2.
+Round 7: tip, carriage, center of mass and the specimen alone (mean ± SD over the 3 filmed drops; integrals over drops 1 to 20; * = 80° design that deforms significantly). Velocities are vertical, + up; COM = (tip + carriage) / 2.
 
 | specimen | T180 | v_i (m/s) | tip peak (m/s) | carriage peak (m/s) | COM peak (m/s) | tip − carriage peak (m/s) | e_tip | e_com | e_rel | m·e_tip² (g) | m·e_com² (g) | m·e_rel² (g) | integral, COM first peak (m/s) | integral, tip − carriage first peak (m/s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

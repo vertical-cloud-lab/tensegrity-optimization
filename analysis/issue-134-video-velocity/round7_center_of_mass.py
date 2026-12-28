@@ -1,14 +1,14 @@
-"""Round 7 of issue #134 (2026-12-28): the specimen's centre of mass, and its
+"""Round 7 of issue #134 (2026-12-28): the specimen's center of mass, and its
 motion relative to the carriage, for Marcus's questions on the m*e^2 index.
 
-Marcus asked (#134, 2026-12-28) whether the final velocity of the centre of
+Marcus asked (#134, 2026-12-28) whether the final velocity of the center of
 mass (COM), taken at half the specimen's height, would be closer to the
 "final velocity immediately after impact" of an unconstrained body, and
 whether the integrated accelerometer is good enough for the optimizer.
 
-Centre of mass, from the committed video tracks (no new tracking):
+Center of mass, from the committed video tracks (no new tracking):
   * The T3 prism's mass is symmetric about mid-height: three joints at the
-    top, three at the bottom, and three struts whose centres of mass are at
+    top, three at the bottom, and three struts whose centers of mass are at
     their midpoints. For a rigid strut the midpoint moves at the mean of its
     two ends' velocities, whatever the strut does. So the vertical velocity of
     the COM is
@@ -236,10 +236,10 @@ def fig_traces(d: pd.DataFrame, vp: pd.DataFrame, traces: dict):
          plt.Line2D([], [], color=COM_C, marker="o", ls="", ms=6, mec="white"),
          plt.Line2D([], [], color=REL_C, lw=1.3, ls=":")]
     fig.legend(h, ["wired tip (round 6)", "carriage, which the bottom joints sit on (round 5)",
-                   "centre of mass = (tip + carriage) / 2", "its peak, 0 to 50 ms after t50",
+                   "center of mass = (tip + carriage) / 2", "its peak, 0 to 50 ms after t50",
                    "tip minus carriage (the specimen's own motion)"],
                loc="lower center", ncol=5, frameon=False, fontsize=10)
-    fig.suptitle("Round 7: centre-of-mass velocity of every filmed drop (one line per drop; grey band: the "
+    fig.suptitle("Round 7: center-of-mass velocity of every filmed drop (one line per drop; grey band: the "
                  "peak search, 0 to 50 ms; * = 80° design that deforms significantly)", x=0.01, ha="left",
                  color=INK, fontsize=12)
     fig.tight_layout(rect=(0, 0.04, 1, 0.97))
@@ -251,7 +251,7 @@ def fig_t180(d: pd.DataFrame, st: dict):
     """Figure 27: the three ratios against T180."""
     fig, axes = plt.subplots(1, 3, figsize=(18.5, 5.7))
     panels = [("e_tip", "a. Wired tip (round 6): v_tip,peak / v_tip,initial"),
-              ("e_com", "b. Centre of mass: v_com,peak / v_com,initial"),
+              ("e_com", "b. Center of mass: v_com,peak / v_com,initial"),
               ("e_rel", "c. Specimen alone: (tip − carriage)_peak / carriage Δv")]
     for ax, (k, title) in zip(axes, panels):
         R6._scatter(ax, d, "T180_mean", "T180_sd", f"{k}_mean", f"{k}_sd", label=k == "e_tip")
@@ -277,7 +277,7 @@ def fig_integral(d: pd.DataFrame, st: dict):
     fig, axes = plt.subplots(1, 3, figsize=(18.5, 6.4))
     panels = [("v_top_peak", "int_vt_first_peak", "a. Wired tip: CH4 integral, first peak\n(round 6, reading c)",
                "tip_first"),
-              ("v_com_peak", "int_vcom_first_peak", "b. Centre of mass: (CH4 + CH5) / 2 integral,\nfirst peak",
+              ("v_com_peak", "int_vcom_first_peak", "b. Center of mass: (CH4 + CH5) / 2 integral,\nfirst peak",
                "com_first"),
               ("v_rel_peak", "int_vrel_first_peak", "c. Specimen alone: (CH4 − CH5) integral,\nfirst peak "
                                                      "(no initial velocity needed)", "rel_first")]
@@ -428,6 +428,12 @@ def main():
         x2 = d[f"{k}_mean"] ** 2
         st[f"range_{k}_squared"] = dict(deg40=[float(x2[~soft].min()), float(x2[~soft].max())],
                                         deg80=[float(x2[soft].min()), float(x2[soft].max())])
+    tr40 = d.t_rel_peak_mean[~soft]
+    st["t_rel_peak_40"] = dict(n_within_2p6_ms=int((tr40 <= 2.6).sum()), n_after_30_ms=int((tr40 > 30).sum()))
+    st["T180_range_40"] = [float(d.T180_mean[~soft].min()), float(d.T180_mean[~soft].max())]
+    st["T180_range_80"] = [float(d.T180_mean[soft].min()), float(d.T180_mean[soft].max())]
+    ei = d.int_vt_first_peak_mean / d.v_top_initial_mean
+    st["integral_tip_first_ratio_vs_e_tip"] = corr(d.e_tip_mean, ei)
     bound = 1 + 2 * d.v_bottom_peak_mean / d.v_top_initial_mean
     st["elastic_bound_1_plus_2vr_over_vi"] = [float(bound.min()), float(bound.max())]
     # the integral ratio on the specimen-alone scale
@@ -437,7 +443,7 @@ def main():
 
     (RES / "round7_stats.json").write_text(json.dumps(st, indent=1))
     (RES / "round7_table.md").write_text(
-        "Round 7: tip, carriage, centre of mass and the specimen alone (mean ± SD over the 3 filmed drops; "
+        "Round 7: tip, carriage, center of mass and the specimen alone (mean ± SD over the 3 filmed drops; "
         "integrals over drops 1 to 20; * = 80° design that deforms significantly). Velocities are vertical, "
         "+ up; COM = (tip + carriage) / 2.\n\n" + table_md(d))
     fig_traces(d, vp, traces)
