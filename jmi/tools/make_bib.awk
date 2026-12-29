@@ -11,6 +11,8 @@
 #   * rewrites journal = {arXiv preprint arXiv:NNNN.NNNNN} as
 #     journal = {arXiv} with the identifier in pages, which is how JMI's
 #     own preprint example reads ("arXiv 2024, arXiv:2401.00044").
+#   * turns a -- dash inside a title into a hyphen and a spaced --- into a
+#     colon (the repository style allows no en or em dashes, even in titles).
 # Keys already written are skipped, so the first file wins on a clash.
 BEGIN { FS = "\t"; str["jmd"] = "Journal of Mechanical Design"
         str["jam"] = "Journal of Applied Mechanics" }
@@ -26,6 +28,9 @@ file == 1 { abbr[$1] = $2; next }
 }
 inentry {
   line = $0
+  if (line ~ /^[ \t]*title[ \t]*=/ || (intitle && line !~ /^[ \t]*[a-z]+[ \t]*=/)) {
+    intitle = 1; line = gensub(/ ---?( |$)/, ":\\1", "g", line); gsub(/---?/, "-", line)
+  } else intitle = 0
   if (line ~ /^[ \t]*shortjournal[ \t]*=/) hasshort = 1
   if (line ~ /^[ \t]*pages[ \t]*=/) haspages = 1
   if (line ~ /^[ \t]*journal[ \t]*=/) {

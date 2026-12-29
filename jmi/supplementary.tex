@@ -100,7 +100,7 @@ Supplementary Table~\ref{tab:si-novelty} positions the present campaign against 
 prior efforts spanning the three elements it combines: impact-tested printed
 tensegrity-inspired structures, rigid-flexible additive fabrication, and
 Bayesian optimization (BO) of architected materials. The main text
-(Sections~1.1 to~1.3) discusses each of these studies. None of them combines a
+(Sections~\ref{ms-sec:background} to~\ref{ms-sec:background:bo}) discusses each of these studies. None of them combines a
 multi-material fused-deposition-modeling (FDM) tensegrity-inspired
 architecture with an experiment-driven optimization loop.
 
@@ -149,7 +149,7 @@ architecture with an experiment-driven optimization loop.
 \section{Printability Screens and As-Built Resolution}
 \label{si:printability}
 % -----------------------------------------------------------------------------
-The constant-mass projection of the main text (Section~2.1) scales every
+The constant-mass projection of the main text (Section~\ref{ms-sec:methods:parameterization}) scales every
 candidate design before printing. This section records the two printability
 screens applied to the projected designs and what the print record shows
 about them, and the as-built scatter in mass.
@@ -173,7 +173,7 @@ prints failed. Because the projection scales the whole cell, a
 design at the \SI{3.0}{mm} lower bound of the cable variable can print
 thinner. Nine specimens printed with cables of 2.51 to \SI{2.78}{mm},
 including all four batch-4 specimens that reduced the peak shock
-(main text, Section~3.2). With hand-painted tendon supports
+(main text, Section~\ref{ms-sec:results:batches}). With hand-painted tendon supports
 (Supplementary Note~\ref{si:supports}), all nine printed. One had
 stringing, one had a slight tendon indent, and seven had no logged
 defect. The most common tendon defect was a TPU strand that did not
@@ -192,7 +192,7 @@ printing unsupported cables and by the slicer's auto-support
 detection on the H2D printer used in this study. Two sets of repeated prints bound the
 fabrication scatter in mass. One seed design printed three times has a
 mass standard deviation of \SI{0.457}{g}, the value used in the
-observation noise model (main text, Section~2.4). The batch-3
+observation noise model (main text, Section~\ref{ms-sec:methods:bo}). The batch-3
 plate, also printed three times, averaged 19.59, 19.86, and
 \SI{20.07}{g} per print, so its second and third prints ran
 \SI{0.27}{g} and \SI{0.48}{g} heavier specimen for specimen. That is a
@@ -355,7 +355,7 @@ objectives.
   \centering
   \includegraphics[width=0.6\linewidth]{../figures/bo/fig-seed-designs.pdf}
   \caption{The nine Sobol seed designs at their commanded geometry, drawn
-    to one common scale (\SI{20}{mm} bar) as in Fig.~2 of the main
+    to one common scale (\SI{20}{mm} bar) as in Fig.~\ref{ms-fig:design-space} of the main
     text. Each drawing is labeled with its Sobol spec and the ID of its
     printed specimen. Specs 03 and 06 (asterisks) were printed but not
     drop-tested (they have no session in the campaign record), and spec
@@ -489,7 +489,7 @@ archived with the manuscript data.
 % -----------------------------------------------------------------------------
 The campaign fixture is a Lansmont Model~23 shock test system with a Test
 Partner~4 data-acquisition console. This section gives the protocol and
-rig details behind Section~2.3 of the main text.
+rig details behind Section~\ref{ms-sec:methods:testing} of the main text.
 
 \paragraph{Protocol.} The drop height is \SI{60}{in}, with the specimen
 upright on the carriage plate. We discard the first 2 drops of each
@@ -687,7 +687,7 @@ at 260 to \SI{470}{Hz}. The exceptions are r2d2c7 (\SI{682}{Hz}, batch
 estimate for ajhby6 or bag26v.
 
 \paragraph{Seating sensitivity, the between-seat rule, and the seat
-gauge.} The three prints of batch 3 (main text, Section~3.2) showed
+gauge.} The three prints of batch 3 (main text, Section~\ref{ms-sec:results:batches}) showed
 that a session can be internally stable and still misrepresent its
 design. The 1.251 session passed every within-session check, and the
 same design's two later prints read 1.029 and 1.045. Two standing
@@ -1156,7 +1156,7 @@ material or joint difference caused the change.
 Supplementary Table~\ref{tab:si-round3-repeatability} tabulates the stabilized
 transmissibility of every batch-3 specimen over the three prints of the plate,
 the data behind the three-print figure and the replication findings of the
-main text (Section~3.2). The seat gauge and the drift flag used to screen the
+main text (Section~\ref{ms-sec:results:batches}). The seat gauge and the drift flag used to screen the
 sessions are defined in Supplementary Note~\ref{si:drop}.
 
 \begin{table}[ht]
@@ -1196,7 +1196,7 @@ sessions are defined in Supplementary Note~\ref{si:drop}.
 \label{si:surrogate}
 % -----------------------------------------------------------------------------
 Supplementary Figures~\ref{fig:si-importance} and~\ref{fig:si-logocv} are the surrogate
-diagnostics discussed in the main text (Section~3.4). Both compare two noise
+diagnostics discussed in the main text (Section~\ref{ms-sec:results:audits}). Both compare two noise
 specifications of the same sparse axis-aligned subspace (SAAS) model. In the
 campaign's specification, each specimen's within-session standard error
 enters the fit as a known noise variance. In the re-analysis, the fit learns
@@ -1308,7 +1308,7 @@ structure, and the presence of the repeat data.
 % -----------------------------------------------------------------------------
 This section gives the simulator, search space, objective-pair
 selection, optimizer, baselines, and scoring behind the simulated
-campaign of the main text (Sections~2.5 and~3.5). Every number here and
+campaign of the main text (Sections~\ref{ms-sec:methods:sim} and~\ref{ms-sec:results:sim}). Every number here and
 in Supplementary Table~\ref{tab:si-sim-campaign} and Supplementary Figure~\ref{fig:si-sim-campaign} is
 recomputed from the per-seed run records by
 \texttt{scripts/\allowbreak figures/\allowbreak sim\_campaign\_tables.py},
