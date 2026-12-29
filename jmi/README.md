@@ -19,7 +19,7 @@ the backup venue.
 | [`figures/`](figures/) | Figure 1 with its Bayesian-optimization panel redrawn from plotting code |
 | [`graphical-abstract/`](graphical-abstract/) | Graphical abstract (PNG, 1418 x 827 px) and its source |
 | [`data-and-code/`](data-and-code/) | Figure and table map, pinned environment, Zenodo coverage, license proposal |
-| [`submission/`](submission/) | Cover letter, text for the submission form, CRediT evidence, one-page summary for the co-authors |
+| [`submission/`](submission/) | Cover letter, text for the submission form, CRediT evidence, one-page summary for the co-authors, record of the reviewer read and its fixes ([`reviewer-read.md`](submission/reviewer-read.md)) |
 | [`tools/`](tools/) | Bibliography generator, Word build, citation style |
 
 Text in violet in the PDFs (`\confirm{...}` in the source) is a draft the
@@ -52,11 +52,11 @@ bibliography with the command in the header of `tools/make_bib.awk`.
 Results (details and scripts in [`results-check/README.md`](results-check/README.md)):
 
 - The best batch-4 design is no longer the headline. corny7's 0.803 is one
-  print; its three copies from the 2026-10-17 replicate plates read 0.90 to
+  print; its three copies from the 2026-10-17 replicate plates read 0.91 to
   0.97 in sessions with recording faults. A new subsection and Table 5
   report them, and Supplementary Table 6 lists every session.
 - Hypervolume: 56% as reported, 35 to 38% with corny7 at its copy readings,
-  35% without corny7 (Table 3), and strongly dependent on the reference
+  35% without corny7 (Table 4), and strongly dependent on the reference
   point (Supplementary Table 7).
 - The rebound index is described as what it mostly measures on this rig,
   stiffness (issue 134), where it is defined, in the results and in the
@@ -74,7 +74,7 @@ Text and format:
 - JMI's section order (Introduction; Materials and Methods; Results and
   Discussion; Conclusions). The old Background is now Introduction 1.1 to
   1.3, and the Discussion is part of Results and Discussion.
-- A 247-word abstract and six keywords.
+- A 245-word abstract and six keywords.
 - The prism is presented as a candidate unit cell, without lattice claims;
   the loop is called human-in-the-loop, not autonomous; the work is set
   against self-driving-lab studies, the Brown group's included. Every new

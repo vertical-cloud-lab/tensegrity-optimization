@@ -30,6 +30,7 @@ inentry {
   line = $0
   if (line ~ /^[ \t]*title[ \t]*=/ || (intitle && line !~ /^[ \t]*[a-z]+[ \t]*=/)) {
     intitle = 1; line = gensub(/ ---?( |$)/, ":\\1", "g", line); gsub(/---?/, "-", line)
+    line = gensub(/ (\xe2\x80\x94|\xe2\x80\x93) /, ": ", "g", line); gsub(/\xe2\x80\x94|\xe2\x80\x93/, "-", line)
   } else intitle = 0
   if (line ~ /^[ \t]*shortjournal[ \t]*=/) hasshort = 1
   if (line ~ /^[ \t]*pages[ \t]*=/) haspages = 1

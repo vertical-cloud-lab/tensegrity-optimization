@@ -64,7 +64,7 @@ objectives, as in the manuscript.
 |---|--:|--:|
 | as reported (corny7 at 0.803) | 23.02 | **+56.4 %** |
 | corny7 at its copy readings, 0.895 to 0.910 (first-print $I_\mathrm{reb}$ kept) | 19.87 to 20.27 | **+35.0 to +37.7 %** |
-| corny7 at 0.940 (all-drop copy mean), or left out | 19.85 | **+34.9 %** |
+| corny7 at 0.940 (mean of the three copy session means), or left out | 19.85 | **+34.9 %** |
 | corny7 and corny6 both left out | 17.13 | **+16.4 %** (batch 4 adds nothing) |
 
 - corny7 supplies 38 % of the reported gain, and corny7 and corny6 together 71 %. Both are

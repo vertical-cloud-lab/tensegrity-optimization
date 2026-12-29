@@ -44,7 +44,7 @@ mean.
 
 We have written the results as the evidence supports them. The model ranked
 its final batch before testing with a Spearman correlation of 0.82. The best
-single print of that batch did not reproduce: three later copies read 0.90
+single print of that batch did not reproduce: three later copies read 0.91
 to 0.97 against its 0.803, no better than the best seed specimen. High-speed
 video showed that the second objective, a rebound index, mainly ranks
 specimens by stiffness. The paper gives the hypervolume with and without
