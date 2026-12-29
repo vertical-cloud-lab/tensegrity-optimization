@@ -28,6 +28,7 @@ import random
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -106,23 +107,26 @@ def main():
                                                                    for e in miss[:20])))
     if miss:
         failures.append("coverage: Copilot work periods")
-    tids = set()
+    tasks = [json.loads(l) for l in open(os.path.join(HERE, "data", "edison-tasks.jsonl"),
+                                         encoding="utf-8")]
+    tids = {t["task_id"] for t in tasks}
+    local = set()
     for root, _, files in os.walk(os.path.join(ROOT, "edison-trajectories")):
         for f in files:
             if f.endswith(".json"):
-                m = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", f)
-                if m:
-                    tids.add(m.group(1))
-                else:
-                    try:
-                        d = json.load(open(os.path.join(root, f)))
-                        if isinstance(d, dict) and re.match(r"[0-9a-f]{8}-", str(d.get("task_id", ""))):
-                            tids.add(d["task_id"])
-                    except ValueError:
-                        pass
+                try:
+                    d = json.load(open(os.path.join(root, f), encoding="utf-8"))
+                except ValueError:
+                    continue
+                if isinstance(d, dict):
+                    tid = d.get("task_id") or d.get("id")
+                    if isinstance(tid, str) and re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", tid):
+                        local.add(tid)
     have = {p["key"].replace("edison-", "") for p in prompts if p["key"].startswith("edison-")}
-    report.append(f"- Edison tasks in edison-trajectories/: {len(tids)}, {len(tids & have)} with a row")
-    if tids - have:
+    report.append(f"- Edison tasks in the task files of every branch (data/edison-tasks.jsonl): "
+                  f"{len(tids)}, {len(tids & have)} with a row; the {len(local)} tasks in this "
+                  f"branch's edison-trajectories/ are all among them: {local <= tids}")
+    if tids - have or not local <= tids:
         failures.append("coverage: Edison tasks")
     report.append(f"- Rows in the session table: {len(rows)}; rows in prompts.jsonl: {len(prompts)}")
     if len(rows) != len(prompts):
@@ -154,6 +158,19 @@ def main():
                 n_first_eq += 1
             else:
                 bad.append(p["row"] + " (first version)")
+    # Edison queries against the task files (after the same redaction)
+    from redact import apply_extra, redact
+    tq = {t["task_id"]: t["query"] for t in tasks}
+    n_ed = n_ed_eq = 0
+    for p in prompts:
+        if p["key"].startswith("edison-") and tq.get(p["key"][7:]):
+            n_ed += 1
+            if p["prompt"] == apply_extra(redact(tq[p["key"][7:]])):
+                n_ed_eq += 1
+            else:
+                bad.append(p["row"] + " (Edison)")
+    report.append(f"- {n_ed_eq} of {n_ed} Edison queries equal the query in the task files "
+                  "(after redaction), character for character")
     report.append(f"- {n_eq} of {n_cmp} prompts equal the text of their archived (or pending) record, "
                   "character for character" + ("" if not bad else f"; differing: {', '.join(bad[:20])}"))
     report.append(f"- {n_first_eq} of {n_first} edited prompts give the first revision exactly as the "
@@ -288,7 +305,7 @@ def main():
     section("5. Credentials, private links and personal details")
     files = ["ai-history-outputs.html", "build/ai-history.html", "data/sessions.csv", "data/prompts.jsonl",
              "data/post-archive.jsonl", "data/commits.tsv", "data/session-commits.tsv", "data/pr-heads.tsv",
-             "data/counts.json", "README.md"]
+             "data/counts.json", "data/edison-tasks.jsonl", "README.md"]
     flags = {}
     for f in files:
         path = os.path.join(HERE, f)
@@ -309,8 +326,28 @@ def main():
                     other.add("/".join(s.split("/")[3:5]))
     report.append(f"- Flags left after the allowed list: {len(flags)}"
                   + "".join(f"\n  - {lab}: {s} ({', '.join(sorted(fs))})" for (lab, s), fs in flags.items()))
-    report.append(f"- Other GitHub repositories linked: {len(other)} ({', '.join(sorted(other))}); "
-                  "each was checked to be public or a redirect to this repository when this file was built")
+    report.append(f"- Other GitHub repositories linked: {len(other)} ({', '.join(sorted(other))})")
+    if live:
+        bad_repo = []
+        for r in sorted(other):
+            if r.startswith(("orgs/", "user-attachments/")) or r.count("/") != 1:
+                continue
+            req = urllib.request.Request(f"https://github.com/{r}", method="HEAD",
+                                         headers={"User-Agent": "ai-history-check"})
+            try:
+                code = urllib.request.urlopen(req, timeout=30).status
+            except urllib.error.HTTPError as e:
+                code = e.code
+            except OSError as e:
+                code = str(e)
+            if code != 200:
+                bad_repo.append(f"{r} ({code})")
+        report.append("  - checked live: every one loads without signing in (HTTP 200, after any "
+                      "redirect)" if not bad_repo else "  - checked live; not public: " + ", ".join(bad_repo))
+        if bad_repo:
+            failures.append("privacy: links to repositories that are not public")
+    else:
+        report.append("  - not checked live (pass --live)")
     report.append(f"- Records changed by the extra redactions in redactions.tsv: {len(set(rec.redacted))}")
     if flags:
         failures.append("privacy flags")

@@ -1,15 +1,15 @@
 {
  "by_handle": {
   "JustinBal-Vulp": 11,
-  "Sterling Baird": 7,
+  "Sterling Baird": 10,
   "Sterling G. Baird": 16,
   "achris0520": 13,
   "ctrhjk": 51,
-  "me-madsen": 109,
-  "not recorded": 17,
-  "sgbaird": 464,
-  "sgbaird-alt": 60,
-  "sgbaird-yolo": 31
+  "me-madsen": 114,
+  "not recorded": 30,
+  "sgbaird": 506,
+  "sgbaird-alt": 70,
+  "sgbaird-yolo": 40
  },
  "by_model": [
   [
@@ -43,14 +43,34 @@
    57
   ],
   [
+   "Edison Scientific",
+   "paperqa3-high",
+   39
+  ],
+  [
+   "Edison Scientific",
+   "data-analysis-crow-high",
+   31
+  ],
+  [
    "GitHub Copilot",
    "Claude Opus 4.6 (selector)",
    16
   ],
   [
    "Edison Scientific",
-   "data-analysis-crow-high",
-   13
+   "paperqa3",
+   14
+  ],
+  [
+   "Edison Scientific",
+   "ANALYSIS",
+   5
+  ],
+  [
+   "Edison Scientific",
+   "LITERATURE",
+   4
   ],
   [
    "Claude Code",
@@ -64,7 +84,7 @@
   ],
   [
    "Edison Scientific",
-   "paperqa3-high",
+   "not recorded",
    3
   ],
   [
@@ -93,6 +113,11 @@
    1
   ],
   [
+   "Edison Scientific",
+   "LITERATURE_HIGH",
+   1
+  ],
+  [
    "GitHub Copilot",
    "MAI Code 1 Flash (selector)",
    1
@@ -106,9 +131,17 @@
    "Claude Code",
    "requested: opus (max effort) (selector)",
    1
+  ],
+  [
+   "Edison Scientific",
+   "paperqa3-precedent",
+   1
   ]
  ],
  "by_month_tool": {
+  "2026-02": {
+   "Edison Scientific": 2
+  },
   "2026-03": {
    "GitHub Copilot": 29
   },
@@ -116,24 +149,26 @@
    "GitHub Copilot": 9
   },
   "2026-05": {
-   "Edison Scientific": 1,
+   "Edison Scientific": 48,
    "GitHub Copilot": 158
   },
   "2026-06": {
    "Claude Code": 5,
-   "Edison Scientific": 9,
+   "Edison Scientific": 18,
    "GitHub Copilot": 77
   },
   "2026-07": {
    "Claude Code": 154,
+   "Edison Scientific": 16,
    "GitHub Copilot": 10
   },
   "2026-08": {
    "Claude Code": 173,
-   "Edison Scientific": 6
+   "Edison Scientific": 11
   },
   "2026-09": {
-   "Claude Code": 52
+   "Claude Code": 52,
+   "Edison Scientific": 3
   },
   "2026-10": {
    "Claude Code": 46
@@ -157,14 +192,16 @@
    "GitHub Copilot": 3
   },
   "M. E. Madsen": {
-   "Claude Code": 109
+   "Claude Code": 109,
+   "Edison Scientific": 5
   },
   "S. G. Baird": {
    "Claude Code": 299,
+   "Edison Scientific": 64,
    "GitHub Copilot": 279
   },
   "not recorded": {
-   "Edison Scientific": 16,
+   "Edison Scientific": 29,
    "GitHub Copilot": 1
   }
  },
@@ -178,6 +215,11 @@
    "Copilot coding agent",
    "finished",
    231
+  ],
+  [
+   "Edison",
+   "success",
+   91
   ],
   [
    "Claude Code Action",
@@ -197,11 +239,6 @@
   [
    "Copilot code review",
    "review posted",
-   15
-  ],
-  [
-   "Edison",
-   "success",
    15
   ],
   [
@@ -230,14 +267,19 @@
    6
   ],
   [
+   "Edison",
+   "submitted (no result file)",
+   4
+  ],
+  [
    "Copilot Autofix",
    "commits only",
    2
   ],
   [
    "Edison",
-   "submitted (no result file)",
-   1
+   "submitted",
+   2
   ],
   [
    "Copilot CLI (session export)",
@@ -248,11 +290,16 @@
    "Copilot CLI (commits only)",
    "commits only",
    1
+  ],
+  [
+   "Edison",
+   "fail",
+   1
   ]
  ],
  "by_tool": {
   "Claude Code": 480,
-  "Edison Scientific": 16,
+  "Edison Scientific": 98,
   "GitHub Copilot": 283
  },
  "by_tool_label": {
@@ -263,21 +310,21 @@
   "Copilot CLI (session export)": 1,
   "Copilot code review": 15,
   "Copilot coding agent": 264,
-  "Edison": 16
+  "Edison": 98
  },
  "kept": 98,
- "n_sessions": 779,
- "no_followup": 111,
- "output_chars": 4137821,
+ "n_sessions": 861,
+ "no_followup": 193,
+ "output_chars": 6736860,
  "pending": 5,
- "prompt_chars": 470525,
+ "prompt_chars": 892669,
  "values": {
   "archive_concept_doi": "10.5281/zenodo.25422314",
   "archive_doi": "10.5281/zenodo.25544642",
   "archive_file": "conversations-2026.jsonl.gz",
   "archive_redactions": "366 e-mail addresses, 116 share links, 24 high-entropy strings, 10 IP addresses, 3 phone numbers, 1 credential assignment",
   "build_date": "2026-12-29",
-  "first_date": "2026-03-09",
+  "first_date": "2026-02-26",
   "first_pending_date": "2026-12-28",
   "history": "",
   "last_date": "2026-12-29",
@@ -314,29 +361,31 @@
   "n_copilot_failed": 9,
   "n_copilot_nofinish": 0,
   "n_copilot_nowork": 8,
-  "n_edison": 16,
-  "n_edison_submitted_no_result_file": 1,
-  "n_edison_success": 15,
+  "n_edison": 98,
+  "n_edison_fail": 1,
+  "n_edison_submitted": 2,
+  "n_edison_submitted_no_result_file": 4,
+  "n_edison_success": 91,
   "n_edit_records": 2815,
   "n_extra_links": 11,
   "n_extra_redacted": 2,
   "n_kept": 98,
   "n_local_claude": 20,
   "n_local_copilot": 3,
-  "n_model_nr": 332,
-  "n_no_followup": 111,
+  "n_model_nr": 335,
+  "n_no_followup": 193,
   "n_pending": 5,
   "n_pending_items": 16,
-  "n_prompts_verbatim": 729,
+  "n_prompts_verbatim": 806,
   "n_req_notfound": 11,
-  "n_sessions": 779,
+  "n_sessions": 861,
   "n_tool_claude_code": 480,
-  "n_tool_edison_scientific": 16,
+  "n_tool_edison_scientific": 98,
   "n_tool_github_copilot": 283,
   "n_with_commits": 550,
-  "output_mchars": "4.1",
-  "prompt_kchars": "471",
-  "req_notfound_rows": "S014, S030, S036, S037, S038, S112, S115, S119, S121, S143, S160"
+  "output_mchars": "6.7",
+  "prompt_kchars": "893",
+  "req_notfound_rows": "S016, S032, S038, S039, S040, S147, S150, S154, S158, S182, S201"
  },
  "with_commits": 550
 }

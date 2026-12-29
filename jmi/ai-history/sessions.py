@@ -628,7 +628,11 @@ def build_sessions(rec, commits, edison_dir, cli_export, session_commits=None):
             sessions.append(s)
 
     # ---- Edison tasks
-    sessions.extend(edison_sessions(edison_dir))
+    commit_sessions = defaultdict(list)
+    for key, shas in (session_commits or {}).items():
+        for sha in shas:
+            commit_sessions[sha].append(key)
+    sessions.extend(edison_sessions(edison_dir, commits, commit_sessions))
 
     # ---- the Copilot CLI session export
     if cli_export and os.path.exists(cli_export):
@@ -708,69 +712,128 @@ def build_sessions(rec, commits, edison_dir, cli_export, session_commits=None):
     sessions.sort(key=lambda s: (s["start"], s["key"]))
     for i, s in enumerate(sessions, 1):
         s["sid"] = f"S{i:03d}"
+
+    # ---- the session whose commit first added an Edison task's files
+    owner = defaultdict(set)
+    for s in sessions:
+        if s["tool"] in ("Claude Code", "GitHub Copilot"):
+            for sha in s["commits"]:
+                owner[sha].add(s["key"])
+    for key, shas in session_commits.items():
+        for sha in shas:
+            owner[sha].add(key)
+    by_key = {s["key"]: s for s in sessions}
+    for s in sessions:
+        e = s.get("edison")
+        if not e or not e["first_commit"]:
+            continue
+        keys = sorted(k for k in owner.get(e["first_commit"], ()) if k in by_key)
+        if not keys:
+            continue
+        parent = min((by_key[k] for k in keys), key=lambda x: x["start"])
+        e["committed_by_sid"] = parent["sid"]
+        # The session submitted the task only if the task's own time falls inside it.
+        inside = False
+        if e.get("own_time") and parent["start"]:
+            t0 = ts(parent["start"])
+            times = [t0]
+            for o in parent["outputs"]:
+                f = o.get("updated_at") or o.get("created_at") or o.get("submitted_at")
+                if f and re.match(r"\d{4}-\d\d-\d\dT", f):
+                    times.append(ts(f))
+            for sha in parent["commits"]:
+                if sha in commits:
+                    times.append(ts(commits[sha]["author_date"]))
+            inside = t0 - timedelta(minutes=5) <= ts(s["start"]) <= max(times) + timedelta(minutes=30)
+        if inside:
+            e["parent_sid"] = parent["sid"]
+            s["requester"] = parent["requester"]
+            s["notes"].append(f"submitted during the session in row {parent['sid']}, whose commit "
+                              f"{e['first_commit'][:7]} first added the task files; "
+                              f"'who asked' is that session's requester")
+        else:
+            s["notes"].append(f"the task files were first committed by the session in row "
+                              f"{parent['sid']} (commit {e['first_commit'][:7]}); the task's own "
+                              f"time is not inside that session, so who submitted it is not recorded")
     return sessions
 
 
-def edison_sessions(edison_dir):
+def edison_sessions(tasks_path, commits=None, commit_sessions=None):
+    """One session per Edison task in data/edison-tasks.jsonl (export_edison.py).
+
+    The query and the answer are the task files' text, after the same redaction as the
+    conversation records. commit_sessions maps a commit to the sessions it belongs to, so
+    that the session whose commit first added the task files can be named.
+    """
+    from redact import redact
+    commits = commits or {}
+    commit_sessions = commit_sessions or {}
     out = []
-    by_id = {}
-    for f in sorted(glob.glob(os.path.join(edison_dir, "**", "*.json"), recursive=True)):
-        try:
-            d = json.load(open(f, encoding="utf-8"))
-        except (ValueError, OSError):
-            continue
-        if not isinstance(d, dict):
-            continue
-        tid = d.get("task_id") or d.get("id")
-        if not tid or not re.match(r"^[0-9a-f]{8}-", str(tid)):
-            continue
-        e = by_id.setdefault(tid, {"files": [], "query": "", "job": "", "created": "",
-                                   "status": "", "summary": ""})
-        e["files"].append(os.path.relpath(f, os.path.dirname(edison_dir.rstrip("/"))))
-        q = d.get("query") or d.get("task") or ""
-        if q and not e["query"]:
-            e["query"] = apply_extra(q)
-        e["job"] = e["job"] or d.get("job") or d.get("job_name") or d.get("crow") or ""
-        e["created"] = e["created"] or d.get("created_at") or ""
-        e["status"] = e["status"] or d.get("status") or ""
-        e["summary"] = e["summary"] or d.get("task_summary") or ""
-    for tid, e in by_id.items():
-        md = [m for m in glob.glob(os.path.join(edison_dir, "**", f"*{tid}*.md"), recursive=True)]
-        if not md:
-            md = [m for m in glob.glob(os.path.join(edison_dir, "**", f"*{tid[:8]}*.md"),
-                                       recursive=True)]
-        answer = apply_extra(open(md[0], encoding="utf-8").read()) if md else ""
-        rel_md = os.path.relpath(md[0], os.path.dirname(edison_dir.rstrip("/"))) if md else ""
-        start = iso(ts(e["created"])) if e["created"] else ""
-        added_note = None
-        if not start:
-            # no time in the task files: use the commit that added the first of them
-            import subprocess
-            root = os.path.dirname(edison_dir.rstrip("/"))
-            got = subprocess.run(
-                ["git", "-C", root, "log", "--diff-filter=A", "--format=%aI", "--", *e["files"]],
-                capture_output=True, text=True).stdout.split()
-            if got:
-                start = iso(ts(sorted(got)[0]))
-                added_note = ("no submission time in the task files; the date is that of the "
-                              "commit that added them")
+    if not tasks_path or not os.path.exists(tasks_path):
+        return out
+    for line in open(tasks_path, encoding="utf-8"):
+        t = json.loads(line)
+        tid = t["task_id"]
+        clean = lambda x: apply_extra(redact(x)) if x else ""
+        query, answer = clean(t["query"]), clean(t["answer"])
+        notes = []
+        start = ""
+        created = (t.get("created_at") or "").strip()
+        if created:
+            try:
+                start = iso(ts(created if "T" in created or " " in created
+                               else created + "T00:00:00+00:00"))
+                if not re.search(r"\d:\d", created):
+                    notes.append("the task files give the submission date only")
+            except ValueError:
+                start = ""
+        own_time = bool(start)
+        if not start and t.get("first_commit_date"):
+            start = iso(ts(t["first_commit_date"]))
+            notes.append("no submission time in the task files; the date is that of the "
+                         "commit that first added them")
+        files = t.get("files") or []
+        by_path = {f["path"]: f for f in files}
+
+        def link(path):
+            f = by_path.get(path.replace(" (markdown record)", ""))
+            if not f or not f.get("commit"):
+                return ""
+            return f"{GH}/blob/{f['commit'][:7]}/{f['path']}"
+
+        q_src = t.get("query_source") or ""
+        a_src = t.get("answer_source") or ""
+        first = t.get("first_commit") or ""
+        parent = sorted(commit_sessions.get(first, []))
         s = new_session(
-            tool="Edison Scientific", route=e["job"], model=e["job"] or "not recorded",
-            model_source="job name", start=start, key=f"edison-{tid}",
-            prompt_text=e["query"], status=e["status"] or "submitted (no result file)",
+            tool="Edison Scientific", route=t.get("job") or "job not recorded",
+            model=t.get("job") or "not recorded", model_source="job name", start=start,
+            key=f"edison-{tid}", prompt_text=query,
+            status=t.get("status") or "submitted (no result file)",
         )
-        s["edison"] = {"task_id": tid, "files": sorted(e["files"]), "answer_file": rel_md,
-                       "summary": e["summary"]}
+        s["edison"] = {
+            "task_id": tid, "files": [f["path"] for f in files], "answer_file": a_src,
+            "query_file": q_src, "summary": t.get("summary") or "",
+            "query_url": link(q_src) if q_src else "", "answer_url": link(a_src) if a_src else "",
+            "first_commit": first, "first_commit_date": t.get("first_commit_date") or "",
+            "first_commit_author": (commits.get(first) or {}).get("author", ""),
+            "branch": next((f["branch"] for f in files if f.get("commit") == first), ""),
+            "parent_keys": parent, "own_time": own_time,
+        }
         if answer:
             s["outputs"] = [{"kind": "edison_answer", "id": tid, "body": answer,
-                             "created_at": start, "url": f"{GH}/blob/HEAD/{rel_md}",
+                             "created_at": start, "url": s["edison"]["answer_url"],
                              "user": "Edison"}]
-        if added_note:
-            s["notes"].append(added_note)
-        elif not start:
-            s["notes"].append("no submission time in the task files")
-        if not e["query"]:
-            s["notes"].append("the query text is not in the task files")
+        if not query:
+            notes.append("the query text is not in the task files")
+        elif q_src.endswith("(markdown record)"):
+            notes.append("query taken from the Question: line of the Markdown record")
+        if first:
+            who = s["edison"]["first_commit_author"]
+            notes.append(f"task files first added by commit {first[:7]}"
+                         + (f" ({who})" if who else "")
+                         + (f" on branch {s['edison']['branch']}" if s["edison"]["branch"] else ""))
+        s["notes"].extend(notes)
         out.append(s)
     return out
 

@@ -65,7 +65,8 @@ def clean_line(t):
     t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
     t = re.sub(r"https?://\S+", "[link]", t)
     t = re.sub(r"@(claude|copilot)(\+[\w.\-]+)?(:\w+)?", "", t, flags=re.I)
-    t = re.sub(r"[*_`#]+", "", t)
+    t = re.sub(r"[*`#]+", "", t)
+    t = re.sub(r"(?<![A-Za-z0-9])_+|_+(?![A-Za-z0-9])", "", t)
     t = re.sub(r"^\s*>\s?", "", t, flags=re.M)
     t = re.sub(r"\s+", " ", t)
     return t.strip(" ,:;.-")
@@ -227,7 +228,8 @@ def derive(sessions, rec, commits):
         p = s["prompt_items"][0] if s["prompt_items"] else None
         s["prompt_url"] = S.item_url(p) if p else ""
         if s["tool"] == "Edison Scientific":
-            s["prompt_url"] = f"{S.GH}/tree/HEAD/edison-trajectories"
+            s["prompt_url"] = (s["edison"]["query_url"] or s["edison"]["answer_url"]
+                               or f"{S.GH}/commit/{s['edison']['first_commit'][:7]}")
         if s.get("cli"):
             s["prompt_url"] = f"{S.GH}/blob/4647c2c/{s['cli']['file']}"
         if s["status"] == "commits only" and s["commits"]:
@@ -238,7 +240,10 @@ def derive(sessions, rec, commits):
         s["permalink"] = permalink(p) if p and p.get("kind") in S.ITEM_KINDS else (
             "pending" if s.get("pending") else "")
         if not s["permalink"]:
-            if s["tool"] == "Edison Scientific" or s.get("cli") or s["status"] == "commits only":
+            if s["tool"] == "Edison Scientific" and s["edison"]["first_commit"]:
+                s["permalink"] = ("repository files (no Zenodo record), commit "
+                                  + s["edison"]["first_commit"][:7])
+            elif s["tool"] == "Edison Scientific" or s.get("cli") or s["status"] == "commits only":
                 s["permalink"] = "repository file (no Zenodo record)"
             elif s["outputs"] and s["outputs"][0].get("kind") in S.ITEM_KINDS:
                 s["permalink"] = permalink(s["outputs"][0]) + " (reply)"
@@ -270,6 +275,10 @@ def derive(sessions, rec, commits):
             came.append("branch pushed; PR link offered")
         if s.get("edison"):
             came.append("answer in " + (s["edison"]["answer_file"] or "no answer file"))
+            if s["edison"].get("parent_sid"):
+                came.append("submitted during " + s["edison"]["parent_sid"])
+            elif s["edison"].get("committed_by_sid"):
+                came.append("files committed by " + s["edison"]["committed_by_sid"])
         if not came:
             came.append({"error": "run failed", "no reply recorded": "no reply",
                          "stopped without a final reply": "run stopped",
@@ -614,7 +623,7 @@ def build_main_html(sessions, rec, c, values, texts):
     groups = defaultdict(list)
     for s in sessions:
         if s["tool"] == "Edison Scientific":
-            g = ("zz-edison", "Edison Scientific tasks (edison-trajectories/)")
+            g = ("zz-edison", "Edison Scientific tasks (task files on every branch)")
         elif s.get("cli") or s["status"] == "commits only":
             g = ("zz-local", "Local command-line sessions")
         else:
@@ -710,7 +719,7 @@ def main():
         with open(scp, encoding="utf-8") as fh:
             for row in csv.DictReader(fh, delimiter="\t"):
                 sc[row["session_key"]].append(row["sha"])
-    sessions = S.build_sessions(rec, commits, os.path.join(ROOT, "edison-trajectories"),
+    sessions = S.build_sessions(rec, commits, os.path.join(HERE, "data", "edison-tasks.jsonl"),
                                 os.path.join(ROOT, "copilot-session-429c438c-d1fb-4183-b5ec-c5483e2c4e38.md"),
                                 session_commits=sc)
     derive(sessions, rec, commits)

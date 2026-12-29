@@ -40,7 +40,7 @@ def main():
     with open(os.path.join(HERE, "data", "pr-heads.tsv"), encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             heads[int(row["number"])] = row["head"]
-    sessions = S.build_sessions(rec, commits, os.path.join(ROOT, "edison-trajectories"), None,
+    sessions = S.build_sessions(rec, commits, None, None,
                                 session_commits={})
     remote = set(subprocess.run(["git", "-C", mirror, "branch", "-r", "--format=%(refname:short)"],
                                 capture_output=True, text=True).stdout.split())
