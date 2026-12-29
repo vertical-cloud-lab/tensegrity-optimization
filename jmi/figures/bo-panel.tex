@@ -1,0 +1,64 @@
+% bo-panel.tex -- the Design panel of Fig. 1 (Bayesian optimization),
+% redrawn from plotting code for the JMI version. It replaces
+% figures/photos/overview/design-bo-panel.png, whose source was never
+% confirmed. The data are a synthetic one-dimensional illustration written
+% by bo-panel.awk, not campaign data.
+%
+% Build (from jmi/figures/):  gawk -f bo-panel.awk && pdflatex bo-panel
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween,groupplots}
+\input{bo-panel-next.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \begin{groupplot}[
+      group style={group size=1 by 2, vertical sep=1.5mm},
+      width=70mm, scale only axis, xmin=0, xmax=12,
+      axis line style={black!60}, tick style={draw=none},
+      xticklabels={}, yticklabels={},
+      ylabel style={font=\sffamily\scriptsize, black!70, yshift=-2mm},
+      clip=false]
+    % --- surrogate -------------------------------------------------------
+    \nextgroupplot[height=22mm, ymin=-1.15, ymax=1.45, axis lines=left,
+                   ylabel={objective}]
+      \addplot[name path=hi, draw=none, forget plot]
+        table[x=x, y=hi]{bo-panel-curves.dat};
+      \addplot[name path=lo, draw=none, forget plot]
+        table[x=x, y=lo]{bo-panel-curves.dat};
+      \addplot[fill=blue!14, draw=none, forget plot] fill between[of=hi and lo];
+      \addplot[black!55, densely dotted, line width=0.9pt]
+        table[x=x, y=f]{bo-panel-curves.dat};
+      \addplot[blue!70!black, line width=0.9pt]
+        table[x=x, y=mu]{bo-panel-curves.dat};
+      \addplot[only marks, mark=*, mark size=1.3pt, black,
+               error bars/.cd, y dir=both, y explicit,
+               error bar style={black, line width=0.5pt}]
+        table[x=x, y=y, y error=err]{bo-panel-obs.dat};
+      \draw[black!50, dashed, line width=0.5pt]
+        (axis cs:\xnext,-1.15) -- (axis cs:\xnext,1.45);
+      % direct labels instead of a legend
+      \node[anchor=south west, black!60, inner sep=1pt]
+        at (axis cs:7.6,-1.05) {unknown objective};
+      \node[anchor=south, blue!70!black, inner sep=1pt]
+        at (axis cs:2.2,0.95) {surrogate mean $\pm$ 2 s.d.};
+      \node[anchor=north, inner sep=1pt] at (axis cs:3.5,-0.32)
+        {measurements};
+    % --- acquisition -----------------------------------------------------
+    \nextgroupplot[height=9mm, ymin=0, ymax=0.14, axis lines=left,
+                   ylabel={acquisition}]
+      \addplot[orange!85!black, line width=0.9pt, fill=orange!22]
+        table[x=x, y=ei]{bo-panel-curves.dat} \closedcycle;
+      \draw[black!50, dashed, line width=0.5pt]
+        (axis cs:\xnext,0) -- (axis cs:\xnext,0.14);
+      \addplot[only marks, mark=triangle*, mark size=2pt, black]
+        coordinates {(\xnext,\einext)};
+      \node[anchor=west, inner sep=1.5pt] at (axis cs:8.4,0.1)
+        {next design};
+      \node[anchor=west, orange!70!black, inner sep=1pt]
+        at (axis cs:0.2,0.075) {expected improvement};
+  \end{groupplot}
+\end{tikzpicture}
+\end{document}

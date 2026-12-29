@@ -777,10 +777,39 @@ bouncing back off the mat at 0.56 to \SI{0.64}{m/s}
 \SI{5.4}{m/s} is the arrival speed plus that bounce. The video ratio
 falls as $t_{180}$ rises (Spearman $\rho = -0.59$, $p = 0.001$,
 $n = 27$): the attenuating designs return a larger share of their arrival
-speed, an independent sign of the trade-off between the two objectives.
+speed. The second analysis below traces this to stiffness.
 The per-specimen values and statistics are archived with the manuscript
 data (\texttt{video-check/}); the tracking code and figures are on the
 issue's branch.
+
+\paragraph{Second video analysis: what the rebound index ranks.} A second
+analysis of the same clips, carried out in December 2026 and discussed
+on \href{\repo/issues/134}{issue~\#134}, tracked the top vertex and the
+specimen's center of mass separately and compared both with the
+carriage. It changes how the rebound index should be read. The
+specimen's base rides the carriage, so the motion the top vertex returns
+is the sum of the carriage's bounce off the mat and the specimen's own
+spring-back. For the tall, low-twist designs ($\theta = 40^\circ$) the
+carriage accounts for about 92\% of the center-of-mass peak rebound
+speed; for the wide, high-twist designs ($\theta \approx 80^\circ$) it
+accounts for about 27\%, and the rest is the specimen's own
+spring-back. A stiff specimen therefore rides the carriage back up
+while the mat absorbs the impact and scores a low rebound fraction
+without absorbing much energy itself, and a compliant specimen deforms,
+isolates its top vertex (a low $t_{180}$), and springs back, so it scores
+high. Across the 27 filmed specimens the video ratio of rebound to
+arrival speed falls as $t_{180}$ rises (Spearman $\rho = -0.65$ for the
+top vertex and $-0.72$ for the center of mass, whose ratios span 0.145
+to 0.220), and no ratio exceeds 0.39, so nothing in the video implies a
+rebound faster than the arrival. In this analysis the campaign's
+ballistic $e_{\mathrm{reb}}$ ranks the specimens like the video ratio
+only at $\rho = 0.37$ ($p = 0.055$) when normalized by the base
+$\Delta v$ and $\rho = 0.42$ ($p = 0.03$) when normalized by the video's
+arrival speed. On this rig the index is thus mainly a stiffness index,
+and the anticorrelation of the two objectives is one property seen
+twice rather than a trade-off between two mechanisms. The main text
+reports the campaign as it ran, on the index it optimized, and does not
+read a low $I_{\mathrm{reb}}$ as better energy absorption.
 
 \paragraph{First power versus square.} Returned kinetic energy scales
 with the \emph{square} of a velocity ratio, so $I_{\mathrm{reb}}$ weights

@@ -311,7 +311,12 @@ prototype design space.
     design space of Table~\ref{tab:design-vars}
     (Fig.~\ref{fig:design-space}). \emph{Design:} a Gaussian-process
     surrogate fitted to the noisy measurements recommends the next batch
-    (Section~\ref{sec:methods:bo}). \emph{Make:} we scale each design to a
+    where an acquisition function peaks (Section~\ref{sec:methods:bo}).
+    The panel is a one-dimensional illustration on a synthetic
+    objective, with expected improvement as the acquisition, drawn by the
+    plotting code in \texttt{jmi/figures/}; the campaign used a batch,
+    two-objective acquisition (qNEHVI) over the full design space. We do
+    the Make and Test steps by hand. \emph{Make:} we scale each design to a
     common mass and lay it out as one build plate. We slice the plate with
     PLA supports painted by hand along the TPU tendons and print it in one
     dual-nozzle job, with the hard material (PLA) from the left nozzle and
@@ -1294,7 +1299,8 @@ stopped with plates 2 and 3 untested (Supplementary Note~\siref{si:rankstability
     last of these is a model-based sensitivity check, not a
     measurement.}
   \label{tab:copies}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lccccccc@{}}
     \toprule
     & & \multicolumn{3}{c}{Plate-1 copies (2026-10-17)} &
