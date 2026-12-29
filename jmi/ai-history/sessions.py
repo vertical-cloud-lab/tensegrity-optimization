@@ -228,6 +228,12 @@ CLAUDE_HEAD_RX = re.compile(r"^\*\*Claude (finished|encountered an error)[^*]*?@
 RUN_RX = re.compile(r"actions/runs/(\d+)")
 
 
+def strip_code(text):
+    """Text without fenced code blocks and inline code spans."""
+    t = re.sub(r"(?ms)^\s*(```|~~~).*?^\s*\1[^\n]*$", " ", text or "")
+    return re.sub(r"(`+)(?:(?!\1).)+?\1", " ", t, flags=re.S)
+
+
 def copilot_model(sel):
     s = sel.lower()
     m = re.match(r"claude-(opus|sonnet|haiku|fable)-([0-9.]+)", s)
@@ -283,9 +289,9 @@ def build_sessions(rec, commits, edison_dir, cli_export, session_commits=None):
                 claude_triggers.append((it, "print"))
             else:
                 claude_triggers.append((it, "action"))
-        if COPILOT_RX.search(text) and kind != "issue":
-            copilot_triggers.append(it)
-        elif COPILOT_RX.search(text) and kind == "issue":
+        # GitHub does not treat a name inside a code span or code block as a
+        # mention, so "@copilot" written as code does not reach Copilot.
+        if COPILOT_RX.search(strip_code(text)):
             copilot_triggers.append(it)
 
     # ---- Claude Code Action sessions

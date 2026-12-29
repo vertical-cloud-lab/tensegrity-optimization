@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Supplementary Materials 2, companion: prompts and posted outputs in full</title><style>body{font-family:'Liberation Serif',Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.4;color:#111} pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.35 'DejaVu Sans Mono',monospace;background:#f6f6f6;border-left:3px solid #bbb;padding:.4rem .6rem} .meta{font-size:.85rem;color:#333} section{border-top:1px solid #999;margin-top:1.6rem;padding-top:.4rem} h2{font-size:1.1rem;margin:.2rem 0} h3{font-size:.95rem;margin:.8rem 0 .2rem} a{color:#1a4f9c}</style></head><body>
 <h1>Supplementary Materials 2, companion file: every prompt and posted output in full</h1>
-<p>Companion to <i>Supplementary Materials 2: History of the AI prompts and posted outputs</i> of the paper “Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures”. Each section is one session, with the anchor of its row number (for example <code>#S001</code>). It holds the prompt exactly as recorded and every output the tool posted, exactly as recorded: for Claude Code the final text of its progress comment, for the Copilot coding agent its replies, for Copilot code review the review and its comments, and for Edison the answer file. Text is reproduced as it appears in the Zenodo archive (version DOI 10.5281/zenodo.25544642), including the archive's own redactions, or, for items marked pending, as fetched from GitHub on 2026-12-29 with the same redaction rules. 780 sessions; 4.1 million characters of output.</p>
+<p>Companion to <i>Supplementary Materials 2: History of the AI prompts and posted outputs</i> of the paper “Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures”. Each section is one session, with the anchor of its row number (for example <code>#S001</code>). It holds the prompt exactly as recorded and every output the tool posted, exactly as recorded: for Claude Code the final text of its progress comment, for the Copilot coding agent its replies, for Copilot code review the review and its comments, and for Edison the answer file. Text is reproduced as it appears in the Zenodo archive (version DOI 10.5281/zenodo.25544642), including the archive's own redactions, or, for items marked pending, as fetched from GitHub on 2026-12-29 with the same redaction rules. 779 sessions; 4.1 million characters of output.</p>
 <section id="S001"><h2>S001 · 2026-03-09T23:36:24Z · Copilot coding agent (not recorded) · sgbaird</h2>
 <div class="meta">PR #2: Restructure MRG proposal to match grant format with Edison Scientific-informed revisions · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/1">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 4048493554 · status: finished</div>
 <h3>Prompt</h3><pre>Get started on this repo
@@ -44180,55 +44180,5 @@ Another run is still editing the manuscript on PR #150, so this PR touches nothi
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 </pre>
-</section>
-<section id="S780"><h2>S780 · 2026-12-29T19:55:06Z · Copilot coding agent (not recorded) · sgbaird</h2>
-<div class="meta">PR #150: JMI submission: Journal of Materials Informatics version of the tensegrity BO paper (special topic on metamaterials) · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150#issuecomment-8197999484">request on GitHub</a> · permalink: pending · status: no work session or reply recorded · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/d1435033b48a1fcfb662ac8b24696d5c86facae9">d143503</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/99055c2aade4baa15834d7a30862b6355dccc22b">99055c2</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/b1311786f02af7f08bf3e5b0f859149bc6d8fec7">b131178</a></div>
-<h3>Prompt</h3><pre>@claude Add a second Supplementary Information file to the JMI package: the full history of the AI sessions behind this project, with their prompts and outputs. It will be long, and that&#x27;s fine.
-
-Another run is still finishing the manuscript on this PR, so work in your own worktree on a sub-branch, in a new `jmi/ai-history/` folder. Open a PR into this one. Until that run ends, don&#x27;t edit files outside your folder; list the small changes the manuscript, SI and submission file need, then make them once it has finished. Push often.
-
-**Format.** Sterling asked for something like the AI Use Statement from the ME 372 course project: one row per interaction whose output went into the work, with
-- the tool and its version
-- the prompt, word for word
-- the output that was used
-- what a person changed or checked, and how
-- why the output was accepted or rejected
-
-**Sources**
-- Start from `manuscript/AI-USE.md` and its inventory of tools.
-- Prompts and posted replies: the Zenodo conversation archive, version DOI 10.5281/zenodo.25544642 (all versions: 10.5281/zenodo.25422314), file `conversations-2026.jsonl.gz`. No token is needed: `curl -sL https://zenodo.org/api/records/25544642/files/conversations-2026.jsonl.gz/content -o c.jsonl.gz`. Split lines on `\n` only, since some bodies contain U+2028. An item can appear more than once, so use the latest `captured`. It has roughly 460 `@claude` and 230 `@copilot` prompts.
-- It stops at about 2026-12-20. Take later items from GitHub and mark their permalink &quot;pending&quot; until a new archive version exists.
-- Edison tasks: `edison-trajectories/`.
-
-**Contents**
-1. **Summary and history (a few pages).** How AI was used in each phase of the project, who directed it, what it got wrong and how that was caught, and where people overruled it. Include counts by tool, model, month and person, computed from the records, with one or two figures.
-2. **Session table.** One row per session, in date order: date, who asked, tool and model, a one-line summary of the request and of the result, what came of it (commit, PR, figure, section, or not used), human follow-up, a direct GitHub link, and the permalink.
-3. **Prompts word for word**, grouped by thread, each with its links and a short summary of the output.
-4. **Outputs in full** in a companion file (HTML or JSONL, whichever is easier to read and search), since the posted replies alone run to about 3 million characters. Link each table row to its entry.
-5. **What is missing**, stated plainly.
-
-**Links**
-- Direct link: the GitHub comment URL.
-- Permalink: Zenodo can&#x27;t link to a single comment, so give the version DOI, the file name and the record `id` (the number at the end of the GitHub link). Explain once how to look one up, with a tested one-line command.
-- Don&#x27;t use Actions run links as the only evidence: their logs are deleted after 90 days.
-
-**Accuracy**
-- Build the table and the prompts from the archive with a committed script, so it can be regenerated.
-- For what a person changed, checked, accepted or rejected, use only what the record shows: replies, later prompts, commits, merges. Where nothing is recorded, write &quot;not recorded&quot; so the authors can fill it in. Don&#x27;t infer a reason.
-- Call this a history of prompts and posted outputs, not complete session logs. The full Claude transcripts for this repo (tool calls and reasoning) are not in a public archive, the Copilot session logs were not archived, and local command-line sessions left only their commits.
-- Use only public material. Before each push, check for credentials, private links and personal details beyond names and GitHub handles, and redact what you find.
-
-**Check:** confirm that every session in the archive has a row, that prompt text matches the archive exactly, and that all GitHub links have the right form, testing a random sample of 40 live. Read the PDF page by page for layout.
-
-Reply with the PDF link, page count, counts by tool, the gaps, and the rows most in need of an author&#x27;s input. Use US spellings.
-
-&lt;details&gt;&lt;summary&gt;&lt;sub&gt;Written by Claude Code from Sterling&#x27;s prompt&lt;/sub&gt;&lt;/summary&gt;
-
-&gt; I think in SI we should include a detailed history and summary of all AI session logs (prompts, outputs, etc.), similar to what I asked students to do in their P4 assignment in ME 372. This will be quite long. It would be good to include direct gh links as well as permalinks (to zenodo that is, since we&#x27;re archiving things in zenodo now). [...]
-
-&lt;/details&gt;
-</pre>
-<div class="meta">Record note: the reply names no commit; the commits listed are the ones its bot account pushed to the session&#x27;s branch during the session.</div>
-<p><i>No output recorded.</i></p>
 </section>
 </body></html>

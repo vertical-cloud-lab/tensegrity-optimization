@@ -79,9 +79,9 @@ def main():
     humans = [it for (k, _), it in rec.items.items()
               if k in ("issue", "issue_comment", "review_comment", "review") and S.is_human(it.get("user"))]
     cl = [it for it in humans if S.CLAUDE_RX.search(S.item_text(it))]
-    co = [it for it in humans if S.COPILOT_RX.search(S.item_text(it))]
+    co = [it for it in humans if S.COPILOT_RX.search(S.strip_code(S.item_text(it)))]
     checks.append(("requests mentioning @claude (people's comments, reviews, issues)", cl, prompt_ids))
-    checks.append(("requests mentioning @copilot", co, prompt_ids))
+    checks.append(("requests mentioning @copilot (outside code spans)", co, prompt_ids))
     bot = [it for (k, _), it in rec.items.items() if k == "issue_comment" and it.get("user") == "claude[bot]"]
     checks.append(("Claude Code replies (claude[bot] comments)", bot, output_ids))
     cop = [it for (k, _), it in rec.items.items()

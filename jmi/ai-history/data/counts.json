@@ -7,7 +7,7 @@
   "ctrhjk": 51,
   "me-madsen": 109,
   "not recorded": 17,
-  "sgbaird": 465,
+  "sgbaird": 464,
   "sgbaird-alt": 60,
   "sgbaird-yolo": 31
  },
@@ -30,7 +30,7 @@
   [
    "GitHub Copilot",
    "not recorded",
-   93
+   92
   ],
   [
    "Claude Code",
@@ -142,8 +142,7 @@
    "Claude Code": 32
   },
   "2026-12": {
-   "Claude Code": 18,
-   "GitHub Copilot": 1
+   "Claude Code": 18
   }
  },
  "by_person_tool": {
@@ -162,7 +161,7 @@
   },
   "S. G. Baird": {
    "Claude Code": 299,
-   "GitHub Copilot": 280
+   "GitHub Copilot": 279
   },
   "not recorded": {
    "Edison Scientific": 16,
@@ -212,13 +211,13 @@
   ],
   [
    "Copilot coding agent",
-   "no work session or reply recorded",
+   "failed",
    9
   ],
   [
    "Copilot coding agent",
-   "failed",
-   9
+   "no work session or reply recorded",
+   8
   ],
   [
    "Claude Code Action",
@@ -254,7 +253,7 @@
  "by_tool": {
   "Claude Code": 480,
   "Edison Scientific": 16,
-  "GitHub Copilot": 284
+  "GitHub Copilot": 283
  },
  "by_tool_label": {
   "Claude Code Action": 460,
@@ -263,15 +262,15 @@
   "Copilot CLI (commits only)": 1,
   "Copilot CLI (session export)": 1,
   "Copilot code review": 15,
-  "Copilot coding agent": 265,
+  "Copilot coding agent": 264,
   "Edison": 16
  },
- "kept": 101,
- "n_sessions": 780,
- "no_followup": 112,
+ "kept": 100,
+ "n_sessions": 779,
+ "no_followup": 111,
  "output_chars": 4137821,
- "pending": 6,
- "prompt_chars": 474988,
+ "pending": 5,
+ "prompt_chars": 470525,
  "values": {
   "archive_concept_doi": "10.5281/zenodo.25422314",
   "archive_doi": "10.5281/zenodo.25544642",
@@ -307,37 +306,37 @@
   "n_copilot_cli_session_export_session_export": 1,
   "n_copilot_code_review": 15,
   "n_copilot_code_review_review_posted": 15,
-  "n_copilot_coding_agent": 265,
+  "n_copilot_coding_agent": 264,
   "n_copilot_coding_agent_failed": 9,
   "n_copilot_coding_agent_finished": 231,
-  "n_copilot_coding_agent_no_work_session_or_reply_recorded": 9,
+  "n_copilot_coding_agent_no_work_session_or_reply_recorded": 8,
   "n_copilot_coding_agent_reply_posted": 16,
   "n_copilot_failed": 9,
   "n_copilot_nofinish": 0,
-  "n_copilot_nowork": 9,
+  "n_copilot_nowork": 8,
   "n_edison": 16,
   "n_edison_submitted_no_result_file": 1,
   "n_edison_success": 15,
   "n_edit_records": 2815,
   "n_extra_links": 11,
   "n_extra_redacted": 2,
-  "n_kept": 101,
+  "n_kept": 100,
   "n_local_claude": 20,
   "n_local_copilot": 3,
-  "n_model_nr": 329,
-  "n_no_followup": 112,
-  "n_pending": 6,
+  "n_model_nr": 328,
+  "n_no_followup": 111,
+  "n_pending": 5,
   "n_pending_items": 16,
-  "n_prompts_verbatim": 730,
+  "n_prompts_verbatim": 729,
   "n_req_notfound": 11,
-  "n_sessions": 780,
+  "n_sessions": 779,
   "n_tool_claude_code": 480,
   "n_tool_edison_scientific": 16,
-  "n_tool_github_copilot": 284,
-  "n_with_commits": 555,
+  "n_tool_github_copilot": 283,
+  "n_with_commits": 554,
   "output_mchars": "4.1",
-  "prompt_kchars": "475",
+  "prompt_kchars": "471",
   "req_notfound_rows": "S014, S030, S036, S037, S038, S112, S115, S119, S121, S143, S160"
  },
- "with_commits": 555
+ "with_commits": 554
 }

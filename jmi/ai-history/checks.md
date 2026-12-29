@@ -5,26 +5,26 @@ Run by `check_history.py` on the build of 2026-12-29. All checks passed.
 ## 1. Every session in the records has a row
 
 - requests mentioning @claude (people's comments, reviews, issues): 460 in the records, 460 with a row
-- requests mentioning @copilot: 217 in the records, 217 with a row
+- requests mentioning @copilot (outside code spans): 216 in the records, 216 with a row
 - Claude Code replies (claude[bot] comments): 456 in the records, 456 with a row
 - Copilot coding-agent replies: 233 in the records, 233 with a row
 - Copilot code reviews: 15 in the records, 15 with a row
 - Copilot work periods (copilot_work_started events): 258 in the records, 258 with a row
 - Edison tasks in edison-trajectories/: 16, 16 with a row
-- Rows in the session table: 780; rows in prompts.jsonl: 780
+- Rows in the session table: 779; rows in prompts.jsonl: 779
 
 ## 2. Prompt text matches the records exactly
 
-- 714 of 714 prompts equal the text of their archived (or pending) record, character for character
+- 713 of 713 prompts equal the text of their archived (or pending) record, character for character
 - 17 of 17 edited prompts give the first revision exactly as the archive's edit record holds it
-- 729 of 729 prompts are printed character for character in the document the PDF is made from
-- 729 of 729 prompts are given character for character in the companion file
+- 728 of 728 prompts are printed character for character in the document the PDF is made from
+- 728 of 728 prompts are given character for character in the companion file
 - PDF text: 40 of 40 randomly chosen prompts are found in the PDF's extracted text (whitespace ignored, since the PDF wraps lines)
-- PDF: 274 pages
+- PDF: 273 pages
 
 ## 3. GitHub links have the right form
 
-- 1438 of 1438 links in the session table (requests and follow-ups) have the form of their record kind and carry the record's thread number and id
+- 1437 of 1437 links in the session table (requests and follow-ups) have the form of their record kind and carry the record's thread number and id
 - Rows whose only link is an Actions run: 0
 
 ## 4. A random sample of 40 links, checked live on GitHub
