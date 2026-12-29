@@ -32,6 +32,9 @@
 % House style: no en dashes anywhere, including ranges; siunitx ranges
 % therefore render as "X to Y" rather than "X--Y".
 \sisetup{range-phrase = { to }, range-units = single}
+% Percent is set without a space before the sign, as JMI prints it.
+\DeclareSIUnit[number-unit-product = {}]{\percent}{\%}
+\hyphenation{materials Materials}
 \usepackage{xcolor}
 \usepackage[font=small,labelfont=bf]{caption}
 % References in JMI's style: numbered in order of citation, in square
@@ -39,12 +42,21 @@
 % abbreviated journal names (from the shortjournal field of references.bib);
 % bold year, italic volume, and a DOI.
 \usepackage[backend=biber, bibstyle=chem-acs, citestyle=numeric-comp,
-  sorting=none, articletitle=true, doi=true, maxbibnames=6, minbibnames=3,
+  sorting=none, articletitle=true, chaptertitle=true, doi=true, maxbibnames=6, minbibnames=3,
   maxcitenames=2, natbib=true]{biblatex}
 \DeclareSourcemap{\maps[datatype=bibtex]{%
   \map[overwrite]{\step[fieldsource=shortjournal]%
                   \step[fieldset=journaltitle, origfieldval]}}}
 \DefineBibliographyExtras{english}{\protected\def\bibrangedash{-}}
+% JMI numbers the reference list "1.", not "(1)".
+\DeclareFieldFormat{labelnumberwidth}{#1.}
+\usepackage{xpatch}
+% chem-acs never prints the paper title of an @inproceedings entry, so
+% the driver is patched to print it, in roman, before "In".
+\DeclareFieldFormat[inproceedings]{title}{#1}
+\xpatchbibdriver{inproceedings}{\usebibmacro{in:}}
+  {\printfield{title}\setunit{\addperiod\space}\usebibmacro{in:}}{}
+  {\PackageWarning{jmi}{inproceedings title patch failed}}
 \addbibresource{references.bib}
 \usepackage{xr-hyper}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
@@ -101,12 +113,12 @@ one piece from polylactic acid (PLA) and thermoplastic polyurethane
 batches of nine designs after a quasi-random seed batch, and we
 printed, weighed, and tested each specimen and returned the results to
 the model. Designs were scored by transmissibility, a ratio of filtered
-top-to-base peak accelerations, and by a rebound index, mass times the
-square of a timing-based rebound fraction, both minimized. Most
+top-to-base peak accelerations, and by a rebound index combining mass
+and a timing-based rebound fraction, both minimized. Most
 specimens amplified the peak shock. The model ranked the final batch
 before testing with a Spearman correlation of 0.82. That batch's best
 single print reached a transmissibility of 0.803, but three later
-copies read 0.90 to 0.97 in sessions with recording faults, no better
+copies read 0.91 to 0.97 in sessions with recording faults, no better
 than the best seed specimen (0.893). The dominated hypervolume grew 56\%
 with that print and 35\% without it, and the percentage depends strongly
 on the reference point. Three prints of one batch put print-to-print
@@ -148,7 +160,7 @@ flexible cables share a junction within the vertices of each rigid
 strut. Therefore, we do not claim our specimens to be classical
 tensegrity structures.
 
-Is a single printed cell a metamaterial? It is not. A mechanical
+A single printed cell is not a metamaterial. A mechanical
 metamaterial takes its effective properties from the arrangement of
 many cells, and this paper tests one cell at a time. We study the
 printed prism as a \emph{candidate unit cell}. Lattices built from
@@ -244,7 +256,7 @@ condition, that we print every candidate at a common mass. The
 printed PLA/TPU three-strut tensegrity prism ($T_3$) studied here is a testbed for developing
 and validating the closed-loop workflow. It is not flight hardware, and
 it is not the end of the design space we intend to search. Our
-contribution is the loop itself, a stepping stone toward optimizing
+contribution is the loop itself, which can be applied to
 tensegrity-inspired structures generally, independent of the eventual
 application scale.
 
@@ -265,7 +277,7 @@ application scale.
     index, each estimated from repeated drops and characterized for
     repeatability (Section~\ref{sec:methods:testing}). The optimizer that
     chose batches 2 to 4 used the rebound index's first-power form.
-  \item A human-in-the-loop BO loop (Ax and BoTorch with a fully
+  \item A human-in-the-loop BO workflow (Ax and BoTorch with a fully
     Bayesian sparse axis-aligned subspace surrogate, SAASBO) that ingests
     the drop measurements, carries each specimen's printed mass, and
     recommends each next batch. Over four measured batches
@@ -314,8 +326,9 @@ prototype design space.
     where an acquisition function peaks (Section~\ref{sec:methods:bo}).
     The panel is a one-dimensional illustration on a synthetic
     objective, with expected improvement as the acquisition, drawn by the
-    plotting code in \texttt{jmi/figures/}; the campaign used a batch,
-    two-objective acquisition (qNEHVI) over the full design space. We do
+    plotting code in the project repository; the campaign used a batch,
+    two-objective acquisition, batch noisy expected hypervolume improvement
+    (qNEHVI), over the full design space. We do
     the Make and Test steps by hand. \emph{Make:} we scale each design to a
     common mass and lay it out as one build plate. We slice the plate with
     PLA supports painted by hand along the TPU tendons and print it in one
@@ -374,7 +387,7 @@ other prior studies.
 Rigid-soft multi-material FDM has produced energy absorbers such as
 thick-panel origami in which TPU hinges join PLA
 panels~\cite{ye2023multimaterial} and ABS/TPU
-honeycombs~\cite{khatri2024energy}. Ye et~al.\ encapsulate rigid cores
+honeycombs~\cite{khatri2024energy}. Ye et~al.~\cite{ye2023multimaterial} encapsulate rigid cores
 in continuous soft skins to reduce interface delamination under cyclic
 loading, which informed our junction design. Additive manufacturing also
 produces tensegrity-inspired architectures with tunable response:
@@ -566,7 +579,10 @@ post-projection geometry (Supplementary Note~\siref{si:printability}).
     between them. \emph{(b)} Six tested specimens at their commanded,
     post-projection geometry at one common scale (\SI{20}{mm} bar), labeled with the
     batch, the Ax trial (or the Sobol spec of a seed specimen), and the
-    measured $t_{180}$ and $E_{\mathrm{reb}}$. \emph{(c)} Specimen corny7
+    measured $t_{180}$ and $E_{\mathrm{reb}}$ (the first-power rebound index the
+    optimizer minimized, in mJ). The corny7 value is its first print; three
+    copies printed later read 0.91 to 0.97 (Section~\ref{sec:results:copies}).
+    \emph{(c)} Specimen corny7
     as printed, with its ID label around one strut. The drawings show PLA
     struts in black, TPU tendons in green, and the square strut-end
     housings. We printed specimen corny7 in white PLA.}
@@ -594,7 +610,7 @@ painted PLA edge supports along each tendon in the slicer
 Supplementary Figure~\siref{fig:si-print-timelapse}). The most frequent logged defects
 are TPU stringing and small bubbles in diagonal tendons, and two seed
 specimens lost tendon strands during support removal
-(Supplementary Note~\siref{si:printkey}). The TPU fed from a heated dry box held
+(Supplementary Note~\siref{si:printkey}). The TPU was fed from a heated dry box held
 at 7 to \SI{11}{\percent} relative humidity, logged per print. Midway through the
 seed batch, a cold pull and a move to a dedicated high-flow
 \SI{0.6}{mm} nozzle cleared a partial clog of the TPU extruder, and the
@@ -695,9 +711,11 @@ peaks need not be simultaneous, and the filter class is part of the
 definition. Values above unity mean the structure amplifies the peak
 shock reaching its top vertex.
 
-The second objective is the \emph{mass-weighted rebound index}
-$I_{\mathrm{reb}}$, reported in milligrams, which the campaign
-minimized. It is built on the rebound fraction $e_{\mathrm{reb}}$, the
+The second objective is a rebound index. We report it as the
+\emph{mass-weighted rebound index} $I_{\mathrm{reb}}$, in milligrams;
+the optimizer minimized its first-power form $E_{\mathrm{reb}}$
+(below), which orders the designs almost identically. Both are built
+on the rebound fraction $e_{\mathrm{reb}}$, the
 hop speed of the top vertex estimated from the time to its second
 contact, $t_{\mathrm{second}}$, under a ballistic
 assumption~\citep{bernstein1977listening}, divided by the measured base
@@ -707,8 +725,8 @@ specimens of different mass are not equivalent outcomes for a payload.
 We intended the index to penalize motion sent back to the payload. On
 this rig it measures something narrower: a low value mostly marks a
 stiff specimen, not one that absorbs more energy (next paragraph). We
-therefore report $I_{\mathrm{reb}}$ as the objective the campaign
-optimized and do not read a low value as better energy absorption.
+therefore report the rebound index as the campaign ran it and do not
+read a low value as better energy absorption.
 We adopted $I_{\mathrm{reb}}$ after the final batch. The optimizer that
 recommended batches 2 to 4 minimized the first-power form
 $E_{\mathrm{reb}} = e_{\mathrm{reb}}\, m\, g\, h$ (in mJ, with $h$ the
@@ -720,7 +738,8 @@ and squaring the rebound fraction reverses the order of only 21 of the
 $\rho = 0.990$ between the two orderings; Supplementary Note~\siref{si:rebound}).
 Where we quote rebound as a dimensionless descriptor we use the velocity
 loss index $\mathrm{VLI} = 1 - e_{\mathrm{reb}}$, which spans 0.937 to
-0.986 across the 54 tested specimens.
+0.986 across the 54 campaign specimens (first prints and batch-3
+re-prints).
 
 \paragraph{What the rebound fraction measures} The rebound fraction is
 a timing index, not a coefficient of restitution. We tracked the
@@ -765,8 +784,9 @@ For these four sessions the rebound fraction is bounded by the search
 window rather than measured.
 
 \paragraph{Session diagnostics and replication} The within-session
-per-drop CV of $t_{180}$ spans 0.06 to 2.0\% across all 54 tested
-specimens (0.17 to 0.48\% in the seed batch). These values describe
+per-drop CV of $t_{180}$ spans 0.06 to 2.0\% across the 54 campaign
+specimens (0.17 to 0.48\% in the seed batch; up to 4.5\% for the
+plate-1 copies). These values describe
 repeated drops of one specimen in one seating, not print-to-print or
 seating-to-seating repeatability, and serial dependence among drops may
 make $s/\sqrt{n_{\mathrm{drops}}}$ optimistic. As an advisory check on
@@ -925,7 +945,7 @@ agents (Claude Code and GitHub Copilot) wrote most of the campaign,
 analysis, and figure code, drafted and revised manuscript text, and,
 with the faster-whisper speech-to-text model, transcribed our recorded
 reviews of the draft. An analysis agent (Edison Scientific) produced
-mock reviews and the pre-registered review of the objective choices
+mock reviews and the prespecified review of the objective choices
 (Section~\ref{sec:discussion:review}). Each agent run began from a
 written request on the project's GitHub issues and pull requests, which
 archive every request with its date and order, the agent's reply, and
@@ -966,9 +986,10 @@ discuss what these results establish and what they do not.
     batch 3 filled the knee, and batch 4 extended it to lower
     transmissibility. We draw repeated batch-3 designs at their
     first-print values. The left-most point is the first print of
-    corny7 ($t_{180} = 0.803$); three copies printed later read 0.90 to
-    0.97 (Section~\ref{sec:results:copies}). The campaign minimized both
-    axes, but a low $I_{\mathrm{reb}}$ mostly marks a stiff specimen
+    corny7 ($t_{180} = 0.803$); three copies printed later read 0.91 to
+    0.97 (Section~\ref{sec:results:copies}). Both axes are minimized (the
+    optimizer used the first-power form $E_{\mathrm{reb}}$ of the
+    vertical axis), but a low $I_{\mathrm{reb}}$ mostly marks a stiff specimen
     rather than one that absorbs more energy
     (Section~\ref{sec:methods:testing}).}
   \label{fig:front-evolution}
@@ -1058,7 +1079,7 @@ supplies a budget-matched comparison, in simulation. Second, the batch-4
 gain rests on two single-seating specimens, and the one that carries
 most of it did not reproduce. On its own, corny7 supplies 38\% of the total
 gain, and corny7 and corny6 together 71\%. Three copies of corny7
-printed later read 0.90 to 0.97 (Section~\ref{sec:results:copies}).
+printed later read 0.91 to 0.97 (Section~\ref{sec:results:copies}).
 With corny7 at those readings the total gain is 35 to 38\%, the same as
 leaving corny7 out (35\%, hypervolume 19.85), and without corny7 and
 corny6 batch~4 adds nothing (Table~\ref{tab:hv}). Third, the percentage
@@ -1092,7 +1113,7 @@ this campaign's front, not as a measure of optimizer efficiency.
     Copies, gauge-adjusted, 0.895 & 20.27 & 37.7 & 4.68 & 48.3 \\
     Copies, low-gauge drops, 0.904 & 20.03 & 36.1 & 4.64 & 47.0 \\
     Copy 1sne73 (18 valid drops), 0.910 & 19.87 & 35.0 & 4.61 & 46.2 \\
-    Copies, all valid drops, 0.940 & 19.85 & 34.9 & 4.61 & 46.1 \\
+    Copies, mean of session means, 0.940 & 19.85 & 34.9 & 4.61 & 46.1 \\
     Left out & 19.85 & 34.9 & 4.61 & 46.1 \\
     Left out, with corny6 & 17.13 & 16.4 & 4.01 & 27.0 \\
     \bottomrule
@@ -1131,7 +1152,7 @@ mean's 3.7\%, and its two first-print extremes did not hold up on later
 prints: the best-predicted design (trial 32, predicted 1.020) measured
 1.251, and the drift-flagged drran8 (trial 35) measured 0.980. Batch 4
 (trials 37 to 45) split between the wide, high-twist, thin-cable family
-the acquisition had favored since batch 2 and a previously unvisited
+and a previously unvisited
 tall, low-twist corner. The model sent five of the nine prints to that
 corner because it predicted the lowest $E_{\mathrm{reb}}$ there (6.35
 to \SI{7.65}{mJ}, against 8.45 to \SI{9.63}{mJ} for the wide family),
@@ -1143,14 +1164,16 @@ $0.934 \pm 0.13$), measured $t_{180} = 0.8031 \pm 0.0025$, 10\% below
 the best seed specimen and 21\% below the reference prism, with
 $I_{\mathrm{reb}} = \SI{20.0}{mg}$ (Fig.~\ref{fig:batch4-pred-vs-meas}).
 That print was never re-seated, and three copies printed later read
-0.90 to 0.97 (Section~\ref{sec:results:copies}), so we treat 0.803 as
+0.91 to 0.97 (Section~\ref{sec:results:copies}), so we treat 0.803 as
 one print's reading rather than as the design's value. The archived
 predictions ranked the nine specimens with Spearman $\rho = 0.82$
 (exact two-sided permutation $p = 0.011$) and the four attenuators in
 the measured order, although the five amplifier predictions span only
 0.9\%, and the batch MAPE was 6.0\%, against 9.6\% for the training
-mean. The ranking does not depend on corny7's reading: with corny7 at
-its copies' values (0.895 to 0.910), $\rho = 0.80$ ($p = 0.014$). All
+mean. The ranking does not depend much on corny7's reading: with corny7
+at its copy readings of 0.895 to 0.910, $\rho = 0.80$ ($p = 0.014$), and
+at the mean of its three copy sessions (0.940), $\rho = 0.77$
+($p = 0.021$). All
 four attenuators pass the seat gauge (0.98 to 1.06), but under the
 between-seat rule their values are single-seating measurements. One
 session (corny5) carries a drift flag, and corny6 was
@@ -1167,7 +1190,7 @@ them unscreened.
 plate three times and drop-tested every specimen under the same protocol,
 540 drops in all (Fig.~\ref{fig:three-print}; per-print values in
 Supplementary Table~\siref{tab:si-round3-repeatability}). Specimens 2dran$N$ and
-dran3$N$ re-print drran$N$ at the same Ax trial. Neither first-print
+dran3$N$ reprint drran$N$ at the same Ax trial. Neither first-print
 extreme recurred. Trial 32 (drran7, 1.2513) measured 1.0286 and 1.0448
 on its later prints, close to its prediction of 1.020, and the
 attenuator of trial 35 (drran8, 0.9804) measured 1.0109 and 0.9958.
@@ -1205,7 +1228,7 @@ within-session stability check (per-drop CV 0.77\%, no drift), which is
 why we adopted the between-seat replication rule. The nine second-print
 specimens joined the surrogate's training set, while the third print
 (sessions of 2026-09-28 to 2026-10-02) postdates the most recent refit
-and enters neither the fits, the cross-validation, nor
+and enters none of the fits, the cross-validation, or
 Fig.~\ref{fig:front-evolution}.
 
 \begin{table*}[!tbp]
@@ -1250,7 +1273,7 @@ Fig.~\ref{fig:front-evolution}.
     minimized when it recommended the batch.
     Figure~\ref{fig:front-evolution} plots $I_{\mathrm{reb}}$ instead. We omit predictive uncertainty
     for legibility. The first print of corny7 (measured 0.803) is the
-    left-most point; its later copies read 0.90 to 0.97. The optimizer minimized both axes.}
+    left-most point; its later copies read 0.91 to 0.97. The optimizer minimized both axes.}
   \label{fig:batch4-pred-vs-meas}
 \end{figure*}
 
@@ -1296,8 +1319,9 @@ stopped with plates 2 and 3 untested (Supplementary Note~\siref{si:rankstability
     designs. Each cell gives the mean $t_{180}$ over the session's
     stabilized valid drops, with the number of those drops and the
     session's seat gauge in parentheses; a gauge of 1.145 or more fails.
-    The last three columns give the plate-1 design mean over all valid
-    drops, over drops with a gauge below 1.145 only, and with every drop
+    The last three columns give the plate-1 design mean from all valid
+    drops (the mean of the three copy session means), from drops with a
+    gauge below 1.145 only, and with every drop
     corrected to a gauge of 1.03 by the pooled within-session slope. The
     last of these is a model-based sensitivity check, not a
     measurement.}
@@ -1329,8 +1353,8 @@ its 24 valid drops (0.884 to 0.998). The corny7 copies still attenuate, and the
 order corny7, corny8, corny2 holds under every reading in
 Table~\ref{tab:copies}. And the gap between corny7 and corny8 shrinks
 from 0.150 on the first prints to about 0.03, smaller than the spread
-among the corny8 copies (0.11). The three corny2 copies, the only ones
-on healthy seats, agree within a standard deviation of 0.0072, in line
+among the corny8 copies (0.11). The three corny2 copies, two of which
+pass the seat gauge, agree within a standard deviation of 0.0072, in line
 with the 0.0087 measured across the three prints of batch 3.
 
 They do not establish corny7's design value. Every corny7 session
@@ -1340,13 +1364,15 @@ test day, and the first print was never dropped again beside them. The
 replicate plan, written before any copy was printed, sends a specimen
 more than three print-to-print standard deviations from its design
 median back for a re-seat. On plate 1 that specimen is the first print
-of corny7, 0.09 to 0.14 below the copies' design means. It is the third
+of corny7, 0.09 to 0.14 below the design-level readings of its copies
+(0.895 to 0.940, Table~\ref{tab:copies}). It is the third
 single-print extreme in this campaign to move toward the rest of its
 design on re-test, after drran7 (1.251, then 1.029 and 1.045) and
-drran8 (0.980, then 1.011 and 0.996). The record therefore supports a
-corny7 transmissibility near 0.90, level with the best seed specimen
-(6lhxfy, 0.893) and with the best other batch-4 print (corny9, 0.877).
-Those two differ by 0.017, 1.3 times the print-to-print standard
+drran8 (0.980, then 1.011 and 0.996). The copies are consistent with a
+corny7 transmissibility of about 0.90 to 0.94, level with the best seed
+specimen (6lhxfy, 0.893) and with the best other batch-4 print (corny9,
+0.877), but because every corny7 session failed the gauge they do not
+fix it more closely. Those two prints differ by 0.016, 1.3 times the print-to-print standard
 deviation of a difference between two single prints (0.012), so the campaign
 has not shown a design that reproducibly beats the best seed specimen
 on transmissibility. The rebound of the corny7 and corny8 copies could
@@ -1375,8 +1401,9 @@ pooled mean, with about a third of the measured spread
 and $\rho_s = -0.40$ ($p = 0.008$). These rank correlations need a
 reference: a predictor that returns each fold's training mean scores
 $\rho_s = -0.87$ for $t_{180}$ and $-0.79$ for $E_{\mathrm{reb}}$ on the
-same folds by construction, because holding out a high value raises the
-mean of the rest. The negative $E_{\mathrm{reb}}$ value therefore
+same folds by construction, because holding out a high value lowers the
+mean of the rest, so the prediction moves opposite to the held-out
+value. The negative $E_{\mathrm{reb}}$ value therefore
 reflects predictions that barely depart from the pooled mean, not an
 inverted ordering, and the out-of-sample coefficient of determination
 against each fold's training mean, which is zero for that predictor, is
@@ -1385,9 +1412,9 @@ $E_{\mathrm{reb}}$. An earlier run of the same folds at a quarter of the
 NUTS budget gave $\rho_s = +0.08$ for $t_{180}$, so the ranking statistic
 also depends on how fully each fold's posterior is sampled. The campaign
 surrogate therefore had little held-out skill on $t_{180}$ and none on
-rebound. Its value to the campaign lay in
-the region it steered batch 4 toward, where its prospective ranking held
-up (Section~\ref{sec:results:batches}), rather than in point forecasts.
+rebound. Its value to the campaign lay in ranking the designs of
+batch 4 before they were tested
+(Section~\ref{sec:results:batches}), rather than in point forecasts.
 
 \paragraph{Noise specification} The weak held-out skill comes mostly
 from the noise model rather than from a lack of signal. The campaign
@@ -1490,8 +1517,8 @@ measurement separates the tested specimens, whose first-print $t_{180}$
 means span 0.803 to 1.334, far beyond the within-session scatter, and
 the three prints of batch 3 put the resolution floor for a single
 specimen at a standard deviation of about 0.009 between clean seatings
-of different prints. The physics is less favorable than the cushioning
-intuition suggests. At this scale and rate most printed prisms
+of different prints.
+At this scale and rate most printed prisms
 \emph{amplify} the peak shock reaching their top vertex (26 of the 36
 first-print specimens), so the useful question became which corner of
 the design space crosses into attenuation. Batch 4 answered it with four
@@ -1499,7 +1526,7 @@ attenuators from the wide, high-twist, thin-cable family, and the model
 ranked the nine batch-4 specimens before any was printed
 ($\rho = 0.82$). The campaign did not deliver a confirmed improvement
 over the best seed specimen. The best single print, corny7 at 0.803, did
-not reproduce on its copies (about 0.90), and the next-best batch-4
+not reproduce on its copies (0.91 to 0.97), and the next-best batch-4
 print, corny9 at 0.877, is within print-to-print scatter of the best
 seed specimen (0.893). The attenuators also score high on the rebound
 index. Specimens corny8 and corny9 have the lowest velocity loss indices
@@ -1511,10 +1538,10 @@ property seen twice rather than a trade-off between two mechanisms:
 compliant specimens isolate the top vertex and spring back, and stiff
 ones ride the carriage.
 
-\subsection{Pre-Registered Review of the Objective Choices}
+\subsection{Prespecified Review of the Objective Choices}
 \label{sec:discussion:review}
 We
-pre-registered an adversarial, data-first review of the objective choices
+specified an adversarial, data-first review of the objective choices in advance
 and ran it with the analysis tool named in Section~\ref{sec:methods:ai}; the
 review had to commit to its own objective set from the raw campaign files
 before reading ours. It found that the rebound fraction rests on an
@@ -1527,8 +1554,8 @@ at an order of magnitude in $t_{180}$, and a re-analysis that learns the
 noise instead of supplying it ranks held-out designs above chance on both
 objectives (Section~\ref{sec:results:audits}). The video check
 (Section~\ref{sec:methods:testing}) showed that the ballistic reading
-does not give the hop speed but ranks specimens similarly to the
-measured rebound, so $e_{\mathrm{reb}}$ stays a ranking index rather
+does not give the hop speed and ranks specimens only loosely like the
+measured rebound (Spearman $\rho = 0.52$), so $e_{\mathrm{reb}}$ stays a ranking index rather
 than a physical quantity. The later video analysis went further and
 showed that the ranking mostly reflects stiffness, which the review had
 not anticipated. The between-seat
@@ -1541,14 +1568,14 @@ these findings.
 
 \subsection{Relation to Prior Art, and the Role of Simulation}
 Relative to self-driving laboratories for mechanics, which print, test,
-and refit without a person in the loop and run far more experiments
+and refit without a person in each cycle and run far more experiments
 than this campaign~\citep{gongora2020bear, snapp2024superlative}, the
 loop reported here is small (36 first prints in four batches) and slow
-(one plate per cycle). What it adds is a dynamic, two-material target
+(one plate per cycle). It differs from them in three ways: a dynamic, two-material target
 measured on a rig that was not built for automation, a measured error
 budget that shows how much of a single-print extreme survives
 re-printing, and an objective that an independent measurement showed to
-track stiffness. Each of these would carry over to an automated loop,
+track stiffness. All three matter more in an automated loop,
 where a faulty session or a misread objective would otherwise be
 folded into the model with no person to catch it. Relative
 to Pajunen et~al.~\cite{pajunen2019design}, we vary the geometry under an
@@ -1576,6 +1603,7 @@ printed tensegrity is an open direction outside this campaign.
 \label{sec:discussion:forward}
 No joint failed during the repeated-drop
 sessions, which covered 1,614 stabilized captures across the 53 weighed
+campaign
 specimens, but those sessions were
 not designed as fatigue tests, so interface durability remains open, and
 pull-out and fatigue characterization of the internal-anchor joint is
@@ -1602,14 +1630,15 @@ proposed~\citep{gu2026tensegritycrutches}.
 
 \subsection{Limitations}
 \label{sec:limitations}
-The measured evidence base is 54 tested specimens: 36
-across the four batches (35 with a weighed mass) and 18 re-prints of
-the nine batch-3 designs, the only designs with more than one reported
-test, plus the nine plate-1 copies of three batch-4 designs, tested in
-a session with two instrument faults. Every other single-specimen
+The measured evidence base is 63 tested specimens: the 54 of the
+campaign, 36 first prints across the four batches (35 with a weighed
+mass) and 18 re-prints of the nine batch-3 designs, and the nine
+plate-1 copies of three batch-4 designs, tested in sessions with two
+instrument faults. The batch-3 designs and those three batch-4 designs
+are the only ones tested more than once. Every other single-specimen
 extreme is provisional until a clean re-seat or replicate, and the
 batch-4 hypervolume gain depends on two such specimens, one of which
-(corny7) read 0.09 to 0.14 higher on its copies. The second objective
+(corny7) read 0.09 to 0.14 higher in the readings of its copies. The second objective
 does not measure what it was meant to: on this rig the rebound index
 mainly ranks specimens by stiffness, so the front's rebound axis is not
 a measure of energy absorbed by the specimen, and the campaign did not
@@ -1655,12 +1684,12 @@ cells for impact-absorbing architected materials, through the
 recommend, fabricate, measure, and update cycle three times on physical
 hardware. Across four batches (36 first prints), single-print
 transmissibility spanned 0.803 to 1.334, and most specimens amplified
-the peak shock. The model's prospective ranking of the final batch held
-(Spearman $\rho = 0.82$), and it steered that batch to the wide,
-high-twist, thin-cable corner where these cells attenuate, with cable
-diameter and twist leading the $t_{180}$ sensitivity of the
-learned-noise surrogate. The final batch's best single print read
-0.803, but three copies printed later read 0.90 to 0.97 in sessions
+the peak shock. The model split the final batch between a wide,
+high-twist, thin-cable family, which gave all four of the batch's
+attenuators, and a tall corner where it predicted the least rebound,
+which gave five amplifiers; its prospective ranking of the batch held
+(Spearman $\rho = 0.82$). The final batch's best single print read
+0.803, but three copies printed later read 0.91 to 0.97 in sessions
 with recording faults, so the campaign has not shown a design that
 reproducibly beats the best seed specimen (0.893). The dominated
 hypervolume grew 56\% over the Sobol seed front as measured and 35\%
@@ -1670,8 +1699,9 @@ specimens by stiffness on this rig rather than by the energy they
 absorb, so the front's apparent trade-off largely reflects one
 property.
 
-Two lessons carry beyond this rig. First, single prints mislead.
-Printing one batch's nine designs three times put the print-to-print
+Two findings apply to other closed loops on printed hardware. First, a
+single print is weak evidence. Printing one batch's nine designs three
+times put the print-to-print
 standard deviation of the transmissibility at 0.009, an order of
 magnitude above the standard error of a session mean; a broadband seat
 gauge flagged both of the largest single-print errors; and three
@@ -1697,14 +1727,15 @@ untested.
 \definecolor{toconfirm}{RGB}{142,68,173}
 \newcommand{\confirm}[1]{\textcolor{toconfirm}{#1}}
 
-\section*{Acknowledgments}
+\section*{Declarations}
 
+\subsection*{Acknowledgments}
 The authors thank the undergraduate researchers who carried out the
 multi-material printing and impact testing, the graduate co-mentor who
 supported day-to-day operations, and the student who carried out the
 video analysis of the rebound.
-
-\section*{Declarations}
+\confirm{[Authors: name the people thanked here, and drop anyone who is
+now a co-author.]}
 
 \subsection*{Authors' contributions}
 \confirm{[Draft from the project record, for each author to confirm; the
@@ -1783,7 +1814,7 @@ every step. Claude Code (Anthropic) ran mostly as a GitHub Action, from
 June to December 2026, and in local command-line sessions from September
 to October 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5,
 Fable 5, and Fable 5.1. In December 2026 it also recomputed the
-hypervolume, ranking, and replicate numbers of this version from the
+hypervolume, ranking, and replicate numbers reported here from the
 archived data and drafted the revisions of this journal version (Claude
 Opus 5.5). The GitHub Copilot coding agent, mostly with Claude Opus 4.6
 to 4.8, worked on the project from March to July 2026, and the Copilot

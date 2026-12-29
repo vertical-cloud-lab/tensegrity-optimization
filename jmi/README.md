@@ -52,7 +52,7 @@ bibliography with the command in the header of `tools/make_bib.awk`.
 Results (details and scripts in [`results-check/README.md`](results-check/README.md)):
 
 - The best batch-4 design is no longer the headline. corny7's 0.803 is one
-  print; its three copies from the 2026-10-17 replicate plates read 0.90 to
+  print; its three copies from the 2026-10-17 replicate plates read 0.91 to
   0.97 in sessions with recording faults. A new subsection and Table 5
   report them, and Supplementary Table 6 lists every session.
 - Hypervolume: 56% as reported, 35 to 38% with corny7 at its copy readings,

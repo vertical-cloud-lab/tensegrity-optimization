@@ -55,7 +55,7 @@ commit.
 | Figure and table scripts | `scripts/figures/`, `scripts/analysis/`, `Makefile` figure targets | PR 76 @ `7fce855` | 21 files, 0.19 MB; 2 files, 0.05 MB | Yes | No (main's `Makefile` builds only the proposal) | No |
 | Surrogate re-analysis and LOGO-CV baselines (SI Figs. S5, S6) | `analysis/bo-review/`, `analysis/logocv-baselines/` | PR 76 @ `7fce855` | 701 files, 9.4 MB; 408 files, 32.1 MB | Yes | No (PNG copies of the two figures only) | No |
 | Figure outputs, photo crops, TikZ source of Fig. 1 | `figures/` | PR 76 @ `7fce855` | 81 files, 26.6 MB | Yes | Partly (12 renderings in `docs/static/images/`, `figures/overview-updated.png`) | No |
-| Pre-registered objective review and other agent records | `edison-trajectories/bo-objectives-review/` (whole folder `edison-trajectories/`) | PR 76 @ `7fce855` | 7 files, 0.9 MB (88 files, 23.0 MB) | Yes (via `AI-USE.md`) | No | No |
+| Prespecified objective review and other agent records | `edison-trajectories/bo-objectives-review/` (whole folder `edison-trajectories/`) | PR 76 @ `7fce855` | 7 files, 0.9 MB (88 files, 23.0 MB) | Yes (via `AI-USE.md`) | No | No |
 | AI-tool inventory | `manuscript/AI-USE.md` | PR 76 @ `7fce855` | 11 kB | Yes | No | No |
 | Manuscript and SI sources | `manuscript/*.tex`, `manuscript/references.bib` | PR 76 @ `7fce855` | `manuscript/` total 219 files, 28.3 MB | Yes | No | No |
 | arXiv build | `arxiv/` | PR 76 tip @ `7df1f9f` (not at `7fce855`) | 17 files, 10.3 MB | No | No | No |

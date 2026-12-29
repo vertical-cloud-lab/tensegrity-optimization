@@ -47,6 +47,9 @@ function spec(s,   out, i, c, depth, j) {
   # en dash, which the repository style does not allow.
   line = gensub(/\\SIrange\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}/, "\\1 to \\\\SI{\\2}{\\3}", "g", line)
   line = gensub(/\\numrange\{([^}]*)\}\{([^}]*)\}/, "\\1 to \\2", "g", line)
+  # The PDF sets percent without a space (DeclareSIUnit in the preamble);
+  # pandoc would put one in, so write the number and the sign directly.
+  line = gensub(/\\SI\{([^}]*)\}\{\\percent\}/, "\\1\\\\%", "g", line)
   # \paragraph is a run-in heading without a number in the PDF; pandoc would
   # number it (3.2.0.1) under --number-sections.
   gsub(/\\paragraph\{/, "\\paragraph*{", line)

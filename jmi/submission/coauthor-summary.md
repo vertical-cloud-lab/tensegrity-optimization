@@ -22,7 +22,7 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
    is disclosed in full. The arXiv preprint (2026-11-28, CC BY 4.0) is still
    on hold in moderation.
 2. *The best design is no longer the headline.* corny7's 0.803 is one print.
-   The three copies from the 2026-10-17 plates read 0.90 to 0.97, about level
+   The three copies from the 2026-10-17 plates read 0.91 to 0.97, about level
    with the best seed specimen (0.893). The paper now reports those copies
    (new Table 5 and a Supplementary table of every session).
 3. *Hypervolume.* The 56% gain is 35 to 38% with corny7 at its copy readings,
