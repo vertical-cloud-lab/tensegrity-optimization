@@ -1,0 +1,139 @@
+# Results check before the JMI submission (2026-12-29)
+
+Three questions decide what the *Journal of Materials Informatics* version of the paper can
+claim. Every number below is recomputed from the committed snapshot in
+[`manuscript/data/`](../../manuscript/data/) by [`run.sh`](run.sh) (gawk only), and its output is
+[`results.txt`](results.txt). The replicate records are on the drop-test branch,
+`copilot/add-drop-test-protocol-again` at `f6471ad`, in `data/drop-tests/1sne-checkin/`
+(`README.md` and `ch5-fault-and-replicates.md`).
+
+## 1. The best design (corny7) and the hypervolume
+
+### What the 2026-10-17 copies show, and what they don't
+
+Plate 1 of the replicate study printed three copies each of corny7 (trial 37), corny8 (trial 39)
+and corny2 (trial 38) from the same print file as the first specimens. All nine copies were
+dropped on 2026-10-17. Two recording faults hit that evening:
+
+- **The base channel (CH5) was intermittent from 17:18 to 18:17.** 56 of the 70 captures in that
+  hour hold no impact. Copies 1sne71 and 1sne72 (corny7) fall inside it and kept only 2 valid
+  drops each.
+- **The top sensor knocked against its seat on all six corny7 and corny8 sessions.** A knock reads
+  $t_{180}$ high (+0.092 per unit of seat gauge within a session), and every one of those sessions
+  fails the 1.145 seat gauge.
+
+| corny7 specimen | valid drops | $t_{180}$ | seat gauge | note |
+|---|--:|--:|--:|---|
+| first print, 2026-09-14 (white PLA, 19.62 g) | 18 | **0.8031** | 0.98 | one print, one seating |
+| copy 1sne71 (black PLA, 20.23 to 20.27 g) | 2 | 0.938 | 1.38 | both drops in the CH5-fault hour |
+| copy 1sne72 | 2 | 0.972 | 2.01 | both drops in the CH5-fault hour |
+| copy 1sne73 | 18 | 0.910 | 1.16 | full session; its 5 drops under the gauge cut read 0.904 |
+| all 24 valid copy drops | 24 | 0.884 to 0.998 | | |
+| copies corrected to gauge 1.03 (pooled slope) | | 0.882 to 0.906 | | a model-based sensitivity check |
+
+**What they show:**
+
+- No copy came near 0.803 on any drop. The cleanest reading is 0.90.
+- The copies still attenuate ($t_{180} < 1$), and the design order corny7 < corny8 < corny2 holds
+  under every reading.
+- The corny7 to corny8 gap shrinks from 0.150 to about 0.03, inside the replicate plan's
+  "collapses" branch.
+
+**What they don't show:**
+
+- They can't fix corny7's design value. Every corny7 session failed the seat gauge, and two of
+  the three copies have 2 drops each.
+- They can't say why the first print read low. The copies differ from it in PLA spool (black
+  instead of white), mass (+0.6 g, +3 %), print job and test day. The print files are identical.
+- The first print itself was never re-dropped. Plates 2 and 3 were printed but never dropped:
+  testing stopped on 2026-10-19 when the base accelerometer broke (issue 115), and no repair is
+  recorded since.
+
+**Reading for the paper:** 0.803 is a single-print value that the only replicate evidence does
+not support. The supported statement is that the design attenuates, at roughly 0.90 (0.88 to
+0.94) on the copies, which is level with the best seed specimen (6lhxfy, 0.893), not 10 % below
+it. This is the third single-print extreme in the campaign to regress on re-test, after drran7
+(1.251 to 1.03 and 1.04) and drran8 (0.980 to 1.01 and 1.00).
+
+### Hypervolume with and without corny7
+
+Reference $(t_{180}, I_\mathrm{reb}) = (1.35, 50\ \mathrm{mg})$, 35 first prints with both
+objectives, as in the manuscript.
+
+| scenario | HV after batch 4 | gain over the seed front (14.72) |
+|---|--:|--:|
+| as reported (corny7 at 0.803) | 23.02 | **+56.4 %** |
+| corny7 at its copy readings, 0.895 to 0.910 (first-print $I_\mathrm{reb}$ kept) | 19.87 to 20.27 | **+35.0 to +37.7 %** |
+| corny7 at 0.940 (all-drop copy mean), or left out | 19.85 | **+34.9 %** |
+| corny7 and corny6 both left out | 17.13 | **+16.4 %** (batch 4 adds nothing) |
+
+- corny7 supplies 38 % of the reported gain, and corny7 and corny6 together 71 %. Both are
+  single-seating values from batch 4. corny6 (0.911) has never been re-tested.
+- With the optimizer's first-power objective $E_\mathrm{reb}$ at (1.35, 15 mJ): +64.7 % as
+  reported, +46.1 % without corny7, +47.0 % with corny7 at 0.904, +27.0 % without both.
+- **The percentage depends on the reference point far more than on corny7.** With the
+  $t_{180}$ reference at 1.20, 1.10 or 1.00, the reported gain becomes +91 %, +170 % or
+  +1,842 %, because the seed front barely reaches below those values. The paper should report
+  absolute hypervolumes and the reference sensitivity, not a single percentage as a headline.
+
+### Batch-4 prospective ranking survives
+
+The archived batch-4 predictions rank the nine measured specimens at Spearman $\rho = 0.82$
+(exact two-sided $p = 0.011$). With corny7 at its copy readings, $\rho = 0.80$ ($p = 0.014$, for
+0.895 to 0.910) or 0.77 ($p = 0.021$, for 0.940). This is the campaign's most robust evidence
+that the model learned something: it ranked untested designs before they were printed.
+
+## 2. The rebound index $I_\mathrm{reb} = m e^2$ (issue 134)
+
+Read through Marcus's 2026-12-28 comment and the round-7 reply (`dff8299` on
+`claude/issue-134-20261228-2039`). What the paper has to say:
+
+- **On this rig a low value mostly means a stiff specimen, not one that absorbs energy.** The
+  bottom joints ride the carriage. A stiff specimen barely deforms, rides the carriage back up
+  while the mat absorbs the impact, and scores low. A soft specimen deforms, isolates the top
+  (lower $t_{180}$) and springs back, so it scores high. Video tip ratios fall as $t_{180}$ rises
+  (Spearman $\rho = -0.65$ for the tip, $-0.72$ for the center of mass, 27 specimens).
+- **The campaign's timing-based $e$ is a weak proxy even for returned motion.** It ranks
+  specimens like the video tip ratio only at $\rho = 0.37$ to 0.42 (round 6), and on the wide
+  family its second event is the cables snapping taut 40 to 55 ms after impact, not a landing.
+- **So the two objectives pull against each other through stiffness,** and part of the front's
+  growth (batch 2 almost entirely, on the $I_\mathrm{reb}$ axis) rewarded stiff,
+  shock-amplifying specimens. Five of the nine batch-4 prints went to the tall corner the model
+  predicted would rebound least; all five amplify.
+- **Marcus's open questions** (center of mass, $e > 1$, the integrated velocity at $r = 0.88$)
+  are answered on issue 134; none of them rescues $I_\mathrm{reb}$ as an energy measure. The
+  discussion there is still open, so the paper reports the index as run and states what it
+  measures, without proposing a replacement.
+
+## 3. Re-processing (J211 filter corner, wider rebound window): not run here
+
+The committed data don't allow it, and this run can't execute the pipeline:
+
+1. **The raw waveforms are not in the repository.** The per-drop captures (`<session>_Signal<k>.csv`,
+   4 channels at 1.25 MHz over 100 ms, about 9 MB each) are on the lab's Box share. The
+   repository holds only the TP4 series tables and Box id manifests
+   (`data/drop-tests/<batch>-checkin/raw/<session>/box-ids.json` on the drop-test branch). The
+   manifests cover the seed batch, batch 3 (all three prints), batch 4 and the replicate plate,
+   but only **r2d2c1 and r2d2c2 of batch 2**; the other seven batch-2 sessions have no manifest
+   anywhere in the repository. The 35 first-print sessions alone are about 1,350 captures
+   (12 GB).
+2. **The pipeline is Python** (`scripts/analysis/drop_test_campaign_analysis.py`, which takes its
+   filter from `drop_test_abc123_blind_analysis.py`), and the action blocks Python, pip and
+   make in this run.
+
+What the re-processing would change, from what is already measured:
+
+- **Filter corner:** on the one drop checked (Fig. 3 drop), $t_{180}$ is unchanged (1.045 both
+  ways) and the CFC-1000 ratio rises from 1.204 to 1.287 (+7 %). So $t_{180}$ values should move
+  little, but every seat gauge would rise and sessions near the 1.145 cut could change status.
+- **Rebound window (15 to 70 ms):** four first-print values sit at an edge (r2d2c6, drran3 and
+  corny4 within 0.7 ms of the start, holding the three lowest $I_\mathrm{reb}$; drran1 within
+  0.9 ms of the end). Two of them (r2d2c6, drran3) are on the final front. Their direction of
+  change is unknown, so the fronts and hypervolumes could move either way on the
+  $I_\mathrm{reb}$ axis.
+- None of this would change which designs the optimizer chose; those decisions were made on the
+  values as processed then.
+
+The re-processing needs a run that can execute Python with the Box share reachable, plus the
+batch-2 manifests from whoever holds the r2d2c3 to r2d2c9 folders. The manuscript keeps the
+current numbers and states both caveats.
