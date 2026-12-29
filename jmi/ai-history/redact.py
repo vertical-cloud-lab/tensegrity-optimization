@@ -53,7 +53,8 @@ def redact(text):
 FLAG_ONLY = [
     ("private-host link", re.compile(
         r"https?://[^\s)\]>\"']*(?:\.ts\.net|tailscale|zoom\.us/j|teams\.microsoft\.com"
-        r"|/actions/artifacts/|agent-staging)[^\s)\]>\"']*", re.I)),
+        r"|/actions/artifacts/|agent-staging|slack\.com/archives|overleaf\.com|notion\.so"
+        r"|loom\.com/share|figma\.com|box\.com|secure-platform\.com|wetransfer)[^\s)\]>\"']*", re.I)),
     ("other-repo link", re.compile(
         r"https?://github\.com/(?!vertical-cloud-lab/tensegrity-optimization\b)"
         r"[\w.-]+/[\w.-]+", re.I)),
@@ -71,3 +72,31 @@ def scan(text):
             if label == "e-mail address" and KEEP_EMAIL.search(s):
                 continue
             yield label, s
+
+
+# Redactions this history adds to the archive's own (see redactions.tsv). They
+# are applied to every text the build publishes, and the checks apply the same
+# rules before comparing prompt text with the archive.
+_EXTRA = None
+
+
+def extra_rules():
+    global _EXTRA
+    if _EXTRA is None:
+        import csv
+        import os
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "redactions.tsv")
+        _EXTRA = []
+        with open(path, encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                _EXTRA.append((re.compile(row["pattern"]), row["replacement"], row["reason"]))
+    return _EXTRA
+
+
+def apply_extra(text):
+    """Apply redactions.tsv to a text; returns the text unchanged if nothing matches."""
+    if not text:
+        return text
+    for rx, rep, _ in extra_rules():
+        text = rx.sub(rep, text)
+    return text

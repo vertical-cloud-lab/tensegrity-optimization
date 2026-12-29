@@ -1,0 +1,2 @@
+pattern	replacement	reason
+https?://byu\.app\.box\.com/(?:s|folder)/[^\s)\]>"'`]*	[REDACTED private link]	BYU Box folder or share link; opening it needs a BYU login. The archive redaction rules did not catch these.

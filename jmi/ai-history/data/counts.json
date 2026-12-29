@@ -1,0 +1,360 @@
+{
+ "by_handle": {
+  "JustinBal-Vulp": 11,
+  "Sterling Baird": 7,
+  "Sterling G. Baird": 16,
+  "achris0520": 13,
+  "ctrhjk": 51,
+  "me-madsen": 109,
+  "not recorded": 17,
+  "sgbaird": 465,
+  "sgbaird-alt": 60,
+  "sgbaird-yolo": 31
+ },
+ "by_model": [
+  [
+   "Claude Code",
+   "not recorded",
+   199
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5",
+   176
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Opus 4.7 (selector)",
+   113
+  ],
+  [
+   "GitHub Copilot",
+   "not recorded",
+   93
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5.5",
+   68
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Opus 4.8 (selector)",
+   57
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Opus 4.6 (selector)",
+   16
+  ],
+  [
+   "Edison Scientific",
+   "data-analysis-crow-high",
+   13
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5",
+   9
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5.5, Claude Fable 5",
+   6
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5.1, Claude Opus 5.5",
+   5
+  ],
+  [
+   "Edison Scientific",
+   "paperqa3-high",
+   3
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5, Claude Fable 5",
+   3
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5.5 (1M)",
+   3
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Haiku 4.5 (selector)",
+   2
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5, Claude Opus 5",
+   2
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Sonnet 4.6 (selector)",
+   1
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Fable 5 (selector)",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 4.8",
+   1
+  ],
+  [
+   "GitHub Copilot",
+   "MAI Code 1 Flash (selector)",
+   1
+  ],
+  [
+   "Claude Code",
+   "requested: opus (selector)",
+   1
+  ],
+  [
+   "Claude Code",
+   "requested: opus (max effort) (selector)",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5, Claude Opus 5.5",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5.1, Claude Fable 5",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5.1, Claude Opus 5.5, Claude Fable 5",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5.5, Claude Fable 5.1",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5, Claude Opus 5.5, Claude Opus 5",
+   1
+  ]
+ ],
+ "by_month_tool": {
+  "2026-03": {
+   "GitHub Copilot": 29
+  },
+  "2026-04": {
+   "GitHub Copilot": 9
+  },
+  "2026-05": {
+   "Edison Scientific": 1,
+   "GitHub Copilot": 158
+  },
+  "2026-06": {
+   "Claude Code": 5,
+   "Edison Scientific": 9,
+   "GitHub Copilot": 77
+  },
+  "2026-07": {
+   "Claude Code": 154,
+   "GitHub Copilot": 10
+  },
+  "2026-08": {
+   "Claude Code": 173,
+   "Edison Scientific": 6
+  },
+  "2026-09": {
+   "Claude Code": 52
+  },
+  "2026-10": {
+   "Claude Code": 46
+  },
+  "2026-11": {
+   "Claude Code": 32
+  },
+  "2026-12": {
+   "Claude Code": 18,
+   "GitHub Copilot": 1
+  }
+ },
+ "by_person_tool": {
+  "A. K. Christiansen": {
+   "Claude Code": 13
+  },
+  "J. Bal": {
+   "Claude Code": 11
+  },
+  "J. Han": {
+   "Claude Code": 48,
+   "GitHub Copilot": 3
+  },
+  "M. E. Madsen": {
+   "Claude Code": 109
+  },
+  "S. G. Baird": {
+   "Claude Code": 299,
+   "GitHub Copilot": 280
+  },
+  "not recorded": {
+   "Edison Scientific": 16,
+   "GitHub Copilot": 1
+  }
+ },
+ "by_status": [
+  [
+   "Claude Code Action",
+   "finished",
+   401
+  ],
+  [
+   "Copilot coding agent",
+   "finished",
+   231
+  ],
+  [
+   "Claude Code Action",
+   "reply posted",
+   31
+  ],
+  [
+   "Claude Code CLI",
+   "commits only",
+   20
+  ],
+  [
+   "Copilot coding agent",
+   "reply posted",
+   16
+  ],
+  [
+   "Copilot code review",
+   "review posted",
+   15
+  ],
+  [
+   "Edison",
+   "success",
+   15
+  ],
+  [
+   "Claude Code Action",
+   "error",
+   14
+  ],
+  [
+   "Copilot coding agent",
+   "no work session or reply recorded",
+   9
+  ],
+  [
+   "Copilot coding agent",
+   "failed",
+   9
+  ],
+  [
+   "Claude Code Action",
+   "no reply recorded",
+   8
+  ],
+  [
+   "Claude Code Action",
+   "stopped without a final reply",
+   6
+  ],
+  [
+   "Copilot Autofix",
+   "commits only",
+   2
+  ],
+  [
+   "Edison",
+   "submitted (no result file)",
+   1
+  ],
+  [
+   "Copilot CLI",
+   "session export",
+   1
+  ],
+  [
+   "Copilot CLI",
+   "commits only",
+   1
+  ]
+ ],
+ "by_tool": {
+  "Claude Code": 480,
+  "Edison Scientific": 16,
+  "GitHub Copilot": 284
+ },
+ "by_tool_label": {
+  "Claude Code Action": 460,
+  "Claude Code CLI": 20,
+  "Copilot Autofix": 2,
+  "Copilot CLI": 2,
+  "Copilot code review": 15,
+  "Copilot coding agent": 265,
+  "Edison": 16
+ },
+ "kept": 102,
+ "n_sessions": 780,
+ "no_followup": 112,
+ "output_chars": 3717705,
+ "pending": 6,
+ "prompt_chars": 474988,
+ "values": {
+  "archive_concept_doi": "10.5281/zenodo.25422314",
+  "archive_doi": "10.5281/zenodo.25544642",
+  "archive_file": "conversations-2026.jsonl.gz",
+  "build_date": "2026-12-29",
+  "n_claude_code_action": 460,
+  "n_claude_code_action_error": 14,
+  "n_claude_code_action_finished": 401,
+  "n_claude_code_action_no_reply_recorded": 8,
+  "n_claude_code_action_reply_posted": 31,
+  "n_claude_code_action_stopped_without_a_final_reply": 6,
+  "n_claude_code_cli": 20,
+  "n_claude_code_cli_commits_only": 20,
+  "n_copilot_autofix": 2,
+  "n_copilot_autofix_commits_only": 2,
+  "n_copilot_cli": 2,
+  "n_copilot_cli_commits_only": 1,
+  "n_copilot_cli_session_export": 1,
+  "n_copilot_code_review": 15,
+  "n_copilot_code_review_review_posted": 15,
+  "n_copilot_coding_agent": 265,
+  "n_copilot_coding_agent_failed": 9,
+  "n_copilot_coding_agent_finished": 231,
+  "n_copilot_coding_agent_no_work_session_or_reply_recorded": 9,
+  "n_copilot_coding_agent_reply_posted": 16,
+  "n_edison": 16,
+  "n_edison_submitted_no_result_file": 1,
+  "n_edison_success": 15,
+  "n_kept": 102,
+  "n_no_followup": 112,
+  "n_pending": 6,
+  "n_pending_items": 16,
+  "n_sessions": 780,
+  "n_tool_claude_code": 480,
+  "n_tool_edison_scientific": 16,
+  "n_tool_github_copilot": 284,
+  "n_with_commits": 550,
+  "output_mchars": "3.7",
+  "prompt_kchars": "475"
+ },
+ "with_commits": 550
+}

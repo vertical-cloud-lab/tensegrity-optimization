@@ -16,6 +16,8 @@ import re
 from collections import defaultdict
 from datetime import datetime, timedelta
 
+from redact import apply_extra
+
 REPO = "vertical-cloud-lab/tensegrity-optimization"
 GH = f"https://github.com/{REPO}"
 ARCHIVE_DOI = "10.5281/zenodo.25544642"
@@ -91,6 +93,7 @@ class Records:
         self.snapshots = defaultdict(int)
         self.edits = defaultdict(list)   # node_id -> edit records
         self.events = {}
+        self.redacted = []
         for r in self.archive_recs:
             r.setdefault("source", "archive")
             self._add(r)
@@ -117,6 +120,12 @@ class Records:
 
     def _add(self, r):
         kind = r["kind"]
+        for f in ("body", "title", "text"):
+            if isinstance(r.get(f), str):
+                red = apply_extra(r[f])
+                if red != r[f]:
+                    r[f] = red
+                    self.redacted.append((kind, r.get("id") or r.get("node_id")))
         if kind in ITEM_KINDS:
             key = (kind, r["id"])
             self.snapshots[key] += 1
@@ -661,7 +670,7 @@ def edison_sessions(edison_dir):
         e["files"].append(os.path.relpath(f, os.path.dirname(edison_dir.rstrip("/"))))
         q = d.get("query") or d.get("task") or ""
         if q and not e["query"]:
-            e["query"] = q
+            e["query"] = apply_extra(q)
         e["job"] = e["job"] or d.get("job") or d.get("job_name") or d.get("crow") or ""
         e["created"] = e["created"] or d.get("created_at") or ""
         e["status"] = e["status"] or d.get("status") or ""
@@ -671,9 +680,21 @@ def edison_sessions(edison_dir):
         if not md:
             md = [m for m in glob.glob(os.path.join(edison_dir, "**", f"*{tid[:8]}*.md"),
                                        recursive=True)]
-        answer = open(md[0], encoding="utf-8").read() if md else ""
+        answer = apply_extra(open(md[0], encoding="utf-8").read()) if md else ""
         rel_md = os.path.relpath(md[0], os.path.dirname(edison_dir.rstrip("/"))) if md else ""
         start = iso(ts(e["created"])) if e["created"] else ""
+        added_note = None
+        if not start:
+            # no time in the task files: use the commit that added the first of them
+            import subprocess
+            root = os.path.dirname(edison_dir.rstrip("/"))
+            got = subprocess.run(
+                ["git", "-C", root, "log", "--diff-filter=A", "--format=%aI", "--", *e["files"]],
+                capture_output=True, text=True).stdout.split()
+            if got:
+                start = iso(ts(sorted(got)[0]))
+                added_note = ("no submission time in the task files; the date is that of the "
+                              "commit that added them")
         s = new_session(
             tool="Edison Scientific", route=e["job"], model=e["job"] or "not recorded",
             model_source="job name", start=start, key=f"edison-{tid}",
@@ -685,7 +706,9 @@ def edison_sessions(edison_dir):
             s["outputs"] = [{"kind": "edison_answer", "id": tid, "body": answer,
                              "created_at": start, "url": f"{GH}/blob/HEAD/{rel_md}",
                              "user": "Edison"}]
-        if not start:
+        if added_note:
+            s["notes"].append(added_note)
+        elif not start:
             s["notes"].append("no submission time in the task files")
         if not e["query"]:
             s["notes"].append("the query text is not in the task files")
@@ -694,7 +717,7 @@ def edison_sessions(edison_dir):
 
 
 def copilot_cli_session(path):
-    text = open(path, encoding="utf-8").read()
+    text = apply_extra(open(path, encoding="utf-8").read())
     blocks = re.split(r"\n---\n", text)
     prompts, replies = [], []
     for b in blocks:
