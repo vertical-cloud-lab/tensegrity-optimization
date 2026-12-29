@@ -77,12 +77,12 @@ commit `d143503`.
 9. **Availability of data and materials.** The same item as item 3.
 10. **Files to upload.** Add two rows:
     - `../ai-history/ai-history.pdf`: Supplementary Materials 2, the history
-      of the AI prompts and posted outputs (273 pages).
+      of the AI prompts and posted outputs (388 pages).
     - `../ai-history/ai-history-outputs.html`: its companion file, every
       posted output in full (4 MB); upload it if the system takes an HTML
       supplementary file, otherwise as a zip, or point to it in the
       repository.
-11. **Counts** line: add "Supplementary Materials 2: 273 pages, 5 tables,
+11. **Counts** line: add "Supplementary Materials 2: 388 pages, 5 tables,
     2 figures; companion HTML file".
 
 ## `jmi/README.md`

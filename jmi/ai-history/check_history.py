@@ -280,6 +280,9 @@ def main():
         ok = 0
         lines = []
         for url, kind, rid, thread in sample:
+            # the issue or pull request number is the one in the link itself
+            m = re.search(r"/(?:issues|pull)/(\d+)", url)
+            thread = int(m.group(1)) if m else thread
             api = {"issue_comment": f"repos/{S.REPO}/issues/comments/{rid}",
                    "review_comment": f"repos/{S.REPO}/pulls/comments/{rid}",
                    "review": f"repos/{S.REPO}/pulls/{thread}/reviews/{rid}",
@@ -326,7 +329,9 @@ def main():
         if os.path.exists(path):
             for label, s in scan(open(path, encoding="utf-8").read()):
                 if label == "other-repo link":
-                    other.add("/".join(s.split("/")[3:5]))
+                    name = "/".join(s.split("/")[3:5])
+                    if "..." not in name and "…" not in name:  # an excerpt cut short, not a link
+                        other.add(name)
     report.append(f"- Flags left after the allowed list: {len(flags)}"
                   + "".join(f"\n  - {lab}: {s} ({', '.join(sorted(fs))})" for (lab, s), fs in flags.items()))
     report.append(f"- Other GitHub repositories linked: {len(other)} ({', '.join(sorted(other))})")

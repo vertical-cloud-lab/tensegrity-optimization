@@ -377,8 +377,10 @@ def figures(sessions, outdir):
     ax.spines[["top", "right"]].set_visible(False)
     ax.yaxis.grid(True, color="#e6e6e6", linewidth=0.6)
     ax.set_axisbelow(True)
-    ax.set_ylim(0, max(bottom) * 1.15)
-    ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=7.5)
+    ax.set_ylim(0, max(bottom) * 1.12)
+    # legend above the plot, clear of the bar labels
+    ax.legend(frameon=False, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=7.5,
+              borderaxespad=0.2)
     fig.tight_layout()
     fig.savefig(os.path.join(outdir, "sessions-by-month.svg"), metadata={"Date": None})
     plt.close(fig)
@@ -814,6 +816,14 @@ def main():
     # numbers quoted in the hand-written sections
     def rows_of(pred):
         return [s for s in sessions if pred(s)]
+    ered = Counter()
+    for x in sessions:
+        if x["tool"] == "Edison Scientific":
+            for t in [x["prompt_text"] or ""] + [o.get("body") or "" for o in x["outputs"]]:
+                ered.update(re.findall(r"\[REDACTED ([^\]]+)\]", t))
+    values["edison_redactions"] = (" and ".join(
+        f"{n} {lab}{'es' if lab.endswith('ss') and n != 1 else 's' if n != 1 else ''}"
+        for lab, n in ered.most_common()) or "nothing")
     cli = [x for x in sessions if x.get("cli")]
     values["cli_sid"] = link("#p-" + cli[0]["sid"], cli[0]["sid"]) if cli else "not in the record"
     values["n_edison_noquery"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["prompt_text"]))
