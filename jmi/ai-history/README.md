@@ -87,7 +87,7 @@ Computed by `build_history.py` (all in `data/counts.json`):
 
 PDF Section 5 states them in full. In short:
 
-- No full session logs: Claude Code transcripts are not public, Copilot coding-agent logs were not archived, and 20 person-days of local Claude Code work (and 3 of local Copilot work) left only commits.
+- No full session logs: Claude Code transcripts are not public, Copilot coding-agent logs were not archived, and 20 person-days of local Claude Code work (and 1 of the Copilot command line) left only commits, as did 2 Copilot Autofix sessions.
 - No reasons are recorded in any structured form; "not recorded" marks every place for the authors to fill in. For 71 sessions the thread has no later comment by a person.
 - 11 sessions whose request is not in the record (S016, S032, S038, S039, S040, S147, S150, S154, S158, S182, S201), mostly Copilot work periods started without a comment.
 - 8 Claude Code requests with no reply, 14 runs that ended in an error, 6 that stopped mid-run; 9 failed Copilot sessions and 8 Copilot requests with neither a work period nor a reply.
