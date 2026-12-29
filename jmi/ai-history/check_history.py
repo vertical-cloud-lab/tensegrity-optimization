@@ -189,7 +189,7 @@ def main():
     for m in re.finditer(r'<div class="prompt" id="p-(S\d+)">([\s\S]*?)</div></div>', main_html):
         row = m.group(1)
         p = by_row[row]
-        pres = [html.unescape(x) for x in re.findall(r"<pre>([\s\S]*?)</pre>", m.group(2))]
+        pres = [html.unescape(x) for x in re.findall(r"<pre[^>]*>([\s\S]*?)</pre>", m.group(2))]
         if p["prompt"] and not p["key"].startswith("copilot-cli"):
             n_r += 1
             if p["prompt"] not in pres:
@@ -197,7 +197,7 @@ def main():
     for m in re.finditer(r'<section id="(S\d+)">([\s\S]*?)</section>', comp):
         row = m.group(1)
         p = by_row[row]
-        pres = [html.unescape(x) for x in re.findall(r"<pre>([\s\S]*?)</pre>", m.group(2))]
+        pres = [html.unescape(x) for x in re.findall(r"<pre[^>]*>([\s\S]*?)</pre>", m.group(2))]
         if p["prompt"] and not p["key"].startswith("copilot-cli") and p["prompt"] not in pres:
             mism_comp.append(row)
     report.append(f"- {n_r - len(mism_main)} of {n_r} prompts are printed character for character in "

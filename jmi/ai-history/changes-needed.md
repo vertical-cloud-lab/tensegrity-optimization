@@ -30,7 +30,11 @@ commit `d143503`.
    command-line sessions from September to December 2026". Then add, before
    "Section 2.6 describes how we checked this work": "Supplementary
    Materials 2 lists every prompt in the public record, word for word, with
-   the tool's posted output."
+   the tool's posted output." In the same paragraph, the Edison sentence says
+   "from May to September 2026"; the task files on the repository's branches
+   include two literature tasks created on 2026-02-26 (task ids `1400ca69`
+   and `3b9d76b5`, in `edison-trajectories/`, committed in May), so change it
+   to "from February to September 2026".
 
 3. **Availability of data and materials (around line 1728).** Add an item:
    "the history of the AI prompts and posted outputs (Supplementary

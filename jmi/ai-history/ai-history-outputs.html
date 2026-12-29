@@ -70530,26 +70530,24 @@ Reply with the PDF link, page count, counts by tool, the gaps, and the rows most
 <h3>Output 1: comment by claude[bot], 2026-12-29T19:55:57Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150#issuecomment-8198022291">GitHub</a> · permalink: pending</h3>
 <pre>### AI-history SI file for the JMI package &lt;img src=&quot;https://github.com/user-attachments/assets/5ac382c7-e004-429b-8e35-7feb3e8f9c6f&quot; width=&quot;14px&quot; height=&quot;14px&quot; style=&quot;vertical-align: middle; margin-left: 4px;&quot; /&gt;
 
-Draft PR: **#151** (`claude/jmi-ai-history-20261229` into this branch). Only `jmi/ai-history/` is touched.
+Draft PR: **#151** (`claude/jmi-ai-history-20261229` into this branch). Only `jmi/ai-history/` is touched so far; the other run on this PR is still going.
 
-- [x] Read `manuscript/AI-USE.md`, the JMI submission form, and CLAUDE.md on `main` (new-PR procedure, token re-mint, no-dash style rule)
-- [x] Download the Zenodo conversation archive (version 10.5281/zenodo.25544642; md5 `711af174…` matches the record). 11,198 records, comments from 2026-03-10 to 2026-12-20
+- [x] Read `manuscript/AI-USE.md`, the JMI submission form, and CLAUDE.md on `main`
+- [x] Download the Zenodo conversation archive (version 10.5281/zenodo.25544642; md5 matches the record)
 - [x] Make a sub-branch and worktree; open draft PR #151
-- [ ] Fetch the post-archive items (after 2026-12-20) from GitHub, marked &quot;pending&quot;
-- [ ] Write the committed build script: session table, prompts word for word, companion HTML with full outputs
-- [ ] Write the summary and history, with counts by tool, model, month and person, and figures
-- [ ] Write the &quot;what is missing&quot; section
-- [ ] Checks: every archive session has a row, prompt text matches the archive exactly, link form, 40 live links, credential/PII scan
-- [ ] Build the PDF and read it page by page
-- [ ] List the manuscript/SI/submission-form changes; make them once the other run finishes
+- [x] Fetch the post-archive items from GitHub (marked &quot;pending&quot;)
+- [x] Build script: session table, exact prompts, companion HTML of full outputs, CSV, two figures, two-pass PDF with contents
+- [x] Checks script: coverage, exact prompt text, link form, privacy scan, exact quotations, no dashes (all pass)
+- [x] **New:** Edison tasks from every branch, not just this branch&#x27;s `edison-trajectories/` (98 tasks, up from 16). Each row links to its task file at the commit that added it
+- [x] History of August to December 2026: what the AI got wrong and how it was caught (16 cases), where people overruled it (11), rows needing an author&#x27;s input (12). All 57 quotations match the records word for word
+- [ ] History of February to July 2026 (two agents are still reading those records)
+- [ ] Live check of 40 random links; page-by-page read of the PDF; README
+- [ ] Apply the listed changes outside the folder once the other run finishes (`jmi/ai-history/changes-needed.md`)
 
-**Notes so far**
-- First count from the archive: 438 human comments mention `@claude`, plus 25 issue bodies (about 463 prompts); 211 human comments mention `@copilot`, plus a few reviews, review comments and issue bodies. The archive also has 258 `copilot_work_started` events.
-- Copilot&#x27;s replies quote the start of the prompt they answer, so they can be matched to prompts from the record. Claude&#x27;s replies name the user and the Actions run; I match them to the prompt by thread and time.
-- The repository root holds one complete Copilot CLI session export (`copilot-session-429c438c-….md`, 2026-06-09, 6 prompts). I&#x27;ll include it as the one full session log.
-- The runner has no TeX, so this file&#x27;s PDF will be built from HTML with headless Chrome. That keeps the prompt text exact (emoji, Unicode, long lines), and the same source makes the companion HTML of full outputs.
+**Current build:** 861 sessions, about 390 pages. Claude Code 480, GitHub Copilot 283, Edison 98.
 
-[View job run](https://github.com/vertical-cloud-lab/tensegrity-optimization/actions/runs/52601312777)</pre>
+[View job run](https://github.com/vertical-cloud-lab/tensegrity-optimization/actions/runs/52601312777)
+</pre>
 <h3>Output 2: pull_request by claude[bot], 2026-12-29T20:04:20Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/151">GitHub</a> · permalink: pending</h3>
 <pre>Adds a second Supplementary Materials file to the JMI package (PR #150): a history of the prompts given to AI tools in this project and the outputs they posted, as Sterling asked in [this comment](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150#issuecomment-8198022291). Everything lives in `jmi/ai-history/`.
 

@@ -341,7 +341,8 @@ def counts(sessions, rec):
     c["prompt_chars"] = sum(len(s["prompt_text"] or "") for s in sessions)
     c["with_commits"] = sum(1 for s in sessions if s["commits"])
     c["kept"] = sum(1 for s in sessions if s["kept_in"])
-    c["no_followup"] = sum(1 for s in sessions if not s["followup"])
+    c["no_followup"] = sum(1 for s in sessions if not s["followup"] and s["thread"] is not None)
+    c["no_thread"] = sum(1 for s in sessions if s["thread"] is None)
     return c
 
 
@@ -475,6 +476,14 @@ def session_row(s):
              + (f'next request {link("#p-" + fu["next_sid"], fu["next_sid"])}'
                 if fu["next_sid"] else f'“{esc(fu["text"])}”')
              + f' ({link(fu["url"], short_gh(fu["url"]))})')
+    elif s["thread"] is None:
+        e = s.get("edison") or {}
+        if e.get("parent_sid"):
+            f = "no thread; submitted during " + link("#p-" + e["parent_sid"], e["parent_sid"])
+        elif e.get("committed_by_sid"):
+            f = "no thread; files committed by " + link("#p-" + e["committed_by_sid"], e["committed_by_sid"])
+        else:
+            f = "no thread"
     else:
         f = "none in the thread"
     if s["merged"]:
@@ -484,13 +493,28 @@ def session_row(s):
         f'<tr id="t-{s["sid"]}"><td class="sid">{link("#p-" + s["sid"], s["sid"])}</td>'
         f'<td class="date">{esc(s["date"])}</td>'
         f'<td>{esc(s["requester"] or "not recorded")}</td>'
-        f'<td>{esc(s["tool_label"])}<br><span class="model">{esc(s["model_label"])}</span></td>'
+        f'<td>{esc(s["tool_label"])}<br><span class="model">{esc(s["model_label"]).replace("_", "_<wbr>")}</span></td>'
         f'<td>{esc(s["request"])}</td><td>{esc(s["result"])}</td>'
         f'<td>{esc(s["came_of_it"])}</td><td>{f}</td>'
         f'<td class="links">{link(s["prompt_url"], short_gh(s["prompt_url"]) or "link")}'
         f'<br>{link(COMPANION + "#" + s["sid"], "full text")}</td>'
         f'<td class="perma">{esc(pl.replace(S.ARCHIVE_DOI + ", " + S.ARCHIVE_FILE + ", ", ""))}</td></tr>'
     )
+
+
+PRE_COLS = 108      # characters of 7.4 pt DejaVu Sans Mono that fit the text width
+
+
+def pre(text):
+    """A <pre> block; hard-wrapped text slightly wider than the box is set smaller so
+    its lines do not wrap raggedly. The text itself is unchanged."""
+    lines = sorted(len(x) for x in text.split("\n") if x.strip())
+    style = ""
+    if lines:
+        wide = lines[-1] if lines[-1] <= 150 else lines[int(len(lines) * 0.9)]
+        if PRE_COLS < wide <= 150:
+            style = f' style="font-size: {max(5.4, 7.4 * PRE_COLS / wide):.2f}pt"'
+    return f"<pre{style}>{esc(text)}</pre>"
 
 
 def prompt_block(s, rec):
@@ -503,29 +527,39 @@ def prompt_block(s, rec):
     parts = [f'<div class="prompt" id="p-{s["sid"]}">', head]
     if s.get("cli"):
         for t, p in s["cli"]["prompts"]:
-            parts.append(f'<div class="plabel">At {esc(t)} into the session:</div><pre>{esc(p)}</pre>')
+            parts.append(f'<div class="plabel">At {esc(t)} into the session:</div>{pre(p)}')
     elif s["prompt_text"]:
         if s["prompt_first_text"] is not None:
             parts.append('<div class="plabel">As first posted:</div>'
-                         f'<pre>{esc(s["prompt_first_text"])}</pre>'
+                         + pre(s["prompt_first_text"]) +
                          '<div class="plabel">As archived (edited later):</div>')
-        parts.append(f'<pre>{esc(s["prompt_text"])}</pre>')
+        parts.append(pre(s["prompt_text"]))
         for extra in s["prompt_items"][1:]:
             if extra["kind"] == "review_comment":
                 parts.append(f'<div class="plabel">Review comment on <code>{esc(extra.get("path") or "")}</code>'
                              f' ({link(S.item_url(extra), "GitHub")}, id {extra["id"]}):</div>'
-                             f'<pre>{esc(extra.get("body") or "")}</pre>')
+                             + pre(extra.get("body") or ""))
     else:
-        parts.append(f'<div class="plabel">{esc(s["request"])}.</div>')
+        label = s["request"] or "No prompt text in the record"
+        parts.append(f'<div class="plabel">{esc(label)}{"" if label[-1:] in ".?!…" else "."}</div>')
     notes = "; ".join(s["notes"])
     if notes:
         parts.append(f'<div class="pnote">Record note: {esc(notes)}.</div>')
     fu = s["followup"]
     checked = (f'{esc(fu["user"])} on {esc(fu["date"])}: “{esc(fu["text"])}” ({link(fu["url"], short_gh(fu["url"]))})'
                if fu else "not recorded")
+    e = s.get("edison") or {}
+    if not fu and s["thread"] is None:
+        checked = ("no thread of its own; submitted during " + link("#p-" + e["parent_sid"], e["parent_sid"])
+                   if e.get("parent_sid") else
+                   "no thread of its own; files committed by " + link("#p-" + e["committed_by_sid"], e["committed_by_sid"])
+                   if e.get("committed_by_sid") else "no thread of its own; not recorded")
     kept = ("commits named in the reply are in the history of " + ", ".join(s["kept_in"])
             if s["kept_in"] else "no commit named in the reply is in main, the manuscript branch or the JMI branch"
             if s["commits"] else "no commit named in the reply")
+    if e:
+        kept = (f"the task files are in the repository from commit {e['first_commit'][:7]}"
+                if e.get("first_commit") else "not recorded")
     parts.append(
         '<div class="pout">'
         f'<b>Output:</b> {esc(s["result"])} ({esc(s["came_of_it"])}). '
@@ -574,7 +608,10 @@ table.sessions .model { color: #555; } table.sessions .perma { font-family: 'Dej
 .thread { break-inside: avoid-page; }
 .thread h3 { font-size: 10.5pt; margin-top: 14pt; border-bottom: 0.6pt solid #999; }
 .prompt { margin: 6pt 0 10pt; }
-.pmeta { font-size: 8pt; color: #333; margin-bottom: 2pt; break-after: avoid; }
+.pmeta { font-size: 8pt; color: #333; margin-bottom: 2pt; break-inside: avoid; break-after: avoid; }
+h2, h3, h4 { break-after: avoid; break-inside: avoid; }
+pre { orphans: 3; widows: 3; }
+.nowrap { white-space: nowrap; }
 .plabel { font-size: 8pt; font-style: italic; margin: 3pt 0 1pt; break-after: avoid; }
 pre { font-size: 7.4pt; line-height: 1.28; white-space: pre-wrap; overflow-wrap: anywhere;
       background: #f6f6f6; border-left: 1.5pt solid #bbb; padding: 3pt 5pt; margin: 0 0 3pt; }
@@ -667,7 +704,7 @@ def build_main_html(sessions, rec, c, values, texts):
         n = ss[0]["thread"]
         url = S.thread_url(rec, n) if not key.startswith("zz") else ""
         out.append(f'<h3 id="th-{esc(key)}">{link(url, title) if url else esc(title)}'
-                   f' <span class="small">({len(ss)} session{"s" if len(ss) != 1 else ""})</span></h3>')
+                   f' <span class="small nowrap">({len(ss)} session{"s" if len(ss) != 1 else ""})</span></h3>')
         for s in ss:
             out.append(prompt_block(s, rec))
     out.append(fill(texts["outputs"], values))
@@ -766,7 +803,7 @@ def main():
         "n_sessions": c["n_sessions"], "output_mchars": f"{c['output_chars'] / 1e6:.1f}",
         "prompt_kchars": f"{c['prompt_chars'] / 1e3:.0f}", "n_pending": c["pending"],
         "n_pending_items": len(pending_items),
-        "n_with_commits": c["with_commits"], "n_kept": c["kept"], "n_no_followup": c["no_followup"],
+        "n_with_commits": c["with_commits"], "n_kept": c["kept"], "n_no_followup": c["no_followup"], "n_no_thread": c["no_thread"],
     }
     for lab, n in c["by_tool_label"].items():
         values["n_" + re.sub(r"\W+", "_", lab.lower()).strip("_")] = n
@@ -777,6 +814,8 @@ def main():
     # numbers quoted in the hand-written sections
     def rows_of(pred):
         return [s for s in sessions if pred(s)]
+    cli = [x for x in sessions if x.get("cli")]
+    values["cli_sid"] = link("#p-" + cli[0]["sid"], cli[0]["sid"]) if cli else "not in the record"
     values["n_edison_noquery"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["prompt_text"]))
     values["n_edison_noanswer"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["outputs"]))
     values["n_edison_nr"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["requester"]))

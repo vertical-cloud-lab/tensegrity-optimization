@@ -21,7 +21,7 @@ Run by `check_history.py` on the build of 2026-12-29. All checks passed.
 - 805 of 805 prompts are printed character for character in the document the PDF is made from
 - 805 of 805 prompts are given character for character in the companion file
 - PDF text: 40 of 40 randomly chosen prompts are found in the PDF's extracted text (whitespace ignored, since the PDF wraps lines)
-- PDF: 394 pages
+- PDF: 388 pages
 
 ## 3. GitHub links have the right form
 
@@ -41,7 +41,7 @@ Run by `check_history.py` on the build of 2026-12-29. All checks passed.
 
 ## 6. Quotations in the history text are exact
 
-- 57 of 57 quoted passages are found word for word in the records; 53 of them link to the comment, review, issue or pull request they quote, and each of those is found in that item
+- 117 of 117 quoted passages are found word for word in the records; 113 of them link to the comment, review, issue or pull request they quote, and each of those is found in that item
 
 ## 7. No em or en dashes in the hand-written text
 
