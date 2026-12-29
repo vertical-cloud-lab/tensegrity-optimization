@@ -1,0 +1,1454 @@
+% =============================================================================
+% supplementary.tex -- Supplementary Materials for the Journal of Materials
+% Informatics version of the tensegrity BO paper (jmi/manuscript.tex).
+%
+% Started on 2026-12-29 from manuscript/supplementary.tex. Changes: JMI
+% numbering (Supplementary Note/Figure/Table N), the interim replicate-study
+% record of 2026-10-17 in place of the withheld paragraph, the second video
+% analysis of the rebound index, and the hypervolume reference-point table.
+%
+% Build (from jmi/): pdflatex supplementary; biber supplementary;
+%   pdflatex supplementary; pdflatex supplementary
+% =============================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\graphicspath{{./}{../}{../manuscript/}}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{subcaption}
+% Keep each section's floats inside that section.
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{Supplementary Note \thesection.}{0.5em}{}
+\usepackage[backend=biber, bibstyle=chem-acs, citestyle=numeric-comp,
+  sorting=none, articletitle=true, doi=true, maxbibnames=6, minbibnames=3,
+  maxcitenames=2, natbib=true]{biblatex}
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map[overwrite]{\step[fieldsource=shortjournal]%
+                  \step[fieldset=journaltitle, origfieldval]}}}
+\DefineBibliographyExtras{english}{\protected\def\bibrangedash{-}}
+\addbibresource{references.bib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+% Main-text labels, read from manuscript.aux (build the main text first).
+\externaldocument[ms-]{manuscript}
+% Let TeX loosen a line rather than push a long file path into the margin.
+\setlength{\emergencystretch}{3em}
+% House style: no en dashes anywhere, including ranges (as in the main text).
+\sisetup{range-phrase = { to }, range-units = single}
+
+% Synthetic-placeholder (dummy) data convention, matching the main text:
+% any stand-in value is typeset in violet. None remain as of 2026-09-15.
+\definecolor{dummydata}{RGB}{142,68,173}
+\newcommand{\dummy}[1]{\textcolor{dummydata}{#1}}
+
+% JMI numbering: Supplementary Note 1, Supplementary Figure 1,
+% Supplementary Table 1. Equations keep an S prefix.
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\figurename}{Supplementary Figure}
+\renewcommand{\tablename}{Supplementary Table}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\newcommand{\repo}{https://github.com/vertical-cloud-lab/tensegrity-optimization}
+
+\title{Supplementary Materials:\\
+  Experiment-Driven Bayesian Optimization of the Impact Response of\\
+  Multi-Material 3D-Printed Tensegrity-Inspired Structures}
+\author{Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han,\\ Jeffrey R. Hill, and Sterling G. Baird\\
+  {\small Department of Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA}}
+\date{}
+
+\begin{document}
+\maketitle
+
+These Supplementary Materials give the design, fabrication, test, and
+analysis details behind the main text, with the Supplementary Notes,
+Figures, and Tables that it cites. Where a detail is recorded in the
+project repository (\href{\repo}{\repo}), we link the pull request (PR)
+or issue that holds it; the Availability of Data and Materials statement
+of the main text lists the repository's contents. Citations use the
+reference list at the end of this document, which is numbered
+independently of the main text. Abbreviations follow the main text: PLA
+(polylactic acid), TPU (thermoplastic polyurethane), FDM
+(fused-deposition modeling), CFC (the SAE~J211/1 channel frequency class
+of a filter), BO (Bayesian optimization), GP (Gaussian process), SAASBO
+(the sparse axis-aligned subspace GP surrogate), qNEHVI (noisy expected
+hypervolume improvement), NUTS (the No-U-Turn Sampler), MAPE (mean
+absolute percentage error), SEM (standard error of the mean), LHS (Latin
+hypercube sampling), RH (relative humidity), and CV (coefficient of
+variation). The two objectives are the transmissibility $t_{180}$ and the
+mass-weighted rebound index $I_{\mathrm{reb}} = m\,e_{\mathrm{reb}}^2$;
+the optimizer that recommended batches 2 to 4 minimized the first-power
+form $E_{\mathrm{reb}} = e_{\mathrm{reb}}\,m\,g\,h$ instead. On this rig
+a low rebound index mostly marks a stiff specimen rather than one that
+absorbs more energy (Supplementary Note~\ref{si:rebound}).
+
+% -----------------------------------------------------------------------------
+\section{Positioning Against Prior Work}
+\label{si:novelty}
+% -----------------------------------------------------------------------------
+Supplementary Table~\ref{tab:si-novelty} positions the present campaign against selected
+prior efforts spanning the three elements it combines: impact-tested printed
+tensegrity-inspired structures, rigid-flexible additive fabrication, and
+Bayesian optimization (BO) of architected materials. The main text
+(Sections~1.1 to~1.3) discusses each of these studies. None of them combines a
+multi-material fused-deposition-modeling (FDM) tensegrity-inspired
+architecture with an experiment-driven optimization loop.
+
+\begin{table}[ht]
+  \centering
+  \caption{Positioning of this work against selected prior efforts
+    spanning the elements combined here. The present campaign uses
+    physical drop measurements of the transmissibility ($t_{180}$)
+    and the mass-weighted rebound index
+    ($I_{\mathrm{reb}}$, Eq.~(1) of the main text, whose first-power
+    form $E_{\mathrm{reb}}$ recommended batches 2 to 4)
+    as its BO responses. It does not optimize specific energy
+    absorption or crush energy.}
+  \label{tab:si-novelty}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    Study & Architecture & Fabrication & Optimization & Response optimized & Ground truth \\
+    \midrule
+    Pajunen et~al.\ 2019~\cite{pajunen2019design}
+      & Truncated-tetrahedral & Single-material & None & n/a & Experiment \\
+      & tensegrity-inspired & 3D print & (single condition) & & (drop impact) \\[2pt]
+    Intrigila et~al.\ 2022~\cite{intrigila2022fabricationandexperimental}
+      & Bistable tensegrity-like & Single-material & None & n/a & Experiment \\
+      & lattice unit cell & 3D print & & & (quasi-static compr.) \\[2pt]
+    Mo et~al.\ 2023~\cite{mo2023accelerated}
+      & Architected lattices & n/a (simulation) & Multifidelity BO & Simulated response & Simulation \\
+      & & & & metric & (+ sparse high-fid.) \\[2pt]
+    Almeida et~al.\ 2025~\cite{almeida2025highstrainrate};
+      & Tensegrity-inspired & Additive & None reported & n/a & Experiment \\
+    \ \ Davami et~al.\ 2025~\cite{davami2025dynamicanalysis}
+      & structures & manufacturing & & & (high-rate/dynamic) \\[2pt]
+    Wang et~al.\ 2026~\cite{wang2026integrated}
+      & Tensegrity-inspired & Integrated & None reported & n/a & Physical \\
+      & rigid-flexible metamat. & dual-material & & & validation \\[2pt]
+    \textbf{This work}
+      & Tensegrity-inspired & Multi-material & Experiment-driven & $t_{180}$; $E_{\mathrm{reb}}$ & Physical \\
+      & $T_3$-prism cell (PLA/TPU) & FDM (PLA + TPU) & BO (SAASBO/qNEHVI) & (reported as $I_{\mathrm{reb}}$) & experiment \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Printability Screens and As-Built Resolution}
+\label{si:printability}
+% -----------------------------------------------------------------------------
+The constant-mass projection of the main text (Section~2.1) scales every
+candidate design before printing. This section records the two printability
+screens applied to the projected designs and what the print record shows
+about them, and the as-built scatter in mass.
+
+\paragraph{Printability screens.} We also checked each projected design against two printability
+limits. Both were recorded as warnings, and neither was used to reject
+or change a design. The campaign code evaluates both on the as-printed
+geometry of every recommended design
+(\texttt{bo/\allowbreak t3\_prism\_bo\_campaign.py} in the project
+repository, added in \href{\repo/pull/102}{PR~\#102}). It flags a design in the batch tables
+as ``envelope ${>}$ 250~cm$^3$'' or ``cable ${<}$ 3.0~mm''. The first compares $\pi R^2 H$ with
+\SI{250}{cm^3}, where $R$ is the radius of the circle through the
+joint centers and $H$ is the height between joint centers. The
+\SI{250}{cm^3} value is a nominal size limit carried over from an
+earlier simulation study. It is not the printer's build volume, and
+because it is measured to the joint centers it undercounts the printed
+part. Seven printed specimens (five designs) exceeded it. The second
+limit is a \SI{3.0}{mm} minimum on the printed TPU cable diameter,
+adopted after the thin, unsupported top cables of early PETG test
+prints failed. Because the projection scales the whole cell, a
+design at the \SI{3.0}{mm} lower bound of the cable variable can print
+thinner. Nine specimens printed with cables of 2.51 to \SI{2.78}{mm},
+including all four batch-4 specimens that reduced the peak shock
+(main text, Section~3.2). With hand-painted tendon supports
+(Supplementary Note~\ref{si:supports}), all nine printed. One had
+stringing, one had a slight tendon indent, and seven had no logged
+defect. The most common tendon defect was a TPU strand that did not
+fuse to the tendon and came away from it. It was logged on five
+specimens, all with cables of 3.28 to \SI{4.23}{mm}. The \SI{3.0}{mm}
+value is therefore a conservative rule for this workflow. Our prints
+do not show that thinner cables cause more defects.
+
+\paragraph{As-built resolution.} The nozzle diameter, the slicer line width,
+and support interaction discretize the as-built cross-sections, so the
+effective search granularity is coarser than the nominal continuous box.
+The \SI{3.0}{mm}
+lower bound on the TPU cable diameter is likewise a limit of this
+workflow. It is the printability minimum described above, set by
+printing unsupported cables and by the slicer's auto-support
+detection on the H2D printer used in this study. Two sets of repeated prints bound the
+fabrication scatter in mass. One seed design printed three times has a
+mass standard deviation of \SI{0.457}{g}, the value used in the
+observation noise model (main text, Section~2.4). The batch-3
+plate, also printed three times, averaged 19.59, 19.86, and
+\SI{20.07}{g} per print, so its second and third prints ran
+\SI{0.27}{g} and \SI{0.48}{g} heavier specimen for specimen. That is a
+per-print flow offset rather than random scatter.
+
+% -----------------------------------------------------------------------------
+\section{Joint-Design Study}
+\label{si:joints}
+% -----------------------------------------------------------------------------
+We developed the strut-to-cable junction through an OpenSCAD study of five
+candidate joints (Supplementary Figure~\ref{fig:si-joints}; Designs~A to E: anchor-bulb, dovetail, TPU-sleeve overmold,
+eyelet-loop, and TPU-rebar), followed by a sixth, captive-core design
+(Design~F). Every campaign specimen uses Design~F, a captive TPU core inside
+a PLA shell. At each strut end the tendons meet in a TPU core that is too
+large to pass back out through the shell's tendon bores. The joint therefore
+holds mechanically even though PLA and TPU bond weakly, and the shell keeps
+the soft tendon away from layer-line failure at the transition. The campaign CAD
+(\texttt{cad/t3-prism/t3-prism.scad} in the project repository) builds this
+joint with \texttt{use\_captive\_core = true}.
+
+Full results, renders, and the design reviews are documented in
+\href{\repo/pull/39}{PR~\#39} (joint design) and
+\href{\repo/pull/35}{PR~\#35} (CAD parameterization and print history).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/joints/all_iso_montage.png}\\[2pt]
+  \includegraphics[width=\linewidth]{../figures/joints/all_section_montage.png}
+  \caption{Five candidate strut-to-cable joint geometries from the
+    OpenSCAD joint study (left to right: A anchor-bulb, B dovetail,
+    C TPU-sleeve overmold, D eyelet-loop, E TPU-rebar; top row
+    isometric, bottom row section views). The study renders use the
+    polyethylene terephthalate glycol (PETG, orange) and TPU (cyan)
+    material pair under which the joint family was first developed.
+    The campaign specimens use none of these five. They use the later
+    captive-core joint (Design~F), a TPU core inside a PLA shell, with
+    the PLA/TPU pair of the main text.}
+  \label{fig:si-joints}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Support Strategy for Soft Members}
+\label{si:supports}
+% -----------------------------------------------------------------------------
+Near-vertical TPU tendons are otherwise unsupported during printing. For the
+printed campaign batches, we disabled automatic support generation and
+painted PLA supports manually in Bambu Studio along the edge of each
+tendon. The support type is ``Tree (manual)'', which grows tree supports
+only from the painted regions (Supplementary Table~\ref{tab:si-print-params}). We
+tightened the support-to-object XY clearance from \SI{0.35}{mm} to
+\SI{0.2}{mm} during tuning on the S0 reference prism
+(\href{\repo/issues/98}{issue~\#98}). The most frequent cosmetic defects
+that we log per specimen in the print key (Supplementary Note~\ref{si:printkey}) are
+TPU stringing and small bubbles in diagonal tendons. On five specimens
+(two seed and three batch-2) a TPU strand did not fuse to its tendon and
+came away from it, and the print key attributes two of these to support
+removal.
+
+In parallel, we built an automated alternative in software and archived
+it, but no campaign specimen used it. Every campaign specimen was printed
+with the manually painted supports described above. The alternative
+combines a tensegrity-specific Bambu Studio recipe (support threshold angle
+lowered from \SI{40}{\degree} to \SI{10}{\degree}, support material matched
+to the rigid extruder) with narrowing support pillars placed by ray-casting
+against the underside of the printable mesh. The narrowing-pillar
+workflow is documented in
+\href{\repo/pull/66}{PR~\#66}, and the H2D multi-part material assignment fix
+in \href{\repo/pull/64}{PR~\#64}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/photos/print-timelapse-plate1.jpg}
+  \caption{Three frames from the build-chamber camera timelapse of
+    plate~1 of the replicate study (Supplementary Note~\ref{si:rankstability}),
+    printed in black PLA with the batch-4 settings, on the Bambu Lab~H2D
+    (\url{https://youtu.be/EmCLms7-Bd8}). The nine specimens print
+    upright, with the prism axis normal to the build plate, beside a
+    prime tower. (a)~First layers, with the bottom TPU tendons and
+    the strut-end housings. (b)~Mid-height, with the struts and the
+    painted PLA supports partly built. (c)~Final layers, with the top
+    tendons complete. The frames are only cropped and down-scaled.}
+  \label{fig:si-print-timelapse}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Print Parameters and Process Control}
+\label{si:process}
+% -----------------------------------------------------------------------------
+Supplementary Table~\ref{tab:si-print-params} lists the multi-material print parameters,
+transcribed from the archived as-printed Bambu Studio project. The joint
+geometry is described in Supplementary Note~\ref{si:joints} and the support strategy in
+Supplementary Note~\ref{si:supports}.
+
+\paragraph{Moisture and nozzle management.} TPU is hygroscopic, so we
+fed the soft filament from a heated dry box whose relative humidity we
+logged per print: \SI{8}{\percent} for the seed batch, \SI{11}{\percent} for batches 2 and 3, and \SI{7}{\percent} for batch 4. Midway through the seed batch the
+TPU extruder developed a progressive drop in flow (a partial clog,
+compounded by a stray PLA fragment found inside the extruder). We
+resolved it by performing a cold pull and moving the TPU to a dedicated
+high-flow \SI{0.6}{mm} nozzle, after which print quality was restored.
+We identify the affected and post-fix specimens in the print key so
+that any nozzle-related covariate can be checked against the measured
+objectives.
+
+\begin{table}[ht]
+  \centering
+  \caption{Multi-material print parameters on the Bambu Lab~H2D,
+    transcribed from the archived as-printed Bambu Studio project
+    (\texttt{t3-prism-bo-batch.\allowbreak H2D-MM-\allowbreak PLAstruts-\allowbreak
+    TPUcables.\allowbreak as-printed.3mf}, Bambu Studio 2.7.1). Filaments are Bambu Lab PLA Basic (struts,
+    support material) and Bambu Lab TPU~85A (tendons). The print
+    profile is ``0.30\,mm Standard @BBL H2D 0.6 nozzle.''}
+  \label{tab:si-print-params}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Parameter & PLA (struts) & TPU 85A (tendons) \\
+    \midrule
+    Nozzle                             & \SI{0.6}{mm} & 0.4 then \SI{0.6}{mm} HF\textsuperscript{a} \\
+    Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & 240\textsuperscript{b} \\
+    Max volumetric speed (mm\textsuperscript{3}/s) & 30\textsuperscript{b} & 2.5\textsuperscript{b} \\
+    Bed temperature, profile (\textdegree C) & 55 & 35 \\
+    Layer height / line width (mm)     & \multicolumn{2}{c}{0.30 / 0.62} \\
+    Infill                             & 15\% grid, 2 walls & near-solid \\
+    Outer / inner wall speed (mm/s)    & \multicolumn{2}{c}{200 / 300 (profile)} \\
+    Filament drying                    & n/a & dry box, 7 to 11\% RH (logged per print) \\
+    Build-plate type                   & \multicolumn{2}{c}{Textured PEI} \\
+    Build orientation                  & \multicolumn{2}{c}{Upright (Supplementary Figure~\ref{fig:si-print-timelapse})} \\
+    Supports                           & \multicolumn{2}{c}{Tree (manual), PLA, only where painted\textsuperscript{c}} \\
+    \bottomrule
+  \end{tabular}\par\vspace{2pt}
+  {\footnotesize\raggedright \textsuperscript{a}The TPU side ran a standard
+  \SI{0.4}{mm} nozzle until the mid-batch clog, then a dedicated
+  high-flow (HF) \SI{0.6}{mm} nozzle. Affected specimens are flagged in
+  the print key.
+  \textsuperscript{b}Seed and batch-2 plates, as recorded in their
+  archived slicer projects (first TPU layer at \SI{235}{\celsius}).
+  Batch 3 printed PLA at \SI{217}{\celsius} and \SI{20.5}{mm^3/s} and
+  TPU at \SI{244}{\celsius} and \SI{3.6}{mm^3/s}. Batch 4 used
+  \SI{226}{\celsius} and \SI{29.5}{mm^3/s} for PLA and
+  \SI{236}{\celsius} and \SI{2.6}{mm^3/s} for TPU (main text, batch lines of
+  the model-recommended batch-results table). The wall speeds ask for
+  more flow than either limit allows, so the volumetric limit sets the
+  extrusion rate of both materials.
+  \textsuperscript{c}Bambu Studio's ``Tree (manual)'' support type
+  grows tree supports only from regions painted with the support tool.
+  We painted them along the edge of each tendon
+  (Supplementary Note~\ref{si:supports}). The batch-3 and batch-4 slicer projects
+  archived with the campaign code record supports as off, so the
+  supports of those batches rest on the print log.\par}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{As-Printed Campaign Record (Print Key)}
+\label{si:printkey}
+% -----------------------------------------------------------------------------
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.6\linewidth]{../figures/bo/fig-seed-designs.pdf}
+  \caption{The nine Sobol seed designs at their commanded geometry, drawn
+    to one common scale (\SI{20}{mm} bar) as in Fig.~2 of the main
+    text. Each drawing is labeled with its Sobol spec and the ID of its
+    printed specimen. Specs 03 and 06 (asterisks) were printed but not
+    drop-tested (they have no session in the campaign record), and spec
+    08 is labeled with its tested specimen, bag26v.}
+  \label{fig:si-seed-designs}
+\end{figure}
+Supplementary Table~\ref{tab:si-printkey} is the print key for the seed campaign: every
+specimen's print identifier, its design, its weighed mass, and its logged
+defects. The authoritative machine-readable key
+(\texttt{bo/t3-prism-bo-batch-print-key.csv}) and the as-printed slicer
+project (one specimen per named build plate) are archived in the project
+repository (added in \href{\repo/pull/102}{PR~\#102}).
+Two entries deserve care. We printed design 08 three times. The plate label
+in the archived slicer project and a contemporaneous issue comment disagree on
+which specimen is the official one (\textit{dea4ls} versus \textit{bag26v}),
+and pending confirmation we use \textit{bag26v}, the print that was
+drop-tested, in the analysis. Both are prints of the same geometry, so
+the choice changes no reported value. The
+triplicate prints of design 08 also supply the only print-to-print
+repeatability number for a seed design, a mass standard deviation of
+\SI{0.457}{g}. Three prints of a single geometry do not give a general
+process repeatability estimate. Separately, one tested specimen
+(\textit{amdjwm}) has no confirmed design mapping and is excluded from the
+surrogate fit until identified.
+
+\begin{table}[ht]
+  \centering
+  \caption{Print key for the seed campaign (nine Sobol designs plus the S0
+    reference). Masses weighed on a \SI{0.01}{g} scale. TPU fed from a heated
+    dry box at 8\% relative humidity where logged. The first five specimens
+    (printed before the TPU nozzle fix) used the standard \SI{0.4}{mm} TPU
+    nozzle, and the rest used the high-flow \SI{0.6}{mm} nozzle. Of the
+    drop-tested specimens, bag26v and the reference bpx68c were printed
+    with the \SI{0.4}{mm} nozzle
+    (\texttt{t3-prism-article-print-covariates.csv}).}
+  \label{tab:si-printkey}
+  \small
+  \begin{tabular}{@{}llS[table-format=2.2]l@{}}
+    \toprule
+    Design & Specimen & {Mass (g)} & Logged defects \\
+    \midrule
+    Spec 00 & 9hhbkp & 21.62 & none \\
+    Spec 01 & 6lhxfy & 18.50 & slight strut misprint; divot on one top tendon \\
+    Spec 02 & autv5r & 22.04 & minor tendon misalignment near top \\
+    Spec 03 & ebdna8 & 19.61 & two strands separated from bottom tendons (support removal) \\
+    Spec 04 & nvxsrv & 20.66 & misalignment ring after printer pause \\
+    Spec 05 & 6nheas & 21.73 & two strands separated from bottom tendons (support-related) \\
+    Spec 06 & 1zm8rv & 18.50 & stringing along diagonal tendons \\
+    Spec 07 & ajhby6 & 20.53 & filament line pulled from bottom struts \\
+    Spec 08 & dea4ls & 22.29 & stringing; residual PLA on tendon \\
+    Spec 08 & bag26v & 21.42 & some stringing on tendon \\
+    Spec 08 & ghmj4y & 22.10 & inconsistent tendon cross-section near top \\
+    S0 ref. & bpx68c & 20.23 & none major \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Supplementary Table~\ref{tab:si-printkey-r2} is the corresponding logged key for
+the three model-recommended batches. Every batch-2 and batch-3
+specimen printed at about 11\% dry-box relative humidity and every
+batch-4 specimen at about 7\%. The batch-3 plate was printed three
+times. The second-print specimens (2dran1 to 2dran9) weighed 19.48 to
+\SI{20.32}{g}, on average \SI{0.27}{g} heavier than the matching
+first-print specimens, and were all logged defect-free. The third-print
+specimens (dran31 to dran39, printed 2026-09-28) weighed 19.68 to
+\SI{20.56}{g} (mean \SI{20.07}{g}), and the print log notes no
+defects. Our print log confirms each 2dran$N$ and dran3$N$ as a
+re-print of drran$N$ at the same Ax trial, so the three prints pair
+specimen for specimen (Supplementary Table~\ref{tab:si-round3-repeatability}). The nine
+second-print specimens entered the surrogate fit as distinct completed
+trials at their own weighed masses and per-session standard errors.
+The third print was drop-tested on \mbox{2026-09-28}, \mbox{2026-09-29}, and
+\mbox{2026-10-02} (20 drops each, all captures clean) and has not yet entered
+the fit. Its records are archived in the project repository (added in
+\href{\repo/pull/86}{PR~\#86}). The
+authoritative machine-readable keys, with plate positions and the
+mapping evidence per row, are the
+\texttt{t3-prism-bo-round1/round3/round4-print-key.csv} files
+archived with the manuscript data.
+
+\begin{table}[ht]
+  \centering
+  \caption{Print key for the model-recommended batches, first prints
+    only. The text summarizes the second and third prints of the batch-3
+    designs. Masses weighed on a \SI{0.01}{g} scale.}
+  \label{tab:si-printkey-r2}
+  \small
+  \begin{tabular}{@{}cclS[table-format=2.2]l@{}}
+    \toprule
+    Batch & Trial & Specimen & {Mass (g)} & Logged defects \\
+    \midrule
+    2 & 10 & r2d2c9 & 17.91 & none \\
+    2 & 11 & r2d2c4 & 19.33 & string on one top tendon; partial \\
+      &    &        &       & \ \ TPU detachment \\
+    2 & 12 & r2d2c2 & 17.96 & none \\
+    2 & 13 & r2d2c1 & 19.38 & detached TPU string, two top \\
+      &    &        &       & \ \ tendons; odd foot support \\
+    2 & 14 & r2d2c6 & 19.11 & none \\
+    2 & 15 & r2d2c7 & 18.51 & none \\
+    2 & 16 & r2d2c3 & 18.63 & none \\
+    2 & 17 & r2d2c8 & 19.98 & full-span strings, two bottom \\
+      &    &        &       & \ \ tendons \\
+    2 & 18 & r2d2c5 & 23.47 & none \\
+    \midrule
+    3 & 28 & drran5 & 19.88 & tiny bubbles, diagonal tendons \\
+    3 & 29 & drran4 & 19.92 & none \\
+    3 & 30 & drran9 & 19.34 & none \\
+    3 & 31 & drran3 & 19.92 & tiny bubbles, diagonal tendons \\
+    3 & 32 & drran7 & 20.06 & tiny bubbles, diagonal tendons \\
+    3 & 33 & drran2 & 19.33 & none \\
+    3 & 34 & drran6 & 19.24 & tiny bubbles, diagonal tendons \\
+    3 & 35 & drran8 & 19.32 & none \\
+    3 & 36 & drran1 & 19.31 & none \\
+    \midrule
+    4 & 37 & corny7 & 19.62 & none \\
+    4 & 38 & corny2 & 20.21 & none \\
+    4 & 39 & corny8 & 19.64 & none \\
+    4 & 40 & corny5 & 20.58 & none \\
+    4 & 41 & corny6 & 19.45 & none \\
+    4 & 42 & corny1 & 20.20 & TPU mixed into one PLA strut layer \\
+    4 & 43 & corny9 & 19.46 & none \\
+    4 & 44 & corny4 & 20.56 & small pores, diagonal tendons \\
+    4 & 45 & corny3 & 20.15 & none \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Drop-Tower Protocol and Rig Characterization}
+\label{si:drop}
+% -----------------------------------------------------------------------------
+The campaign fixture is a Lansmont Model~23 shock test system with a Test
+Partner~4 data-acquisition console. This section gives the protocol and
+rig details behind Section~2.3 of the main text.
+
+\paragraph{Protocol.} The drop height is \SI{60}{in}, with the specimen
+upright on the carriage plate. We discard the first 2 drops of each
+session as seating warm-up. Session length differs by batch. Seed
+sessions recorded 101 drops per specimen (103 for autv5r), batch-2
+sessions 21 or 22, and batch-3 and batch-4 sessions 20. After the
+warm-up discard, 99 (101), 19 or 20, and 18 stabilized drops per
+specimen enter the means. The per-specimen summaries archived with the
+data count every valid capture, including the 2 warm-up drops (column
+\texttt{n\_valid}), and the raw series tables of the seed sessions hold
+101 events each (103 for autv5r).
+The statistical minimum from the pre-campaign variance study is five
+stabilized drops after two warm-ups. The seed sessions showed that the
+stabilized mean is insensitive to session length: their within-session
+per-drop CVs were 0.17 to 0.48\%, with flat post-warm-up trends. A
+replay of the seed sessions truncated to their first 20 stabilized
+drops left the transmissibility ranking of all nine tested seed
+specimens unchanged. The largest shift of a session mean was $+0.008$
+(bag26v). Gaps between specimens adjacent in the ranking were 0.002 to
+0.087, and at 20 drops the standard error of each mean (0.0002 to
+0.0011) was still below the smallest gap except for the closest pair.
+That pair (bpx68c and ajhby6) kept its order because truncation shifted
+both upward, but at 20 drops the two differ by only 0.00006 against
+standard errors of 0.0003 and 0.0010, so they are effectively tied
+(\texttt{t3-prism-drop-count-sensitivity.csv}). One drop takes roughly
+\SI{42}{s}, so shortening the sessions cut tower time per specimen from
+about 70 minutes of drops to about 15 while keeping roughly four times
+the minimum stabilized-drop budget, and a shorter session enters the
+surrogate with a proportionally larger standard error. The three prints
+of batch 3 later showed that seating and print variation limit what one
+session can claim far more than session length does, so we reserve the
+freed tower time for re-seats and repeat prints. From batch 3 on, we
+recorded three high-speed video clips (\SI{959}{fps}) per specimen; the
+seed batch and batch 2 were not filmed. From batch 4 on, we film drops
+1, 10, and 20 so that clips pair deterministically with captures. The
+camera cannot resolve the millisecond-scale impact pulse (one to two
+frames), so the accelerometer channels produce the objectives, and the
+video documents the post-impact motion and checks the rebound fraction
+$e_{\mathrm{reb}}$ (Supplementary Note~\ref{si:rebound}). Synchronized laser-Doppler vibrometry is
+reserved for follow-up characterization of selected designs. Capture
+settings:
+\SI{1.25}{MHz} sample rate, \SI{100}{ms} record, \SI{2}{ms} pre-trigger,
+\SI{150}{G} trigger on the base channel, AC-coupled ICP conditioning.
+After a settings-loss event, we re-verified the console settings
+digit-for-digit against an archived screenshot and confirmed data
+continuity to within about 1\%.
+% TODO (lab): Marcus asked on 2026-09-02 that a person verify the
+% per-session drop counts. On 2026-11-05 Claude checked them against the
+% raw TP4 series tables (data/drop-tests/sobol-campaign/raw/ on
+% copilot/add-drop-test-protocol-again) and the campaign analysis code
+% (n_valid counts the warm-up drops); a person should still confirm.
+
+\paragraph{Impact surface.} A blinded $3\times3$ crossover experiment over
+three candidate polyurethane mat arrangements (single \SI{0.25}{in} Shore
+70~OO, single \SI{0.5}{in} Shore 60~OO, stacked) and three specimens, five
+drops per cell, selected the single \SI{0.5}{in} Shore 60~OO sheet
+(\href{\repo/issues/88}{issue~\#88}, \href{\repo/pull/86}{PR~\#86}). The
+experiment was run twice: once with the cell order disclosed, and once
+with the nine five-drop blocks shuffled and the key withheld from the
+analyst, who had to recover each block's mat and specimen from the
+signals before the operator disclosed the key. Unlike the earlier felt
+stack, the selected mat does not measurably compact over 100-drop
+sessions.
+
+\paragraph{Sensors and calibration.} Base input: single-axis piezoelectric
+accelerometer on the carriage plate (\SI{1.059}{mV/G}, full scale
+\SI{9443}{G}). Top response: Dytran 3133A4 triaxial accelerometer
+(X/Y/Z 0.690/0.667/\SI{0.734}{mV/G}) seated in a printed pocket at the top
+vertex, mounted per ISO~5348. We retired an earlier single-axis channel
+after range clipping. We cross-calibrated the two base-capable channels in
+place over 15 co-located drops. The ratio was $0.953 \pm 0.001$ at
+CFC-180 (per-drop $0.952 \pm 0.004$) and stable across drop heights
+(\href{\repo/pull/74}{PR~\#74}).
+
+\paragraph{Filter implementation.} SAE~J211/1 specifies a phaseless
+four-pole Butterworth response, built as a two-pole filter run forward
+and backward whose design corner is $2.0775 \times \mathrm{CFC}$, so that
+the combined response falls by \SI{3}{dB} near $1.65 \times
+\mathrm{CFC}$. The campaign pipeline (\texttt{analyze\_capture} in the
+drop-test analysis code, \href{\repo/pull/86}{PR~\#86}) instead designs
+each two-pole pass at $1.65 \times \mathrm{CFC}$ (\SI{300}{Hz} for
+CFC-180 and \SI{1650}{Hz} for CFC-1000) and runs it forward and backward,
+which narrows every channel class by roughly 20\% (an effective CFC-144
+where CFC-180 was intended). The analysis audit of
+\href{\repo/issues/94}{issue~\#94} identified the difference, and the
+main-text trace figure uses the standard's
+recipe, but every campaign session, and therefore every reported
+$t_{180}$ and seat-gauge value, was processed with the narrower filter.
+On the trace drop of the main text the two filters give the same
+$t_{180}$ (1.045), while the CFC-1000 ratio is 1.287 under the standard
+filter and 1.204 under the pipeline's.
+% TODO (lab): re-process the sessions with butter(2, 2.0775*CFC) run
+% forward and backward and update every t180 and seat-gauge value, or keep
+% this description. Found on 2026-10-27 (Request D) and confirmed against
+% the code on 2026-11-27.
+
+\paragraph{Processing pipeline.} For each capture, we calibrate and
+CFC-filter every channel independently. We locate the impact as the
+absolute maximum of the CFC-180 base channel within the first
+\SI{15}{ms} of the record, form the top-vertex magnitude
+$\lVert\mathbf{a}_{\mathrm{top}}(t)\rVert$ from the three filtered
+triaxial components, and take each peak entering $t_{180}$ within
+\SI{5}{ms} of the impact, so the two peaks need not be simultaneous. We
+estimate each channel's baseline as the median of the record after
+\SI{70}{ms}, because at healthy tower speed the mat-contact foot begins
+before the \SI{2}{ms} pre-trigger window. $\Delta v$ is the integral of
+the baselined base channel over the impact region and doubles as the
+rig-health check. The time to second contact, $t_{\mathrm{second}}$, is
+the time from the impact to the largest excursion of the top-vertex
+envelope (the magnitude of the analytic signal over the three axes,
+after decimation to \SI{50}{kHz} and a 300 to \SI{900}{Hz} band-pass)
+between 15 and \SI{70}{ms} after the impact. A capture is excluded when it
+holds no top-vertex impact ($t_{180}$ below 0.5) or when a top channel
+exceeds half of its full scale. Each session mean averages the
+stabilized drops (drops 3 onward that pass these screens), and its
+standard deviation uses $n-1$. A session carries a
+\emph{transmissibility-drift flag}, which makes its mean provisional,
+when its stabilized $t_{180}$ series has a least-squares slope steeper
+than 0.06\% per drop with $p < 0.01$, or a change of more than 2.5\%
+between the means of its first and last five stabilized drops. These
+limits sit just outside the envelope of 16 earlier sessions (about 1,300
+stabilized drops) on the same mat. Supplementary Table~\ref{tab:si-processing}
+collects the parameters, as implemented in the archived analysis code
+(\texttt{analyze\_capture} and \texttt{t\_drift\_watch},
+\href{\repo/pull/86}{PR~\#86}).
+
+\begin{table}[ht]
+  \centering
+  \caption{Operational analysis parameters of the drop-tower pipeline,
+    as implemented in the archived analysis code.}
+  \label{tab:si-processing}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Parameter & Value \\
+    \midrule
+    Drop height & \SI{60}{in} (\SI{1.524}{m}) \\
+    Sample rate / record / pre-trigger & \SI{1.25}{MHz} / \SI{100}{ms} / \SI{2}{ms} \\
+    Trigger & \SI{150}{G} on the base channel \\
+    Reporting filter class & CFC-180: two-pole Butterworth at \SI{300}{Hz} per pass, \\
+     & forward and backward (about 20\% narrower than SAE J211/1) \\
+    Diagnostic filter class & CFC-1000: the same construction at \SI{1650}{Hz} \\
+    Filter boundary handling & SciPy \texttt{filtfilt} defaults (odd padding) \\
+    Impact location & maximum of the CFC-180 base channel, first \SI{15}{ms} \\
+    Peak-search window & $\pm$\SI{5}{ms} around the impact \\
+    Baseline estimate & median of the record after \SI{70}{ms} \\
+    Second contact & largest 300 to \SI{900}{Hz} envelope excursion, 15 to \SI{70}{ms} \\
+    Capture exclusions & $t_{180} < 0.5$, or a top channel above 50\% of full scale \\
+    Warm-up exclusion & first 2 drops per session \\
+    Drops recorded per session & 101 seed (103 autv5r); 21-22 batch 2; 20 batches 3-4 \\
+    Stabilized drops per specimen & 99 seed (101 autv5r); 19-20 batch 2; 18 batches 3-4 \\
+    Stabilized mean & mean of the stabilized drops; standard deviation with $n-1$ \\
+    Drift flag & slope $> 0.06$\%/drop with $p < 0.01$, or first-5 vs last-5 change $> 2.5$\% \\
+    Seat gauge (re-seat candidate) & CFC-1000 over CFC-180 transmissibility $\geq 1.145$ \\
+    Rig-health check & $\Delta v$ from the baselined base channel \\
+    Ringdown fit gate & $r^2 \ge 0.85$ (exponential fit) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Rig health and repair history.} We check rig health against
+the impact velocity change $\Delta v$ recovered from the base channel.
+Over an uninterrupted 100-drop session the $\Delta v$ coefficient of
+variation (CV, the standard deviation divided by the mean) was 0.54\%
+with a flat drift slope. Within a session, $\Delta v$ and the CFC-180 input
+typically ease down by 1 to 4\% as the polyurethane mat warms, and
+recover fully after a rest of minutes. After a mat rest or re-seat,
+$\Delta v$ and the input settle over the first 5 to 10 drops. Because
+$t_{180}$ is a ratio of output to input, that transient largely cancels
+in it: the seed sessions show flat $t_{180}$ trends after the 2-drop
+warm-up discard (per-drop CV 0.17 to 0.48\%), and the drift flag
+screens any session whose $t_{180}$ still trends. During commissioning, two guide-rod locking pins
+failed, and we discovered and recommissioned a defeated pin-park
+safety interlock. The
+pin-related friction produced a measurable $\Delta v$ deficit that resolved
+after repair (\href{\repo/issues/92}{issue~\#92}). We have performed
+more than 4{,}400 instrumented drops across roughly 80 printed specimens
+over about four months of commissioning, characterization,
+and campaign sessions (tallied through
+\href{\repo/issues/101}{issue~\#101} plus the batch records). The
+campaign batches themselves contribute about 1{,}500 stabilized
+captures including the second print of batch 3, and its third print
+adds 162 more.
+
+\paragraph{Ringdown diagnostics.} We recorded ringdown descriptors per
+drop as print-health
+diagnostics, but they are not campaign
+objectives (in prestressed tensegrities, natural frequencies track the prestress~\citep{ashwear2014natural}; our cells carry none). They are the fitted natural frequency $f_n$ and, where the
+exponential fit passes an $r^2 \ge 0.85$ gate, a damping ratio
+$\zeta$. Of the 44 sessions with an accepted $f_n$, all but two rang
+at 260 to \SI{470}{Hz}. The exceptions are r2d2c7 (\SI{682}{Hz}, batch
+2) and corny8 (\SI{764}{Hz}, batch 4). In the seed batch, $f_n$ was
+\SI{368}{Hz} for 6lhxfy, 455 for amdjwm, 322 for 6nheas, 468 for bpx68c,
+364 for 9hhbkp, 294 for nvxsrv, and 386 for autv5r, with no accepted
+estimate for ajhby6 or bag26v.
+
+\paragraph{Seating sensitivity, the between-seat rule, and the seat
+gauge.} The three prints of batch 3 (main text, Section~3.2) showed
+that a session can be internally stable and still misrepresent its
+design. The 1.251 session passed every within-session check, and the
+same design's two later prints read 1.029 and 1.045. Two standing
+conventions followed. First, under the \emph{between-seat replication
+rule}, any single-seating value that would drive a decision requires
+confirmation on an independent re-seat. Second, we defined an advisory
+\emph{seat gauge}, the broadband ratio of CFC-1000 to CFC-180
+transmissibility. It reads 1.00 to 1.07 on most sessions, and we
+treat a session whose gauge reaches 1.145 (1.15 to two decimals; the
+analysis code's cut) as a re-seat candidate. The
+third print is the first replicate data collected after the gauge was
+defined (\mbox{2026-09-12}). Its one gross outlier (dran35, 10.1\% above its design's
+median over the three prints) read 2.43, and its other eight sessions
+read 1.01 to 1.06. Over all 27 batch-3 sessions, the four at or above
+the threshold were each their design's highest value, and the gauge
+correlates with the deviation from the design median (Spearman
+$\rho = 0.52$, $p = 0.006$). Both conventions, with the
+session-by-session drift-watch record, are archived with the drop-test datasets
+in the project repository (added in \href{\repo/pull/86}{PR~\#86}). The three-print comparison is
+archived with the manuscript data
+(\texttt{t3-prism-bo-round3-three-print.csv}, generated by
+\texttt{scripts/\allowbreak figures/\allowbreak round3\_three\_print\_analysis.py}).
+
+\paragraph{Objective provenance and pre-registered review.} The objectives
+evolved through a measurability review
+(\href{\repo/pull/97}{PR~\#97}). Per-specimen crush energy in joules is not
+recoverable from this rig, because it has no falling-mass or displacement
+channel and the specimens stay elastic. The campaign responses are therefore the
+filtered peak-acceleration ratio $t_{180}$ and a mass-weighted score built
+on a provisional rebound fraction, with quasi-static crush metrics
+deferred to a load-frame campaign. The optimizer recommended batches 2 to
+4 under the first-power form $E_{\mathrm{reb}}$. After the final batch we
+adopted the mass-weighted rebound index $I_{\mathrm{reb}}$, built on the
+square of the rebound fraction, which the paper reports and any later
+batch minimizes. We pre-registered an
+adversarial review of the objective choices, run with the Edison
+Scientific analysis agent (task \texttt{3e398131}, archived in the
+repository). It
+recommended accounting for specimen-level rather than per-drop noise, treating
+the rebound fraction as a candidate constraint pending a
+restrained-versus-unrestrained validation with synchronized video,
+and reserving print capacity for replicate specimens. The main text
+records how the campaign responded to these recommendations. We
+printed and tested the batch-3 plate three times, which measured
+the print-to-print scatter directly and produced the between-seat
+replication rule. The video check of Supplementary Note~\ref{si:rebound} showed that
+the ballistic reading does not give the rebound speed but ranks
+specimens similarly to the tracked rebound, so the rebound fraction
+remains a ranking index and a candidate constraint. The campaign
+surrogate ingested per-session standard errors throughout, with the
+replication evidence carried as an interpretation bound rather than as
+an inflated noise term; the learned-noise re-analysis of
+Supplementary Note~\ref{si:surrogate} shows what that choice cost. We acted on the reserved-replicate
+recommendation with the replicate rank-stability study of
+Supplementary Note~\ref{si:rankstability}, which re-printed three batch-4 designs
+nine times each to test whether the measured ordering survives
+print-to-print and seating variation. Its drop tests are not complete.
+
+% -----------------------------------------------------------------------------
+\section{Rebound Index: Video Check and First Power Versus Square}
+\label{si:rebound}
+% -----------------------------------------------------------------------------
+\paragraph{Video check of the rebound fraction.} We tracked the
+accelerometer-bearing top vertex in the \SI{959}{fps} clips of the 27
+specimens of batch 4 and the first two prints of batch 3, three filmed
+drops each (\href{\repo/issues/134}{issue~\#134}). The seed batch and
+batch 2 have no video, and the third-print and replicate specimens were
+filmed too far out to identify the instrumented vertex. Velocity is the
+frame-to-frame displacement scaled by the specimen's printed overall
+height over its apparent height in pixels, averaged over \SI{20}{ms}
+windows that end \SI{5}{ms} before impact and begin \SI{5}{ms} after it.
+The vertex arrives at 4.48 to \SI{4.92}{m/s} and leaves at 0.42 to
+\SI{0.73}{m/s}, so its ratio of rebound to arrival speed (vertical
+components) is 0.088 to 0.154. The ballistic rebound fraction
+$e_{\mathrm{reb}}$ of the same specimens is 0.014 to 0.063, a median of
+0.24 times the video ratio (range 0.12 to 0.50), and the two rank the
+specimens similarly but loosely (Spearman $\rho = 0.52$, $p = 0.005$,
+$n = 27$). The ballistic reading assumes a free-flight hop of 0.3 to
+\SI{5.9}{mm} that starts at impact, whereas the video shows the vertex
+rising 12.5 to \SI{28.4}{mm} (median \SI{18.9}{mm}) back toward its
+resting height, mostly without leaving the carriage. The base $\Delta v$
+agrees with the video's total velocity change of the vertex (arrival
+plus rebound) to 1.4\% on average, an independent check of the video
+scale. A separate check of seven batch-4 drops measured the carriage
+bouncing back off the mat at 0.56 to \SI{0.64}{m/s}
+(\href{\repo/pull/97}{PR~\#97}), so the measured $\Delta v$ of 5.1 to
+\SI{5.4}{m/s} is the arrival speed plus that bounce. The video ratio
+falls as $t_{180}$ rises (Spearman $\rho = -0.59$, $p = 0.001$,
+$n = 27$): the attenuating designs return a larger share of their arrival
+speed, an independent sign of the trade-off between the two objectives.
+The per-specimen values and statistics are archived with the manuscript
+data (\texttt{video-check/}); the tracking code and figures are on the
+issue's branch.
+
+\paragraph{First power versus square.} Returned kinetic energy scales
+with the \emph{square} of a velocity ratio, so $I_{\mathrm{reb}}$ weights
+rebound the way an energy-based score would. It is still not an energy.
+Multiplied by $g h$, it would give the kinetic energy of the whole
+specimen at the hop speed, but only the top-vertex subassembly moves,
+and the video check above shows that the ballistic reading of the
+second contact does not give the hop speed. Squaring also halves the
+leverage of mass, because ranking by $m\,e_{\mathrm{reb}}^2$ is the same
+as ranking by $\sqrt{m}\,e_{\mathrm{reb}}$. The change of form moves the
+record only at the margins. Because $g h$ is the same for every drop,
+$E_{\mathrm{reb}}$ and $m\,e_{\mathrm{reb}}$ rank all 35 tested designs
+identically. Of the 595 pairs of designs, $I_{\mathrm{reb}}$ reverses the
+order of 21, and 16 of those 21 pairs differ by less than 5\% in
+$E_{\mathrm{reb}}$ (Spearman $\rho = 0.990$ between the two design
+orderings). The final front of first prints is the same under both
+forms, and the design-mean front loses r2d2c2 under $I_{\mathrm{reb}}$.
+Eight of the 21 reversals come from averaging repeated prints of the
+batch-3 designs. The mean of the squares exceeds the square of the
+mean, so $I_{\mathrm{reb}}$ penalizes a design whose prints rebound
+inconsistently, a penalty that tracks print scatter as well as design
+performance. Where printed mass was held constant, ranking the
+specimens by $I_{\mathrm{reb}}$ and by $e_{\mathrm{reb}}$ gives nearly
+the same order (Spearman $\rho = 0.998$ over the 27 specimens of batch 4
+and the first two prints of batch 3, against 0.995 for
+$E_{\mathrm{reb}}$). In batches 1 and 2 the orders
+agree less well ($\rho = 0.917$ over 17, against 0.855). The comparison
+and its per-design and per-specimen tables are archived with the
+manuscript data
+(\texttt{scripts/\allowbreak analysis/\allowbreak pareto\_rebound\_index\_variants.py}),
+and \texttt{scripts/\allowbreak analysis/\allowbreak rebound\_index\_numbers.py}
+recomputes every $I_{\mathrm{reb}}$ number quoted in the main text after
+first reproducing the $E_{\mathrm{reb}}$ ones.
+
+% -----------------------------------------------------------------------------
+\section{Planned Quasi-Static Extension}
+\label{si:quasistatic}
+% -----------------------------------------------------------------------------
+The drop test loads the
+specimens in their elastic regime. The crush lasts 1 to \SI{3}{ms} and
+the specimen recovers, so crush-energy metrics such as specific energy
+absorption (SEA) and compaction efficiency are not recoverable from
+these captures by any reprocessing. We plan a quasi-static compression
+campaign on a benchtop load frame, with a low-range load cell
+appropriate to the expected cell stiffness,
+to supply the complementary crush metrics
+\begin{equation}
+  \mathrm{SEA} \;=\; \frac{1}{m}\!\int_{0}^{\delta_d}\! F(\delta)\,
+  \mathrm{d}\delta,
+  \qquad
+  \eta_c \;=\; \frac{\int_{0}^{\delta_d}\! F(\delta)\,\mathrm{d}\delta}{F_{\max}\,\delta_d},
+\end{equation}
+with the densification displacement $\delta_d$ taken at the maximum of
+the energy-absorption efficiency curve and $F_{\max}$ the peak force
+within $[0,\delta_d]$. We will follow the standard cellular-solid
+treatments~\citep{gibson1997cellular, avalle2001characterization,
+tan2005dynamic, li2006densification} and the
+quasi-static protocol of Pajunen et~al.~\citep{pajunen2019design}.
+These metrics will be reported as a complementary characterization of
+selected designs rather than as objectives of the drop-tower campaign.
+
+% -----------------------------------------------------------------------------
+\section{Printed-Mass Model}
+\label{si:mass}
+% -----------------------------------------------------------------------------
+We projected the seed batch onto constant \emph{solid} CAD mass
+($m^{\star} = \SI{30.95}{g}$), yet the printed seed specimens weigh
+\SIrange{18.50}{22.29}{g} (\SIrange{18.50}{22.04}{g} for the eight
+tested specimens with weighed masses). The gap arises because PLA struts
+print at
+partial infill (15\% grid, two walls) while thin TPU cables print near
+solid, and the PLA-to-TPU volume split swings widely across the design
+box. A two-stage calibrated model closes this gap
+(\href{\repo/pull/102}{PR~\#102},
+\texttt{bo/t3\_prism\_mass\_model.py}). Analytic member volumes are corrected
+to rendered-solid grams (one factor per material). Rendered-solid grams
+are then mapped to weighed grams through a wall-plus-infill term in the as-printed
+strut diameter (fitted infill 23.6\%, wall \SI{1.18}{mm}, TPU factor 0.744).
+The model's residual standard deviation is \SI{0.378}{g}. For context, the
+three available prints of design 08 have a sample standard deviation of
+\SI{0.457}{g}. Three prints of one geometry are insufficient to establish a
+general process repeatability limit. Run in reverse inside the
+projection, the model holds \emph{printed} grams constant without
+running the slicer. For a target mass, the projection finds the
+uniform scale factor at which the predicted printed mass equals the
+target, and we print the design at that scale. Bisection is enough
+for this, because predicted mass rises monotonically with scale.
+Batches 3 and 4 used a target of \SI{20.23}{g}, the mass of the
+printed reference specimen. Batch mass CV
+fell from 5.5\% (tested seed specimens) and 8.7\% (batch 2, still
+solid-mass-projected) to 1.7\% (batch 3) and 2.3\% (batch 4). The
+weighings sit at or below the model's estimate as a per-print flow
+offset ($-0.52$, $-0.25$, and \SI{-0.04}{g} for the three prints of
+batch 3 and \SI{-0.26}{g} for batch 4). The estimate here is each
+specimen's rendered-volume check (19.89 to \SI{20.50}{g} in batch 3),
+which differs from the \SI{20.23}{g} target by the model's
+analytic-to-rendered residual. In a first test of the
+model's infill terms, regressing the print-averaged mass
+residuals of the eighteen specimens of the first two batch-3 prints on the two commanded
+infills gives slopes indistinguishable from zero over the realized
+13 to 34\% spread. We will recalibrate the model's per-print offset with the
+accumulated weighings before the next batch's projection. Two batch-2
+recommendation sets exist in the record.
+The batch actually sliced and sent to the printer was generated
+before this correction, under the seed batch's solid-mass
+projection. A subsequently regenerated set applies the
+constant-printed-mass projection and seeded the batch-3 tooling.
+Both are archived with the manuscript data
+(\texttt{round2-as-printed-solid-mass-projection.csv},
+\texttt{round3-candidate-constant-printed-mass.csv}).
+
+% -----------------------------------------------------------------------------
+\section{Replicate Rank-Stability Study}
+\label{si:rankstability}
+% -----------------------------------------------------------------------------
+The replicate study (Supplementary Figure~\ref{fig:si-replicate-specimens}) re-prints three batch-4 designs that we chose on
+2026-09-28, before any replicate was printed. Trial~37 (corny7) had the
+lowest transmissibility measured in the campaign. Trial~39 (corny8) is its
+near twin, differing mainly in TPU infill (34 against 21\%). Trial~38
+(corny2) comes from the tall, low-twist family at the far end of the
+batch-4 ranking. All three come from one batch, so one set of filament
+settings (PLA at \SI{226}{\celsius}, TPU at \SI{236}{\celsius})
+reproduces each design's batch-4 filament settings on a single plate
+(the replicate struts are black rather than white PLA, and the copies weigh
+more; see below). Each
+plate holds three copies of each design in a $3 \times 3$ layout, and all
+three plates print the same G-code file. A specimen ID joins the plate
+number, the letters ``sne'', the last digit of the design's batch-4 ID,
+and the copy number, which gives the plate row (1 back, 2 middle,
+3 front). For example, 1sne73 is the front-row corny7 copy on
+plate~1. The replicate print key in the repository maps every ID to
+its trial, plate position, and per-part infills.
+
+The weighed masses of the 27 specimens are in the print log, which notes
+no defects on any of them. The photographs do show loose, light-colored
+strands on some TPU tendons of the plate-2 and plate-3 copies. The plate-1 copies weigh 0.5 to \SI{0.9}{g}
+more than the batch-4 specimens of the same designs. The corny7 copies
+weigh 20.23 to \SI{20.27}{g} against \SI{19.62}{g}, the corny8 copies
+20.11 to \SI{20.30}{g} against \SI{19.64}{g}, and the corny2 copies
+20.89 to \SI{21.08}{g} against \SI{20.21}{g}. The plate-2 and
+plate-3 copies are up to \SI{0.4}{g} lighter than those on plate~1. The replicate struts were
+printed in black PLA and the batch-4 struts in white PLA.
+
+We drop-tested the nine plate-1 specimens on 2026-10-17, in one evening
+of 20-drop sessions under the standard protocol, and two faults affected
+the recording. From 17:18 to 18:17, an intermittent fault on the
+base-input channel (CH5), which also triggers the acquisition, set off
+the trigger away from the impact. Of the 70 captures in that hour, 56
+are mistimed and contain no impact. The channel was healthy before and
+after that hour. Separately, every session on the six corny7 and corny8
+copies showed a knocking top-vertex sensor. The knock is a spike of
+about \SI{0.1}{ms} at impact onset, up to \SI{3500}{G}, that reads the
+transmissibility high and fails the seat gauge of Supplementary Note~\ref{si:drop}.
+In the three corny2 sessions the knock appeared on only two drops. On 2026-10-19 the
+input-channel instrumentation failed and drop testing stopped, with
+plates~2 and~3 printed and weighed but untested. The laboratory records
+disagree on which part failed: the drop-tower issue (\#115) reports the
+single-axis base accelerometer, and the plate-1 check-in reports the
+cable of that channel (CH5). No repair had been recorded by 2026-12-29.
+
+The main text reports the plate-1 record (Table~\ref{ms-tab:copies} there, with the
+first prints of the same designs). We report it, rather than withhold
+it, because it is the only replicate evidence for the batch's best
+single print, corny7. Supplementary Table~\ref{tab:si-plate1} gives the
+per-session detail. Three readings bracket the knock: all valid drops
+(the standard pipeline), only the drops whose own gauge is below 1.145,
+and every drop corrected to a gauge of 1.03 with the slope pooled over
+the four knocking sessions that have 18 scored drops (1sne73, 1sne81,
+1sne82, and 1sne83), $+0.092 \pm 0.008$ in $t_{180}$ per unit of gauge
+($t = 11.9$, 72 drops). The corrected reading is a model-based
+sensitivity check, not a measurement.
+
+\begin{table}[ht]
+  \centering
+  \caption{Plate-1 replicate sessions of 2026-10-17. ``Valid'' counts
+    captures that contain an impact, out of 20; ``scored'' counts the
+    stabilized drops that enter the mean (the first two valid drops are
+    seating warm-up). The mistimed captures fall in the hour of the
+    base-channel fault (17:18 to 18:17). The seat gauge is the session's
+    CFC-1000 to CFC-180 ratio; 1.145 or more fails. No session breaks
+    the drift rule ($|$slope$| > 0.06\%$ per drop at $p < 0.01$, or a
+    change of more than 2.5\% between the first and last five drops);
+    the nearest miss is 1sne73 at $-0.112\%$ per drop ($p = 0.025$).
+    Base input and velocity change stayed within 208 to \SI{221}{G} and
+    4.96 to \SI{5.28}{m/s} in every session.}
+  \label{tab:si-plate1}
+  \small
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Session & Design & Valid & Scored & $t_{180}$ (CV) & $t_{1000}$ & Gauge \\
+    \midrule
+    1sne21 & corny2 & 20 & 18 & 1.0629 (0.50\%) & 1.106 & 1.04 \\
+    1sne22 & corny2 & 12 & 10 & 1.0715 (1.63\%) & 1.259 & 1.17\textsuperscript{a} \\
+    1sne23 & corny2 & 6 & 6 & 1.0772 (1.41\%) & 1.099 & 1.02 \\
+    1sne71 & corny7 & 2 & 2 & 0.9380 & 1.291 & 1.38 \\
+    1sne72 & corny7 & 2 & 2 & 0.9723 & 1.957 & 2.01 \\
+    1sne73 & corny7 & 20 & 18 & 0.9095 (1.14\%) & 1.052 & 1.16 \\
+    1sne81 & corny8 & 20 & 18 & 0.9101 (1.93\%) & 1.319 & 1.45 \\
+    1sne82 & corny8 & 20 & 18 & 1.0161 (3.11\%) & 1.425 & 1.40 \\
+    1sne83 & corny8 & 20 & 18 & 0.9951 (4.53\%) & 1.764 & 1.77 \\
+    \bottomrule
+  \end{tabular}\\[2pt]
+  {\footnotesize \textsuperscript{a}One knocking drop (drop 10, gauge
+  2.44); the other nine scored drops average 1.0693 at a gauge of 1.03.}
+\end{table}
+
+The record answers the replicate plan's endpoints only in part. The
+spread between copies of one design (endpoint E1) can be read only for
+corny2, whose seats were healthy: a standard deviation of 0.0072 (2
+degrees of freedom), or 0.0085 pooled with the 0.0087 of the batch-3
+prints (10 degrees of freedom). The gap between corny7 and corny8 (E2)
+is $-0.029$ to $-0.034$ under all three readings, against $-0.150$ on
+the first prints. The plan scores a gap of at least 0.10 as
+``reproduces'' and at most 0.05 as ``collapses'', so plate~1 points to
+``collapses'', but every corny7 and corny8 session knocks and the corny8
+copies spread by 0.11, so we treat it as a pointer rather than a result.
+The order corny7, corny8, corny2 (E4) holds under all three readings,
+although a three-design order matches a given order by chance one time
+in six. The rebound endpoint (E3) cannot be scored, because the hop
+detector sits at its \SI{15}{ms} floor, or finds several candidates, in
+all six corny7 and corny8 sessions: the knock rings for longer than the
+start of the search window. High-speed video of these sessions shows the
+wide corny7 and corny8 cells folding and snapping upright 40 to
+\SI{55}{ms} after impact, so on these designs the later burst in the
+top-vertex signal is the tendons re-tensioning rather than a landing.
+The corny2 copies give $E_{\mathrm{reb}}$ of 9.81, 7.02, and
+\SI{9.06}{mJ} against \SI{9.22}{mJ} for the first print.
+
+A check of the top sensor's gain rules out one explanation for the
+copies reading higher than corny7's first print. Momentum passes
+through a knock unchanged, so the ratio of the velocity changes recorded
+by the top sensor's vertical axis and the base channel over the impact
+($-3$ to \SI{15}{ms}) should not move if the gain is intact. It reads
+0.959 for the first print and 0.962, 0.964, and 0.994 for the copies, so
+a gain error large enough to explain a 12\% difference would have shown.
+Two confounds remain. The session order ran all corny2 copies, then all
+corny7, then all corny8, so design is confounded with the time of
+evening, including the fault hour. And the wide, thin-cable family has
+knocked before: in the batch-4 sessions the top channel's peak was a
+sub-millisecond spike on 18 of 20 drops for corny8's first print and on
+20 of 20 for corny6's, though both kept healthy gauges (1.03 and 1.06).
+The first print of corny7 never showed it. The raw captures, the capture
+census, and the fault analysis are archived with the drop-test data
+(\texttt{data/drop-tests/1sne-checkin/} at commit \texttt{f6471ad}).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\linewidth]{../figures/photos/replicate-specimens-panel.jpg}
+  \caption{Specimens of the three replicate-study designs, as
+    photographed for the print log. Rows are trials 37 (corny7),
+    39 (corny8), and 38 (corny2). The first column is the batch-4
+    specimen (print log of 2026-09-11), and the other three are the
+    front-row copy from replicate plates 1 to 3 (print log of
+    2026-10-17). Labels give the specimen ID and weighed mass. The
+    batch-4 struts are white PLA and the replicate struts black PLA.
+    Camera distance varies between photographs, so apparent size is not
+    comparable across cells. Plate~1 was tested on 2026-10-17
+    (Supplementary Table~\ref{tab:si-plate1}); plates 2 and 3 are untested.}
+  \label{fig:si-replicate-specimens}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Hypervolume and the Reference Point}
+\label{si:hv}
+% -----------------------------------------------------------------------------
+The dominated hypervolume of the main text is the area of objective
+space that the front dominates up to a fixed reference point, with both
+objectives minimized. Its growth depends on where that point sits.
+Supplementary Table~\ref{tab:si-hv-reference} moves the transmissibility
+coordinate of the reference from 1.35, just beyond the worst specimen
+through batch 2, down to 1.00, with the rebound coordinate fixed at
+\SI{50}{mg}. The closer the reference sits to the attenuating region,
+the more the few specimens below $t_{180} = 1$ dominate the area, and
+the larger the relative gain. The first print of corny7 matters at every
+reference; with corny7 at its copies' low-gauge reading (0.904) the
+gains are close to those without corny7. The scripts that recompute
+every value here and in the main text's hypervolume table, from the
+committed data snapshot and with gawk only, are in
+\texttt{jmi/results-check/}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Hypervolume after batch 4 against the seed front for four
+    transmissibility coordinates of the reference point (rebound
+    coordinate \SI{50}{mg}, 35 first-print specimens). Gains are
+    relative to the seed front at the same reference.}
+  \label{tab:si-hv-reference}
+  \small
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    Reference & Seed & \multicolumn{2}{c}{As measured} &
+    \multicolumn{2}{c}{Without corny7} &
+    \multicolumn{2}{c}{corny7 at 0.904} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    $t_{180}$ & HV & HV & Gain (\%) & HV & Gain (\%) & HV & Gain (\%) \\
+    \midrule
+    1.00 & 0.36 & 7.02 & 1842 & 3.85 & 965 & 4.03 & 1014 \\
+    1.10 & 4.25 & 11.49 & 170 & 8.32 & 96 & 8.50 & 100 \\
+    1.20 & 8.44 & 16.10 & 91 & 12.93 & 53 & 13.11 & 55 \\
+    1.35 & 14.72 & 23.02 & 56 & 19.85 & 35 & 20.03 & 36 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Planned Metal-Analog Comparison}
+\label{si:metal-validation}
+% -----------------------------------------------------------------------------
+A planned comparison will rebuild a subset of the $T_3$-prism
+designs as metal analogs, using the same $R$, $H$, $\theta$, and
+member-diameter parameterization as the printed PLA/TPU specimens. The
+analogs will use hollow aluminum rods for the compression members and
+stainless-steel threaded cables for the tension members. To probe transfer
+across material systems rather than only confirming the optimum, the
+selected designs will deliberately span the predicted performance range.
+Representatives the surrogate predicts to be worst-, mid-, and
+best-performing will each be built in both material systems and
+characterized under the identical drop protocol of
+Supplementary Note~\ref{si:drop}. We treat this as a planned, exploratory comparison
+rather than a preregistered validation. The deformation modes, joint
+compliance, friction, pretension behavior, and strain-rate sensitivity all
+differ between the PLA/TPU and aluminum/steel systems, so agreement is not
+expected a priori. The protocol details that would let the comparison
+distinguish geometric rank transfer from material-system and mass confounds
+remain to be fixed and will be tabulated before any metal specimen is built.
+They are the aluminum alloy and temper, tube wall thickness, cable
+construction, joint hardware and torque, specimen and payload masses,
+replicate count, and tie-handling rules. The intended rank statistic is the
+Spearman rank-correlation coefficient $\rho_s$ between the two material
+systems' orderings of the primary campaign metric ($t_{180}$ under the
+identical drop protocol), reported with an exact permutation test. With $n$ designs that test cannot fall below $p = 2/n!$ (two-sided), so the comparison needs at least five designs before agreement can reach $p < 0.05$.
+The mass-weighted rebound index $I_{\mathrm{reb}}$ and, later, quasi-static specific
+energy absorption (SEA, Supplementary Note~\ref{si:quasistatic}) would give secondary
+rankings. Agreement between the
+two primary rankings would be preliminary evidence consistent with transfer
+beyond the as-printed polymers. Disagreement would not isolate which
+material or joint difference caused the change.
+
+
+% -----------------------------------------------------------------------------
+\section{Batch-3 Three-Print Repeatability Table}
+\label{si:threeprint}
+% -----------------------------------------------------------------------------
+Supplementary Table~\ref{tab:si-round3-repeatability} tabulates the stabilized
+transmissibility of every batch-3 specimen over the three prints of the plate,
+the data behind the three-print figure and the replication findings of the
+main text (Section~3.2). The seat gauge and the drift flag used to screen the
+sessions are defined in Supplementary Note~\ref{si:drop}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Batch-3 repeatability as stabilized $t_{180}$ over three
+    prints of the same nine designs, under the protocol of
+    the main-text results tables (CFC-180, stabilized means). Specimens drran$N$, 2dran$N$, and
+    dran3$N$ are prints 1, 2, and 3. ``Pred.'' is the posterior-mean
+    $t_{180}$ archived before any batch-3 specimen was tested. ``Mean''
+    averages the prints that pass the health screen, a seat gauge (the
+    ratio of CFC-1000 to CFC-180 transmissibility) below 1.145 and no
+    drift flag. $\S$ marks a failed seat gauge and $\dagger$ a
+    transmissibility-drift flag. $I_{\mathrm{reb}}$ is listed for
+    prints 1, 2, and 3.}
+  \label{tab:si-round3-repeatability}
+  \small
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    Trial & $N$ & Pred. & Print 1 & Print 2 & Print 3 & Mean &
+    $I_{\mathrm{reb}}$ (mg) \\
+    \midrule
+    28 & 5 & 1.059 & 1.0373 & 1.0604 & 1.1679$^{\S}$ & 1.0489 & 5.6 / 5.5 / 11.6 \\
+    29 & 4 & 1.032 & 1.0344 & 1.0433 & 1.0201 & 1.0326 & 18.6 / 27.8 / 52.5 \\
+    30 & 9 & 1.058 & 1.0425 & 1.0451 & 1.0438 & 1.0438 & 6.3 / 52.1 / 10.1 \\
+    31 & 3 & 1.043 & 1.0389 & 1.0533 & 1.0366 & 1.0429 & 4.0 / 19.8 / 10.7 \\
+    32 & 7 & 1.020 & 1.2513$^{\S}$ & 1.0286 & 1.0448 & 1.0367 & 14.9 / 29.8 / 25.5 \\
+    33 & 2 & 1.056 & 1.0345 & 1.0900$^{\S}$ & 1.0386 & 1.0366 & 32.0 / 4.6 / 4.7 \\
+    34 & 6 & 1.065 & 1.0471 & 1.0859$^{\dagger}$ & 1.0353 & 1.0412 & 5.3 / 13.7 / 10.5 \\
+    35 & 8 & 1.039 & 0.9804$^{\dagger}$ & 1.0109 & 0.9958 & 1.0033 & 29.2 / 22.5 / 15.4 \\
+    36 & 1 & 1.051 & 1.0326 & 1.0791$^{\S}$ & 1.0209 & 1.0267 & 75.9 / 12.4 / 20.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Surrogate Diagnostic Figures}
+\label{si:surrogate}
+% -----------------------------------------------------------------------------
+Supplementary Figures~\ref{fig:si-importance} and~\ref{fig:si-logocv} are the surrogate
+diagnostics discussed in the main text (Section~3.4). Both compare two noise
+specifications of the same sparse axis-aligned subspace (SAAS) model. In the
+campaign's specification, each specimen's within-session standard error
+enters the fit as a known noise variance. In the re-analysis, the fit learns
+one noise variance per objective from the data. The campaign chose batches
+2 to 4 with the first. The second is a re-analysis of the same 44 specimens. Its learned
+noise standard deviation for $t_{180}$ (0.044 to 0.049 in the full-data
+fits) is about five times the screened print-to-print scatter of batch 3
+(0.0087) but close to the unscreened one (0.054), because the training
+record includes the sessions that fail the seat gauge
+(\texttt{t3-prism-bo-round3-three-print-stats.json}). Both figures show the first-power rebound objective $E_{\mathrm{reb}}$, the form these fits were trained on, rather than the $I_{\mathrm{reb}}$ that the main text reports. Their panel titles label $E_{\mathrm{reb}}$ ``mass-weighted rebound (mJ per drop)''; it is the first-power form of the main text's Eq.~(1), not $I_{\mathrm{reb}}$.
+Both figures use the twelve inputs of the batch-3 and batch-4 fits: the five
+geometry coordinates, the weighed printed mass, the two infill densities, and
+the four filament settings. The runs, fold records, and plotting script
+(\texttt{plot\_fixes.py}, which draws both figures from the committed run
+records) are in the project repository under
+\texttt{analysis/\allowbreak bo-review/} and
+\texttt{analysis/\allowbreak logocv-baselines/}. The same directories hold
+the training-mean and tuned random-forest baselines, a variant with
+replicate-based standard errors, an eight-input variant without the
+filament settings, and point-estimated Gaussian processes on the same folds.
+
+\paragraph{Leave-one-out trajectory.} Before replicates existed, we
+audited each refit by leave-one-out cross-validation (LOOCV), with one
+full NUTS refit per held-out specimen at 256 warmup steps and 128
+samples. The $t_{180}$ LOOCV MAPE was 2.9\% with rank correlation
+$+0.76$ on the seed state (8 specimens, 6 model inputs), 5.4\% and
+$+0.60$ after batch 2 (17 specimens), and 6.2\% and $+0.19$ after batch 3
+(26 specimens, 12 inputs). The MAPE of the rebound objective the model
+was fit on, $E_{\mathrm{reb}}$, was 29.3\%, 23.6\%, and 32.2\% at the
+same states. Three changes coincided and are confounded: the input space
+doubled from 6 to 12 while the data grew only from 17 to 26, four of the
+six added axes carry a single value per batch and are therefore
+perfectly confounded with batch, and batch 3 added the campaign's largest
+outliers. The held-out posterior shrinks predictions toward the pooled
+mean, so it misses the campaign's extremes. The fold-level records are
+archived with the manuscript data
+(\texttt{t3-prism-bo-loocv-evolution.csv}). The leave-one-design-out
+re-audit of the main text replaced this trajectory once replicates
+entered the record, because plain LOOCV leaks a held-out print's twin
+into training. The comparison between the two is descriptive rather than
+a controlled ablation, since the states differ in specimen count, fold
+structure, and the presence of the repeat data.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../analysis/bo-review/figures/feature-importance-noise.pdf}
+  \caption{What the twelve-input SAAS surrogate uses, fitted to all 44
+    specimens with the standard errors as fixed noise (open gray bars and
+    markers, the campaign's specification) and with the noise learned
+    (filled). \emph{(a, b)} Share of model sensitivity, the normalized
+    inverse length scale that Ax reports as feature importance. Bars are
+    posterior medians and whiskers interquartile ranges over 64 draws
+    (four NUTS chains with different seeds, 512 warmup steps and 256
+    samples each, thinned by 16). The dashed line marks an equal share.
+    \emph{(c, d)} Raw length scales on the unit cube, with each chain's
+    median as a tick. The dashed line marks the width of the cube. With
+    fixed noise, printed mass takes the largest share (0.39 for
+    $t_{180}$, 0.18 for $E_{\mathrm{reb}}$) at length scales of 0.04 and
+    0.013, and every $E_{\mathrm{reb}}$ length scale is below 0.05. The
+    model uses mass to separate the reprint twins, and its posterior mean
+    is nearly flat between the data. Its standard deviation over the input
+    space is 3.4\% of the data standard deviation for $t_{180}$ and under
+    0.1\% for $E_{\mathrm{reb}}$. With the noise learned, every length
+    scale lies between 1.2 and 6.9, and the posterior mean varies with
+    36\% and 32\% of the data standard deviation. Cable diameter $d_t$
+    leads $t_{180}$ in all four chains (share 0.15), followed by the
+    twist angle (0.10). No input leads $E_{\mathrm{reb}}$ in every chain.
+    Normalized shares alone cannot tell a flat model from a smooth one,
+    which is why we show the raw length scales. These fits use BoTorch's
+    fully Bayesian SAAS model, the model class that Ax's SAASBO builds.}
+  \label{fig:si-importance}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\linewidth]{../analysis/bo-review/figures/logocv-parity-noise.pdf}
+  \caption{Leave-one-design-out cross-validation of the SAASBO surrogate
+    over the 44 specimens of its training record (35 design folds, each batch-3
+    reprint pair held out together). Each fold is refitted in Ax~0.5.0
+    with 512 NUTS warmup steps and 256 samples, the budget of the
+    generation fits.
+    \emph{(a, b)} The campaign's specification, with the standard errors
+    as fixed noise. The campaign chose batches 2 to 4 with this model.
+    \emph{(c, d)} The same model, folds, seeds, and budget with the noise
+    learned. Vertical bars are one posterior standard deviation of the
+    latent mean and leave out the learned noise, horizontal bars are the
+    ingested standard errors, and the dashed line is parity. $\rho_s$ is
+    the Spearman rank correlation with its two-sided permutation $p$, and
+    $R^2_{\mathrm{oos}}$ is the out-of-sample coefficient of
+    determination against the mean of each training fold. With fixed
+    noise, held-out $t_{180}$ predictions stay near the pooled mean, and
+    the ordering of $E_{\mathrm{reb}}$, the first-power rebound objective
+    of these fits, runs against the measurements. With the noise learned,
+    both held-out orderings correlate positively with the measured ones
+    ($\rho_s = +0.55$ and $+0.51$, $p < 0.001$). The
+    learned noise standard deviation is 0.044 to 0.049 for $t_{180}$ and
+    2.6 to \SI{2.9}{mJ} for $E_{\mathrm{reb}}$ in the fits of
+    Supplementary Figure~\ref{fig:si-importance}, so a single print can land well outside
+    the bars. The fixed-noise fold records are archived as
+    \texttt{t3-prism-bo-round5-logocv.csv}, with an earlier run at 64
+    samples after 128 warmup steps under the suffix \texttt{-nuts64}
+    ($t_{180}$ $\rho_s = +0.08$, $E_{\mathrm{reb}}$ $\rho_s = -0.38$).}
+  \label{fig:si-logocv}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Simulation-Only Campaign}
+\label{si:sim-campaign}\label{si:last}
+% -----------------------------------------------------------------------------
+This section gives the simulator, search space, objective-pair
+selection, optimizer, baselines, and scoring behind the simulated
+campaign of the main text (Sections~2.5 and~3.5). Every number here and
+in Supplementary Table~\ref{tab:si-sim-campaign} and Supplementary Figure~\ref{fig:si-sim-campaign} is
+recomputed from the per-seed run records by
+\texttt{scripts/\allowbreak figures/\allowbreak sim\_campaign\_tables.py},
+which reads only the snapshot in \texttt{manuscript/\allowbreak data/\allowbreak sim/}.
+The snapshot is a verbatim copy of the simulation branch
+(commit \texttt{94e53a8} of the project repository, \url{\repo}), which also
+holds the simulator and campaign code.
+
+\paragraph{Simulator} The drop tower is modeled in
+MuJoCo~\cite{todorov2012mujoco}. The falling base-plate assembly is a
+\SI{2.0}{kg} carriage on a vertical slide joint that stands in for the
+guide rails, and it carries the base accelerometer site. The
+polyurethane impact surface is an explicit one-sided Hunt-Crossley
+contact on the carriage, $F = k\delta + \lambda\delta\dot{\delta}$
+for penetration $\delta = -z > 0$ (so $\dot{\delta} = -\dot{z}$, with $z$
+the carriage height) and zero otherwise, clipped so the mat never pulls, with
+$k = \SI{3.18e5}{N/m}$ and $\lambda = \SI{5.40e4}{N.s/m^2}$. These two
+constants were calibrated once against the measured input peak and
+pulse width of the reference prism (S0) and then held fixed for every
+design. The calibration deliberately leaves out the rebound fraction,
+because a mat lossy enough to reproduce it in this model would distort
+the input pulse (\texttt{calibrate} in \texttt{drop\_tower\_sim.py}). The specimen is three rigid PLA strut capsules, which carry
+its whole printed mass, joined by nine TPU tendons, with its three
+bottom vertices ball-anchored to the carriage. The tendons are springs
+that carry tension only, with zero force below the slack length, a
+linear force above it, 2\% prestrain, and a viscous damping ratio of
+0.02. The prestrain is a modeling device rather than a designed
+pretension: without it the three ball-anchored rigid struts would form a
+mechanism at the start of the drop. A \SI{5}{g} mass at the top vertex
+stands for the accelerometer. Each drop starts at \SI{5.30}{m/s}, the
+mean base velocity change $\Delta v$ of the campaign sessions. By the
+video check of Supplementary Note~\ref{si:rebound}, $\Delta v$ includes the
+carriage's bounce off the mat, so this start speed is about
+\SI{0.6}{m/s} above the measured arrival speed (4.48 to
+\SI{4.92}{m/s}). Each drop runs for
+\SI{40}{ms} at a \SI{20}{\micro s} time step. The simulator reports
+$t_{180}$ as the ratio of the CFC-180-filtered peak accelerations at
+the top vertex and the base, using the SAE~J211/1 Appendix~C recipe
+(design corner $2.0775 \times \mathrm{CFC}$, run forward and backward;
+\texttt{\_cfc\_filter} in \texttt{bo\_evaluator.py}), not the narrower
+bench variant of Supplementary Note~\ref{si:drop}. The model omits strut flexure, mount compliance, tendon
+hysteresis, and drift in the impact surface. Because the struts are
+rigid and cannot resonate, simulated $t_{180}$ stays below about 1,
+whereas most printed specimens measured above 1, so the simulator
+benchmarks the optimizer and is not a substitute for the drop tower.
+
+\paragraph{Search space and constraints} The search varies four
+scale-free shape ratios: $H/R \in [1.5, 4.4]$, $H/d_s \in [5.0, 18.3]$,
+$d_t/d_s \in [0.25, 0.92]$, and twist $\theta \in [40, 80]^\circ$. These
+are the extremes the five-variable box of the physical campaign can
+express. For each design, the printed-mass model
+(Supplementary Note~\ref{si:mass}) gives the overall scale at
+which the design prints at \SI{20.23}{g}, the weighed mass of S0, so
+mass never enters the search. The printed tendon diameter must be at
+least \SI{3.0}{mm} and the envelope volume $\pi R^2 H$ at most
+\SI{250}{cm^3}, the two printability screens of
+Supplementary Note~\ref{si:printability}, given to the optimizer as outcome
+constraints.
+
+\paragraph{Choice of objective pair} Before the campaign, one scrambled
+Sobol sweep of 16,384 designs (seed 20260825, distinct from every
+campaign seed; 9,738 printable) priced six candidate objective pairs at
+once, since one simulation returns every candidate observable. For
+each pair, 2,000 random batches of 45 printable designs measured the
+fraction of the sweep's hypervolume that an uninformed batch collects.
+The rule, fixed before any campaign run, excluded the two pairs already
+used in earlier runs ($t_{180}$ with peak tendon strain, and $t_{180}$
+with the simulated rebound fraction) as controls, required the front to
+span a meaningful part of both
+objectives (a judgment from the screen's front-span diagnostics, with no
+numeric cut; \texttt{bo\_contrast\_study.py}), and took the lowest such
+fraction. That selected $t_{180}$
+with envelope volume (80.0\% collected by a random batch), against
+84.6\% for the $t_{180}$ and peak-tendon-strain control. The selection
+favors pairs on which a model can help, which is why the main text
+reports the control pair alongside it.
+
+\paragraph{Optimizer and baselines} Each of ten seeds (0 to 9) ran
+Ax~0.5.0, starting from a nine-design scrambled Sobol batch seeded by
+the repeat's own seed. Four batches of nine followed from Ax's modular
+BoTorch model, a single-task GP with constrained noisy expected
+hypervolume improvement (qNEHVI)~\cite{daulton2021nehvi}, with the
+acquisition optimized from 8 restarts and 128 raw samples. No two seeds share a
+first batch. The baselines are uniform random sampling, scrambled
+Sobol, scrambled Latin hypercube sampling~\cite{mckay1979lhs}, and
+compass search~\cite{kolda2003directsearch}, each at the same 45-design
+budget and the same seeds. In the filtered mode reported in the main
+text, every baseline candidate passes the closed-form printability
+check before it is simulated, and compass search skips unprintable
+probes without charge. No baseline therefore spends budget on a design
+that cannot be printed. In the plain mode, unprintable draws are simulated,
+charged, and excluded from the front, as in the earlier strain-pair
+runs that serve as the control.
+
+\paragraph{Scoring} Both objectives are minimized. Each pair has one
+reference point, 1.05 times the componentwise worst value over the
+printable sweep: ($1.039$, \SI{262.4}{cm^3}) for the envelope pair and
+($1.039$, $0.247$) for the strain pair. A run's hypervolume is that of
+its feasible evaluations against this point. The denominator is a
+best-known reference hypervolume, the hypervolume of the union of the
+printable sweep, a Nelder-Mead refinement of the sweep's front, and
+every feasible evaluation of the compared runs. For the envelope pair
+this is \SI{87.09}{cm^3}, 1.35\% above the refined front alone
+(\SI{85.93}{cm^3}). BO's own evaluations account for 1.14 of the
+1.16~\si{cm^3} increase, so scoring against the refined front alone
+would raise BO to 94.2\% and the baselines to 77.5 to 80.2\%. Adding
+the plain-mode baseline evaluations to the union changes the
+denominator by less than 0.01\%. For the strain pair the best-known
+reference is 0.1\% above the refined front. The main test is the
+one-sided exact Mann-Whitney test on the ten final hypervolumes per
+method, whose floor at ten against ten is
+$1/\binom{20}{10} = 5.4\times10^{-6}$. We also report the paired exact
+Wilcoxon signed-rank test, with runs paired by seed index, whose floor
+at ten pairs is $9.8\times10^{-4}$. Every
+envelope-pair comparison, in both baseline modes, reaches both floors.
+On the strain pair, the Wilcoxon $p$ values run from 0.014 to 0.12 and
+BO wins 5 to 9 of the ten pairs.
+
+\paragraph{Audit} The script recomputes each run's hypervolume from its
+evaluations and checks it against the running value stored in the
+record (largest relative difference $2\times10^{-6}$, from rounding in
+the CSV files). It also checks the strain-pair rescoring against the
+committed per-seed values, that every run holds exactly 45
+evaluations, and that no two BO seeds drew the same first batch. An
+automated review of the campaign code and records by the Edison
+Scientific analysis agent (task \texttt{53cfc937}, archived with the
+snapshot) cross-checked the
+hypervolume routine against BoTorch's exact implementation and
+proposed the best-known denominator and the exact tests used here.
+
+\begin{table}[ht]
+  \centering
+  \caption{Simulation-only campaign, $t_{180}$ with envelope volume.
+    HV is the final hypervolume after 45 designs as a percentage of the
+    best-known reference (mean $\pm$ sample standard deviation), and
+    Range spans the ten seeds. Best $t_{180}$ and Min.\ envelope are
+    means over seeds of each run's best values. $p$ is the one-sided
+    exact Mann-Whitney test against BO, and Wins counts the seeds on
+    which BO finished ahead. In the Mode column, filtered baselines skip unprintable
+    candidates without simulating them, and plain baselines simulate
+    and charge them.}
+  \label{tab:si-sim-campaign}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{../manuscript/tables/si-sim-campaign}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/sim/sim-campaign.png}
+  \caption{Simulation-only campaign. (a) Running hypervolume of the
+    $t_{180}$ and envelope-volume pair, scaled to the best-known
+    reference and averaged over ten seeds (band: $\pm$ one standard
+    deviation for BO), with filtered baselines. BO's first
+    nine designs are an unfiltered Sobol batch, which is why it starts
+    below the baselines. (b) Final hypervolume of every seed for both
+    objective pairs (bar: mean). On the envelope pair every BO seed
+    finishes above every baseline seed; on the strain control the
+    distributions overlap. (c) Feasible evaluations of all seeds pooled
+    in objective space, with the printable reference sweep in light gray
+    (``Reference cloud'' in the legend) and the refined reference front as
+    a staircase. BO's evaluations
+    follow the front along its length, and some lie beyond it, which is
+    why the best-known reference includes them.}
+  \label{fig:si-sim-campaign}
+\end{figure}
+
+\clearpage
+
+\printbibliography[title=References]
+
+\end{document}
