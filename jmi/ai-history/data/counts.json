@@ -15,12 +15,12 @@
   [
    "Claude Code",
    "not recorded",
-   236
+   240
   ],
   [
    "Claude Code",
    "Claude Fable 5",
-   151
+   149
   ],
   [
    "GitHub Copilot",
@@ -35,7 +35,7 @@
   [
    "Claude Code",
    "Claude Opus 5.5",
-   78
+   77
   ],
   [
    "GitHub Copilot",
@@ -54,12 +54,12 @@
   ],
   [
    "Claude Code",
-   "Claude Fable 5.1",
-   5
+   "Claude Opus 5",
+   4
   ],
   [
    "Claude Code",
-   "Claude Opus 5",
+   "Claude Fable 5.1",
    4
   ],
   [
@@ -265,7 +265,7 @@
   "Copilot coding agent": 264,
   "Edison": 16
  },
- "kept": 100,
+ "kept": 98,
  "n_sessions": 779,
  "no_followup": 111,
  "output_chars": 4137821,
@@ -320,10 +320,10 @@
   "n_edit_records": 2815,
   "n_extra_links": 11,
   "n_extra_redacted": 2,
-  "n_kept": 100,
+  "n_kept": 98,
   "n_local_claude": 20,
   "n_local_copilot": 3,
-  "n_model_nr": 328,
+  "n_model_nr": 332,
   "n_no_followup": 111,
   "n_pending": 5,
   "n_pending_items": 16,
@@ -333,10 +333,10 @@
   "n_tool_claude_code": 480,
   "n_tool_edison_scientific": 16,
   "n_tool_github_copilot": 283,
-  "n_with_commits": 554,
+  "n_with_commits": 550,
   "output_mchars": "4.1",
   "prompt_kchars": "471",
   "req_notfound_rows": "S014, S030, S036, S037, S038, S112, S115, S119, S121, S143, S160"
  },
- "with_commits": 554
+ "with_commits": 550
 }

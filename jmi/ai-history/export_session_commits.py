@@ -61,8 +61,9 @@ def main():
                     b = m.group(1).rstrip(".")
                     if b not in branches:
                         branches.append(b)
-            if s["thread"] in heads and heads[s["thread"]] not in branches:
-                branches.append(heads[s["thread"]])
+            # Only a branch the reply names: two runs can push to one pull
+            # request's branch at the same time, so the thread's branch alone
+            # does not say which run made a commit.
             ends = [S.ts(o.get("updated_at") or o.get("created_at")) for o in s["outputs"]]
             start, end = S.ts(s["start"]), max(ends) if ends else None
         else:
