@@ -15,7 +15,7 @@
   [
    "Claude Code",
    "not recorded",
-   240
+   239
   ],
   [
    "Claude Code",
@@ -35,7 +35,7 @@
   [
    "Claude Code",
    "Claude Opus 5.5",
-   77
+   78
   ],
   [
    "GitHub Copilot",
@@ -316,7 +316,7 @@
  "n_sessions": 861,
  "no_followup": 71,
  "no_thread": 122,
- "output_chars": 6777281,
+ "output_chars": 6786932,
  "pending": 5,
  "prompt_chars": 892669,
  "values": {
@@ -347,7 +347,7 @@
   "n_cli_prompts": 6,
   "n_cli_replies": 97,
   "n_comment_deleted": 14,
-  "n_commits": 1651,
+  "n_commits": 1665,
   "n_copilot_autofix": 2,
   "n_copilot_autofix_commits_only": 2,
   "n_copilot_cli_commits_only": 1,
@@ -379,7 +379,7 @@
   "n_kept": 98,
   "n_local_claude": 20,
   "n_local_copilot": 3,
-  "n_model_nr": 335,
+  "n_model_nr": 334,
   "n_no_followup": 71,
   "n_no_thread": 122,
   "n_pending": 5,
@@ -390,7 +390,7 @@
   "n_tool_claude_code": 480,
   "n_tool_edison_scientific": 98,
   "n_tool_github_copilot": 283,
-  "n_with_commits": 550,
+  "n_with_commits": 551,
   "output_mchars": "6.8",
   "p1_baird": 227,
   "p1_claude": 0,
@@ -423,5 +423,5 @@
   "prompt_kchars": "893",
   "req_notfound_rows": "S016, S032, S038, S039, S040, S147, S150, S154, S158, S182, S201"
  },
- "with_commits": 550
+ "with_commits": 551
 }

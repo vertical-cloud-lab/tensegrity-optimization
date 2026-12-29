@@ -81,7 +81,7 @@ Computed by `build_history.py` (all in `data/counts.json`):
 - By person: S. G. Baird 642, M. E. Madsen 114, J. Han 51, A. K. Christiansen 13, J. Bal 11, not recorded 30 (PDF Table 5).
 - By month: Feb 2, Mar 29, Apr 9, May 206, Jun 100, Jul 180, Aug 184, Sep 55, Oct 46, Nov 32, Dec 18 (PDF Table 4).
 - 806 sessions have a prompt in the record, given word for word; the posted outputs run to 6.8 million characters.
-- 550 sessions made commits, and 98 have a commit in the history of main, the manuscript branch or the JMI branch.
+- 551 sessions made commits, and 98 have a commit in the history of main, the manuscript branch or the JMI branch.
 
 ## Gaps
 
@@ -91,7 +91,7 @@ PDF Section 5 states them in full. In short:
 - No reasons are recorded in any structured form; "not recorded" marks every place for the authors to fill in. For 71 sessions the thread has no later comment by a person.
 - 11 sessions whose request is not in the record (S016, S032, S038, S039, S040, S147, S150, S154, S158, S182, S201), mostly Copilot work periods started without a comment.
 - 8 Claude Code requests with no reply, 14 runs that ended in an error, 6 that stopped mid-run; 9 failed Copilot sessions and 8 Copilot requests with neither a work period nor a reply.
-- 335 sessions with no model in the record (194 Claude Code commits carry no model trailer; Copilot's default model is not recorded).
+- 334 sessions with no model in the record: 239 Claude Code sessions (no model trailer on their commits, or no commits), 92 Copilot sessions (Copilot's default model is not recorded) and 3 Edison tasks (no job name in their files).
 - 6 Edison tasks with no query in their files, 4 with no answer, and 29 whose submitter the record does not show.
 - 5 sessions posted after the archive version (permalink "pending"), including the one that built this file.
 - Attachments (images, videos) are in the archive's separate attachments file, not here.

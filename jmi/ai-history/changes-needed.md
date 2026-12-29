@@ -8,6 +8,12 @@ the manuscript and Supplementary Materials build without errors or
 undefined references (manuscript 33 pages, Supplementary Materials 26
 pages), the Word copy builds, and the co-author summary stays on one page.
 
+**Status:** the other run finished at 21:20 UTC on 2026-12-29 (its last
+commit is `1ad474c`). Its branch was then merged into this one and every
+item below was made in the next commit on this branch (PR #151), with the
+manuscript, Supplementary Materials, Word copy and co-author summary
+rebuilt.
+
 ## `jmi/manuscript.tex`
 
 1. **Use of AI Tools (Section 2.6, `sec:methods:ai`, around line 930).**

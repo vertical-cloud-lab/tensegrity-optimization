@@ -70362,7 +70362,7 @@ Reply with links to the PDFs, what changed, and a short list of what needs Sterl
 [View job run](https://github.com/vertical-cloud-lab/tensegrity-optimization/actions/runs/52587906770)</pre>
 </section>
 <section id="S860"><h2>S860 · 2026-12-29T18:50:53Z · Claude Code Action (Claude Opus 5.5) · sgbaird</h2>
-<div class="meta">PR #76: ASME Journal of Mechanical Design - T3 prism optimization manuscript · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76#issuecomment-8196254533">request on GitHub</a> · permalink: pending · status: reply posted · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/b608e408e6269af974fc1bf2d2b9aa240ba1e543">b608e40</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/2a61b1c2c3f6f32af0eb58a5065a2b9b4fccafbd">2a61b1c</a></div>
+<div class="meta">PR #76: ASME Journal of Mechanical Design - T3 prism optimization manuscript · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76#issuecomment-8196254533">request on GitHub</a> · permalink: pending · status: reply posted · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/1ad474ca4a0b1ab210abb3c6c053babba8b0d0d7">1ad474c</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/b608e408e6269af974fc1bf2d2b9aa240ba1e543">b608e40</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/22a33a0113c09eef37cc7962d8377836d7caf6c2">22a33a0</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/ec0d7e5234a2bd4524adec0ef4a375a784596b5f">ec0d7e5</a></div>
 <h3>Prompt</h3><pre>@claude Change of plan: prepare this paper for the *Journal of Materials Informatics* (JMI, OAE Publishing), as a Research Article for the special topic *AI-Driven Inverse Design and Automated Platforms for Metamaterials*. **It has to be ready to submit on Thu Dec 31.** This replaces today&#x27;s *Digital Discovery* request; that run was cancelled before it pushed anything. *Digital Discovery* is now the backup.
 
 Don&#x27;t submit anything, publish a release or Zenodo record, or contact co-authors.
@@ -70404,7 +70404,75 @@ If time gets short, parts 1, 2 and 4 come first. Reply with links to the PDFs, w
 </pre>
 <div class="meta">Record note: opened PR #150; its description (as archived) is an output.</div>
 <h3>Output 1: comment by claude[bot], 2026-12-29T18:51:34Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76#issuecomment-8196273088">GitHub</a> · permalink: pending</h3>
-<pre>### Preparing the *Journal of Materials Informatics* submission &lt;img src=&quot;https://github.com/user-attachments/assets/5ac382c7-e004-429b-8e35-7feb3e8f9c6f&quot; width=&quot;14px&quot; height=&quot;14px&quot; style=&quot;vertical-align: middle; margin-left: 4px;&quot; /&gt;
+<pre>### JMI submission package: ready for the authors&#x27; checks
+
+**The main performance claim does not hold as the preprint states it, and the JMI version says so.** corny7&#x27;s 0.803 is one print; its three later copies read 0.91 to 0.97 (session means), about level with the best seed specimen (0.893), and the rebound axis that carries much of the hypervolume gain mostly measures stiffness. The paper now leads with what survives: the closed loop on physical hardware, the batch-4 prospective ranking (ρ = 0.82), the measured error budget and replication rule, and the simulation benchmark. If you&#x27;d rather wait for a clean corny7 re-test, the tower has been halted since 2026-10-19.
+
+**Files** (commit `1ad474c`):
+- [`manuscript.pdf`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/manuscript.pdf) (34 pages), [`manuscript.docx`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/manuscript.docx) (JMI asks for Word), [`supplementary.pdf`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/supplementary.pdf) (27 pages)
+- [graphical abstract](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/graphical-abstract/graphical-abstract.png), [cover letter](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/submission/cover-letter.pdf), [submission-form text](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/submission/submission-form.md), [co-author summary](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/submission/coauthor-summary.pdf), [CRediT evidence](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/submission/credit-draft.md), [reviewer read](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/submission/reviewer-read.md)
+- [`jmi/README.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/README.md) (build, what changed), [`jmi/data-and-code/`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/1ad474c/jmi/data-and-code) (figure map, environment, Zenodo coverage), [`jmi/results-check/`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/results-check/README.md) (Part 1 numbers and scripts)
+
+[![](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/graphical-abstract/graphical-abstract.png?raw=true)](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/graphical-abstract/graphical-abstract.png)
+
+#### What changed in the results
+
+| | arXiv version | JMI version |
+|---|---|---|
+| Best batch-4 design | corny7 at 0.803, 10% below the best seed specimen | one print; three copies read 0.91 to 0.97 as session means, in sessions with recording faults (new subsection, Table 5, Supplementary Table 6) |
+| Hypervolume gain | 56% | 56.4% as measured, 35.0 to 37.7% with corny7 at its copy readings, 34.9% without corny7, 16.4% without corny7 and corny6 (Table 4); depends strongly on the reference point (Supplementary Table 7) |
+| Rebound index | &quot;lower is better&quot; | mostly ranks stiffness on this rig (issue 134), stated where it is defined, in Results and in Limitations; the optimizer minimized its first-power form $E_{reb}$, and the paper reports $I_{reb}$ = m·e² |
+| Batch-4 ranking | ρ = 0.82 | unchanged (exact p = 0.011); 0.80 with corny7 at 0.895 to 0.910, 0.77 at the mean of its copy sessions (0.940) |
+| Batch-4 design | not discussed | the tall designs sit at bounds of the design box; trials 40 and 44 share one geometry and read $I_{reb}$ 15.6 and 4.1 mg (now disclosed) |
+| Re-processing (J211 corner, wider window) | not done | still not done: needs a run that can execute Python, the batch-2 Box links for r2d2c3 to r2d2c9, and about 12 GB of captures from the public Box folders |
+| Ax version | &quot;Ax 0.4 for the early rounds&quot; | Ax 0.5.0 for every fit, as the record shows |
+
+#### Reviewer read (Part 5)
+
+An independent agent read both PDFs page by page as a JMI reviewer and found 7 must-fix, 30 should-fix and 32 minor items. All seven must-fix items are fixed and rebuilt: the text said the campaign optimized $I_{reb}$ (it minimized $E_{reb}$); the Conclusions said the model steered batch 4 to the attenuating corner (it split the batch, and the tall half all amplified); the specimen counts didn&#x27;t add up (now 63 tested: 54 campaign plus 9 copies); nine conference references printed without titles; one author list was garbled; one en dash survived in a reference. Of the should-fix items, 18 are fixed, 3 partly, and 7 need the authors (mounting, re-seating dates, SI Fig. 1 labels and others). Every item and its status: [`reviewer-read.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/submission/reviewer-read.md). No undefined references, overfull boxes or dashes in either PDF or the Word copy.
+
+#### Needs Sterling (one line each)
+
+1. Submit on Dec 31 with these claims, or wait for a corny7 re-test?
+2. Has the inviting editor confirmed the USD 2,600 fee waiver in writing?
+3. Who submits: you or Jeff?
+4. License: MIT for code and CC BY 4.0 for data, figures and photos?
+5. Archive a new Zenodo version (all cited commits, plus the raw captures as a dataset) before publication?
+6. Reviewers OK: Rimoli, Gongora, Bessa, Micheletti, Kochmann (alternates Raney, Kusne)?
+7. Who should the Acknowledgments name, including the student behind the video analysis (`JustinBal-Vulp`, issue 134)?
+8. Is the IDETC 2026 extended abstract in the proceedings (the cover letter has a keep-or-delete line)?
+9. Keyword &quot;impact absorption&quot; is now &quot;shock attenuation&quot;, since the campaign did not measure absorbed energy: OK?
+
+#### Needs a co-author (one line each)
+
+10. Jeff: the Mentored Research Grant award number, and any other funding?
+11. Jeff: your CRediT roles (conceptualization, resources, supervision, funding)?
+12. Marcus, Audrey, Jinkwan: e-mail addresses and ORCID iDs?
+13. Everyone: read the PDF and approve submission (the cover letter says all authors approved)?
+14. Jinkwan: is `ctrhjk` your GitHub account?
+15. Marcus: did every campaign specimen use the captive-core joint (Design F), with the TPU at 240 °C?
+16. Marcus: what failed on 2026-10-19, the 10,000 g accelerometer or the CH5 cable?
+17. Marcus: how are the specimen and the top accelerometer mounted, and what does the sensor weigh?
+18. Marcus: why were corny1 (gauge 1.24) and corny3 (1.17) not re-seated, and on which dates was batch 4 tested?
+19. Audrey: is the specimen on the carriage in Fig. 1 a campaign specimen or mdt6ja?
+20. Whoever ran them: who printed and dropped the 2026-10-17 replicate plates?
+
+The other reviewer questions (0.953 cross-calibration, SI Fig. 1 labels, window sensitivity and more) are at the end of [`reviewer-read.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1ad474c/jmi/submission/reviewer-read.md).
+
+#### Progress
+
+- [x] Gather context: JMI notes, issue 134, Oct 17 replicate records
+- [x] Branch stacked on this PR, [PR #150](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150) opened
+- [x] Part 1: results settled (details below)
+- [x] Part 2: `jmi/` manuscript, SI, Word copy, Fig. 1 panel redrawn from plotting code, graphical abstract
+- [x] Part 3: [`jmi/data-and-code/`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/1ad474c/jmi/data-and-code): Zenodo v0.1.0 holds none of the paper code or data; figure/table map, pinned environment, license proposal
+- [x] Part 4: [`jmi/submission/`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/1ad474c/jmi/submission): cover letter, submission-form text with reviewers, CRediT evidence, co-author summary
+- [x] Part 5: page-by-page read as a JMI reviewer, fixes applied and rebuilt
+- [x] Final report
+
+Nothing was submitted, no release or Zenodo record was published, and no co-author was contacted. `arxiv/` is unchanged. Sterling&#x27;s 19:55 request for an AI-history SI is being handled by a separate run in [PR #151](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/151), stacked on PR #150; this run did not touch `jmi/ai-history/`.
+
+&lt;details&gt;&lt;summary&gt;Part 1 details as first posted (2026-12-29)&lt;/summary&gt;
 
 **Part 1 result: this undercuts the paper&#x27;s headline performance claim.** The &quot;0.803, 10% below the best seed specimen&quot; and the &quot;56% hypervolume gain&quot; don&#x27;t hold as stated. The only replicate evidence puts corny7 near 0.90, level with the best seed specimen (0.893), and the rebound axis that carries the rest of the gain mostly measures stiffness. What survives is the closed loop itself, the batch-4 prospective ranking, the measured error budget, the noise-model finding and the simulation benchmark. I&#x27;m writing the JMI version around those, with every performance number stated as the evidence supports. If you&#x27;d rather wait for a clean corny7 re-test, say so: the tower has been halted since 2026-10-19 and no repair is recorded.
 
@@ -70447,40 +70515,51 @@ Work is on [PR #150](https://github.com/vertical-cloud-lab/tensegrity-optimizati
 2. **The pipeline is Python**, which the action blocks in this run.
 
 What&#x27;s already measured: on the one drop checked, t180 is unchanged (1.045) and the CFC-1000 ratio goes from 1.204 to 1.287, so seat gauges would rise. Four rebound values sit at a window edge, two of them on the front, and their direction of change is unknown. The paper keeps the current numbers and states both caveats.
-
-#### Progress
-
-- [x] Gather context: JMI notes, issue 134, Oct 17 replicate records
-- [x] Branch stacked on this PR, [PR #150](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150) opened
-- [x] **Part 1** (above)
-- [x] Part 2: `jmi/` manuscript and SI ([`manuscript.pdf`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2a61b1c/jmi/manuscript.pdf), [`supplementary.pdf`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2a61b1c/jmi/supplementary.pdf), [`manuscript.docx`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2a61b1c/jmi/manuscript.docx)), Fig. 1 BO panel redrawn from [`bo-panel.awk`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2a61b1c/jmi/figures/bo-panel.awk), [graphical abstract](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2a61b1c/jmi/graphical-abstract/graphical-abstract.png)
-- [x] Part 3: [`jmi/data-and-code/`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/2a61b1c/jmi/data-and-code): Zenodo v0.1.0 holds none of the paper code or data; figure/table map, pinned environment, license proposal
-- [x] Part 4: [`jmi/submission/`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/2a61b1c/jmi/submission): cover letter, submission-form text with reviewers, CRediT evidence, co-author summary
-- [ ] Part 5: page-by-page read as a JMI reviewer, with fixes (in progress)
-- [ ] Final report
-
-Seen: [Sterling&#x27;s 19:55 request on PR #150](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150#issuecomment-8197999484) for an AI-session-history SI. It asks for its own run on a sub-branch, so this run leaves `jmi/ai-history/` alone and will finish the manuscript, SI and submission files first.
+&lt;/details&gt;
 
 [View job run](https://github.com/vertical-cloud-lab/tensegrity-optimization/actions/runs/52589969641) | [PR #150](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150) | [branch](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/claude/jmi-submission-20261229)
-
-
 </pre>
 <h3>Output 2: pull_request by claude[bot], 2026-12-29T19:10:03Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150">GitHub</a> · permalink: pending</h3>
-<pre>Prepares the tensegrity BO paper for the *Journal of Materials Informatics* (OAE Publishing), as a Research Article for the special topic *AI-Driven Inverse Design and Automated Platforms for Metamaterials* (deadline 2026-12-31). Requested on [PR #76](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76) (2026-12-29). Stacked on PR #76&#x27;s branch; `arxiv/` is left as submitted.
+<pre>Prepares the tensegrity BO paper for the *Journal of Materials Informatics* (OAE Publishing), as a Research Article for the special topic *AI-Driven Inverse Design and Automated Platforms for Metamaterials* (closes 2026-12-31). Requested on [PR #76](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76#issuecomment-8196254533) (2026-12-29). Stacked on PR #76&#x27;s branch; only `jmi/` is added, and `arxiv/` is left as submitted.
 
-Work in progress. Pushed so far:
+Nothing has been submitted, no release or Zenodo record was published, and no co-author was contacted. A separate run is adding the AI-history Supplementary Materials 2 in PR #151, stacked on this branch.
 
-- [`jmi/results-check/`](jmi/results-check/README.md): the results that decide what the paper can claim. corny7&#x27;s 2026-10-17 replicate records, the hypervolume with and without corny7, what the rebound index measures on this rig (issue 134), and why the J211/wider-window re-processing can&#x27;t run in this session.
+## What&#x27;s in `jmi/`
 
-Still to come: the `jmi/` manuscript and SI, the data/code map and environment, the cover letter, the submission-form file and the co-author summary.
+| Path | Contents |
+|---|---|
+| [`README.md`](jmi/README.md) | Contents, build order, what changed from the arXiv version |
+| [`manuscript.pdf`](jmi/manuscript.pdf), [`manuscript.docx`](jmi/manuscript.docx), [`manuscript.tex`](jmi/manuscript.tex) | Manuscript in JMI&#x27;s format (Word copy for the submission system) |
+| [`supplementary.pdf`](jmi/supplementary.pdf), [`supplementary.tex`](jmi/supplementary.tex) | Supplementary Materials |
+| [`results-check/`](jmi/results-check/README.md) | Part 1: corny7&#x27;s replicate records, hypervolume with and without corny7, what the rebound index measures, why re-processing can&#x27;t run here |
+| [`figures/`](jmi/figures/) | Fig. 1 with the Bayesian-optimization panel redrawn from plotting code |
+| [`graphical-abstract/`](jmi/graphical-abstract/) | Graphical abstract, 1418 x 827 px |
+| [`data-and-code/`](jmi/data-and-code/README.md) | Figure/table to script map, pinned environment, Zenodo coverage, license proposal |
+| [`submission/`](jmi/submission/) | Cover letter, submission-form text with suggested reviewers, CRediT evidence, co-author summary |
+| [`tools/`](jmi/tools/) | Bibliography generator, Word build, JMI citation style |
 
-Nothing has been submitted, and no release or Zenodo record was published.
+## Results that changed
+
+- **corny7 (best batch-4 print):** its 0.803 is one print. Three copies from the 2026-10-17 replicate plates read 0.91 to 0.97 as session means (24 valid drops, 0.884 to 0.998), in sessions with recording faults, about level with the best seed specimen (0.893). Reported in a new subsection, Table 5 and Supplementary Table 6.
+- **Hypervolume gain:** 56.4% as reported; 35.0 to 37.7% with corny7 at its copy readings; 34.9% without corny7; 16.4% without corny7 and corny6. Strongly dependent on the reference point (Supplementary Table 7). Table 4 gives all of these.
+- **Rebound index:** on this rig a low m·e² mostly marks a stiff specimen (issue 134). Stated where the index is defined, in the results and in the limitations.
+- **Batch-4 prospective ranking holds:** Spearman ρ = 0.82 (exact p = 0.011); 0.80 with corny7 at its copy readings of 0.895 to 0.910, and 0.77 at the mean of its three copy sessions (0.940). Trials 40 and 44 share one geometry and read 1.088 and 1.048, which the paper now discloses.
+- **Re-processing (J211 corner, wider rebound window):** not run. The raw captures are on public Box folders rather than in git, batch 2 lacks manifests for seven of nine sessions, and the pipeline is Python, which this run could not execute.
+- **Correction:** Methods said Ax 0.4 ran the early rounds; the record shows Ax 0.5.0 for every fit.
+
+## Reviewer read (Part 5)
+
+An independent agent read both PDFs page by page as a JMI reviewer. All seven must-fix items and most should-fix and minor items are fixed and rebuilt (commits 22a33a0, ec0d7e5); the rest need the authors. Every finding, its status and 14 questions for the authors are in [`jmi/submission/reviewer-read.md`](jmi/submission/reviewer-read.md).
+
+## Author checks before submission
+
+One line each in [`jmi/submission/coauthor-summary.md`](jmi/submission/coauthor-summary.md); violet text in the PDFs marks drafts.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 </pre>
 </section>
-<section id="S861"><h2>S861 · 2026-12-29T19:55:06Z · Claude Code Action (not recorded) · sgbaird</h2>
-<div class="meta">PR #150: JMI submission: Journal of Materials Informatics version of the tensegrity BO paper (special topic on metamaterials) · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150#issuecomment-8197999484">request on GitHub</a> · permalink: pending · status: reply posted</div>
+<section id="S861"><h2>S861 · 2026-12-29T19:55:06Z · Claude Code Action (Claude Opus 5.5) · sgbaird</h2>
+<div class="meta">PR #150: JMI submission: Journal of Materials Informatics version of the tensegrity BO paper (special topic on metamaterials) · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150#issuecomment-8197999484">request on GitHub</a> · permalink: pending · status: reply posted · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/aa0e7ff437cddf9acafd45bb1643702dc3cdb4c2">aa0e7ff</a></div>
 <h3>Prompt</h3><pre>@claude Add a second Supplementary Information file to the JMI package: the full history of the AI sessions behind this project, with their prompts and outputs. It will be long, and that&#x27;s fine.
 
 Another run is still finishing the manuscript on this PR, so work in your own worktree on a sub-branch, in a new `jmi/ai-history/` folder. Open a PR into this one. Until that run ends, don&#x27;t edit files outside your folder; list the small changes the manuscript, SI and submission file need, then make them once it has finished. Push often.
@@ -70530,21 +70609,21 @@ Reply with the PDF link, page count, counts by tool, the gaps, and the rows most
 <h3>Output 1: comment by claude[bot], 2026-12-29T19:55:57Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/150#issuecomment-8198022291">GitHub</a> · permalink: pending</h3>
 <pre>### AI-history SI file for the JMI package &lt;img src=&quot;https://github.com/user-attachments/assets/5ac382c7-e004-429b-8e35-7feb3e8f9c6f&quot; width=&quot;14px&quot; height=&quot;14px&quot; style=&quot;vertical-align: middle; margin-left: 4px;&quot; /&gt;
 
-Draft PR: **#151** (`claude/jmi-ai-history-20261229` into this branch). Only `jmi/ai-history/` is touched so far; the other run on this PR is still going.
+Draft PR: **#151** (`claude/jmi-ai-history-20261229` into this branch). So far only `jmi/ai-history/` is touched, because the other run on this PR is still going: it is still listed as in progress and last pushed at 20:02 UTC.
 
 - [x] Read `manuscript/AI-USE.md`, the JMI submission form, and CLAUDE.md on `main`
-- [x] Download the Zenodo conversation archive (version 10.5281/zenodo.25544642; md5 matches the record)
+- [x] Download the Zenodo conversation archive (version 10.5281/zenodo.25544642; its md5 matches the record)
 - [x] Make a sub-branch and worktree; open draft PR #151
-- [x] Fetch the post-archive items from GitHub (marked &quot;pending&quot;)
-- [x] Build script: session table, exact prompts, companion HTML of full outputs, CSV, two figures, two-pass PDF with contents
-- [x] Checks script: coverage, exact prompt text, link form, privacy scan, exact quotations, no dashes (all pass)
-- [x] **New:** Edison tasks from every branch, not just this branch&#x27;s `edison-trajectories/` (98 tasks, up from 16). Each row links to its task file at the commit that added it
-- [x] History of August to December 2026: what the AI got wrong and how it was caught (16 cases), where people overruled it (11), rows needing an author&#x27;s input (12). All 57 quotations match the records word for word
-- [ ] History of February to July 2026 (two agents are still reading those records)
-- [ ] Live check of 40 random links; page-by-page read of the PDF; README
-- [ ] Apply the listed changes outside the folder once the other run finishes (`jmi/ai-history/changes-needed.md`)
+- [x] Fetch the items posted after the archive from GitHub (permalink marked &quot;pending&quot;)
+- [x] Build script: session table, prompts word for word, companion HTML with every output in full, CSV, two figures, and a two-pass PDF with a table of contents
+- [x] Edison tasks from every branch, not only this branch&#x27;s `edison-trajectories/` (98 tasks instead of 16). Each row links to its task file at the commit that added it
+- [x] Section 1 history, February to December 2026: 26 cases where the AI was wrong and how that was caught, 19 where people overruled it, and 18 rows that need an author&#x27;s input. All 117 quotations match the records word for word
+- [x] Checks script: all checks pass, including 40 of 40 random links tested live ([`checks.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/aa0e7ff/jmi/ai-history/checks.md))
+- [x] README with the counts, the gaps, and how to rebuild the files and look up a record
+- [ ] Confirm the page layout on the final build (the first page-by-page read found problems, now fixed, which shortened the PDF from 394 to 388 pages)
+- [ ] Make the listed changes outside the folder once the other run finishes ([`changes-needed.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/aa0e7ff/jmi/ai-history/changes-needed.md))
 
-**Current build:** 861 sessions, about 390 pages. Claude Code 480, GitHub Copilot 283, Edison 98.
+**Current build:** [ai-history.pdf](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/aa0e7ff/jmi/ai-history/ai-history.pdf), 388 pages, 861 sessions. By tool: Claude Code 480, GitHub Copilot 283, Edison 98.
 
 [View job run](https://github.com/vertical-cloud-lab/tensegrity-optimization/actions/runs/52601312777)
 </pre>
