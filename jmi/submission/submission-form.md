@@ -38,7 +38,7 @@ Tensegrity-inspired cells, which pair rigid struts with soft tendons, are candid
 ## Keywords (6; limit 3 to 6)
 
 Bayesian optimization; mechanical metamaterials; tensegrity; additive
-manufacturing; closed-loop experimentation; impact absorption
+manufacturing; closed-loop experimentation; shock attenuation
 
 ## Authors (order as in the manuscript; affiliations unchanged)
 
