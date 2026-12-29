@@ -1718,12 +1718,15 @@ Christiansen AK, Han J, Hill JR, Baird SG.
 
 \subsection*{Availability of data and materials}
 The code and data behind this paper are public in the GitHub repository
-\url{\repo}, under the MIT license. Version v0.1.0 of the repository is
-archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25076912}), but
-it holds only the repository's main branch, and the campaign code and
-data live on other branches. We therefore cite each part by the commit
-that holds it; each can be browsed at
-\texttt{\repo/tree/}\textit{commit}:
+\url{\repo}. The repository carries the MIT license, added to its main
+branch on 2026-12-09; the campaign commits cited below predate that file.
+\confirm{[Proposed: the MIT license for code and CC BY 4.0 for data,
+figures, and photographs, stated in the repository for every commit
+below.]} Version v0.1.0 of the repository is archived on Zenodo
+(\url{https://doi.org/10.5281/zenodo.25076912}), but it holds only the
+repository's main branch, and the campaign code and data live on other
+branches. We therefore cite each part by the commit that holds it; each
+can be browsed at \texttt{\repo/tree/}\textit{commit}:
 \begin{itemize}
   \item the data snapshot behind every table and figure, with the scripts
     that regenerate them, the cross-validation fold records, the surrogate
@@ -1732,8 +1735,10 @@ that holds it; each can be browsed at
     \href{\repo/tree/7fce855563f6aa372911d6562cbebe8124553ea3}{\texttt{7fce855}};
   \item the hypervolume, ranking and replicate numbers added in this
     version (Tables~\ref{tab:hv} and~\ref{tab:copies}), recomputed from
-    that snapshot: directory \texttt{jmi/results-check/} on the branch
-    \texttt{claude/jmi-submission-20261229};
+    that snapshot, and the plotting code of the redrawn panel of
+    Fig.~\ref{fig:overview}: directories \texttt{jmi/results-check/} and
+    \texttt{jmi/figures/} at commit
+    \href{\repo/tree/6dcaa9604a0638b1c012a9ad90c707ac2d1d2e99}{\texttt{6dcaa96}};
   \item the Bayesian-optimization campaign code, with the experiment
     state, recommendations, and archived predictions of each round, the
     slicer project of each printed batch, and the parametric CAD model of
@@ -1746,17 +1751,27 @@ that holds it; each can be browsed at
   \item the exploratory simulation study and the simulation-only campaign:
     commit
     \href{\repo/tree/94e53a8efa331bb53855f971d998d95e5ef89b14}{\texttt{94e53a8}};
+  \item the full-sampler rerun of the leave-one-design-out cross-validation
+    (top row of Supplementary Figure~\siref{fig:si-logocv}): commit
+    \href{\repo/tree/1e17c3e1c0a19b4ac692500e29301f473fe78e24}{\texttt{1e17c3e}};
   \item the video tracking behind the rebound check: commit
-    \href{\repo/tree/4e4c0c2405dce793bcc53369c896ac078fa957f8}{\texttt{4e4c0c2}};
+    \href{\repo/tree/4e4c0c2405dce793bcc53369c896ac078fa957f8}{\texttt{4e4c0c2}},
+    and the second, center-of-mass analysis in the Supplementary
+    Materials: commit
+    \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}};
   \item the joint-design study: commit
     \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}}.
 \end{itemize}
-The raw drop-tower waveforms (about \SI{9}{MB} per capture) and the raw
-high-speed videos are not in the repository, which holds the per-drop
-records, the tracking results, and annotated frames instead. They are
-available from the corresponding authors on request.
-\confirm{[Before publication we will archive a version on Zenodo that
-includes all of the commits above.]}
+The raw drop-tower captures (about \SI{17}{GB}) and the high-speed videos
+(about \SI{56}{GB}) are not in the repository, which holds the per-drop
+records, the tracking results, and annotated frames instead. The raw
+captures are on public Brigham Young University Box folders, listed in
+the manifests committed with each session at \texttt{f6471ad} (batch~2
+has manifests for two of its nine sessions); the videos are available
+from the corresponding authors on request.
+\confirm{[Before publication we will archive on Zenodo a version that
+includes all of the commits above, and the raw captures as a separate
+dataset.]}
 
 \subsection*{AI and AI-assisted tools statement}
 We used AI tools under our direction throughout this project, for code,
