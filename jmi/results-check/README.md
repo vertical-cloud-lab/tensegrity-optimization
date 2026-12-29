@@ -70,7 +70,8 @@ objectives, as in the manuscript.
 - corny7 supplies 38 % of the reported gain, and corny7 and corny6 together 71 %. Both are
   single-seating values from batch 4. corny6 (0.911) has never been re-tested.
 - With the optimizer's first-power objective $E_\mathrm{reb}$ at (1.35, 15 mJ): +64.7 % as
-  reported, +46.1 % without corny7, +47.0 % with corny7 at 0.904, +27.0 % without both.
+  reported, +46.1 % without corny7, +46.1 to +48.3 % with corny7 at its copy readings (0.895
+  to 0.940), +27.0 % without both.
 - **The percentage depends on the reference point far more than on corny7.** With the
   $t_{180}$ reference at 1.20, 1.10 or 1.00, the reported gain becomes +91 %, +170 % or
   +1,842 %, because the seed front barely reaches below those values. The paper should report

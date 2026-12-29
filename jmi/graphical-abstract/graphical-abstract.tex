@@ -1,0 +1,95 @@
+% Graphical abstract for the JMI submission.
+% JMI asks for at least 730 x 1228 px (height x width), readable at 7 x 12 cm.
+% This file draws a 12 x 7 cm canvas; graphical-abstract.png is the PDF
+% rendered at 300 dpi (1418 x 827 px):
+%   pdflatex graphical-abstract.tex
+%   pdftoppm -r 300 -png -singlefile graphical-abstract.pdf graphical-abstract
+% Photos are the project's own (credits in figures/photos/README.md and
+% figures/photos/overview/README.md). The plotted values are the
+% first-print and copy readings of the copies table in the manuscript
+% (data/drop-tests/1sne-checkin/ at f6471ad) and the best seed specimen
+% (6lhxfy, manuscript/data).
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{first}{RGB}{200,80,40}
+\definecolor{copy}{RGB}{40,90,160}
+\definecolor{band}{RGB}{238,238,238}
+\newcommand{\photo}[2]{\includegraphics[#1]{../../figures/photos/#2}}
+\begin{document}
+\sansmath
+\begin{tikzpicture}[x=1cm,y=1cm, font=\fontsize{7.5}{9}\selectfont,
+  stage/.style={draw=black!60, rounded corners=2pt, fill=white,
+    inner sep=2pt, align=center, font=\fontsize{7}{8.4}\selectfont},
+  flow/.style={-{Latex[length=1.8mm]}, line width=0.7pt, black!65},
+  lbl/.style={font=\fontsize{6.5}{7.6}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (12,7);
+
+% ---- title
+\node[anchor=north west, font=\fontsize{9}{11}\selectfont\bfseries]
+  at (0.12,6.93) {Human-in-the-loop Bayesian optimization of a printed tensegrity cell};
+
+% ---- (left) the specimen
+\node[anchor=north west, inner sep=0] (spec) at (0.2,6.25)
+  {\photo{height=4.25cm}{corny7-asprinted.jpg}};
+\node[anchor=north west, align=left, text width=3.2cm] at (0.12,1.92)
+  {$T_3$ prism: PLA struts and\\TPU tendons in one print.\\A candidate unit cell.};
+
+% ---- (middle) the loop
+\node[stage] (design) at (5.2,5.7)
+  {\textbf{Design}\\Gaussian process,\\batch acquisition};
+\node[stage, anchor=north] (make) at (6.35,4.55)
+  {\photo{height=1.2cm}{overview/make-h2d-midprint.jpg}\\[-1pt]\textbf{Make}: print};
+\node[stage, anchor=north] (test) at (4.05,4.55)
+  {\photo{height=1.2cm}{overview/test-taped-batch.jpg}\\[-1pt]\textbf{Test}: drop};
+\draw[flow] (design.east) to[out=0, in=90] (make.north);
+\draw[flow] (make.south) to[out=-90, in=-90, looseness=1.0] (test.south);
+\draw[flow] (test.north) to[out=90, in=180] (design.west);
+\node[lbl, align=center, text=black!75] at (5.2,1.95)
+  {people check every batch\\before the next is chosen};
+\node[align=center] at (5.2,1.2)
+  {36 designs in 4 batches,\\at least 18 drops each};
+
+% ---- (right) the best design and its copies
+\begin{axis}[at={(8.55cm,1.85cm)}, anchor=south west,
+  scale only axis, width=2.45cm, height=3.75cm,
+  xmin=0.45, xmax=3.55, ymin=0.77, ymax=1.03,
+  xtick={1,2,3},
+  xticklabels={best\\seed, best\\design, its\\copies},
+  xticklabel style={align=center, lbl},
+  ytick={0.80,0.85,0.90,0.95,1.00},
+  yticklabel style={lbl, /pgf/number format/fixed,
+    /pgf/number format/precision=2, /pgf/number format/fixed zerofill},
+  ylabel={peak shock transmitted},
+  ylabel style={font=\fontsize{7}{8.4}\selectfont},
+  tick align=outside, axis lines*=left, clip=false]
+  \addplot[densely dashed, black!45, domain=0.45:3.55, samples=2] {1.0};
+  \node[anchor=south west, lbl, black!60, inner sep=1pt]
+    at (axis cs:0.5,1.0) {no attenuation};
+  \addplot[only marks, mark=*, mark size=2pt, black!70] coordinates {(1,0.893)};
+  \addplot[only marks, mark=*, mark size=2.4pt, first] coordinates {(2,0.803)};
+  \addplot[only marks, mark=*, mark size=2.4pt, copy] coordinates {(3,0.910)};
+  \addplot[only marks, mark=o, mark size=2pt, copy, thick]
+    coordinates {(2.85,0.938) (3.15,0.972)};
+  \node[anchor=west, lbl, copy, align=left] at (axis cs:3.3,0.910) {18 drops};
+  \node[anchor=west, lbl, copy, align=left] at (axis cs:3.3,0.957) {2 drops\\each};
+  \node[anchor=west, lbl, first, align=left] at (axis cs:2.12,0.803)
+    {0.803,\\one print};
+  \node[anchor=south, lbl, black!70] at (axis cs:1,0.897) {0.893};
+\end{axis}
+
+% ---- findings band
+\fill[band] (0,0) rectangle (12,0.78);
+\node[anchor=west, align=left, text width=11.75cm,
+  font=\fontsize{7.2}{8.8}\selectfont] at (0.12,0.39)
+  {\hyphenpenalty=10000 Predicted and measured ranks of batch 4 agreed ($\rho = 0.82$). The best single print (0.803)
+  did not reproduce: its copies read 0.90 to 0.97. The rebound objective ranked stiffness, not absorption.};
+\end{tikzpicture}
+\end{document}

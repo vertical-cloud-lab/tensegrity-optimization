@@ -826,8 +826,8 @@ priors and are marginalized by Markov-chain Monte Carlo with the
 No-U-Turn Sampler (NUTS) rather than point-estimated. Every fit that
 generated a batch, and every archived prediction, used the BoTorch
 default budget of 512 warmup steps and 256 samples, thinned to 16
-retained draws (Ax~0.4 for the early rounds and Ax~0.5.0 from the
-batch-3 refit). We prespecified SAASBO because marginalizing the
+retained draws, in Ax~0.5.0 with BoTorch~0.13 (the seed batch's Sobol
+draw does not record its Ax version). We prespecified SAASBO because marginalizing the
 hyperparameters tends to improve uncertainty quantification at the small
 sample sizes of physical campaigns, and we make no claim that it
 outperforms a point-estimated GP here (Section~\ref{sec:results:audits}).
@@ -1778,8 +1778,8 @@ faster-whisper speech-to-text model transcribed the co-authors' recorded
 reviews of the draft. Section~\ref{sec:methods:ai} describes how we
 checked this work, and the repository file
 \texttt{manuscript/AI-USE.md} lists each tool, model, access route, and
-date range. The human authors have reviewed the manuscript in full and
-take responsibility for it.
+date range. \confirm{The human authors have reviewed the manuscript in full and
+take responsibility for it.}
 
 \subsection*{Financial support and sponsorship}
 This work was supported by the Brigham Young University Mentored

@@ -21,7 +21,9 @@ echo "# Same, with the optimizer's first-power form E_reb at reference (1.35, 15
 echo "## A"; hv -v RX=1.35 -v RY=15 -v YCOL=E_reb_mJ | sed -n '1p;4p'
 echo "## B"; hv -v RX=1.35 -v RY=15 -v YCOL=E_reb_mJ -v DROP=corny7 | tail -1
 echo "## C"; hv -v RX=1.35 -v RY=15 -v YCOL=E_reb_mJ -v DROP="corny7 corny6" | tail -1
-echo "## D (0.904)"; hv -v RX=1.35 -v RY=15 -v YCOL=E_reb_mJ -v SUB="corny7=0.904" | tail -1
+for v in 0.895 0.904 0.910 0.940; do
+  echo "## D ($v)"; hv -v RX=1.35 -v RY=15 -v YCOL=E_reb_mJ -v SUB="corny7=$v" | tail -1
+done
 echo
 echo "# Reference-point sensitivity (I_reb reference 50 mg): all / without corny7 / corny7 = 0.904"
 for rx in 1.00 1.10 1.20 1.35; do
