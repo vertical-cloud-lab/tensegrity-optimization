@@ -43,6 +43,7 @@ sed -f "$W/refs.sed" "$J/manuscript.tex" | gawk -v front="$J/tools/docx-front.te
   /^\\author\{/ { skip = 1 }
   skip { if ($0 ~ /\}\}[ \t]*$/) skip = 0; next }
   /^\\maketitle/ { print; while ((getline l < front) > 0) print l; next }
+  /^\\printbibliography/ { print "\\section*{References}"; print "REFSPLACEHOLDER"; next }
   /^\\begingroup/ && !done { drop = 1 }
   drop { if ($0 ~ /^\\endgroup/) { drop = 0; done = 1 }; next }
   { print }' > "$W/ms.tex"
@@ -52,9 +53,14 @@ for t in "$W"/tables-src/*.tex; do gawk -f "$J/tools/docx_tables.awk" "$t" > "$t
 sed -i 's|\\input{\.\./manuscript/tables/|\\input{tables-src/|' "$W/ms.tex"
 gawk -f "$J/tools/docx_tables.awk" "$W/ms.tex" > "$W/ms2.tex" && mv "$W/ms2.tex" "$W/ms.tex"
 
-# 4. Convert.
-(cd "$W" && pandoc ms.tex -f latex -t docx+native_numbering --number-sections --citeproc \
-   --bibliography=references.bib --csl="$OLDPWD/$J/tools/jmi.csl" \
-   --metadata link-citations=true -o manuscript.docx)
+# 4. Convert. LaTeX goes to pandoc's native AST first, where the placeholder
+# paragraph becomes the Div that citeproc fills, so the reference list sits
+# under its own heading, before the Supplementary Materials section.
+(cd "$W" && pandoc ms.tex -f latex -t native -o ms.native \
+   && gawk '{ sub(/Para \[ Str "REFSPLACEHOLDER" \]/, "Div ( \"refs\" , [] , [] ) []"); print }' \
+        ms.native > ms2.native \
+   && pandoc ms2.native -f native -t docx+native_numbering --number-sections --citeproc \
+        --bibliography=references.bib --csl="$OLDPWD/$J/tools/jmi.csl" \
+        --metadata link-citations=true -o manuscript.docx)
 cp "$W/manuscript.docx" "$J/manuscript.docx"
 echo "wrote $J/manuscript.docx"

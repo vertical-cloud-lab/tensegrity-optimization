@@ -3,7 +3,8 @@
 # drops @{...} separators and turns siunitx S[...] columns into c; it deletes
 # \cmidrule lines' rules, which pandoc prints as text; and it turns the
 # abstract environment into a heading so that Word keeps JMI's order (title,
-# authors, abstract). Cell contents are untouched.
+# authors, abstract); and it writes siunitx ranges as "a to b unit", as the
+# PDF prints them. Cell contents are otherwise untouched.
 function spec(s,   out, i, c, depth, j) {
   out = ""; i = 1
   while (i <= length(s)) {
@@ -42,6 +43,13 @@ function spec(s,   out, i, c, depth, j) {
   gsub(/\\cmidrule(\([a-z]*\))?\{[0-9]+-[0-9]+\}/, "", line)
   gsub(/\{table\*\}/, "{table}", line); gsub(/\{figure\*\}/, "{figure}", line)
   line = gensub(/\\multicolumn\{([0-9]+)\}\{(@\{\})?([lcr])(@\{\})?\}/, "\\\\multicolumn{\\1}{\\3}", "g", line)
+  # siunitx ranges read "18.50 to 22.04 g" in the PDF; pandoc would print an
+  # en dash, which the repository style does not allow.
+  line = gensub(/\\SIrange\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}/, "\\1 to \\\\SI{\\2}{\\3}", "g", line)
+  line = gensub(/\\numrange\{([^}]*)\}\{([^}]*)\}/, "\\1 to \\2", "g", line)
+  # \paragraph is a run-in heading without a number in the PDF; pandoc would
+  # number it (3.2.0.1) under --number-sections.
+  gsub(/\\paragraph\{/, "\\paragraph*{", line)
   if (line ~ /^\\begin\{abstract\}/) line = "\\section*{Abstract}"
   if (line ~ /^\\end\{abstract\}/) line = ""
   print line

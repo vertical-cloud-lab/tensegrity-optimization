@@ -188,4 +188,4 @@ Opposed reviewers: none.
 | figure files, if asked | `jmi/figures/overview-loop.pdf`, `figures/design-space.pdf`, `figures/analysis/transmissibility-trace-57vqhX-drop50.pdf`, `figures/bo/t3-prism-bo-front-evolution.pdf`, `figures/bo/t3-prism-bo-round4-predicted-vs-actual.pdf`, `figures/analysis/round3-three-print.png` |
 
 Counts: 6 figures and 6 tables in the main text, 7 figures and 9 tables in
-the Supplementary Materials, 60 references cited in the main text.
+the Supplementary Materials, 79 references in the main reference list.
