@@ -25,8 +25,8 @@ and reproduce the committed outputs.
 | Figure 6 | `fig:three-print` | Fig. 6 | `scripts/figures/round3_three_print_analysis.py`, PR 76 @ `7fce855` | `make figure-three-print` |
 | Table 1 | `tab:design-vars` | Table 1 | Hand-typed; check against `SHAPE_PARAMETERS` and `PROCESS_SPECS` in `bo/t3_prism_bo_campaign.py` @ `65ff978` | none |
 | Table 2 | `tab:seed-results` | Table 2 | Hand-typed; check against `manuscript/data/t3-prism-bo-batch-drop-results.csv`, `t3-prism-bo-batch-print-key.csv` and `t3-prism-rebound-index-numbers.json` @ `7fce855` | none |
-| Table 3 | `tab:hv` | new | `jmi/results-check/run.sh` (gawk: `hv.awk`, `hv_scenarios.awk`) on `manuscript/data/pareto_rebound_index_variants_articles.csv`, this branch @ `6dcaa96`; the LaTeX is typed from `results.txt` | `jmi/results-check/run.sh > jmi/results-check/results.txt` |
-| Table 4 | `tab:batch-results` | Table 3 | `scripts/figures/build_batch_results_table.py` (standard library only), PR 76 @ `7fce855`; writes `manuscript/tables/batch-results.tex` | run the script |
+| Table 3 | `tab:batch-results` | Table 3 | `scripts/figures/build_batch_results_table.py` (standard library only), PR 76 @ `7fce855`; writes `manuscript/tables/batch-results.tex` | run the script |
+| Table 4 | `tab:hv` | new | `jmi/results-check/run.sh` (gawk: `hv.awk`, `hv_scenarios.awk`) on `manuscript/data/pareto_rebound_index_variants_articles.csv`, this branch @ `6dcaa96`; the LaTeX is typed from `results.txt` | `jmi/results-check/run.sh > jmi/results-check/results.txt` |
 | Table 5 | `tab:copies` | new | Hand-typed from `data/drop-tests/1sne-checkin/` (`README.md`, `ch5-fault-and-replicates.md`) @ `f6471ad`, written there by `scripts/analysis/drop_test_1sne_checkin_analysis.py` and `drop_test_1sne_ch5_replicates_analysis.py`; the 0.895 and 0.904 readings and the hypervolume columns are in `jmi/results-check/` | none |
 | Table 6 | `tab:sim-campaign` | Table 4 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855`, from `manuscript/data/sim/` (copies of `simulations/outputs/` @ `94e53a8`) | `make sim` |
 
@@ -69,7 +69,7 @@ no figure or table; its numbers are in
 
 What follows was written by an agent session on 2026-12-29 against the
 arXiv version, with the inputs of every generator, the last commit that
-changed it and whether Zenodo v0.1.0 holds it. arXiv Table 3 is JMI Table 4,
+changed it and whether Zenodo v0.1.0 holds it. arXiv Table 3 is JMI Table 3,
 arXiv Table 4 is JMI Table 6, and arXiv Tables S6 and S7 are JMI
 Supplementary Tables 8 and 9; the figures keep their numbers.
 
