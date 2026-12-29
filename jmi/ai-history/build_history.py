@@ -167,15 +167,17 @@ def tool_label(s):
     r = s["route"]
     if s["tool"] == "Claude Code":
         if r.startswith("command-line"):
-            return "Claude Code CLI"
+            return "Claude Code CLI (commits only)"
         return "Claude Code Action" + (" (print)" if "print" in r else "")
     if s["tool"] == "GitHub Copilot":
         if r == "code review":
             return "Copilot code review"
         if r.startswith("Autofix"):
             return "Copilot Autofix"
+        if r.startswith("command-line interface (session"):
+            return "Copilot CLI (session export)"
         if r.startswith("command-line"):
-            return "Copilot CLI"
+            return "Copilot CLI (commits only)"
         return "Copilot coding agent"
     return "Edison"
 
@@ -488,13 +490,14 @@ h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
 p { margin: 0 0 7pt; text-align: justify; hyphens: auto; }
 a { color: #1a4f9c; text-decoration: none; }
 code, pre, .mono { font-family: 'DejaVu Sans Mono', 'Noto Color Emoji', monospace; }
-code { font-size: 9pt; }
+code { font-size: 0.86em; }
 .authors { margin: 0 0 2pt; } .affil { font-size: 9.5pt; color: #333; margin-bottom: 12pt; }
 .toc { font-size: 10pt; margin: 6pt 0 10pt; } .toc div { margin: 1pt 0; }
 .toc .pg { float: right; }
 table.counts { border-collapse: collapse; font-size: 8.5pt; margin: 4pt 0 10pt; }
-table.counts th, table.counts td { border-bottom: 0.5pt solid #bbb; padding: 1.5pt 6pt; text-align: right; }
-table.counts th:first-child, table.counts td:first-child { text-align: left; }
+table.counts th, table.counts td { border-bottom: 0.5pt solid #bbb; padding: 1.5pt 6pt; text-align: left;
+  vertical-align: top; }
+table.counts .num { text-align: right; }
 table.counts thead th { border-bottom: 0.9pt solid #333; }
 figure { margin: 8pt 0 10pt; break-inside: avoid; } figure img { width: 100%; }
 figcaption { font-size: 9pt; }
@@ -524,35 +527,35 @@ ul { margin: 0 0 7pt 0; padding-left: 16pt; } li { margin: 0 0 3pt; text-align: 
 
 def counts_tables(c, sessions):
     rows = []
-    rows.append("<table class=\"counts\"><thead><tr><th>Tool and access route</th><th>Sessions</th>"
-                "<th>With commits named</th><th>Commits kept</th></tr></thead><tbody>")
+    rows.append("<table class=\"counts\"><thead><tr><th>Tool and access route</th><th class=num>Sessions</th>"
+                "<th class=num>With commits</th><th class=num>Commits kept</th></tr></thead><tbody>")
     for lab, n in c["by_tool_label"].most_common():
         wc = sum(1 for s in sessions if s["tool_label"] == lab and s["commits"])
         kp = sum(1 for s in sessions if s["tool_label"] == lab and s["kept_in"])
-        rows.append(f"<tr><td>{esc(lab)}</td><td>{n}</td><td>{wc}</td><td>{kp}</td></tr>")
-    rows.append(f"<tr><td><b>All</b></td><td><b>{c['n_sessions']}</b></td><td><b>{c['with_commits']}</b></td>"
-                f"<td><b>{c['kept']}</b></td></tr></tbody></table>")
+        rows.append(f"<tr><td>{esc(lab)}</td><td class=num>{n}</td><td class=num>{wc}</td><td class=num>{kp}</td></tr>")
+    rows.append(f"<tr><td><b>All</b></td><td class=num><b>{c['n_sessions']}</b></td><td class=num><b>{c['with_commits']}</b></td>"
+                f"<td class=num><b>{c['kept']}</b></td></tr></tbody></table>")
     t1 = "".join(rows)
 
     rows = ["<table class=\"counts\"><thead><tr><th>Tool</th><th>Model (and where the record gives it)</th>"
-            "<th>Sessions</th></tr></thead><tbody>"]
+            "<th class=num>Sessions</th></tr></thead><tbody>"]
     for (tool, model), n in sorted(c["by_model"].items(), key=lambda kv: (TOOLS.index(kv[0][0]), -kv[1])):
-        rows.append(f"<tr><td>{esc(tool)}</td><td>{esc(model)}</td><td>{n}</td></tr>")
+        rows.append(f"<tr><td>{esc(tool)}</td><td>{esc(model)}</td><td class=num>{n}</td></tr>")
     rows.append("</tbody></table>")
     t2 = "".join(rows)
 
     months = sorted(c["by_month_tool"])
     rows = ["<table class=\"counts\"><thead><tr><th>Month</th>"
-            + "".join(f"<th>{esc(t)}</th>" for t in TOOLS) + "<th>All</th></tr></thead><tbody>"]
+            + "".join(f"<th class=num>{esc(t)}</th>" for t in TOOLS) + "<th class=num>All</th></tr></thead><tbody>"]
     for m in months:
         vals = [c["by_month_tool"][m][t] for t in TOOLS]
         rows.append(f"<tr><td>{S.MONTHS[int(m[5:7]) - 1]} {m[:4]}</td>"
-                    + "".join(f"<td>{v}</td>" for v in vals) + f"<td>{sum(vals)}</td></tr>")
+                    + "".join(f"<td class=num>{v}</td>" for v in vals) + f"<td class=num>{sum(vals)}</td></tr>")
     rows.append("</tbody></table>")
     t3 = "".join(rows)
 
     rows = ["<table class=\"counts\"><thead><tr><th>Person</th><th>GitHub handles</th>"
-            + "".join(f"<th>{esc(t)}</th>" for t in TOOLS) + "<th>All</th></tr></thead><tbody>"]
+            + "".join(f"<th class=num>{esc(t)}</th>" for t in TOOLS) + "<th class=num>All</th></tr></thead><tbody>"]
     handles = defaultdict(Counter)
     for s in sessions:
         handles[s["person"] or s["requester"] or "not recorded"][s["requester"] or "none"] += 1
@@ -560,7 +563,7 @@ def counts_tables(c, sessions):
         hs = ", ".join(f"{h} ({n})" for h, n in handles[who].most_common())
         vals = [ct[t] for t in TOOLS]
         rows.append(f"<tr><td>{esc(who)}</td><td>{esc(hs)}</td>"
-                    + "".join(f"<td>{v}</td>" for v in vals) + f"<td>{sum(vals)}</td></tr>")
+                    + "".join(f"<td class=num>{v}</td>" for v in vals) + f"<td class=num>{sum(vals)}</td></tr>")
     rows.append("</tbody></table>")
     t4 = "".join(rows)
     return t1, t2, t3, t4
@@ -575,7 +578,7 @@ def build_main_html(sessions, rec, c, values, texts):
     out.append(fill(texts["front"], values))
     out.append(fill(texts["summary"], values))
     # session table
-    out.append('<section class="wide"><h2 id="sec-table">3. Session table</h2>')
+    out.append('<section class="wide"><h2 id="sec-table">2. Session table</h2>')
     out.append(fill(texts["table_intro"], values))
     out.append('<table class="sessions"><colgroup><col style="width:3.2%"><col style="width:5.6%">'
                '<col style="width:6.6%"><col style="width:8.8%"><col style="width:17%"><col style="width:17%">'
@@ -587,7 +590,7 @@ def build_main_html(sessions, rec, c, values, texts):
         out.append(session_row(s))
     out.append("</tbody></table></section>")
     # prompts by thread
-    out.append('<h2 id="sec-prompts">4. Prompts word for word, by thread</h2>')
+    out.append('<h2 id="sec-prompts">3. Prompts word for word, by thread</h2>')
     out.append(fill(texts["prompts_intro"], values))
     groups = defaultdict(list)
     for s in sessions:
@@ -606,6 +609,7 @@ def build_main_html(sessions, rec, c, values, texts):
                    f' <span class="small">({len(ss)} session{"s" if len(ss) != 1 else ""})</span></h3>')
         for s in ss:
             out.append(prompt_block(s, rec))
+    out.append(fill(texts["outputs"], values))
     out.append(fill(texts["missing"], values))
     out.append("</body></html>")
     return "\n".join(out)
@@ -709,15 +713,64 @@ def main():
         values["n_tool_" + re.sub(r"\W+", "_", t.lower()).strip("_")] = n
     for (lab, st), n in c["by_status"].items():
         values["n_" + re.sub(r"\W+", "_", (lab + " " + st).lower()).strip("_")] = n
+    # numbers quoted in the hand-written sections
+    def rows_of(pred):
+        return [s for s in sessions if pred(s)]
+    notfound = rows_of(lambda s: any("not found" in n for n in s["notes"]))
+    st = Counter((s["tool"], s["status"]) for s in sessions)
+    raw = open(archive, "rb").read()
+    import gzip as _gz
+    rawtext = _gz.decompress(raw).decode("utf-8")
+    red = Counter(re.findall(r"\[REDACTED ([^\]]{1,40})\]", rawtext))
+    extra_links = 0
+    for (kind, _), it in rec.items.items():
+        for f in ("body", "title"):
+            extra_links += (it.get(f) or "").count("[REDACTED private link]")
+    meta = {}
+    mp = os.path.join(HERE, "data", "commits-meta.json")
+    if os.path.exists(mp):
+        meta = json.load(open(mp))
+    values.update({
+        "first_date": min(s["date"] for s in sessions if s["date"]),
+        "last_date": max(s["date"] for s in sessions if s["date"]),
+        "first_pending_date": min((S.item_time(r)[:10] for r in pending_items), default=""),
+        "n_prompts_verbatim": sum(1 for s in sessions if s["prompt_text"]),
+        "n_cli_replies": sum(len(s["cli"]["replies"]) for s in sessions if s.get("cli")),
+        "n_cli_prompts": sum(len(s["cli"]["prompts"]) for s in sessions if s.get("cli")),
+        "n_local_claude": sum(1 for s in sessions if s["tool_label"] == "Claude Code CLI (commits only)"),
+        "n_local_copilot": sum(1 for s in sessions if s["tool_label"] in ("Copilot CLI (commits only)",
+                                                                         "Copilot Autofix")),
+        "n_req_notfound": len(notfound),
+        "req_notfound_rows": ", ".join(s["sid"] for s in notfound),
+        "n_claude_noreply": st[("Claude Code", "no reply recorded")],
+        "n_claude_error": st[("Claude Code", "error")],
+        "n_claude_stopped": st[("Claude Code", "stopped without a final reply")],
+        "n_copilot_failed": st[("GitHub Copilot", "failed")],
+        "n_copilot_nofinish": st[("GitHub Copilot", "no finish event")],
+        "n_copilot_nowork": st[("GitHub Copilot", "no work session or reply recorded")],
+        "n_model_nr": sum(1 for s in sessions if s["model_label"] == "not recorded"),
+        "n_claude_commits_no_trailer": sum(1 for c in commits.values() if c["author"] == "claude[bot]"
+                                           and not S.trailer_models(c)),
+        "n_comment_deleted": sum(1 for e in rec.events.values() if e["event"] == "comment_deleted"),
+        "n_edit_records": sum(len(v) for v in rec.edits.values()),
+        "archive_redactions": ", ".join(f"{n} {lab}{'es' if lab.endswith('ss') and n != 1 else 's' if n != 1 else ''}"
+                                        for lab, n in red.most_common()),
+        "n_extra_links": extra_links,
+        "n_extra_redacted": len(set(rec.redacted)),
+        "n_commits": len(commits),
+        "n_branches": meta.get("branches", "all"),
+    })
     extra_path = os.path.join(HERE, "data", "extra-values.json")
     if os.path.exists(extra_path):
         values.update(json.load(open(extra_path)))
 
     texts = {}
-    for name in ("front", "summary", "table_intro", "prompts_intro", "missing"):
+    for name in ("front", "summary", "table_intro", "prompts_intro", "outputs", "missing"):
         p = os.path.join(HERE, "text", f"{name}.html")
         texts[name] = open(p, encoding="utf-8").read() if os.path.exists(p) else f"<p>[{name}]</p>"
 
+    hp = os.path.join(HERE, "text", "history.html")
+    values["history"] = fill(open(hp, encoding="utf-8").read(), values) if os.path.exists(hp) else ""
     figures(sessions, os.path.join(HERE, "figures"))
     os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
     with open(os.path.join(HERE, "build", "ai-history.html"), "w", encoding="utf-8") as fh:
@@ -748,6 +801,8 @@ def main():
                           for it in s["prompt_items"]],
                 "prompt": s["prompt_text"], "prompt_as_first_posted": s["prompt_first_text"],
                 "outputs": [{"kind": o.get("kind"), "id": o.get("id")} for o in s["outputs"]],
+                "work_events": [e["id"] for e in ([s["_work"]] if s.get("_work") else [])
+                                + s.get("_child_work", [])],
             }, ensure_ascii=False) + "\n")
     cj = {k: (dict(v) if isinstance(v, Counter) else v) for k, v in c.items()
           if k not in ("by_month_tool", "by_person_tool", "by_model", "by_status")}

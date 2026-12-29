@@ -41,4 +41,6 @@ for rec in sys.stdin.read().split("\x1e"):
 ' "$tmp/main" "$tmp/ms" "$tmp/jmi"
 } > "$out"
 rm -rf "$tmp"
-echo "$(($(wc -l < "$out") - 1)) commits written to $out"
+nb=$(git -C "$mirror" branch -r --format='%(refname:short)' | grep -v -c -E '^origin$|/HEAD$')
+printf '{"branches": %s, "exported": "%s"}\n' "$nb" "$(date -u +%Y-%m-%d)" > "$(dirname "$out")/commits-meta.json"
+echo "$(($(wc -l < "$out") - 1)) commits on $nb branches written to $out"

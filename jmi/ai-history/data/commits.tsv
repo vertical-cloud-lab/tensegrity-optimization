@@ -1,4 +1,7 @@
 sha	author_date	author	committer	subject	coauthor_names	on_main	on_manuscript	on_jmi
+1e61f79b0a4d6cfbc47887cac3557ebaa94b9ccc	2026-12-29T20:22:53Z	claude[bot]	claude[bot]	AI history (SI 2): PR descriptions as outputs, each session's own commits (bot account, session window, run branch)	Sterling G. Baird;Claude Opus 5.5	0	0	0
+46f1558b18d72ed48d3eba7255ce55befdc156b0	2026-12-29T20:20:23Z	claude[bot]	claude[bot]	AI history (SI 2): renderer, companion file of full outputs, session CSV, figures, extra redactions	Sterling G. Baird;Claude Opus 5.5	0	0	0
+497e929d0543b3accdfaf90a91052c6c85b7c3ba	2026-12-29T20:12:42Z	claude[bot]	claude[bot]	AI history (SI 2): session extraction from the Zenodo archive, post-archive fetch, commit export, redaction rules	Sterling G. Baird;Claude Opus 5.5	0	0	0
 e137497b9e2f175aee8a0fcf1b80fc894eb839d4	2026-12-29T20:04:09Z	claude[bot]	claude[bot]	AI history (SI 2): folder README with sources (work in progress)	Sterling G. Baird;Claude Opus 5.5	0	0	0
 d1435033b48a1fcfb662ac8b24696d5c86facae9	2026-12-29T20:02:49Z	claude[bot]	claude[bot]	JMI CRediT draft: cite the comments behind Audrey's, ctrhjk's and the photographers' roles	Claude Opus 5.5;Sterling G. Baird	0	0	1
 99055c2aade4baa15834d7a30862b6355dccc22b	2026-12-29T20:01:32Z	claude[bot]	claude[bot]	JMI: Word build places References before the Supplementary Materials note; cite the Brown group shells paper	Claude Opus 5.5;Sterling G. Baird	0	0	1
