@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Supplementary Materials 2, companion: prompts and posted outputs in full</title><style>body{font-family:'Liberation Serif',Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.4;color:#111} pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.35 'DejaVu Sans Mono',monospace;background:#f6f6f6;border-left:3px solid #bbb;padding:.4rem .6rem} .meta{font-size:.85rem;color:#333} section{border-top:1px solid #999;margin-top:1.6rem;padding-top:.4rem} h2{font-size:1.1rem;margin:.2rem 0} h3{font-size:.95rem;margin:.8rem 0 .2rem} a{color:#1a4f9c}</style></head><body>
 <h1>Supplementary Materials 2, companion file: every prompt and posted output in full</h1>
-<p>Companion to <i>Supplementary Materials 2: History of the AI prompts and posted outputs</i> of the paper “Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures”. Each section is one session, with the anchor of its row number (for example <code>#S001</code>). It holds the prompt exactly as recorded and every output the tool posted, exactly as recorded: for Claude Code the final text of its progress comment, for the Copilot coding agent its replies, for Copilot code review the review and its comments, and for Edison the answer file. Text is reproduced as it appears in the Zenodo archive (version DOI 10.5281/zenodo.25544642), including the archive's own redactions, or, for items marked pending, as fetched from GitHub on 2026-12-29 with the same redaction rules. 861 sessions; 6.7 million characters of output.</p>
+<p>Companion to <i>Supplementary Materials 2: History of the AI prompts and posted outputs</i> of the paper “Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures”. Each section is one session, with the anchor of its row number (for example <code>#S001</code>). It holds the prompt exactly as recorded and every output the tool posted, exactly as recorded: for Claude Code the final text of its progress comment, for the Copilot coding agent its replies, for Copilot code review the review and its comments, and for Edison the answer file. Text is reproduced as it appears in the Zenodo archive (version DOI 10.5281/zenodo.25544642), including the archive's own redactions, or, for items marked pending, as fetched from GitHub on 2026-12-29 with the same redaction rules. 861 sessions; 6.8 million characters of output.</p>
 <section id="S001"><h2>S001 · 2026-02-26T02:56:32Z · Edison (paperqa3-high) · requester not recorded</h2>
 <div class="meta"> · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/acf7f0a/edison-trajectories/1400ca69-3ef4-4847-8b0a-f457e34617b1.json">request on GitHub</a> · permalink: repository files (no Zenodo record), commit acf7f0a · status: success</div>
 <h3>Prompt</h3><pre>Find real, commercial applications of tensegrity structures in practice (i.e., real products or downstream applications if at all possible). Are there companies or startups or application-specific laboratories or somewhere that we could collaborate with so we&#x27;re targeting our study to something more real world?</pre>
@@ -23831,91 +23831,8 @@ vs. literature-grounded, with citations.
 Use the attached files (the PR #35 BO script, our sim-&gt;BO bridge, the tier-C
 simulator, and the manuscript draft) as ground truth for what we have built.</pre>
 <div class="meta">Record note: task files first added by commit e7e73e0 (copilot-swe-agent[bot]) on branch copilot/explore-simulations-for-tensegrity; submitted during the session in row S260, whose commit e7e73e0 first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-06-09T19:56:25Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/e7e73e0/edison-trajectories/simulation-bo-value/simulation-bo-value-4e74f66c-5b39-45c1-9cb1-73ef5edfb59a.md">GitHub</a></h3>
-<pre># Edison ANALYSIS brief: value of multi-fidelity simulations for the PR #35 T3-prism BO campaign and high-fidelity validation
-
-- **Task ID:** `4e74f66c-5b39-45c1-9cb1-73ef5edfb59a`
-- **Job:** `ANALYSIS`
-- **Submitted:** 2026-06-09T19:56:25Z
-- **Fetched:** 2026-06-09T20:06:02Z
-- **Status:** success
-
----
-
-Question:
-
-We have a multi-fidelity simulation stack for drop-impact response of class-1
-tensegrity cells (3 PLA struts E=3.5 GPa rho=1240; 9 TPU 85A tendons, E~12 MPa
-secant, sigma_break~26 MPa; T3-prism topology) for two regimes: crutch_tip
-(75 kg @ 1.4 m/s, ~Ø24x25 mm cell, HAVS peak &lt;= 8 g) and nasa_lander
-(5 kg @ 9.8 m/s, ~Ø200x200 mm cell, GEVS peak &lt;= 1500 g). Tiers: (C) MuJoCo
-rigid-strut + tendon screening (~0.1 s/design on 1 CPU core); (B) NVIDIA Newton
-(Warp XPBD, differentiable) + DiffPD; (A) PolyFEM+IPC NeoHookean on a welded
-strut+tendon volumetric mesh.
-
-We are wiring tier-C into the PR #35 T3-prism Bayesian-optimization campaign
-(t3_prism_sobol_batch.py). That script currently only emits a Sobol design set
-with a *placeholder* objective and reports no data back. Our bridge
-(bo_evaluator.py) maps the PR #35 parameter schema (R_mm[25,40], H_mm[60,110],
-twist_deg[40,80], strut_d_mm[6,12], cable_d_mm[3.0,5.5]) -&gt; a PrintableDesign -&gt;
-run_regimes.simulate(regime) -&gt; objectives {F_peak_N, SEA_J_per_g, eta}
-(eta = compaction/stroke efficiency). The same objective space is what the
-drop-tower experiments (PR #74 accelerometer + SAE J211 CFC-180 filtered peak g;
-PR #67 drop protocol) and Instron tests measure, so simulated and measured rows
-can attach to the same Ax/BoTorch model.
-
-We need a rigorous, citation-backed analysis answering:
-
-# 1. Value of cheap simulation inside the BO loop
-Given tier-C costs ~0.1 s/design vs. days per printed+drop-tested specimen, how
-should we best use the simulator inside a sequential / batch BO campaign? Cover
-concretely: (a) multi-fidelity / multi-task BO formulations (e.g.,
-MF-MES, trace-aware knowledge gradient, BoTorch SingleTaskMultiFidelityGP /
-Ax multi-task) that fuse cheap-sim + expensive-experiment observations on the
-shared {F_peak, SEA, eta} objective space; (b) using the simulator to seed /
-warm-start the GP prior or as a cheap &quot;screening&quot; pre-filter before committing a
-specimen to print; (c) cost-aware acquisition (cost per fidelity) and when the
-expected value of a tier-C / tier-B eval exceeds its cost; (d) the risk of model
-discrepancy / bias between sim and bench, and the standard ways to correct it
-(discrepancy/bias GP a la Kennedy-O&#x27;Hagan, delta-modelling, autoregressive
-co-kriging). Cite the BO + multi-fidelity literature.
-
-# 2. What the simulations can tell us that the printer/bench cannot cheaply
-Enumerate specific quantities the sims expose per design that are hard or
-expensive to measure experimentally and would improve the campaign: e.g.,
-full-field strut/tendon strain history, contact sequence / buckling onset, energy
-partition (tendon vs. strut vs. contact), sensitivity gradients (Newton/DiffPD
-differentiability) for gradient-informed BO, and the class-1 feasibility / strut
-self-collision screen. Which of these are trustworthy at tier C vs. require
-tier A/B?
-
-# 3. Value for the high-fidelity manual validation measurements
-How should simulation outputs shape the *experimental* program (drop-tower /
-Instron)? e.g., which designs to physically test first (max-information / D-
-optimal under the surrogate), what instrumentation to add (where peak strain
-localizes), what loading rate / drop height brackets the regimes, and how to set
-up the sim-vs-experiment comparison so the bench data can recalibrate the sim
-(which scalar + which curves to compare; SAE J211 filtering parity).
-
-# 4. Objective trade-offs and regime handling
-We see peak-force vs. SEA vs. compaction-efficiency (eta) trade-offs that differ
-sharply by regime (lander: F_peak ~kN, eta ~0.7; crutch: eta ~0.96, cushion-
-limited). Should we run one BO campaign per regime or a single multi-objective /
-multi-task campaign? Recommend the objective formulation (scalarization vs. EHVI
-Pareto) and any constraints (HAVS &lt;= 8 g, GEVS &lt;= 1500 g) to encode.
-
-# 5. Concrete recommendations
-A prioritized, actionable list: the specific BoTorch/Ax components to use, the
-order of operations to integrate bo_evaluator.py into t3_prism_sobol_batch.py,
-and 3-5 immediate next experiments. Flag where advice is engineering judgement
-vs. literature-grounded, with citations.
-
-Use the attached files (the PR #35 BO script, our sim-&gt;BO bridge, the tier-C
-simulator, and the manuscript draft) as ground truth for what we have built.
-
----
-
-Here is a rigorous, citation-backed analysis of how to integrate the tier-C MuJoCo simulator into the tensegrity Bayesian Optimization (BO) campaign. 
+<h3>Output 1: Edison answer file by Edison, 2026-06-09T19:56:25Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/e7e73e0/edison-trajectories/simulation-bo-value/simulation-bo-value-4e74f66c-5b39-45c1-9cb1-73ef5edfb59a.json">GitHub</a></h3>
+<pre>Here is a rigorous, citation-backed analysis of how to integrate the tier-C MuJoCo simulator into the tensegrity Bayesian Optimization (BO) campaign. 
 
 ### 1. Value of cheap simulation inside the BO loop
 
@@ -23969,8 +23886,7 @@ You observed regime-specific clustering (Lander: F_peak ~kN, $\eta_c$ ~0.7 vs Cr
 *   Recommended qNEHVI over LogEI because the trade-off between compaction efficiency and peak force necessitates Pareto-front exploration rather than scalarization.
 *   Recommended separate regime campaigns rather than a combined campaign because the physics bounds (8g vs 1500g) operate in distinct nonlinear regimes that will warp a single GP length scale.
 *   Specified SAE J211 CFC-180 filtering as the standard for matching physical crash data to simulated high-frequency ringing.
-*   Advised standard Co-Kriging (Kennedy-O&#x27;Hagan) via BoTorch `SingleTaskMultiFidelityGP` over more complex non-linear fusion (NARGP) for initial implementation due to software readiness.
-</pre>
+*   Advised standard Co-Kriging (Kennedy-O&#x27;Hagan) via BoTorch `SingleTaskMultiFidelityGP` over more complex non-linear fusion (NARGP) for initial implementation due to software readiness.</pre>
 </section>
 <section id="S263"><h2>S263 · 2026-06-09T20:04:05Z · Copilot coding agent (Claude Sonnet 4.6 (selector)) · sgbaird</h2>
 <div class="meta">PR #39: Explore and validate joint design for PETG/PLA + TPU prints (5 candidate joints + OpenSCAD CAD + anchor-upset shape variants + Design F captive-core + Edison Phase-1/2/3/5 + Phase-4 submitted + lander-context reco + TPU-inside vs TPU-outside comparison... · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/39#issuecomment-4663552394">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 4663552394 · status: finished · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/a36da020b6c56c679e7589ae258bfbb592fdd5f2">a36da02</a></div>
@@ -27384,18 +27300,8 @@ E. A prioritized, actionable next-steps list: which designs to physically print
 
 Use the attached scripts, data, and figures as ground truth for what we have.</pre>
 <div class="meta">Record note: task files first added by commit 9d95da4 (copilot-swe-agent[bot]) on branch copilot/explore-simulations-for-tensegrity; submitted during the session in row S305, whose commit 9d95da4 first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-06-15T22:51:46Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/9d95da4/edison-trajectories/sobol-t3-results/sobol-t3-results-ff8faab3-9ea4-427d-b545-9d0255c38e9d.md">GitHub</a></h3>
-<pre># Edison ANALYSIS brief: interpretation of the PR #35 T3-prism Sobol simulation campaign
-
-- **Task ID:** `ff8faab3-9ea4-427d-b545-9d0255c38e9d`
-- **Job:** `ANALYSIS`
-- **Fetched:** 2026-06-15T22:59:45Z
-- **Status:** success
-- **PR comment:** 4713093337
-
----
-
-The main take: your broad direction is right, but several of the strongest claims in `sobol_t3_analysis.md` need to be narrowed because the current Tier-C outputs are dominated by setup choices more than absorber physics.
+<h3>Output 1: Edison answer file by Edison, 2026-06-15T22:51:46Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/9d95da4/edison-trajectories/sobol-t3-results/sobol-t3-results-ff8faab3-9ea4-427d-b545-9d0255c38e9d.json">GitHub</a></h3>
+<pre>The main take: your broad direction is right, but several of the strongest claims in `sobol_t3_analysis.md` need to be narrowed because the current Tier-C outputs are dominated by setup choices more than absorber physics.
 
 1) The conclusions that are supported by the attached data
 
@@ -27703,8 +27609,7 @@ Sources cited
 - For PyChrono rank correlation, dropped the 2 rows with missing `pychrono_peak_g` before recomputing ρ.
 - Reported approximate 95% confidence intervals for rank correlations using Fisher z as a quick uncertainty summary; these are approximate for Spearman and were used only to contextualize sample-size limitations.
 - Interpreted Tier-C `SEA` using the code definition summarized from the attached scripts: maximum spring strain energy normalized by cell mass, not an experimentally dissipated-energy measure.
-- Recommended a multi-task/multi-fidelity constrained BO framing rather than separate independent campaigns because the two regimes share the same design variables but have distinct response scales and constraints.
-</pre>
+- Recommended a multi-task/multi-fidelity constrained BO framing rather than separate independent campaigns because the two regimes share the same design variables but have distinct response scales and constraints.</pre>
 </section>
 <section id="S308"><h2>S308 · 2026-06-20T04:53:26Z · Copilot coding agent (Claude Opus 4.8 (selector)) · sgbaird</h2>
 <div class="meta">PR #33: Add runnable tensegrity simulation demos (MuJoCo, PyBullet, PyChrono, Newton, DiffPD, PolyFEM+IPC) + 3D animated renders + Edison survey + regime-aware sweeps + PLA/TPU 85A printable-design model + BO integration bridge + PR #35 Sobol T3-prism sweep ac... · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/33#issuecomment-4756521145">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 4756521145 · status: finished · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/2c85d19429253105d50f17b906a3323660ae7bb2">2c85d19</a></div>
@@ -27878,112 +27783,8 @@ E. A prioritized, actionable next-steps list: the 3-5 highest-information
 
 Use the attached scripts, data, and figures as ground truth for what we have.</pre>
 <div class="meta">Record note: task files first added by commit f8508ee (copilot-swe-agent[bot]) on branch copilot/explore-simulations-for-tensegrity; submitted during the session in row S311, whose commit f8508ee first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-06-20T22:33:03Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f8508ee/edison-trajectories/sim-bo-review/sim-bo-review-491f90ae-d8c7-47e8-baba-5e913f27c4ab.md">GitHub</a></h3>
-<pre># Edison ANALYSIS brief: mock review of the simulation-only closed-loop BO campaign
-
-- **Task ID:** `491f90ae-d8c7-47e8-baba-5e913f27c4ab`
-- **Job:** `ANALYSIS`
-- **Submitted:** 2026-06-20T22:33:02Z
-- **Fetched:** 2026-06-20T22:56:49Z
-- **Status:** success
-- **PR comment:** 4760173539
-
----
-
-Question:
-
-# Project context and why we are exploring this
-
-We are designing and 3D-printing class-1 tensegrity cells (3 rigid PLA struts,
-E=3.5 GPa, rho=1240 kg/m^3; 9 soft TPU 85A tendons, E~12 MPa secant) in a
-T3-triangular-prism topology as compact, tunable impact-absorbers. The program
-goal is to build a simulation + Bayesian-optimization (BO) framework that (1)
-generalizes to more advanced tensegrity structures and (2) yields real,
-experimentally-validated &quot;best&quot; T3-prism designs on the bench (3D printer +
-drop-tower + Instron). We study two impact regimes: crutch_tip (75 kg @
-~1.4 m/s, anti-vibration HAVS peak constraint &lt;= 8 g) and nasa_lander (5 kg @
-~9.8 m/s, GEVS peak constraint &lt;= 1500 g). The three objectives are peak
-transmitted force (F_peak_N, minimize), specific energy absorption
-(SEA_J_per_g, maximize), and compaction/stroke efficiency (eta, maximize).
-
-# What we actually ran (attached)
-
-`sim_bo_campaign.py` is a CLOSED-LOOP, simulation-ONLY analogue of our PR #35
-hardware Sobol batch: Ax (AxClient, Sobol -&gt; BOTORCH_MODULAR) proposes a design
-over the exact PR #35 design box (R_mm in [25,40], H_mm in [60,110],
-twist_deg in [40,80], strut_d_mm in [6,12], cable_d_mm in [3.0,5.5]); a
-simulation scores it; the result feeds straight back to the surrogate. We ran it
-across a simulation FIDELITY ladder, per loading regime, with multiple random
-seeds (seeded by the three already-printed PR #35 T3 cells):
-
-  - Tier C (MuJoCo rigid-tendon regime sim, CFC-180-filtered axial accel,
-    ~0.2 s/eval): 3-objective qNEHVI on {F_peak_N (min), SEA_J_per_g (max),
-    eta (max)}; 3 seeds x ~33 evals per regime.
-  - Tier B (NVIDIA Newton / Warp XPBD drop, TPU tendons in the dynamic load
-    path, ~4 s/eval): SINGLE-objective min F_peak_N (Newton only exposes the
-    payload-accel trace); 2 seeds x ~18 evals per regime.
-
-The objectives map onto exactly what our drop-tower (PR #74 accelerometer +
-SAE J211 CFC-180) and Instron experiments measure, so simulated and measured
-trials can attach to the same Ax/BoTorch model.
-
-Attached: the campaign driver (sim_bo_campaign.py), the sim-&gt;BO bridge
-(bo_evaluator.py), one trial CSV per (tier, regime) plus the feasible Pareto
-subset CSVs, and the figures: per-seed and mean+-1sigma convergence, per-seed
-Pareto fronts, and the Ax leave-one-out cross-validation (LOO-CV) scatter for
-each seed/model. Our own write-up is sim_bo_campaign.md (+ bo_integration.md).
-
-# Key empirical observations we want you to check and interpret
-
-1. Tier-C F_peak is near-invariant across the whole box (crutch span ~4.4%,
-   lander ~3.5%) and sits at the static support load (crutch median
-   F_peak/(75 kg*g) ~ 1.0); SEA is the live discriminator (crutch span ~27x,
-   lander ~7.5x). So the Tier-C Pareto fronts are nearly vertical.
-2. Tier-B (Newton) F_peak IS strongly design-dependent (~2.5x span), so its
-   single-objective loop genuinely descends -- the elastic tendons resolve a
-   design-dependent impact peak the rigid-contact tier cannot.
-3. LOO-CV (R^2 / Spearman of CV-predicted vs observed, mean over seeds):
-   Tier-C crutch SEA 0.97/0.96 (strong); Tier-C lander F_peak 0.91/0.95;
-   Tier-B F_peak 0.99/0.91-0.92; but Tier-C lander eta 0.80/0.61 and Tier-C
-   crutch F_peak 0.89/0.79 look weaker -- we believe the weak ones are because
-   the OUTCOME ITSELF is nearly constant across the box (e.g. lander eta pinned
-   at 0.732-0.734), not because the model failed to fit. Please confirm or
-   refute from the CV figures/CSVs.
-4. twist_deg carries ~0 signal at both tiers because neither the Tier-C regime
-   override nor the Newton build consumes the twist axis (geometry is built at
-   the fixed equilibrium twist) -- a plumbing limitation, not physics.
-
-# What we need from you (act as a rigorous mock reviewer; cite where possible)
-
-A. Mock-reviewer critique of this simulation-only BO campaign and the claims in
-   sim_bo_campaign.md: are the conclusions sound given the attached CSVs and the
-   LOO-CV figures? Flag over-claims and setup artifacts.
-B. WHERE IS THERE PREDICTIVE SIGNAL AND WHERE IS THERE NOT? Use the LOO-CV data
-   per (tier, regime, outcome, seed) to separate &quot;the GP cannot learn this&quot; from
-   &quot;this outcome is intrinsically near-constant so there is nothing to learn.&quot;
-   Recommend better signal diagnostics if ours are insufficient.
-C. RECOMMENDATIONS FOR INCORPORATING CONTEXTUAL INFORMATION INTO THE BO. This is
-   the core ask. Given a cheap biased simulator (Tier-C), a costlier higher-
-   fidelity simulator (Tier-B/A), two loading regimes, and eventual real bench
-   data, how should we encode the available CONTEXT/SIDE-INFORMATION into the
-   surrogate and acquisition? Specifically address: multi-fidelity / multi-task
-   GPs (regime as a task, fidelity as a task/context); contextual / composite-
-   objective BO; informative priors and physics-derived features (e.g. strut
-   L*d^2 mass, equilibrium-twist plumbing) as inputs or mean functions;
-   discrepancy/bias models (Kennedy-O&#x27;Hagan, autoregressive co-kriging) to fuse
-   sim + bench; and cost-aware acquisition. Cite the relevant BO literature.
-D. Objective/constraint formulation: one campaign per regime vs. a single
-   multi-task / multi-objective (qNEHVI) campaign, and how to encode the HAVS
-   (&lt;= 8 g) / GEVS (&lt;= 1500 g) constraints as outcome constraints.
-E. A prioritized, actionable next-steps list: the 3-5 highest-information
-   changes to the framework, and which designs to physically print/drop-test
-   first to validate the simulated Pareto front.
-
-Use the attached scripts, data, and figures as ground truth for what we have.
-
----
-
-The main conclusions mostly hold, but the current write-up overstates what this simulation-only BO campaign proves. The data support three strong claims: (i) Tier-C `F_peak_N` is almost invariant across the box and, for the crutch regime, sits at the static support load; (ii) Tier-C discrimination is coming mainly from `SEA_J_per_g`, so the Tier-C Pareto sets are close to vertical/degenerate in `F_peak`; and (iii) Tier-B `F_peak_N` is strongly design-dependent, with a ~2.54× max/min span, so there is real optimization signal there. The data do **not** support stronger claims that the present closed-loop BO setup is already a good stand-in for the final constrained multi-regime problem, because there are clear setup artifacts: Tier-B crutch and lander runs use the same designs and produce almost identical `F_peak_N` values (mean crutch/lander ratio 0.998, SD 0.0023), which is much more consistent with a regime-plumbing issue than with physically distinct loading cases; Tier-C lander BO collapses onto a narrow ridge and repeats many identical or near-identical boundary designs; and the “feasible Pareto” outputs are not informative about the real bench constraints because Tier-C satisfies the HAVS/GEVS force thresholds for 100% of sampled designs while Tier-B violates them for 100% of sampled designs. That mismatch is too large to treat the tiers as interchangeable surrogates for constraint handling.
+<h3>Output 1: Edison answer file by Edison, 2026-06-20T22:33:03Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f8508ee/edison-trajectories/sim-bo-review/sim-bo-review-491f90ae-d8c7-47e8-baba-5e913f27c4ab.json">GitHub</a></h3>
+<pre>The main conclusions mostly hold, but the current write-up overstates what this simulation-only BO campaign proves. The data support three strong claims: (i) Tier-C `F_peak_N` is almost invariant across the box and, for the crutch regime, sits at the static support load; (ii) Tier-C discrimination is coming mainly from `SEA_J_per_g`, so the Tier-C Pareto sets are close to vertical/degenerate in `F_peak`; and (iii) Tier-B `F_peak_N` is strongly design-dependent, with a ~2.54× max/min span, so there is real optimization signal there. The data do **not** support stronger claims that the present closed-loop BO setup is already a good stand-in for the final constrained multi-regime problem, because there are clear setup artifacts: Tier-B crutch and lander runs use the same designs and produce almost identical `F_peak_N` values (mean crutch/lander ratio 0.998, SD 0.0023), which is much more consistent with a regime-plumbing issue than with physically distinct loading cases; Tier-C lander BO collapses onto a narrow ridge and repeats many identical or near-identical boundary designs; and the “feasible Pareto” outputs are not informative about the real bench constraints because Tier-C satisfies the HAVS/GEVS force thresholds for 100% of sampled designs while Tier-B violates them for 100% of sampled designs. That mismatch is too large to treat the tiers as interchangeable surrogates for constraint handling.
 
 A. Mock-reviewer critique of the campaign and claims
 
@@ -28130,8 +27931,7 @@ References
   - Used Spearman correlations only as descriptive diagnostics and did not interpret them causally or as variable-importance measures, because adaptive BO sampling induces strong confounding.
   - Flagged Tier-B regime insensitivity as a likely plumbing artifact based on near-identical matched-trial outputs, while noting that definitive confirmation would require code-path inspection or reruns with controlled perturbations.
   - Recommended a multi-task/multi-fidelity discrepancy model rather than a single pooled GP because the attached tiers disagree sharply in scale and constraint feasibility, making naive pooling scientifically unsafe.
-  - Prioritized first physical tests for cross-tier disagreement and transfer validation, not purely predicted optimum performance, because calibration value is higher than exploitation at this stage.
-</pre>
+  - Prioritized first physical tests for cross-tier disagreement and transfer validation, not purely predicted optimum performance, because calibration value is higher than exploitation at this stage.</pre>
 </section>
 <section id="S313"><h2>S313 · 2026-06-21T03:02:02Z · Copilot coding agent (not recorded) · sgbaird</h2>
 <div class="meta">PR #33: Add runnable tensegrity simulation demos (MuJoCo, PyBullet, PyChrono, Newton, DiffPD, PolyFEM+IPC) + 3D animated renders + Edison survey + regime-aware sweeps + PLA/TPU 85A printable-design model + BO integration bridge + PR #35 Sobol T3-prism sweep ac... · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/33#issuecomment-4760735518">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 4760735518 · status: finished · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/668db6f40b02331ad6fe613749d619d8f8790580">668db6f</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/7dbe8f479e264f49eacdc7e75af81c2d1902a3c3">7dbe8f4</a></div>
@@ -28318,112 +28118,8 @@ and bo_evaluator.py are ground truth for the loading definitions and the
 F_peak/SEA/eta math; pareto_render_campaign.md and sobol_t3_diagnostics.md show
 the size-confounded result and the support-load/elastic-proxy caveats.</pre>
 <div class="meta">Record note: task files first added by commit 19df1ac (copilot-swe-agent[bot]) on branch copilot/explore-simulations-for-tensegrity; submitted during the session in row S315, whose commit 19df1ac first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-06-21T04:53:50Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/19df1ac/edison-trajectories/fair-evaluation/fair-evaluation-e43abed6-2fac-4d93-a169-bc6cf9cc8116.md">GitHub</a></h3>
-<pre># Edison ANALYSIS brief: making the objective evaluations fair (mass / volume / contact area)
-
-- **Task ID:** `e43abed6-2fac-4d93-a169-bc6cf9cc8116`
-- **Job:** `ANALYSIS`
-- **Submitted:** 2026-06-21T04:53:49Z
-- **Fetched:** 2026-06-21T05:02:58Z
-- **Status:** success
-- **PR comment:** 4760939061
-
----
-
-Question:
-
-# Project context
-
-We design and 3D-print class-1 tensegrity cells (3 rigid PLA struts, E=3.5 GPa,
-rho=1240 kg/m^3; 9 soft TPU 85A tendons, E~12 MPa) in a T3 triangular-prism
-topology as compact, tunable impact absorbers, and run a simulation +
-Bayesian-optimization framework to find good designs that we then validate on a
-3D printer + drop-tower + Instron. We study two loading regimes that reuse the
-same unit cell: crutch_tip (75 kg @ ~1.4 m/s; HAVS peak constraint &lt;= 8 g) and
-nasa_lander (5 kg @ ~9.8 m/s; GSFC GEVS peak constraint &lt;= 1500 g). Three
-objectives: peak transmitted force F_peak_N (minimize), specific energy
-absorption SEA_J_per_g (maximize), and compaction/stroke efficiency eta
-(maximize). The drop-tower is a Lansmont M23 (&lt;= 5000 g, &gt;= 0.25 ms, &lt;= 9.8 m/s,
-&lt;= 36 kg payload).
-
-# The concern we want feedback on
-
-Our Sobol / Pareto / BO campaigns draw designs from a 5-D box
-(R_mm in [25,40], H_mm in [60,110], twist_deg in [40,80], strut_d_mm in [6,12],
-cable_d_mm in [3.0,5.5]) and score them with a fixed loading scenario per regime.
-But every corner of that box is a physically DIFFERENT-SIZED object: across the
-box the cell mass varies 6.2x (9.5 -&gt; 59 g), the circumscribing envelope volume
-4.7x (118 -&gt; 553 cm^3), and the strut-tip footprint area 4.0x (85 -&gt; 339 mm^2).
-So when the campaign reports &quot;fat, short, large-radius cells win on SEA,&quot; that is
-partly a tautology -- those cells simply have more material, volume, and contact
-area. Of our three objectives only SEA is mass-normalized (SEA = strain_energy *
-payload_mass / cell_mass); none control for volume or footprint; and F_peak at
-our cheap Tier-C fidelity is a support-load / contact-area proxy (it tracks the
-static support load), so it is contact-area- and stiffness-dominated rather than
-mechanics-dominated. The crutch tolerates this (loose envelope) but for the
-LANDER, mass and volume are the BINDING constraints, so letting the optimizer
-&quot;win by getting bigger&quot; breaks the problem.
-
-# What we are proposing (the thinking under review -- see fair_evaluation_analysis.md)
-
-Real scaled-up lander-module constraints: (1) a hard MASS budget (absorber mass
-is a fraction of landed mass -- single-digit %); (2) stowed/deployed ENVELOPE
-VOLUME (fairing / CubeSat-U allocation); (3) FOOTPRINT / contact area setting
-ground pressure on regolith and the tip-over stability cone (both a cap and a
-floor); (4) crush STROKE long enough to hold peak g under GEVS at 9.8 m/s but
-short enough to fit the deployed envelope; (5) SEA specified per unit mass AND
-per unit volume.
-
-Two routes to fairness (plus a hybrid we lean toward):
-  Route A -- RE-PARAMETERIZE the search space so the budget is met by
-  construction: a constant-mass manifold (fix total cell mass m*, solve one axis
-  like cable_d or strut_d to hit it), a constant-envelope manifold (fix pi*R^2*H),
-  a constant-footprint manifold, or scale-free SHAPE RATIOS (H/R, H/strut_d,
-  cable_d/strut_d, twist) plus ONE explicit scale variable (mass or size) that is
-  either fixed by the budget or carried as a separately-costed axis.
-  Route B -- keep the box but make the OBJECTIVES/CONSTRAINTS size-aware: report
-  intensive objectives (SEA_J_per_g AND SEA_J_per_cm^3, base-reaction peak g
-  instead of the payload-accel proxy, ground pressure = reaction/footprint), and
-  add cell_mass &lt;= m*, envelope_vol &lt;= V*, footprint in [A_min, A_max] as Ax
-  OUTCOME CONSTRAINTS solved with constrained qNEHVI; or carry mass/volume as a
-  cost (cost-aware acquisition) or an explicit 4th objective.
-  Hybrid (recommended for the lander): Route A on the binding mass budget +
-  scale-free shape ratios, with envelope volume and footprint as outcome
-  constraints, scoring intensive objectives.
-
-# What we need from you (act as a rigorous mock reviewer; cite where possible)
-
-A. Is our diagnosis correct that the current campaign is size-confounded and that
-   this specifically breaks the LANDER objective comparison? Anything we have
-   mischaracterized about which objective normalizes what?
-B. For a scaled-up tensegrity lander crush-core / shock-isolator module, what ARE
-   the real design constraints and typical budget VALUES we should target (mass
-   fraction of landed mass, J/g and J/cm^3 specific-absorption figures of merit,
-   ground-pressure / footprint limits on regolith, stroke/standoff)? Cite
-   heritage crush-core / airbag / honeycomb / SUPERball / MER / GEVS numbers
-   where you can.
-C. NORMALIZE THE OBJECTIVES (ad hoc) vs RE-PARAMETERIZE THE SEARCH SPACE (so
-   constraints always hold): which is methodologically sounder for fair
-   multi-objective BO, and when? Is a constant-mass / constant-volume MANIFOLD
-   (lower-dimensional feasible set) preferable to a rectangular box with outcome
-   constraints, given GP modeling and qNEHVI behavior on constrained vs
-   manifold-restricted domains? Cite the relevant BO / design-of-experiments /
-   dimensional-analysis (Buckingham-pi / similitude) literature.
-D. If we DO use outcome constraints, how should mass/volume/footprint and the
-   HAVS (&lt;= 8 g) / GEVS (&lt;= 1500 g) peak-g limits be encoded -- hard constraints,
-   soft penalties, or a feasibility-weighted (constrained qNEHVI) acquisition --
-   and how does that interact with our biased cheap Tier-C simulator?
-E. A prioritized, actionable list: the 3-5 highest-value changes to make the
-   evaluations fair (especially for the lander), and which to implement first.
-
-Use fair_evaluation_analysis.md as the primary artifact under review; regimes.py
-and bo_evaluator.py are ground truth for the loading definitions and the
-F_peak/SEA/eta math; pareto_render_campaign.md and sobol_t3_diagnostics.md show
-the size-confounded result and the support-load/elastic-proxy caveats.
-
----
-
-Your core diagnosis is right. The current lander campaign is size-confounded, and the confound is big enough that cross-design comparisons are not fair for the lander use case. The cleanest fix is your hybrid: reparameterize onto a fixed mass budget first, then keep volume and footprint as explicit outcome constraints, and score only intensive / physically relevant observables.
+<h3>Output 1: Edison answer file by Edison, 2026-06-21T04:53:50Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/19df1ac/edison-trajectories/fair-evaluation/fair-evaluation-e43abed6-2fac-4d93-a169-bc6cf9cc8116.json">GitHub</a></h3>
+<pre>Your core diagnosis is right. The current lander campaign is size-confounded, and the confound is big enough that cross-design comparisons are not fair for the lander use case. The cleanest fix is your hybrid: reparameterize onto a fixed mass budget first, then keep volume and footprint as explicit outcome constraints, and score only intensive / physically relevant observables.
 
 A. Is the diagnosis correct?
 
@@ -28644,8 +28340,7 @@ I cannot defend a single literature-grounded numeric target for absorber mass fr
   - Performed an independent geometric sanity check of mass/volume/footprint spread using a simplified T3-prism length model to verify the confound magnitude rather than attempting to reproduce the full simulator.
   - Chose not to report p-values or inferential tests because the request was methodological review of deterministic campaign setup, not statistical hypothesis testing on sampled experimental replicates.
   - Interpreted the lander `1500 g` and crutch `8 g` values as engineering requirement proxies rather than literal universal standards, due to limited source traceability in the provided materials.
-  - Recommended reparameterization for the mass budget and constrained qNEHVI for remaining inequalities, rather than a pure constraint-only approach, because the mass constraint is analytically known and effectively equality-like.
-</pre>
+  - Recommended reparameterization for the mass budget and constrained qNEHVI for remaining inequalities, rather than a pure constraint-only approach, because the mass constraint is analytically known and effectively equality-like.</pre>
 </section>
 <section id="S317"><h2>S317 · 2026-06-23T23:00:36Z · Copilot coding agent (Claude Opus 4.8 (selector)) · sgbaird</h2>
 <div class="meta">PR #67: Add drop-test protocol, Edison synthesis, and first-data analysis · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/67#issuecomment-4784202756">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 4784202756 · status: finished · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/c13410df943d7da1c569998283016ae2a9b8e370">c13410d</a></div>
@@ -37632,7 +37327,395 @@ right time.
 ===== END doumont-video-notes.md =====
 </pre>
 <div class="meta">Record note: task files first added by commit f882ec5 (claude[bot]) on branch claude/issue-83-20260715-2018; the task files were first committed by the session in row S455 (commit f882ec5); the task&#x27;s own time is not inside that session, so who submitted it is not recorded.</div>
-<p><i>No output recorded.</i></p>
+<h3>Output 1: Edison answer file by Edison, 2026-07-18T17:54:12Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/f882ec5/presentation/edison-mock-audience/task-response.json">GitHub</a></h3>
+<pre># Mock audience report: IDETC-CIE 2026 DAC-10 talk
+
+## Scope of this review
+
+This evaluates the talk implied by the outline, not finished slides or delivery technique. The experimental campaign is still in progress, so I do **not** infer any favorable results. The empty “Evidence / results” section is treated as a major unresolved part of the talk: the outline currently explains why the workflow should be useful, but does not yet demonstrate that it is useful.
+
+The central communication test is whether each listener leaves with the intended message:
+
+&gt; By closing the loop between multi-material 3D printing and Bayesian optimization, we can optimize tensegrity energy absorbers directly from real impact data, in dozens of prints rather than thousands.
+
+---
+
+# P1. The skeptical Bayesian-optimization insider
+
+## (a) First-person reaction
+
+The application is potentially interesting, and the design–print–test loop is easy to understand. The mixed continuous, integer, and categorical design space, physical failures, parallel fabrication, and multiple constrained objectives could make this a worthwhile design-automation case study.
+
+But the outline keeps telling me that Bayesian optimization is sample-efficient without showing that **this implementation** is sample-efficient. “Dozens, not thousands” sounds like a slogan unless I see the actual experiment count, initialization size, batch size, replication policy, convergence behavior, and a comparison against credible alternatives. q-noisy expected hypervolume improvement, or qNEHVI, is established machinery. Merely deploying it does not establish methodological novelty.
+
+I become skeptical at the statement that qNEHVI was selected because of heteroscedastic TPU and print noise. qNEHVI accounts for noisy observations, but the outline does not explain how the surrogate models heteroscedasticity, whether repeated specimens identify noise, or whether noise is being conflated with unmodeled process drift. Independent Gaussian processes with an unspecified observation model do not automatically resolve batch-dependent heteroscedasticity.
+
+My attention drifts during the broad argument against simulation because it delays the information I came to DAC-10 to hear: the design variables, model formulation, constraint handling, acquisition implementation, budget, and benchmark. The Super Ball Bot hook is visually effective, but planetary landing may feel like application theater if the actual specimens and impact regime are far removed from that use case.
+
+The strongest possible section is the results slot. In its current empty state, the talk has a method narrative but no validation.
+
+## (b) What I would repeat the next day
+
+&gt; “They used standard batch noisy multi-objective Bayesian optimization to choose which multi-material printed impact specimens to test, instead of running a full physical sweep.”
+
+**Distortion from the intended message:** I would omit the claim that the structures were optimized in dozens of prints because I have not seen evidence for it. I would also describe qNEHVI as standard rather than as the contribution.
+
+## (c) Top three Q&amp;A questions
+
+1. **What is the actual experimental budget?** How many initial designs, adaptive iterations, specimens per batch, and physical replicates were used, and what stopping rule defined success?
+2. **What baselines did you beat?** Did you compare qNEHVI with Sobol or Latin-hypercube sampling, random search, scalarized Bayesian optimization, or a domain-informed sequential design under the same number of physical tests?
+3. **How exactly is noise modeled?** Are replicate-dependent variances supplied to the Gaussian processes, is a heteroscedastic likelihood fitted, and how are TPU lot, print batch, machine drift, and specimen-level defects distinguished?
+
+## (d) Most pointed challenge
+
+&gt; “What did you contribute beyond applying off-the-shelf qNEHVI to a new specimen family?”
+
+**Damage if unanswered: severe.** For a DAC review audience, this can reduce the work from a design-automation contribution to an application demonstration. A strong answer could rest on the experimental formulation, mixed-variable and failure-aware implementation, quantitative sample-efficiency evidence, and transferable operating lessons. Those contributions must be stated explicitly and tested.
+
+---
+
+# P2. The aerospace entry, descent, and landing practitioner
+
+## (a) First-person reaction
+
+The opening lands immediately. I recognize the Super Ball Bot concept, and “the lander is the energy absorber” is a useful framing. The three performance quantities also sound relevant: energy absorbed per mass, usable stroke, and force transmitted to the payload.
+
+Then the talk moves into language I do not naturally use: Gaussian-process surrogate, qNEHVI, acquisition function, hypervolume, exploration versus exploitation, and Pareto front. I can accept that the algorithm chooses the next tests, but I need a plain explanation of what information it uses and why I should trust the recommendations. If the presenter spends several minutes naming algorithms without connecting them to engineering decisions, I will lose the thread.
+
+My main concern is application fidelity. A desktop drop-weight test at one fixed impact energy is not automatically evidence for entry, descent, and landing hardware. I need specimen dimensions, impact mass, velocity, energy, strain rate, boundary conditions, number of impacts, rebound behavior, temperature, vacuum sensitivity, and failure containment. PLA and TPU raise immediate environmental and qualification questions. I also want to know whether the absorber is reusable or sacrificial.
+
+My attention returns when I see force–time traces, high-speed footage, and damaged specimens. It drifts if the talk stays on the optimizer rather than connecting each output to payload protection.
+
+## (b) What I would repeat the next day
+
+&gt; “They have an algorithm that learns from successive drop tests and tells them which 3D-printed crush structure to make next, so they can find a lightweight low-force design with fewer prototypes.”
+
+**Distortion from the intended message:** I would probably call the structures “crush structures,” losing the tensegrity distinction. I might also overgeneralize the method to planetary landers even though the current tests appear to be laboratory-scale.
+
+## (c) Top three Q&amp;A questions
+
+1. What impact mass, velocity, energy, and strain-rate regime do the tests cover, and how do those values compare with a credible lander load case?
+2. How do the selected designs scale with size and impact energy? Are the controlling mechanisms material-rate effects, geometric buckling, contact, or all three?
+3. What happens under off-axis impact, repeated impacts, temperature extremes, aging, vacuum, and manufacturing defects?
+
+## (d) Most pointed challenge
+
+&gt; “Why should I believe that a PLA–TPU specimen optimized at one laboratory impact condition tells me anything about flight-scale landing protection?”
+
+**Damage if unanswered: severe for the planetary-landing framing, moderate for the underlying optimization study.** The presenter should clearly label planetary landing as motivation, not demonstrated readiness, and state the present technology scope. Otherwise the opening and closing overpromise relative to the reported experiment.
+
+---
+
+# P3. The additive-manufacturing and materials researcher
+
+## (a) First-person reaction
+
+The monolithic PLA–TPU architecture is the part I care about. The core-wrapping strategy sounds more credible than simply depositing TPU against exposed PLA and assuming durable adhesion. Holding print settings fixed within a batch, weighing specimens, checking dimensions, and periodically testing a control are all sensible.
+
+I still need much more fabrication detail before I accept that design geometry is the main source of performance variation. PLA–TPU interfaces are sensitive to temperature, surface contact, moisture, residence time, toolpath order, contamination, and local geometry. “Print defects” is too broad. I want failure-mode evidence showing whether energy is absorbed through intended tension-network deformation, TPU hysteresis, strut buckling, interface peeling, or accidental damage.
+
+The phrase “no assembly” catches my attention, but “eliminates assembly entirely” may be too strong. Does the build require support removal, trimming, conditioning, fixture insertion, post-tensioning, or manual alignment? If so, the accurate claim is “single-build co-fabrication” or “no joining of PLA and TPU members,” not zero assembly.
+
+I am a Bayesian-optimization novice. I can follow the loop if the presenter says, “The model proposes the next small batch where improvement is plausible or uncertainty is high.” I will disengage if the slide foregrounds qNEHVI notation rather than the physical decisions it enables.
+
+## (b) What I would repeat the next day
+
+&gt; “They co-print rigid PLA and flexible TPU energy absorbers, test them, and use the results to choose the next geometries instead of printing a large design-of-experiments grid.”
+
+**Distortion from the intended message:** I would remember the fabrication loop more strongly than tensegrity or Bayesian optimization. I might interpret the improvement as mostly a material-interface result unless the structural mechanisms are shown.
+
+## (c) Top three Q&amp;A questions
+
+1. How was PLA–TPU bonding quantified, and where did failed specimens actually fail: within TPU, within PLA, or at the interface?
+2. How many nominally identical replicates were printed and tested, and how large were within-batch, between-batch, and printer-drift effects relative to design effects?
+3. What manual operations occur after printing, and what exactly does “no assembly” exclude?
+
+## (d) Most pointed challenge
+
+&gt; “How do you know the optimizer is learning architecture rather than uncontrolled interface quality and process drift?”
+
+**Damage if unanswered: severe.** If fabrication variation is not measured and separated from design effects, both the surrogate and the claimed Pareto front may be unstable. Replicates, blocking or covariates, control specimens, dimensional measurements, and failure-mode documentation are needed.
+
+---
+
+# P4. The first-year graduate student
+
+## (a) First-person reaction
+
+The opening video and the phrase “the lander is the energy absorber” give me a concrete picture. I understand the basic problem: too many designs to print, and computer models may miss messy material behavior. I also understand the loop when it is described as “design, print, drop, learn, repeat.” That story carries me.
+
+I start getting lost when several unfamiliar terms arrive together: tensegrity-inspired, compaction efficiency, Gaussian process, surrogate, acquisition function, qNEHVI, heteroscedastic noise, Pareto front, probabilistic feasibility constraint, and exploration versus exploitation. The preview says the audience already believes optimization works, but I still need one intuitive sentence explaining what Bayesian optimization does. Skipping “Bayesian optimization 101” should not mean skipping the conceptual bridge.
+
+I am also unsure how the structure works. Are the TPU parts stretched before impact? Are the PLA struts touching? What makes this “tensegrity-inspired” rather than a multi-material lattice? A labeled specimen image and a short deformation sequence would help much more than a verbal definition.
+
+My attention drifts during the repeated case against simulation because I accepted that point the first time. It returns for printing footage, the drop test, and a clear plot with a marked “better” direction.
+
+## (b) What I would repeat the next day
+
+&gt; “They let an artificial-intelligence program learn from 3D-printed drop tests and keep suggesting better shock absorbers, so they do not have to test every design.”
+
+**Distortion from the intended message:** I would probably call Bayesian optimization “AI,” omit the two-objective trade-off and force constraint, and assume each new design is simply better than the last. I might also miss what tensegrity contributes.
+
+## (c) Top three Q&amp;A questions
+
+1. What makes one of these specimens a tensegrity structure rather than an ordinary 3D-printed lattice?
+2. How does the computer decide which design to print next, in plain language?
+3. Can one design maximize both energy absorption and compaction efficiency while also lowering peak force, or must those goals trade off?
+
+## (d) Most pointed challenge
+
+&gt; “I followed the loop, but I still do not understand what is physically special about the structure or what the optimizer actually learned.”
+
+**Damage if unanswered: moderate.** Experts can fill in some gaps, but a talk that leaves novices with only “AI plus 3D printing” has failed to communicate its engineering mechanism. One specimen-mechanics visual and one plain-language optimization visual would largely solve this.
+
+---
+
+# P5. The finite-element-analysis veteran
+
+## (a) First-person reaction
+
+The statement “simulation can’t be trusted for these structures” puts me on the defensive before I have seen any evidence. Interfacial slip, viscoelasticity, large deformation, buckling, contact, strain-rate dependence, and manufacturing variability are difficult, but they are not intrinsically beyond finite-element analysis. Models can be calibrated, uncertainty can be propagated, and simulation can still screen designs even if it is imperfect.
+
+The abstract is more defensible than the talk outline. It says the workflow avoids **direct dependence on calibrated finite-element simulation for objective evaluation** and acknowledges future analytical or multifidelity shortcuts. The presentation should use that language. The current outline turns a project-scope choice into a universal technical claim.
+
+I accept the economic argument that calibrating a high-fidelity model may not be worthwhile for an early design campaign. That is a stronger position: measured tests provide authoritative objective values, while the study asks whether sequential design can use a small physical budget efficiently. I would also welcome evidence that simulation errors change design rankings or miss observed failure modes. Without such evidence, the repeated attack on simulation sounds like a straw man.
+
+My attention drifts when the talk says simulation is unreliable several times without showing a simulation–experiment discrepancy. It returns when the presenter discusses physical failure modes and admits where lower-fidelity physics could later improve the loop.
+
+## (b) What I would repeat the next day
+
+&gt; “They skipped finite-element modeling and used Bayesian optimization directly on physical tests because they judged model calibration too expensive for these multi-material specimens.”
+
+**Distortion from the intended message:** I would frame the work as bypassing simulation rather than as enabling rapid experimental optimization. If the presenter is combative about simulation, that dispute may become the only thing I remember.
+
+## (c) Top three Q&amp;A questions
+
+1. What evidence shows that a calibrated finite-element model is insufficient for design ranking, rather than merely costly to construct?
+2. Did you compare the physical-test-only workflow with a simple mechanics model or multifidelity surrogate that could reduce the experimental budget further?
+3. Which observed behaviors dominate the model discrepancy: interface failure, TPU viscoelasticity, contact, buckling imperfections, or geometry errors from printing?
+
+## (d) Most pointed challenge
+
+&gt; “You have shown that simulation is inconvenient, not that it cannot be trusted. Why is abandoning it scientifically preferable to calibrating and validating it?”
+
+**Damage if unanswered: severe and avoidable.** The current absolute wording invites a technical fight that is unnecessary to the contribution. Reframing the claim as a cost-and-dependence decision would preserve the motivation without asserting that finite-element modeling is incapable.
+
+---
+
+# P6. The friendly industry generalist
+
+## (a) First-person reaction
+
+The loop is memorable: print a candidate, test it, update the model, and print the next informative candidate. I can imagine using that pattern for brackets, seals, lattice pads, or process settings when simulation is weak and tests are expensive. “Dozens rather than thousands” is exactly the kind of value proposition I remember.
+
+I do not need the mathematical details of qNEHVI, but I need an operational recipe. What software is used? How many initial samples are required? How automated is the handoff from optimizer to computer-aided design and slicing? How long does one cycle take? What expertise does a team need? The abstract says candidate selection is automated but slicing, specimen handling, and testing remain manual. That qualification should appear in the talk before I infer a robotic self-driving laboratory.
+
+The tensegrity and planetary material is interesting, but my attention will drift if it occupies too much of a 15-minute slot. The method becomes useful to me only when the presenter explicitly generalizes it and defines when it is worth using.
+
+The ending about moving humankind forward is less memorable than a concrete deployment rule. I would prefer a final slide saying: “Use this loop when tests are authoritative, each test is costly, the design space is mixed, and several performance goals conflict.”
+
+## (b) What I would repeat the next day
+
+&gt; “They showed a practical test-driven optimization loop that can find good 3D-printed designs with a few dozen prototypes instead of a giant test matrix.”
+
+**Distortion from the intended message:** I may overstate automation and assume the “few dozen” claim is established across applications. I will probably forget the names qNEHVI and tensegrity, but retain the workflow.
+
+## (c) Top three Q&amp;A questions
+
+1. What parts of the workflow are automated today, and what does an engineer still do manually between recommendation and test result?
+2. What minimum experiment budget and software stack would my team need to try this on a different component?
+3. When is this approach better than a conventional design of experiments, response-surface method, or a calibrated simulation?
+
+## (d) Most pointed challenge
+
+&gt; “What concrete evidence tells me this saved enough prototypes and engineering time to justify the added optimization infrastructure?”
+
+**Damage if unanswered: moderate to severe.** I will still like the idea, but I will not take it back to my team. A budget-matched baseline and a simple timeline or cost comparison would convert interest into action.
+
+---
+
+# Synthesis
+
+## Cross-persona themes
+
+### 1. The causal chain is understandable, but the claimed payoff is not yet demonstrated
+
+All six personas can understand the basic design–print–test–learn loop. The empty results section prevents them from deciding whether the loop actually found better designs, found them faster, or handled noise reliably. The phrase “dozens, not thousands” is currently an unsupported quantitative claim.
+
+At minimum, the results need to show:
+
+- total number of unique designs and physical specimens;
+- initial versus adaptively selected designs;
+- batch size and number of iterations;
+- replicate policy and failure count;
+- measured uncertainty or repeatability;
+- progress under the actual experimental budget;
+- the final feasible Pareto set for **specific energy absorption and compaction efficiency subject to the force cap**;
+- a budget-matched nonadaptive or simpler optimization baseline.
+
+### 2. “Simulation can’t be trusted” is too absolute
+
+P1 questions the evidence, P2 cares about application validity, and P5 directly rejects the premise. Even P6 needs to know when the loop is preferable to simulation. The abstract already contains better wording: physical measurements are used for objective evaluation “without relying on calibrated finite-element simulation.”
+
+The defensible claim is not that simulation fails universally. It is that a sufficiently calibrated multiphysics model may be expensive relative to the available design campaign, and the authors therefore test whether physical-data-driven sequential optimization is useful without depending on such a model.
+
+### 3. The talk needs a two-level explanation of Bayesian optimization
+
+P1 does not want introductory Bayesian-optimization material; P2, P3, P4, and P5 need a plain conceptual bridge. These needs are compatible. Give the intuition in one sentence and one visual, then put the implementation specifics in a compact technical panel or backup slide.
+
+Suggested spoken explanation:
+
+&gt; “After each batch, the model estimates both expected performance and uncertainty across the design space. The acquisition rule selects a small next batch that is most likely to expand the feasible trade-off frontier, while accounting for noisy tests and print failures.”
+
+This is not “Bayesian optimization 101.” It is the minimum explanation needed to interpret the workflow.
+
+### 4. The physical mechanism and the word “tensegrity” need clarification
+
+P2 may reduce the objects to crush structures, P3 may interpret the result as an interface study, and P4 may not distinguish the specimens from ordinary lattices. A labeled as-printed specimen plus a four-frame deformation sequence should show:
+
+- rigid PLA struts;
+- continuous flexible TPU network;
+- whether and how pre-tension exists;
+- load path before and during impact;
+- intended energy-dissipation mechanisms;
+- why “tensegrity-inspired” is the precise term.
+
+### 5. Manufacturing variability is part of the model, not background noise
+
+P1 and P3 will both press this point. Periodically retesting one control is useful but may not identify design-specific heteroscedasticity, lot effects, or confounding between iteration and material batch. The talk needs to state the replication, randomization, blocking, covariate, and drift-monitoring plan. If those steps were not used, the limitation must be explicit.
+
+### 6. The application framing outruns the demonstrated scope
+
+The planetary hook is strong, but P2 will not equate fixed-energy laboratory tests on PLA–TPU specimens with flight hardware. The closing escalates further by claiming that the next lander absorber can be “proven” in weeks. That wording should be narrowed unless the campaign includes relevant scaling and environmental evidence.
+
+### 7. The objective statement is not fully consistent across the outline
+
+The task and Point 2 correctly describe two objectives, specific energy absorption and compaction efficiency, with a peak-force constraint. The candidate evidence list instead proposes “SEA vs. peak transmitted force,” and the abstract’s expected-outcomes section similarly describes trade-offs between SEA and peak force. Those are different optimization formulations.
+
+The talk must consistently distinguish:
+
+- **objectives:** maximize specific energy absorption and compaction efficiency;
+- **constraint:** peak transmitted force must not exceed a specified cap;
+- **feasible Pareto front:** trade-offs between the two objectives among designs satisfying that cap.
+
+If peak force is instead treated as a third objective, the task statement and optimization formulation must be revised accordingly.
+
+### 8. The closing favors inspiration over technical precision
+
+P6 is likely to remember “dozens, not thousands,” but P1, P2, and P5 may hear overreach in “proven,” “in weeks,” and “moves humankind forward.” A DAC-10 close should end on the measured engineering result and transfer condition. The Super Ball Bot bookend can remain, but it should not imply flight qualification.
+
+---
+
+# Three highest-priority revisions
+
+## Priority 1: Build the talk around a quantitative result, not around the availability of a workflow
+
+Replace the placeholder with a required three-slide evidence sequence:
+
+1. **“The campaign used N specimens across B adaptive batches under a fixed physical-test budget.”**  
+   Show initialization, adaptive batches, replicates, failures, elapsed cycle time, and the force threshold. Do not use `N` or `B` in the actual talk; insert the observed values.
+
+2. **“Adaptive selection improved the feasible design set faster than [predeclared baseline].”**  
+   Plot a budget-matched performance measure across physical tests, with uncertainty across repeated runs if available. If only one physical campaign exists, avoid inferential claims that require repeated campaigns and supplement with clearly labeled retrospective resampling or simulation-based algorithm checks.
+
+3. **“These measured designs form the final feasible trade-off between specific energy absorption and compaction efficiency.”**  
+   Show uncertainty or replicate spread, mark infeasible force-cap violations, and include specimen images or force–time traces for representative Pareto designs.
+
+If the campaign cannot support those statements, revise the main message from “we can optimize … in dozens” to “we are evaluating whether noisy multi-objective Bayesian optimization can reduce the physical test budget.”
+
+## Priority 2: Replace the anti-simulation premise with a scoped engineering decision
+
+Replace:
+
+&gt; “Simulation can’t be trusted for these structures.”
+
+with:
+
+&gt; “For these multi-material prints, obtaining objective values from a validated high-fidelity model would require substantial calibration of interface, rate, contact, and defect behavior. We therefore ask how far a limited budget of direct physical tests can take us without depending on that model.”
+
+Then title Point 1 with a message rather than a topic:
+
+&gt; **“When model calibration and exhaustive testing are both costly, each physical specimen must be chosen for information value.”**
+
+This keeps the pincer structure while avoiding an unnecessary universal claim.
+
+## Priority 3: Reallocate the 15 minutes around audience decisions
+
+A concrete timing plan:
+
+- **1.5 min:** Super Ball Bot hook, specimen, and present study scope.
+- **2 min:** Why exhaustive physical search and high-fidelity calibration are costly.
+- **2.5 min:** One visual of the closed loop, including a one-sentence Bayesian-optimization explanation.
+- **2 min:** Actual design variables, objectives, force constraint, fabrication failures, and noise controls.
+- **5 min:** measured results, baseline, uncertainty, representative specimens, and failure modes.
+- **1 min:** limitations and transfer conditions.
+- **1 min:** measured conclusion and bookend.
+
+Move kernel choices, log-space acquisitions, detailed encoding, and other implementation material to backup slides unless a result depends directly on them. This follows Doumont’s principle that each slide should communicate one interpreted message rather than expose the speaker’s notes.
+
+---
+
+# Claims needing evidence, hedging, or backup slides
+
+| Claim or topic | What is needed in the main talk | Prepared backup material |
+|---|---|---|
+| “Dozens of prints, not thousands” | Actual specimen count, definition of success, and budget-matched comparator | Full campaign ledger; sensitivity to initialization and stopping rule |
+| “Simulation can’t be trusted” | Replace with scoped calibration-cost language unless direct validation evidence exists | Simulation–experiment traces, ranking errors, or documented failure modes a tested model missed |
+| “qNEHVI handles heteroscedastic noise” | Specify the actual observation-noise model and replication strategy | Likelihood formulation, fixed versus inferred noise, residual diagnostics, replicate variance by design or batch |
+| qNEHVI “over standard expected improvement” | Use a technically appropriate comparison; ordinary expected improvement is not a like-for-like multi-objective batch baseline | Comparisons with random/Sobol, scalarization, qEHVI or another relevant noisy/constrained baseline |
+| “The Pareto front is the design deliverable” | Show the two stated objectives and force-cap feasibility consistently | Hypervolume reference point, normalization, uncertainty, constraint treatment |
+| Peak-force cap | State its numerical value and engineering rationale | Sensitivity of selected designs to alternative cap values |
+| Probabilistic print-feasibility constraint | Report failures and demonstrate that the classifier or constraint model is identifiable at the available sample size | Failure labels, calibration, confusion or reliability metrics, acquisition formula |
+| “No assembly” / “eliminates assembly entirely” | List any post-print operations; use “single-build co-fabrication” if manual steps remain | Fabrication workflow photographs and labor-time accounting |
+| “Candidate goes to tested specimen in hours” | Median or representative print-to-result time and what remains manual | Time breakdown for design, slicing, printing, conditioning, inspection, and testing |
+| “Dramatically faster” | Define faster relative to a measured or estimated comparator | Cost and wall-clock accounting with assumptions |
+| Transfer to other architectures | Present as a conditional hypothesis, not a demonstrated result | Applicability checklist: test cost, dimensionality, noise, throughput, and constraint structure |
+| Planetary-landing relevance | Clearly state that this is motivation unless scale and environment are tested | Impact similitude, energy and velocity regime, environmental gaps, technology-readiness discussion |
+| PLA–TPU interface robustness | Failure-mode and repeatability evidence | Microscopy or fracture images, process parameters, conditioning and moisture controls |
+| “Tensegrity-inspired” | Show the load path and identify which tensegrity features are retained | Geometric definition, pre-tension status, comparison with a conventional lattice/control |
+| Independent Gaussian processes | State why cross-objective correlation is ignored and whether that choice matters | Residual correlations and sensitivity to multi-output alternatives |
+| Mixed categorical variables | Briefly state how candidates are represented and optimized | Kernel or encoding details; treatment of invalid combinations |
+
+---
+
+# Fit to the six-person audience
+
+## Best served: P6, the friendly industry generalist
+
+The outline has a clear problem–method–application arc, a memorable loop, and an attractive efficiency promise. P6 can understand the proposed value without needing the mathematics. The danger is that this persona may accept unsupported claims and overestimate the system’s automation and maturity.
+
+P4 also benefits from the story structure, but the unexplained terminology and absent physical-mechanism visual will cause substantial loss of detail.
+
+## Worst served: P1, the skeptical Bayesian-optimization insider
+
+P1 is the most likely to judge the current talk as an off-the-shelf acquisition function applied to a new artifact. The outline anticipates this concern by saying not to teach Bayesian optimization, but it does not yet supply the evidence P1 needs: novelty positioning, rigorous baseline, budget, noise identification, constraint diagnostics, and measured sample efficiency.
+
+P5 is nearly as poorly served because the opening motivation directly challenges finite-element modeling more strongly than the abstract supports.
+
+## Is that the right trade-off for DAC-10?
+
+No. A DAC-10 presentation should remain accessible to P2–P6, but it cannot underserve P1. The design-automation expert is likely to shape the technical discussion and the perceived contribution. Accessibility should come from a plain-language loop and strong visuals, not from omitting methodological validation. The best target is a two-layer talk: every listener can follow the engineering decision, while experts can see the experimental budget, comparator, noise model, and constraint formulation.
+
+---
+
+# Predicted reception
+
+**Current outline: 5/10.** The loop and application are memorable, but without measured results, a budget-matched baseline, and narrower simulation and planetary claims, the talk reads as a polished motivation for an experiment rather than a completed DAC-10 contribution.
+
+If the results establish repeatability and budgeted improvement, and the three priority revisions are made, the same structure could plausibly move into the **7–8/10** range. That conditional estimate is a judgment about presentation readiness, not a prediction of unobserved experimental outcomes.
+
+---
+
+# Discretionary analytical decisions
+
+- Treated the unfinished evidence/results section as missing evidence rather than assuming that the planned campaign succeeds.
+- Evaluated the artifact as a competent 15-minute delivery from the outline, not as a line edit of the outline or an assessment of slides that do not yet exist.
+- Weighted technical credibility and evidentiary support more heavily than visual polish because the target is the DAC-10 design-optimization audience.
+- Used the submitted abstract to resolve technical intent when the outline was ambiguous, while flagging inconsistencies rather than silently harmonizing them.
+- Interpreted the stated optimization problem as two objectives, specific energy absorption and compaction efficiency, subject to a peak-force constraint; flagged language that instead treats peak force as an objective.
+- Assigned qualitative damage levels of moderate, moderate-to-severe, or severe based on how directly an unanswered challenge would undermine each persona’s acceptance of the central claim.
+- Chose P6 as the best-served persona because the present outline emphasizes an intuitive workflow and practical efficiency promise; chose P1 as the worst-served because the DAC-specific validation and novelty case is not yet developed.
+- Scored predicted reception on the current incomplete outline, not on a hypothetical final talk with successful results.</pre>
 </section>
 <section id="S455"><h2>S455 · 2026-07-18T19:50:38Z · Claude Code Action (Claude Fable 5) · sgbaird</h2>
 <div class="meta">PR #84: IDETC presentation prep: Doumont template and video notes · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/84#issuecomment-5012682841">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 5012682841 · status: finished · runs: 29658564145 · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/f882ec5ee9234e3997ebb93029b692db15863adf">f882ec5</a></div>
@@ -40319,7 +40402,490 @@ Then produce a SYNTHESIS section:
 Write the whole result as a well-structured markdown report.
 </pre>
 <div class="meta">Record note: task files first added by commit 2ce8fe9 (claude[bot]) on branch claude/issue-83-20260715-2018; submitted during the session in row S499, whose commit 2ce8fe9 first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<p><i>No output recorded.</i></p>
+<h3>Output 1: Edison answer file by Edison, 2026-07-26T02:29:02Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2ce8fe9/presentation/edison-mock-audience/slide-review-task-response.json">GitHub</a></h3>
+<pre># Mock audience report: IDETC-CIE 2026 slide deck, Draft 1
+
+## Executive read
+
+The visible deck has a clear visual spine: **motivation → slow iteration → Bayesian optimization → multi-material printing → impact testing → closed loop → future applications**. The strongest section is slides 8–10, where fabrication, testing, and adaptive selection finally appear as one workflow.
+
+But Draft 1 does not yet deliver the technical case promised by the agreed outline. The visible deck omits four things a DAC-10 audience will need:
+
+1. **Honest scope:** no visible slide says that the PLA–TPU T3 prism is a proxy system rather than flight hardware.
+2. **A precise optimization problem:** the six variables, two objectives, force constraint, noise treatment, and fabrication failures are not intelligible on slide 7.
+3. **Quantitative evidence:** the sole results slot is hidden and empty, yet slides 10 and 12 already claim acceleration and transfer.
+4. **A measured conclusion:** the talk jumps from the workflow to speculative applications without showing a campaign ledger, comparison against a budget-matched baseline, or feasible Pareto front.
+
+The slide titles generally follow Doumont’s full-sentence-message rule, but several messages outrun the evidence. The deck also departs substantially from the Draft 3 timing plan, which reserves **5 of 15 minutes for results**. As built, results receive zero visible slides.
+
+---
+
+# P0. The program manager in the audience
+
+## (a) My reaction in the room
+
+Slide 1 tells me the team wants to work faster, but it does not tell me what is being optimized or what has actually been built. The title sounds aspirational rather than traceable to a project deliverable. I immediately want the formal title from the abstract or a shorter version of it.
+
+The Super Ball Bot footage on slide 2 is an effective hook. I understand why reusable impact attenuation matters. But the slide creates a scope risk: I am looking at planetary landing hardware while the actual work is a printed PLA–TPU T3 proxy. Because that distinction is not stated immediately, I may spend the rest of the talk evaluating the work against flight-readiness criteria the project never intended to meet.
+
+Slide 4 gives me the business problem, but not a baseline. “Slow and resource intensive” needs a number: hours per print-test cycle, number of factors, or the candidate count under a declared design of experiments. Without that, I cannot assess whether the proposed loop attacks the dominant schedule driver.
+
+Slide 7 is where I expect the project definition. Instead, “6 variables,” “2 types of input data,” and “2 objectives” read like inventory labels. I cannot reconstruct the statement of work from them. I need to see what is automated, what remains manual, what the force cap is, and what constitutes a successful campaign.
+
+Slides 8 and 9 make the project tangible. A labeled specimen and an actual drop test would build confidence. Yet “single-build” and “no joining” need a process qualification caveat, and I need the measurement chain to be explicit. The abstract refers to an instrumented tup and force–time data; slide 9 says accelerometers. Those may be compatible, but the deck presently leaves the relationship unclear.
+
+Slide 10 is the right management view of the system, but “significantly accelerate” is a result claim placed on a workflow diagram. At this point I ask, “Compared with what, by how much, and over how many specimens?” Then the deck skips the hidden results slide and goes directly to future applications. That is the point where my confidence drops sharply. The project is asking me to extrapolate before closing the evidence loop.
+
+Slide 12 is too early and too broad. A crutch tip and lattice can be legitimate next phases, but only after the team shows what the present campaign established and what technical risks remain. The blank questions slide gives me no durable take-home message.
+
+### PM stage-risk register
+
+| Risk | Likelihood | Consequence | Mitigation |
+|---|---:|---:|---|
+| Results are incomplete by conference lock | Medium to high | Critical: central claim becomes unsupported | Set a dated campaign freeze; predeclare a fallback message and minimum publishable result package |
+| Embedded Super Ball Bot or drop-test video fails | Medium | Moderate: weak opening or broken pacing | Use local, trimmed files; retain a still-frame fallback on every video slide |
+| Talk overruns because several videos and explanations are improvised | High | High: results or conclusion gets cut | Script videos to 10–15 seconds total each; rehearse to 13:30; assign 5 minutes to results |
+| Scope is mistaken for flight-hardware validation | High | High: credibility damage in Q&amp;A | Put “PLA–TPU T3 proxy; not flight hardware” on slide 2 or the next slide |
+| Acceleration claim lacks a budget-matched comparator | High | Critical for DAC review audience | Show Sobol/random or another predeclared baseline at the same physical-test budget |
+| Measurement chain is challenged | Medium | High | Add a methods schematic and backup slide on calibration, sampling, filtering, and metric extraction |
+| “No joining” or “near autonomous” is read as full automation | Medium | Moderate | List manual steps explicitly: slicing, handling, setup, and testing |
+| Animations distract or fail to communicate without narration | Medium | Moderate | Prefer one short clip plus static annotated frames; follow Doumont’s signal-to-noise rule |
+
+## (b) What I would tell a colleague the next day
+
+&gt; “They are building a loop that prints PLA–TPU tensegrity-like absorbers, drop-tests them, and lets Bayesian optimization choose the next print.”
+
+That retains the basic workflow but loses the intended **dozens rather than hundreds** claim because the deck never demonstrates it. I would also probably describe the work as “lander research,” which is a distortion caused by the missing proxy-system statement.
+
+## (c) My top three Q&amp;A questions
+
+1. What is the dated plan to complete the campaign, baseline comparison, and repeat testing before the conference slide freeze?
+2. Which exact operations are automated today, which remain manual, and what is the measured end-to-end cycle time per adaptive batch?
+3. What evidence will justify “dozens rather than hundreds,” and what will you claim if the budget-matched baseline does not show an advantage?
+
+## (d) My most pointed objection
+
+**You are presenting a claimed acceleration without showing a completed campaign, a comparator, or even a visible results slide.**
+
+Unanswered, this is **critical**. I would not fund a scale-up phase from this deck. I might fund completion of the present campaign if the team showed a disciplined schedule, predefined success criteria, and a credible fallback.
+
+## (e) Slide-deck verdict
+
+- **Slide most needing work:** **Slide 11.** It must become a real, scheduled results package, preferably three slides: campaign ledger, budget-matched baseline, and feasible Pareto front.
+- **Hidden-slide decision:** **Unhide slide 11**, but not in its current empty form. The talk cannot make its principal claim without it.
+
+### PM slide-level punch list, ordered by schedule criticality
+
+**Must be fixed first**
+
+1. **Slide 11/results sequence:** assign owners and dates for data freeze, quality control, baseline computation, replicate analysis, and final plots. Define fallback wording now.
+2. **Slide 2:** add the explicit scope line, “This study uses a printed PLA–TPU T3 prism as a proxy for developing the workflow; it is not flight hardware.”
+3. **Slide 7:** replace category counts with the actual optimization problem, test budget, batch size, objectives, constraint, and noise/failure treatment.
+4. **Slide 10:** remove “significantly” until slide 11 demonstrates a quantitative improvement; show automation boundaries and the loop’s measured cycle time.
+5. **Slides 2 and 9:** download and trim media, test on the conference laptop, and put a static fallback image on each slide.
+
+**Then fix**
+
+6. **Slide 4:** quantify the current cost or candidate count and identify the bottleneck.
+7. **Slide 8:** label PLA, TPU, interface, and any post-processing; qualify “no joining.”
+8. **Slide 9:** reconcile accelerometers with the instrumented-tup description and show how force, energy absorption, and compaction efficiency are obtained.
+9. **Slide 12:** convert the application collage into a conditional next-phase roadmap with gates.
+10. **Slide 13:** end on the measured result and deployment rule, not a blank Q&amp;A screen.
+
+**Nice to have**
+
+11. Replace decorative or looping media on slide 4 with one static process image unless it communicates a measured delay.
+12. Add backup slides on Bayesian optimization implementation, finite-element-analysis positioning, repeatability, force-cap rationale, and print failures.
+
+---
+
+# P1. The skeptical Bayesian-optimization insider
+
+## (a) My reaction in the room
+
+The opening is competent but generic for a design-automation conference. Slides 1–4 set up an expensive physical experiment, which is a valid application class for Bayesian optimization (BO). I become interested when the presenter reaches slide 7, because that is where methodological seriousness should appear.
+
+Instead, slide 7 says only “6 variables,” “2 types of input data,” and “2 objectives.” I do not learn the variables, their types, how categorical choices are encoded, whether process parameters are optimized, how noisy observations enter the Gaussian processes, how replicates identify noise, how failures are modeled, or how the force cap enters the acquisition. The title says BO handles noisy data, but the visual does not substantiate that message.
+
+There is also an unresolved specification conflict across the supplied materials. The agreed outline says the study jointly optimizes T3 geometry and FDM processing parameters. The abstract’s design vector lists four continuous geometric variables, one integer, and two categorical variables, apparently **seven variables**, while its fabrication section says print parameters are held fixed within a batch. The slide says **six variables**. A DAC audience will notice if the spoken details do not reconcile these versions.
+
+Slides 8–10 explain why physical feedback is useful, but they do not establish why qNEHVI is the right algorithm or whether adaptive selection helped. The visible deck never names qNEHVI, the feasible Pareto front, the peak-force constraint, batch size, initialization, or test budget. Hiding slide 5 is reasonable if it is only a generic “what is BO?” slide copied from another talk. But slide 7 must then carry the application-specific methodological content.
+
+When slide 10 says the workflow “significantly accelerate[s]” optimization, I wait for a performance-versus-budget curve. It never arrives. Slide 12 then generalizes to other applications. My default conclusion is exactly the skeptical one posed in the prompt: this appears to be off-the-shelf qNEHVI attached to an interesting physical apparatus, with no demonstrated algorithmic or empirical advantage yet.
+
+## (b) What I would tell a colleague the next day
+
+&gt; “It was an experimental self-driving-lab-style application of batch multi-objective BO to printed impact absorbers, but the talk did not show whether BO beat space-filling sampling.”
+
+That differs from the intended message because I would not repeat “dozens, not hundreds” without a budget-matched baseline.
+
+## (c) My top three Q&amp;A questions
+
+1. What are the exact decision variables and encodings, and why do the deck, scope statement, and abstract appear to disagree on whether there are six or seven variables and whether FDM parameters are optimized?
+2. How is observation noise estimated: fixed noise, learned heteroscedastic noise, technical replicates, or repeated control specimens? What is the replicate allocation?
+3. Against what budget-matched baseline do you evaluate qNEHVI, and what metric do you report: feasible hypervolume, best feasible objective values, or attainment probability versus physical tests?
+
+## (d) My most pointed objection
+
+**Nothing visible distinguishes a validated BO contribution from an untested application of standard qNEHVI.**
+
+Unanswered, this is **critical for DAC-10 reception**. Application novelty can be enough, but only if the physical campaign is rigorous and the adaptive method is compared fairly under the same test budget.
+
+## (e) Slide-deck verdict
+
+- **Slide most needing work:** **Slide 7.** Replace the black-box inventory with a visual of posterior mean plus uncertainty → constrained batch acquisition → next physical tests, accompanied by the exact objectives and force constraint.
+- **Hidden-slide decision:** **Keep slide 5 hidden** as a standalone generic BO tutorial. Merge one plain-language BO sentence into slide 7 and put qNEHVI details in backup.
+
+---
+
+# P2. The aerospace practitioner
+
+## (a) My reaction in the room
+
+The Super Ball Bot hook works because I know the lineage. Reusable landing structures are interesting. But the title’s claim that tensegrity provides “robust, reusable solutions” is broader than what this deck demonstrates. A lab drop of a polymer proxy is not evidence of robustness in thermal extremes, vacuum, dust, radiation, repeated impacts, or off-axis terrain contact.
+
+The deck never immediately tells me that the actual specimen is **tensegrity-inspired**, lacks ideal compression-only and tension-only membership, and is not intended to fly. That makes slide 2 vulnerable to looking like borrowed aerospace relevance.
+
+Slide 4 is plausible but too broad. Tensegrity design can be difficult, but aerospace development is not made slow only by design-space search. Verification, environmental qualification, uncertainty, packaging, guidance, and system integration matter. A faster specimen loop is useful, but it is one subsystem tool.
+
+I am not helped much by slide 7. I need BO translated into engineering behavior: it chooses the next small batch based on predicted performance and uncertainty while rejecting designs expected to violate a payload-force limit. The slide should name that limit and show the actual trade-off.
+
+Slides 8 and 9 are the first ones that answer “what did you build and how did you hit it?” A labeled specimen, deformation sequence, drop mass, speed or energy, orientation, and force measurement would hold my attention. Two simultaneous looping videos may not. I also want to know whether the structure rebounds, survives repeated drops, and retains its response, because the opening emphasizes reuse.
+
+Slide 10 is understandable. Slide 12 loses me because it jumps from a T3 polymer coupon to lattices and crutch tips without stating transfer conditions or technology gates.
+
+## (b) What I would tell a colleague the next day
+
+&gt; “They use an optimizer to choose which 3D-printed soft–rigid impact absorber to drop-test next, with the eventual motivation of reusable landing structures.”
+
+That is fairly close, but I would deliberately downgrade “tensegrity” to “tensegrity-inspired absorber” and treat planetary landing as motivation only.
+
+## (c) My top three Q&amp;A questions
+
+1. What makes the printed T3 specimen mechanically tensegrity-inspired rather than an ordinary compliant crush structure, and is it actually prestressed?
+2. What impact energy, mass, orientation, and transmitted-force cap are used, and how do they relate to a payload-protection requirement?
+3. How does performance change over repeated impacts, and what failure modes or permanent set limit the claimed reusability?
+
+## (d) My most pointed objection
+
+**The opening borrows flight relevance and reusability, but the visible deck never establishes the proxy boundary or shows repeated-impact evidence.**
+
+Unanswered, this is **highly damaging** to credibility with aerospace practitioners, though it does not invalidate the optimization workflow itself.
+
+## (e) Slide-deck verdict
+
+- **Slide most needing work:** **Slide 2.** Keep the hook, but place a photograph of the actual T3 specimen beside the Super Ball Bot and state “motivation, not demonstrated flight readiness.”
+- **Hidden-slide decision:** **Keep slide 3 hidden.** A generic elbow-friction GIF would distract and oversimplify. Merge a precise tensegrity-mechanism annotation into slide 8 instead.
+
+---
+
+# P3. The additive-manufacturing/materials researcher
+
+## (a) My reaction in the room
+
+Slides 1–4 give me a recognizable motivation for rapid experimental iteration. My interest rises on slide 8 because multi-material fused deposition modeling is where the claimed loop can succeed or fail.
+
+The message “single-build co-fabrication, with no joining of parts” is attractive, but it needs exact boundaries. Is there support removal, trimming, conditioning, manual tensioning, or fixture insertion? Does “single build” mean one tool-change sequence on one machine, or truly co-deposited interfaces throughout the architecture? Are PLA and thermoplastic polyurethane (TPU) mechanically interlocked, chemically bonded, or merely in contact?
+
+The abstract provides more useful information than the slide: a core-wrapping architecture is intended to resist delamination, specimens are weighed and dimensionally inspected, and a control is retested to monitor drift. Those are exactly the details the talk should surface. Slide 8’s planned printing video will not replace a labeled cross-section or interface image.
+
+Slide 9 raises repeatability questions. TPU is rate-, temperature-, moisture-, and history-dependent. “Limited, noisy data” on slide 7 acknowledges noise but does not show the control plan. I need batch identity, drying/conditioning, build position, print orientation, machine state, interface failures, and replicates.
+
+The deck also appears inconsistent about process parameters. The agreed scope says FDM processing parameters are optimized with structure, but the abstract says temperature, line width, infill, and retraction are held fixed within a batch. This could mean they vary between batches or are controlled rather than optimized, but the deck must say which.
+
+I like the physical loop on slide 10. I do not yet accept that multi-material printing “supplies data fast” until cycle time and failure rate are shown.
+
+## (b) What I would tell a colleague the next day
+
+&gt; “They co-print PLA and TPU impact specimens and use each mechanical test to guide the next design batch.”
+
+I would probably omit “no joining” and “dozens rather than hundreds” until I saw interface qualification, failure accounting, and campaign data.
+
+## (c) My top three Q&amp;A questions
+
+1. How is the PLA–TPU interface designed and qualified, and what fraction of specimens fail by delamination or print defects?
+2. Which material, machine, conditioning, and build-position variables are controlled, measured as covariates, or optimized?
+3. How many true replicates and repeated control specimens are used to separate BO improvement from printer drift and TPU batch variation?
+
+## (d) My most pointed objection
+
+**The deck treats co-fabrication as an enabling fact without showing interface integrity, repeatability, or the remaining manual processing steps.**
+
+Unanswered, this is **highly damaging** because print variation is part of both the physical mechanism and the statistical noise model.
+
+## (e) Slide-deck verdict
+
+- **Slide most needing work:** **Slide 8.** Replace or supplement the printing clip with an annotated specimen and interface detail: PLA struts, continuous TPU network, deposition/wrapping strategy, prestress status, post-processing, and observed failure modes.
+- **Hidden-slide decision:** **Keep slide 3 hidden.** Its proposed generic GIFs do not answer the materials questions. Put the relevant deformation mechanism on slide 8.
+
+---
+
+# P4. The first-year graduate student
+
+## (a) My reaction in the room
+
+Slide 1 sounds positive, and slide 2 gives me a memorable reason to care. I understand that the lander survives an impact because the structure itself deforms. But I do not yet know what “tensegrity” means, and the hidden slide 3 would not necessarily fix that: an elbow GIF and a squishing GIF could leave me with an inaccurate friction-versus-elasticity story.
+
+Slide 4 is easy to follow. The three words “Iteration, Building, Testing” form a simple problem statement, although the images need to make their relationship obvious.
+
+I get lost on slide 7. Six variables of what? What are the two input-data types? Are the two objectives “absorb energy” and “reduce force,” or something else? I do not know what a black box means in this setting. The title says Bayesian optimization works with noisy data, but I have not been shown how it decides anything.
+
+Slide 8 helps because I can see printing. Still, I need labels that distinguish the rigid and flexible parts and one sentence explaining why the object is “tensegrity-inspired.” Slide 9 is intuitive if the clips are synchronized and annotated. I would understand even better if the slide drew the metric extraction directly on a force–time or force–displacement trace.
+
+Slide 10 is the clearest slide in the deck. Printing → testing → optimizer → next print is the idea I will remember. But it arrives after the technical terms rather than before them. I would benefit from seeing a version of this loop before slide 7 and then revisiting it after the methods.
+
+Slide 12 feels like a new presentation. I have not seen whether the current system worked, so the crutch tip and lattice do not feel earned. Then the talk ends on a blank question slide rather than telling me the answer.
+
+## (b) What I would tell a colleague the next day
+
+&gt; “They repeatedly print and drop-test flexible 3D structures, and a machine-learning model decides what to print next.”
+
+My retelling loses the two objectives, the force constraint, and the “dozens rather than hundreds” quantitative point. I might incorrectly call the method generic machine learning rather than Bayesian optimization.
+
+## (c) My top three Q&amp;A questions
+
+1. What exactly is tensegrity, and which parts of your printed specimen are in tension and compression?
+2. What are the six things the optimizer can change, and what are the two scores it is trying to improve?
+3. How does the optimizer know whether to try something uncertain rather than the design it currently thinks is best?
+
+## (d) My most pointed objection
+
+**The deck names the ingredients before giving me a plain-language map of how they work together.**
+
+Unanswered, this is **moderately damaging**. I retain the loop but lose the actual research question and technical contribution.
+
+## (e) Slide-deck verdict
+
+- **Slide most needing work:** **Slide 7.** It needs one concrete candidate, predicted performance plus uncertainty, and the next selected batch, not abstract counts around a black box.
+- **Hidden-slide decision:** **Unhide neither slide 3 nor slide 5 as written.** If forced to choose one, **keep slide 5 hidden** and integrate its one-sentence concept into a redesigned slide 7. Generic explanation would add time without restoring the missing optimization details.
+
+---
+
+# P5. The finite-element-analysis veteran
+
+## (a) My reaction in the room
+
+The opening is fine until slide 4 implies that physical iteration is the central route around slow design. I start waiting for the argument about simulation. Because slide 6 is hidden, the deck never states the agreed, defensible position: a sufficiently calibrated model may cost more than it saves for this campaign, particularly when interfaces, defects, rate dependence, contact, and millisecond shock transients dominate.
+
+That omission avoids an overt attack on finite-element analysis (FEA), which is good, but it also creates a logical hole. Why is physical BO the chosen source of objective values? Why not a hybrid strategy, reduced-order model, analytical screening, or multi-fidelity optimization? The deck merely proceeds from “design is slow” to “BO makes experimentation affordable.”
+
+I object to any suggestion that experimental data are automatically “real” and simulations are not. Measurements also involve sensor bandwidth, filtering, fixture dynamics, uncertainty, and model-based transformations. Slide 9’s “accelerometers gather real data” wording is particularly vulnerable. A force estimate derived from acceleration still rests on calibration and assumptions.
+
+Slide 10 is a useful experimental workflow. It should be presented as a scoped engineering choice, not a universal replacement for simulation. Slide 12’s transfer claim needs the condition from the outline: use this pattern where tests are authoritative, costly, the design space is mixed, and goals conflict.
+
+## (b) What I would tell a colleague the next day
+
+&gt; “They bypass a calibrated finite-element model and optimize directly against impact tests because the printed interfaces and transient response are difficult to model economically.”
+
+That is close to the intended experiment-first rationale, but I had to infer it; the visible slides do not say it clearly.
+
+## (c) My top three Q&amp;A questions
+
+1. What evidence shows that calibrating a useful simulation would cost more than it saves for this campaign, rather than merely being inconvenient?
+2. How do you verify the measured peak transmitted force, including sensor bandwidth, fixture dynamics, filtering, and uncertainty?
+3. Why exclude analytical or low-fidelity screening from a multi-fidelity BO strategy, especially for infeasible geometries and gross structural trends?
+
+## (d) My most pointed objection
+
+**The deck uses experiment-first optimization without stating a scoped cost-and-validity argument or acknowledging where simulation could still add value.**
+
+Unanswered, this is **highly damaging in Q&amp;A**. It makes the methodology look ideologically anti-simulation rather than economically reasoned.
+
+## (e) Slide-deck verdict
+
+- **Slide most needing work:** **Slide 4.** It should become the two-sided decision: exhaustive physical search is too costly, while campaign-grade calibration for the hardest responses is also costly; therefore choose physical tests adaptively.
+- **Hidden-slide decision:** **Merge slide 6 into slide 4**, rather than unhide it as written. Keep a fuller evidence-backed simulation/experiment comparison as backup.
+
+---
+
+# P6. The friendly industry generalist
+
+## (a) My reaction in the room
+
+The opening video is memorable, and I like the practical goal of shortening build–test iteration. Slide 4 is easy to understand. My attention slips on slide 7 because the counts and black-box symbol do not tell a story. I do not need the name qNEHVI, but I need to know that the software balances trying promising designs with learning from uncertain ones and respects a force limit.
+
+Slides 8–10 are the strongest run. If the presenter shows one labeled specimen, one clean drop clip, and one loop diagram, I can see how I might use the pattern in another product-development problem. I want a cycle-time number and an indication of what software or human work is required.
+
+Slide 12 dilutes the message by offering several destinations before proving the present result. The ending is weak. A blank Q&amp;A slide discards the chance to leave the audience with the workflow, the best specimen, and a measured improvement.
+
+## (b) What I would tell a colleague the next day
+
+&gt; “Print it, break or drop it, feed the measurements back, and let the optimizer pick the next batch instead of running a huge test matrix.”
+
+That captures the intended practical pattern, but I would probably overgeneralize it beyond the specific conditions under which it is useful.
+
+## (c) My top three Q&amp;A questions
+
+1. How many prints and calendar days did it take to reach a useful design compared with your previous workflow?
+2. What parts of this system could another engineering team reuse without building the same drop tower or writing a custom optimizer?
+3. What happens when a print fails or a test produces an outlier?
+
+## (d) My most pointed objection
+
+**I understand the loop, but the deck never gives me the one number or result that proves it was worth building.**
+
+Unanswered, this is **moderately to highly damaging**. I would remember the concept but not have a reason to adopt or sponsor it.
+
+## (e) Slide-deck verdict
+
+- **Slide most needing work:** **Slide 13.** Replace the blank Q&amp;A screen with the best measured result, the closed-loop diagram, and one deployment rule; retain a small “Questions?” label.
+- **Hidden-slide decision:** **Unhide slide 11** once populated. Results are more valuable than another explanatory slide.
+
+---
+
+# Synthesis
+
+## Cross-persona themes
+
+1. **The scope boundary is missing.** The Super Ball Bot is a good hook, but every persona risks interpreting a PLA–TPU proxy as a claim about flight hardware.
+2. **Slide 7 is the weakest visible technical slide.** It serves neither experts nor novices. Counts such as “6 variables” and “2 objectives” are information, not a message.
+3. **The main claim currently lacks evidence.** “Significantly accelerate,” “supplies data fast,” and “dozens, not hundreds” require a campaign ledger and a budget-matched comparison.
+4. **The results omission breaks the story.** The deck follows the outline through the workflow, then skips the outline’s largest time block and moves directly to future work.
+5. **The physical system needs more definition.** The audience needs a labeled specimen, a clear explanation of “tensegrity-inspired,” interface design, remaining manual steps, and the measurement chain.
+6. **Noise must be operational rather than rhetorical.** Saying the data are noisy is insufficient. Replicates, periodic controls, drift, failures, and uncertainty should be shown.
+7. **Experiment-first needs a scoped rationale.** The deck should not dismiss FEA, but it should explain why adaptive physical testing is the economical source of objective values for this campaign.
+8. **The close is not a conclusion.** Future applications and a blank Q&amp;A slide do not substitute for the measured finding and its conditions of transfer.
+9. **Media are a communication and schedule risk.** Short clips can work, but multiple looping videos violate the signal-to-noise principle and create failure modes.
+10. **The project specification needs reconciliation.** The supplied materials differ on six versus seven variables, whether FDM process parameters are optimized, and whether peak force is a constraint or part of the Pareto trade-off.
+
+## Five highest-priority slide-level revisions
+
+### 1. Slide 11: replace one empty slot with a three-slide quantitative results sequence
+
+Use full-sentence titles tied to observed data:
+
+- **11A:** “The campaign used **N** specimens in **B** adaptive batches, including **R** replicates and **F** failed prints.”
+- **11B:** “At the same physical-test budget, adaptive selection reached **[measured feasible-performance result]** faster than **[predeclared Sobol/random baseline]**.”
+- **11C:** “The measured feasible Pareto front trades specific energy absorption against compaction efficiency while respecting a **[value and unit]** peak-force cap.”
+
+Show uncertainty, replicate spread, infeasible points, and representative specimen photographs or traces. If the campaign cannot support the baseline claim, change the talk’s main message to: **“We evaluate whether noise-aware multi-objective Bayesian optimization can reduce the physical-test budget.”**
+
+### 2. Slide 7: state the actual constrained optimization problem
+
+Replace the current black-box/count design with:
+
+- the named decision variables and their types;
+- a small batch entering the printer/test loop;
+- objectives: maximize specific energy absorption and compaction efficiency;
+- constraint: peak transmitted force below a stated cap;
+- qNEHVI’s role in one plain sentence: it chooses a small next batch likely to expand the feasible trade-off frontier while accounting for uncertainty and noisy tests;
+- the declared test budget, initialization size, and batch size.
+
+Resolve six versus seven variables and whether processing parameters are decision variables before finalizing this slide.
+
+### 3. Slide 2: put the proxy boundary beside the hook
+
+Keep the Super Ball Bot clip, but add an image of the actual specimen and the visible sentence:
+
+&gt; **“Here, a printed PLA–TPU T3 prism is a proxy for developing the workflow, not flight hardware.”**
+
+Change or qualify “robust, reusable solutions” unless the present campaign includes repeat-impact evidence.
+
+### 4. Slide 4: turn the vague need into the two-sided engineering decision
+
+Retitle it:
+
+&gt; **“Because exhaustive testing and campaign-grade model calibration are both costly, each physical specimen must be chosen for its information value.”**
+
+Add one quantified physical-search estimate and one scoped calibration challenge. Do not say simulation is untrustworthy. State that FEA and lower-fidelity models remain possible screening or future multi-fidelity tools.
+
+### 5. Slides 10 and 13: separate the demonstrated loop from the conclusion
+
+- **Slide 10:** retitle to **“The closed loop turns each measured test into the next small batch of specimens.”** Remove “significantly accelerate” until the results demonstrate it. Mark automated and manual stages.
+- **Slide 13:** retain the closed-loop thumbnail, add the best quantitative result, and state the deployment rule: **use the loop when tests are authoritative, each test is costly, the design space is mixed, and performance goals conflict.** Add “Questions?” without clearing the conclusion from the screen.
+
+## Hidden-slide adjudication
+
+| Hidden slide | Recommendation | Rationale |
+|---|---|---|
+| **3: tensegrity usefulness/mechanism** | **Merge into slide 8** | The generic elbow and squishing GIFs add noise and risk an inaccurate mechanism; an annotated actual specimen and deformation sequence are stronger. |
+| **5: generic BO explanation** | **Merge into slide 7; keep original as backup or delete** | DAC experts do not need a generic advocacy slide, but novices need one plain-language sentence and a concrete acquisition visual. |
+| **6: specimen information value/experiment-first** | **Merge into slide 4; keep evidence-rich version as backup** | The argument is structurally necessary, but the current title is vague and the visual does not support the scoped calibration-versus-campaign-cost decision. |
+| **11: results** | **Unhide and expand to three slides** | Results are the evidentiary center of the talk and were allocated five minutes in the agreed outline. An empty or hidden results slot makes the main claim untenable. |
+
+## Visible-slide claims needing evidence, hedging, or backup
+
+| Slide | Claim | Required treatment |
+|---|---|---|
+| **1** | “Build better tensegrity structures faster” | Define “better” with the two objectives and force constraint; support “faster” with the results comparison. |
+| **2** | Tensegrity is robust and reusable for planetary landings | Cite the Super Ball Bot source; distinguish concept evidence from this study; provide repeat-impact evidence or hedge reusability. |
+| **2** | Parachutes and retrorockets struggle in the stated conditions | Cite an authoritative aerospace source if retained in narration; avoid implying universal inadequacy. |
+| **4** | Current tensegrity design is slow and resource intensive | Quantify candidate count, print/test time, hand-assembly burden, or calibration effort. |
+| **7** | BO makes experiments affordable with limited, noisy data | Show campaign budget, noise characterization, replicates, baseline, and performance versus tests. Prepare qNEHVI and Gaussian-process details in backup. |
+| **7** | Six variables, two input-data types, two objectives | Reconcile with the apparent seven-variable abstract specification and identify every quantity. Clarify “input-data types.” |
+| **8** | Multi-material AM supplies data fast | Report print-to-result cycle time and failure rate. |
+| **8** | Single-build co-fabrication with no joining | Show interface and post-processing; use “no joining of PLA and TPU members” if other manual operations remain. |
+| **9** | Accelerometers gather the relevant impact data | Show sensor locations and the derivation of transmitted force, specific energy absorption, and compaction efficiency. Reconcile this wording with the abstract’s instrumented-tup description. |
+| **10** | The loop significantly accelerates optimization | Remove “significantly” unless a defined baseline and uncertainty support it. Statistical significance should not be implied casually. |
+| **12** | Workflow will transfer to lattices and other applications | Present as conditional future work with transfer criteria, not an achieved result. Attribute any external crutch-tip image and claim. |
+
+### Prepared backup slides
+
+1. Full design-variable table, bounds, encoding, and fixed versus optimized process parameters.
+2. qNEHVI implementation, Gaussian-process assumptions, constraint treatment, batch size, and acquisition settings.
+3. Noise plan: replicates, periodic control, heteroscedasticity, drift, outlier policy, and uncertainty propagation.
+4. Budget-matched baseline definition and evaluation metric.
+5. Force-cap rationale and full objective definitions.
+6. Sensor chain, calibration, sample rate, filtering, fixture dynamics, and metric extraction.
+7. PLA–TPU interface, conditioning, build layout, dimensional/mass deviations, and print-failure modes.
+8. Scoped FEA rationale with citations or internal validation; possible analytical or multi-fidelity extensions.
+9. Automation map and cycle-time breakdown.
+10. Repeated-impact behavior if reusability remains in the opening.
+
+## Merged, ordered presenter TODO list
+
+### Must fix before the talk
+
+1. **Freeze the scientific specification.** Reconcile the number and type of decision variables, whether FDM parameters are optimized or controlled, the two objectives, the force constraint, treatment of print failures, and the measurement chain. Use one formulation across slides, abstract, paper, and Q&amp;A.
+2. **Set a results completion plan.** Establish dates and owners for campaign completion, repeat tests, data quality review, baseline analysis, and slide freeze. Predeclare the fallback claim if the baseline does not support “dozens rather than hundreds.”
+3. **Build the three-slide results sequence.** Campaign ledger → budget-matched baseline → measured feasible Pareto front. Allocate approximately five minutes, as the agreed outline requires.
+4. **Add the proxy statement to slide 2.** State plainly that the PLA–TPU T3 specimen is a workflow proxy and not flight hardware.
+5. **Redesign slide 7.** Show the exact constrained multi-objective problem, test budget, small batches, uncertainty, noisy observations, and the role of qNEHVI.
+6. **Remove unsupported result language.** Until supported, delete “significantly” from slide 10 and avoid “dozens rather than hundreds” in the title, narration, or close.
+7. **Clarify experiment-first positioning.** Merge the information-value argument into slide 4 and prepare an evidence-backed FEA backup slide.
+8. **Make the experiment auditable.** On slide 9 or backup, reconcile accelerometers and the instrumented tup; show how all three performance metrics are calculated and how uncertainty is handled.
+9. **De-risk every video.** Store local trimmed files, disable distracting loops, test them on presentation hardware, and include static fallback frames.
+10. **Rehearse to 13:30–14:00.** Protect the results and conclusion from being cut. Practice once without slides, consistent with Doumont’s preparation advice.
+
+### Should fix
+
+11. **Replace slide 8’s generic print emphasis with mechanism and materials evidence.** Label PLA, TPU, interface strategy, prestress status, deformation, post-processing, and failure modes.
+12. **Quantify slide 4.** Give at least one campaign-relevant cost, duration, or candidate-count estimate.
+13. **Show automation boundaries on slide 10.** Candidate selection and surrogate updating may be automated; slicing, handling, test setup, and testing remain manual according to the abstract.
+14. **Convert slide 12 to a gated roadmap.** Separate demonstrated T3-proxy results from future lattices, flight materials, and terrestrial applications.
+15. **Turn slide 13 into the conclusion.** Leave the audience with the best result and transfer rule while taking questions.
+16. **Prepare technical backup slides.** Prioritize baseline fairness, noise, force-cap rationale, print failures, materials repeatability, and FEA positioning.
+
+### Polish
+
+17. Replace the slide 1 title with a specific message, such as **“Physical Bayesian optimization searches multi-material tensegrity absorbers one small test batch at a time.”**
+18. Left-align titles and use intentional line breaks; check every slide at six-per-page scale.
+19. Use one purposeful visual per slide. Avoid decorative loading or elbow animations.
+20. Standardize terminology: “Bayesian optimization,” not “Bays Opt”; “tensegrity-inspired” where appropriate; define specific energy absorption once.
+21. Add citations directly beside borrowed footage, images, and quantitative claims.
+
+## Who the deck serves best and worst
+
+- **Best served:** **P6, the friendly industry generalist.** The visible sequence is visually intuitive, practical, and easy to reduce to “print → test → learn → repeat.”
+- **Worst served:** **P1, the skeptical BO insider.** The current deck omits nearly every item needed to judge a DAC-10 contribution: exact problem formulation, budget, baseline, noise model, constraint handling, and empirical adaptive advantage.
+
+That is **not the right trade-off for DAC-10**. The deck should remain accessible to P4 and P6, but its technical center must satisfy P1 without turning into a BO lecture. One rigorous optimization slide, three quantitative results slides, and targeted backup material would achieve that balance.
+
+## Predicted reception
+
+- **As is: 4/10.** The physical workflow and application are memorable, but the absent scope statement, empty results section, vague BO slide, and unsupported acceleration claim leave the DAC contribution unproven.
+- **After the must-fixes: 8/10.** A scoped proxy claim, reconciled methods, fair budget-matched comparison, feasible Pareto front, and measured conclusion would turn the same visual story into a credible design-optimization application talk.
+
+## Discretionary analytical decisions
+
+- Evaluated only the visible slide order for the simulated in-room reactions, while using hidden slides and presenter notes to judge revision options.
+- Treated planned placeholder visuals as if implemented according to the presenter’s notes, but judged the selected visual concept and associated stage risk rather than absent graphic quality.
+- Prioritized the Draft 3 outline over conflicting Draft 1 wording because the prompt identifies it as the agreed story arc, scope framing, results plan, and timing plan.
+- Rated objections qualitatively as moderate, high, or critical rather than assigning unsupported numerical probabilities.
+- Recommended three results slides rather than preserving one reserved slot because the agreed outline specifies three distinct evidentiary products and allocates five minutes to results.
+- Recommended merging hidden slides 3, 5, and 6 rather than simply unhiding them because their necessary ideas can be conveyed with higher signal-to-noise on existing slides.
+- Treated the six-versus-seven-variable and optimized-versus-fixed-process-parameter differences as unresolved specification conflicts requiring reconciliation, rather than inferring which document is correct.
+- Assessed claims against the supplied deck extraction, Draft 3 outline, Doumont notes, and submitted abstract only; no independent validation of cited literature or unseen experimental data was attempted.</pre>
 </section>
 <section id="S501"><h2>S501 · 2026-07-26T03:44:11Z · Claude Code Action (Claude Fable 5) · sgbaird</h2>
 <div class="meta">PR #84: IDETC presentation prep: Doumont template and video notes · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/84#issuecomment-5081844947">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 5081844947 · status: finished · runs: 30186640768 · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/a348a53737ea49cb0ec5b1863f3da04da6a0d7a4">a348a53</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/016c939039dfe4df61fb5144871f32f89adcf2ea">016c939</a></div>
@@ -46986,7 +47552,7 @@ edison-trajectories/bo-objectives/. Lead with the conclusions that CHANGE
 what we print next.
 </pre>
 <div class="meta">Record note: task files first added by commit 467a4f9 (claude[bot]) on branch claude/issue-98-20260821-0103; submitted during the session in row S596, whose commit 467a4f9 first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-21T05:51:51Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/5220234/edison-trajectories/bo-objectives/bo-objectives-3e398131-d960-423d-97a2-32aa4db61ac1.json">GitHub</a></h3>
+<h3>Output 1: Edison answer file by Edison, 2026-08-21T05:51:51Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/5fdcf87/edison-trajectories/bo-objectives-review/bo-objectives-review-3e398131-d960-423d-97a2-32aa4db61ac1.json">GitHub</a></h3>
 <pre>The report is complete and commit-ready:
 
 [Download `adversarial-objective-review.md`](data_entry:adversarial-objective-review-md-o43n)
@@ -49028,7 +49594,7 @@ describe something a GP can actually consume, and is the SAASBO choice
 justified or merely asserted? (5) Any internal contradiction between Methods
 and the Results/Discussion numbers.</pre>
 <div class="meta">Record note: task files first added by commit 2f4c129 (claude[bot]) on branch copilot/vertical-cloud-labtensegrity-optimization.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-22T17:58:01Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/0a99f29/edison-trajectories/rubberduck-1/rubberduck-1-ce467b50-bd70-4703-9019-ac4d32dfe950.md">GitHub</a></h3>
+<h3>Output 1: Edison answer file by Edison, 2026-08-22T17:58:01Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/0a99f29/edison-trajectories/rubberduck-1/rubberduck-1-ce467b50-bd70-4703-9019-ac4d32dfe950.json">GitHub</a></h3>
 <pre># Iteration 1 of 5: Methods and objective stack
 
 ## Bottom line
@@ -49443,7 +50009,7 @@ r = -0.12) is consistent with the figures and plausibly derived from
 leave-one-out at n = 7. (6) Inspect the attached Pareto PNG: do axis labels,
 IDs, and front membership agree with the text and the CSV?</pre>
 <div class="meta">Record note: task files first added by commit a6b8d32 (claude[bot]) on branch copilot/vertical-cloud-labtensegrity-optimization.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-22T18:22:49Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/6766a71/edison-trajectories/rubberduck-2/rubberduck-2-018be975-481b-4fd1-b785-7452bd343f42.md">GitHub</a></h3>
+<h3>Output 1: Edison answer file by Edison, 2026-08-22T18:22:49Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/6766a71/edison-trajectories/rubberduck-2/rubberduck-2-018be975-481b-4fd1-b785-7452bd343f42.json">GitHub</a></h3>
 <pre>## Iteration 2 adversarial dialogue: Results, figures, and numerical cross-checks
 
 ### Probe 1: Does Table 5 survive a row-by-row recomputation from the campaign CSV?
@@ -49762,7 +50328,7 @@ any sentence slip into claiming true tensegrity behavior? (5) Scope
 discipline: does the out-of-scope list survive contact with what the
 Discussion later claims?</pre>
 <div class="meta">Record note: task files first added by commit 592688b (claude[bot]) on branch copilot/vertical-cloud-labtensegrity-optimization.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-22T21:23:27Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/17ff1f0/edison-trajectories/rubberduck-3/rubberduck-3-96a394eb-375f-4c16-b900-da4c85752877.md">GitHub</a></h3>
+<h3>Output 1: Edison answer file by Edison, 2026-08-22T21:23:27Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/17ff1f0/edison-trajectories/rubberduck-3/rubberduck-3-96a394eb-375f-4c16-b900-da4c85752877.json">GitHub</a></h3>
 <pre>## Iteration 3 of 5: framing, novelty, and scope
 
 ### Probe 1: Is the central novelty claim defensible against the cited literature?
@@ -50100,7 +50666,7 @@ more article-level certainty than they license? (5) Propose the minimal set
 of statistical-language edits that would survive a hostile statistics
 reviewer, ranked by importance.</pre>
 <div class="meta">Record note: task files first added by commit b2e42eb (claude[bot]) on branch copilot/vertical-cloud-labtensegrity-optimization.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-22T21:51:17Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/ddd39ca/edison-trajectories/rubberduck-4/rubberduck-4-f2c5dea8-3726-4790-bfc1-661b408efc1c.md">GitHub</a></h3>
+<h3>Output 1: Edison answer file by Edison, 2026-08-22T21:51:17Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/ddd39ca/edison-trajectories/rubberduck-4/rubberduck-4-f2c5dea8-3726-4790-bfc1-661b408efc1c.json">GitHub</a></h3>
 <pre># Iteration 4: hostile statistics review
 
 ## Referee Q1: What, exactly, does the seed round establish when there is one mechanically tested article per mapped geometry?
@@ -50415,7 +50981,7 @@ without new data) from DATA-GATED, and (b) a frank one-paragraph assessment
 of how far this draft is from a JMD Major-Revision-toward-accept, given that
 Results are mid-campaign.</pre>
 <div class="meta">Record note: task files first added by commit f18c56f (claude[bot]) on branch copilot/vertical-cloud-labtensegrity-optimization.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-22T22:05:13Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2a46fe8/edison-trajectories/rubberduck-5/rubberduck-5-618d67c9-5259-4091-bb1d-be1bf7fe353d.md">GitHub</a></h3>
+<h3>Output 1: Edison answer file by Edison, 2026-08-22T22:05:13Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/2a46fe8/edison-trajectories/rubberduck-5/rubberduck-5-618d67c9-5259-4091-bb1d-be1bf7fe353d.json">GitHub</a></h3>
 <pre># Iteration 5: Full JMD referee panel
 
 **Evidence base.** I reviewed the 14-page compiled manuscript, 5-page Supplementary Information (SI), LaTeX sources, `references.bib`, all three campaign CSVs, and the supplied Pareto figure. I recomputed every numerical claim that can be checked from the attached campaign tables. Page numbers refer to the compiled PDFs; `MS L…` and `SI L…` refer to the LaTeX sources.
@@ -51984,125 +52550,8 @@ D. ANYTHING WE MISSED. Given the attached measured channels (drop-results
 Answer from the attached files where possible; flag any claim of ours you
 cannot verify from them.</pre>
 <div class="meta">Record note: task files first added by commit 36bb892 (claude[bot]) on branch copilot/explore-simulations-for-tensegrity; submitted during the session in row S655, whose commit 36bb892 first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-24T20:44:26Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/36bb892/edison-trajectories/objective-rubber-duck/objective-rubber-duck-9c0ab4c7-946a-47d9-887c-eed1d0238faf.md">GitHub</a></h3>
-<pre># Edison ANALYSIS brief: objective-definition rubber duck
-
-- **Task ID:** `9c0ab4c7-946a-47d9-887c-eed1d0238faf`
-- **Job:** `ANALYSIS`
-- **Submitted:** 2026-08-24T20:44:23Z
-- **Fetched:** 2026-08-24T20:59:07Z
-- **Status:** success
-
----
-
-Question:
-
-# Rubber-duck request: audit our objective-definition history and critique a swap
-
-We are optimizing 3D-printed class-1 tensegrity T3 prisms (3 PLA struts, 9 TPU
-85A tendons, ~20 g printed) as impact absorbers. A bench campaign (drop tower,
-Lansmont M23, 60 in drop onto a 1/2 in PU mat, ~101 drops per article, n = 9
-articles) and a simulation-only mirror campaign (MuJoCo drop-tower analogue,
-`drop_tower_sim.py`, attached) share a 2-objective formulation. The objective
-definition has been revised repeatedly, and the operator has asked us to lay
-out the full chain so a fresh reviewer can spot inconsistencies. Please act as
-that reviewer.
-
-## The chain of objective definitions, in order, with what killed each
-
-1. Regime sims (earlier work, not attached): minimize F_peak, maximize
-   SEA_J_per_g, maximize eta under two application regimes. Killed for the
-   bench-mirror campaign because F_peak at the rigid-strut tier was a static
-   support-load proxy (crutch median F_peak/(m g) = 1.002), SEA was a peak
-   ELASTIC strain-energy proxy (~10^3 below incoming KE/mass), and the twist
-   axis was never consumed by the model plumbing.
-2. Bench campaign objectives (PR #102, still current on the bench): minimize
-   t180 = CFC-180-filtered transmissibility (top-vertex peak / base-plate
-   peak), and minimize e_reb_mJ = e_rebound * m_printed * g * h where
-   e_rebound is the restitution VELOCITY ratio read off the time to second
-   impact.
-3. First simulated mirror held constant SOLID CAD mass, leaving printed mass
-   free: over a 68,944-design sweep, rho(e_reb_mJ, mass_g) = 0.99993 while
-   simulated e_rebound spanned 0.34 %. The objective was printed mass in
-   disguise. Fixed by projecting onto constant PRINTED mass (20.23 g).
-4. On the constant-mass manifold the confound is gone but the second
-   objective died: simulated e_rebound spans &lt; 1 % across the whole design
-   space because the calibrated Hunt-Crossley mat owns the loss budget (it is
-   deliberately calibrated to the measured input pulse, NOT to restitution:
-   a mat lossy enough to match measured e ~ 0.02 peaks near 300 G, far above
-   the tower&#x27;s 208 G, because the rig loses energy through rails/anvil/mount
-   paths the model does not carry). Also rho(sim e_rebound, sim t180) = +0.84
-   concordant, so the campaign was effectively single-objective. Meanwhile
-   MEASURED e_rebound is real (spans 2.46x, between-article spread ~15x
-   within-article noise) but hints at ANTI-correlation with measured t180
-   (rho = -0.57, n = 8, p = 0.14): the one genuinely attenuating article has
-   the HIGHEST rebound.
-5. Proposed bench replacement: maximize zeta_pct (the article&#x27;s own modal
-   damping from the post-impact ringdown; spans 6.4-31 %, independent of
-   measured t180 at rho = +0.07, already measured per drop). Adopted as a
-   bench-only channel.
-6. Tier-C simulation CANNOT resolve zeta (zeta_analysis.md attached): the
-   measured ringdown band (294-468 Hz) is strut flexure, which rigid struts
-   do not have (sim modes sit at 22-96 Hz); the model has a parasitic damping
-   floor (~12 %) above the least-damped articles; the design response of sim
-   zeta is chaotic mode-swapping, not physics; and injecting measured
-   per-article damping into the tendons moves the objectives by &lt; 0.2 %
-   because the mat owns the loss.
-7. THE NEW STEP WE WANT CRITIQUED: swap the simulated campaign&#x27;s second
-   objective from e_rebound to peak_tendon_strain = max over time and cables
-   of TPU tension strain above slack length (minimized), keeping minimize
-   t180. Screening over 128 Sobol designs on the constant-mass ratio manifold
-   (pr102_objective_screen*.csv attached; 78 printable):
-     - e_rebound: rel span 0.65 % (dead, confirmed)
-     - t1000, out_180_g: rho vs t180 = +1.00 (pure duplicates)
-     - in_180_g (null control): span 0.10 % (calibrated mat working)
-     - pulse_ms: span 0.5 % (dead)
-     - peak_tendon_strain: span 63 %, rho vs t180 = -0.41, driven by
-       cable_over_strut_d (-0.76) and twist (-0.32) -- the one candidate that
-       consumes the twist axis
-     - peak_tendon_energy_mJ: span 157 %, rho = -0.87 (near-mirror of t180)
-     - stroke_mm: span 122 %, rho = -0.89 (near-mirror)
-   Rationale for the winner: genuine trade-off (the compliant articles that
-   shield the payload strain their tendons hardest -- the same sign as the
-   bench&#x27;s t180 vs rebound hint), direct physical reading (TPU break/fatigue
-   margin; TPU 85A elongation at break is large but cyclic loading at 100+
-   drops makes strain a survivability proxy), and moderate independence so
-   the front has genuine 2-D structure rather than a sliver.
-
-## What we want from you
-
-A. AUDIT THE CHAIN (the rubber-duck part). Steps 1-7 were decided across many
-   sessions. Are any of the steps mutually inconsistent, circular, or
-   over-claimed given the attached data? In particular: is the argument in
-   step 4 for &quot;the mat owns the loss budget&quot; compatible with the argument in
-   step 6 item 4? Is the concordance rho = +0.84 (sim) vs anti-correlation
-   -0.57 (bench) contradiction correctly attributed to the missing loss
-   mechanism rather than to a sign error somewhere?
-B. CRITIQUE THE SWAP. Is minimize peak_tendon_strain a defensible second
-   objective, or should strain be an OUTCOME CONSTRAINT (strain &lt;= TPU
-   allowable) with the campaign single-objective in t180? When is each
-   formulation right? Note the anti-correlation means minimizing strain
-   pushes toward stiff articles, i.e. against t180 -- is a trade-off front
-   between transmissibility and a survivability proxy decision-useful for
-   choosing what to print next, or is it optimizing an unmeasured quantity?
-C. SIM-BENCH ASYMMETRY. The bench pair would be (t180, zeta_pct) and the sim
-   pair (t180, peak_tendon_strain) -- different second axes. For later
-   sim+bench fusion (multi-task / discrepancy GPs), is it a problem that the
-   two campaigns optimize different second objectives, and how would you
-   structure the data model so the sim still contributes despite that?
-D. ANYTHING WE MISSED. Given the attached measured channels (drop-results
-   CSV: t180, t1000, e_rebound, fn_hz, zeta_pct, dv health flags) and the
-   simulated observables in drop_tower_sim.py, is there a better
-   sim-resolvable second objective we did not screen? Note strut flexure /
-   material damping / rig loss paths are all absent at this tier by
-   construction.
-
-Answer from the attached files where possible; flag any claim of ours you
-cannot verify from them.
-
----
-
-## Reviewer verdict
+<h3>Output 1: Edison answer file by Edison, 2026-08-24T20:44:26Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/36bb892/edison-trajectories/objective-rubber-duck/objective-rubber-duck-9c0ab4c7-946a-47d9-887c-eed1d0238faf.json">GitHub</a></h3>
+<pre>## Reviewer verdict
 
 The chain is mostly coherent through the diagnosis that simulated restitution is unusable. I would **not approve step 7 as implemented**, however. The attached simulator does not currently calculate physical TPU strain in a mechanically consistent way. Treat the present `peak_tendon_strain` as a **geometric over-length diagnostic**, not a survivability objective, until the tendon model is corrected and validated.
 
@@ -52312,8 +52761,7 @@ An energy ledger is especially important. It would turn “the mat owns the loss
 - Filtered the simulation screen to its 78 `feasible=True` designs, matching the stated campaign decision set.
 - Used a conventional 95% uncertainty interval and two-sided $\alpha=0.05$ only as descriptive thresholds; no causal or confirmatory inference was made.
 - Evaluated robustness with leave-one-article/design-out checks and simple Sobol-half splits rather than fitting a complex surrogate to only 78 points.
-- Treated `range[1]` as an allowed-length limit and `springlength` as elastic rest length according to the current official MuJoCo XML reference.
-</pre>
+- Treated `range[1]` as an allowed-length limit and `springlength` as elastic rest length according to the current official MuJoCo XML reference.</pre>
 </section>
 <section id="S657"><h2>S657 · 2026-08-24T20:46:35Z · Claude Code Action (Claude Fable 5) · me-madsen</h2>
 <div class="meta">PR #86: Add drop-test protocol, Edison synthesis, and first-data analysis · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/86#issuecomment-5401177362">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 5401177362 · status: finished · runs: 32775809705 · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/342e659ec67c9418f465b0cacc95b82a3b8c1fcb">342e659</a></div>
@@ -55270,267 +55718,8 @@ should and should not be able to show are welcome.
 - the four figures
 </pre>
 <div class="meta">Record note: task files first added by commit 94e53a8 (claude[bot]) on branch copilot/explore-simulations-for-tensegrity; submitted during the session in row S699, whose commit 94e53a8 first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-08-26T19:50:54Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/08a144d/manuscript/data/sim/audits/edison-bo-contrast-review-53cfc937.md">GitHub</a></h3>
-<pre># Edison ANALYSIS brief: BO implementation audit (BO-vs-DOE contrast study)
-
-- **Task ID:** `53cfc937-0b8f-4d84-a306-08432b429ef0`
-- **Job:** `ANALYSIS`
-- **Submitted:** 2026-08-26T20:27:57Z
-- **Fetched:** 2026-08-26T20:27:58Z
-- **Status:** success
-
----
-
-Question:
-
-
-# Review request: is our Bayesian-optimization implementation sound, or is the reported BO-vs-DOE separation an artifact?
-
-We benchmark constrained multi-objective Bayesian optimization (Ax 0.5.0 /
-BoTorch, `BOTORCH_MODULAR` which resolves to qNEHVI for two minimized
-objectives) against four uninformed baselines on a deterministic physics
-simulator of a 3D-printed tensegrity impact absorber. We report that BO
-reaches 94.2 % of a dense-sweep hypervolume ceiling while every baseline
-lands at 77.5 to 80.2 %, with Mann-Whitney p = 9.1e-5 (the floor of a
-10-vs-10 test) and zero overlap between the two sets of ten seeds.
-
-**The specific question we want answered: is the BO implementation correct?**
-We want an adversarial audit in BOTH directions, because either error would
-be embarrassing in a manuscript:
-
-(a) Is the BO *unfairly advantaged* by an implementation or accounting
-    choice, so the separation is an artifact rather than a modeling
-    advantage? Candidate mechanisms we want checked explicitly:
-    hypervolume/reference-point accounting, feasibility masking, whether the
-    baselines are handicapped relative to best uninformed practice, whether
-    the BO sees information the baselines do not, off-by-one budget
-    accounting, and whether the objective-pair selection procedure
-    (described below) constitutes selecting a benchmark that flatters the
-    optimizer.
-
-(b) Is the BO *broken or badly configured* in a way that made it look bad on
-    the earlier objective pair, where we reported it statistically
-    indistinguishable from random search? If so, our narrative that the
-    difference between the pairs is objective geometry rather than optimizer
-    quality is wrong.
-
-Everything needed to re-derive our numbers is attached, including all raw
-per-seed CSVs. Please recompute whatever you need rather than trusting our
-summary.
-
-## The problem
-
-Design space: four dimensionless shape ratios of a class-1 tensegrity T3
-prism (3 PLA struts, 9 TPU-85A tendons), each a plain continuous
-`RangeParameter`:
-
-  H_over_R          in [1.5, 4.4]
-  H_over_strut_d    in [5.0, 18.33]
-  cable_over_strut_d in [0.25, 0.9167]
-  twist_deg         in [40, 80]
-
-The single overall scale is solved in closed form so every design has
-exactly the same printed mass (20.23 g), i.e. the search is on a
-constant-mass manifold and mass is not a free variable. (This was a
-deliberate earlier fix: an earlier formulation left mass free and one
-objective turned out to be printed mass in disguise, rho = 0.99993.)
-
-Objectives, both minimized, from one MuJoCo drop-tower simulation
-(deterministic, ~41 ms per evaluation, no observation noise):
-
-  t180          CFC-180-filtered transmissibility, top-vertex peak
-                acceleration over base-plate peak acceleration
-  envelope_cm3  bounding-envelope volume of the article (stowed bulk)
-
-Outcome constraints (both are closed-form geometry, not simulation
-outputs, and both are passed to Ax as outcome constraints):
-
-  cable_d_print_mm &gt;= 3.0     TPU self-bridging print floor
-  envelope_cap_cm3 &lt;= 250.0   build-volume cap
-
-## The BO wiring, verbatim from `bo_contrast_study.py::run_bo_seed`
-
-```python
-gs = GenerationStrategy(steps=[
-    GenerationStep(model=Models.SOBOL, num_trials=9, min_trials_observed=9,
-                   max_parallelism=9, model_kwargs={&quot;seed&quot;: seed}),
-    GenerationStep(model=Models.BOTORCH_MODULAR, num_trials=-1,
-                   max_parallelism=9,
-                   model_gen_kwargs={&quot;model_gen_options&quot;: {
-                       &quot;optimizer_kwargs&quot;: {&quot;num_restarts&quot;: 8,
-                                            &quot;raw_samples&quot;: 128}}}),
-])
-ax_client = AxClient(generation_strategy=gs, random_seed=seed,
-                     verbose_logging=False)
-ax_client.create_experiment(
-    name=..., parameters=RATIO_PARAMETERS,
-    objectives={o1: ObjectiveProperties(minimize=True),
-                o2: ObjectiveProperties(minimize=True)},
-    outcome_constraints=[&quot;cable_d_print_mm &gt;= 3.0&quot;,
-                         &quot;envelope_cap_cm3 &lt;= 250.0&quot;])
-for rnd in range(5):                     # round 0 = Sobol, rounds 1-4 = model
-    parameterizations, _ = ax_client.get_next_trials(9)
-    for idx, params in parameterizations.items():
-        res = evaluate(dict(params))     # the simulator
-        ax_client.complete_trial(trial_index=idx,
-                                 raw_data={k: v for k, v in res.items()
-                                           if k in ax_keys})
-```
-
-Notes on choices we are unsure about and want judged:
-
-- `complete_trial` is passed **plain floats**, no SEM. In Ax that means
-  *inferred* noise, not known-zero noise, even though the simulator is
-  deterministic. We considered passing `(value, 0.0)`. A previous paired
-  study on a different objective pair found the two gave the same result
-  there, but we have not re-tested it here. Does inferring noise on a
-  noiseless deterministic simulator materially change qNEHVI behaviour, and
-  which is the defensible choice?
-- No `ObjectiveThreshold`s are set, so Ax infers reference points for the
-  acquisition function from the observed data. Our *reporting* hypervolume
-  uses a different, fixed reference point (below). Is that mismatch between
-  the acquisition&#x27;s inferred reference point and the scoring reference point
-  a problem for the comparison, or is it fine because the same scoring rule
-  is applied to every method?
-- Acquisition optimizer runs at 8 restarts x 128 raw samples rather than the
-  Ax defaults (20 x 1024). A previous paired study on a related pair found
-  no difference (Wilcoxon p = 0.92, ten paired seeds, 5/10 wins). We did not
-  repeat that check on this pair. Is that a real risk to the conclusion?
-- Objectives are on very different scales (t180 ~ 0.65 to 1.0, envelope_cm3
-  ~ 11 to 215). We rely on Ax/BoTorch&#x27;s internal outcome standardization. Is
-  anything else needed?
-- The two outcome constraints are deterministic geometry with no noise, and
-  are also checkable in closed form before evaluating. We give them to Ax as
-  probabilistic outcome constraints anyway. Would `ParameterConstraint`-style
-  handling, a feasibility-weighted acquisition, or rejection at generation
-  time be more appropriate, and would it change the comparison?
-
-## The baselines
-
-Four, all at the identical budget of 45 evaluations and the identical ten
-seeds: uniform random, scrambled Sobol, scrambled Latin hypercube, and a
-compass/pattern search (initial step 0.35 of range, halved on a failed
-sweep, three weightings 0.15/0.5/0.85 of a normalized weighted sum so it
-produces a spread of trade-offs rather than one point, fresh axis
-permutation per sweep).
-
-Both the samplers and the compass search run in two modes:
-
-- `plain`: infeasible draws are evaluated and then excluded from fronts.
-- `printable`: candidate points are rejection-sampled through the
-  *simulation-free* closed-form printability check, so no sampler wastes
-  budget on an unprintable design, and the compass search skips unprintable
-  probes without being charged for them. This is the mode we report, on the
-  argument that it is the strongest honest DOE.
-
-The BO&#x27;s own Sobol round 0 is **not** rejection-filtered: it draws from the
-full box like any Ax Sobol step. So in the reported comparison the
-baselines get a free constraint oracle that the BO&#x27;s initialization does
-not. We believe this makes the comparison conservative in the BO&#x27;s favour,
-but please check that reasoning, and check whether the reverse could be
-true through the constraint plumbing.
-
-## Scoring
-
-Hypervolume of the dominated region for two minimized objectives, computed
-with our own 2-D sweep routine (`hypervolume_2d` in `pr102_sim_campaign.py`,
-attached), with infeasible points masked to +inf before accumulation, so a
-run&#x27;s hypervolume is a monotone non-decreasing function of its evaluation
-index. Reference point, shared by every method and every seed: 1.05 times
-the componentwise worst value over the feasible dense cloud. The ceiling
-(the denominator of the &quot;94.2 % of ceiling&quot; figure) is the hypervolume of
-the non-dominated set of a 16,384-design scrambled-Sobol sweep plus a
-Nelder-Mead polish of the best weighted points (+2.3 % over the raw sweep).
-
-Please verify the hypervolume routine against a standard implementation
-(e.g. BoTorch&#x27;s `Hypervolume` / `DominatedPartitioning`) on our raw CSVs,
-and check the reference-point convention for any way it could favour a
-method that concentrates points near one end of the front.
-
-## The objective-pair selection procedure, which we consider the biggest
-## threat to validity and want judged explicitly
-
-We did not pick the reported objective pair first. We ran one dense
-16,384-design cloud (attached, `contrast_cloud_ratios.csv.gz`), which prices
-every candidate observable at once because one simulation returns all of
-them. For each of six candidate pairs we Monte-Carlo resampled 2,000
-uninformed 45-design batches from that cloud and measured the fraction of
-that pair&#x27;s hypervolume ceiling an uninformed batch collects &quot;for free&quot;,
-plus front-geometry diagnostics. The screen&#x27;s results (attached,
-`contrast_screen.csv`):
-
-  pair                       obj-corr   free HV (uninformed 45)
-  t180 + peak_tendon_strain   -0.82      84.6 +- 2.4 %   (previous pair; control)
-  t180 + e_rebound            +0.59      81.0 +- 5.3 %   (dead-axis control)
-  t180 + envelope_cm3         -0.60      80.0 +- 3.7 %   (CHOSEN)
-  t180 + stroke_mm            +0.65      86.5 +- 5.0 %
-  strain + envelope_cm3       +0.69      91.5 +- 4.3 %
-  envelope + strain &lt;= 0.12   -0.61      85.9 +- 2.9 %
-
-Selection rule, stated before the campaign ran: exclude the two controls,
-require a genuine trade-off (the front must span a meaningful fraction of
-both objective ranges, which eliminates pairs whose front is a sliver), then
-take the lowest free hypervolume. The physical justification we give for the
-chosen pair is that it is the lander packaging question: isolation bought
-against stowed bulk, at equal printed mass.
-
-Questions on this specifically:
-1. Is &quot;choose the objective pair whose front an uninformed sampler is least
-   likely to hit by chance, then report that BO beats uninformed sampling on
-   it&quot; a legitimate benchmark design, a circular one, or legitimate only if
-   framed and reported in a particular way? What framing would a referee
-   accept?
-2. Our Monte-Carlo screen predicted 78.2 % free hypervolume for uninformed
-   45-design batches and the measured baselines came in at 77.5 to 80.2 %.
-   Does that agreement validate the screen, or is it tautological given both
-   come from the same cloud?
-3. Is there a standard name and a standard diagnostic for what we are
-   measuring (how much of a Pareto front a space-filling design collects for
-   free)? We would like to cite prior art rather than invent a diagnostic.
-
-## The two results we are contrasting
-
-Same protocol, same budget, same seeds, same code path, two objective pairs:
-
-  pair                        BO            best baseline   separation
-  t180 + peak_tendon_strain   82.7 % ceil   79.9 % ceil     none (overlapping)
-  t180 + envelope_cm3         94.2 % ceil   80.2 % ceil     p = 9.1e-5, no overlap
-
-Our claim is that the difference is a property of the objective geometry
-(the strain pair&#x27;s front is a wide band that a space-filling design lands
-near by accident; the envelope pair&#x27;s front is a 1-D ridge through a 4-D
-space, with only 1.2 % of the printable cloud within 2 % of it), not a
-property of the optimizer or its implementation.
-
-Please state plainly whether you believe that claim is supported by the
-attached artifacts, and list any implementation defect you find, ranked by
-how much it could move the reported numbers. If you find none, say so
-plainly, and say what additional control would most cheaply falsify the
-result. We are separately running the identical harness on synthetic
-analytic benchmarks (Branin-family, including a deliberately degenerate
-`(f, -f)` pair) as a control; suggestions for what a synthetic control
-should and should not be able to show are welcome.
-
-## Attached files
-
-- `bo_contrast_study.py` (the study driver: BO wiring, baselines, screen,
-  reference polish, comparison)
-- `pr102_sim_campaign.py` (search space, `hypervolume_2d`, the constant-mass
-  projection and evaluator entry point)
-- `pr102_baselines.py` (earlier baseline implementations this study builds on)
-- `bo_contrast_study.md` (the write-up as it currently reads)
-- `contrast_bo_envelope_seed*.csv` (all 10 BO repeats, every evaluation with
-  parameters, both objectives, feasibility flag, running hypervolume)
-- `contrast_baseline_*_{printable,plain}_envelope_seed*.csv` (all 80
-  baseline runs, same columns)
-- `contrast_cloud_ratios.csv.gz` (the 16,384-design cloud, every observable)
-- `contrast_front_*.csv`, `contrast_refs.csv`, `contrast_screen.csv`
-- the four figures
-
-
----
-
-# Audit verdict
+<h3>Output 1: Edison answer file by Edison, 2026-08-26T19:50:54Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/94e53a8/edison-trajectories/bo-contrast-review/bo-contrast-review-53cfc937-0b8f-4d84-a306-08432b429ef0.json">GitHub</a></h3>
+<pre># Audit verdict
 
 **The envelope-pair BO loop is substantively correct, and the BO-vs-DOE separation is not explained by a hypervolume, feasibility, or budget-accounting bug.** I independently recomputed all 90 envelope runs from their raw objective and feasibility columns. Every run has 45 evaluations, saved and recomputed feasibility agree exactly, all hypervolume traces are monotone, and the recomputed endpoint ordering has complete separation.
 
@@ -55725,8 +55914,7 @@ Synthetic Branin-family controls can verify orientation, feasibility masking, th
 - Used one-sided tests to match the prespecified directional claim that BO has higher hypervolume.
 - Used a 50,000-resample percentile bootstrap for descriptive 95% intervals on mean BO-minus-baseline differences.
 - Treated the 2% near-front share as a custom geometry diagnostic, not a standardized performance indicator.
-- Interpreted “ceiling” conservatively as best-known reference hypervolume because no global-optimality certificate is available.
-</pre>
+- Interpreted “ceiling” conservatively as best-known reference hypervolume because no global-optimality certificate is available.</pre>
 </section>
 <section id="S701"><h2>S701 · 2026-08-26T20:11:15Z · Claude Code Action (Claude Opus 5) · sgbaird</h2>
 <div class="meta">PR #102: Add T-3_01 Sobol batch print key (ID-to-spec mapping + as-printed .3mf) · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/102#issuecomment-5430544889">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 5430544889 · status: error · runs: 33009124720 · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/265bfe50c4834f32c9b667f7b79f0bde7d206a7b">265bfe5</a></div>
@@ -60654,7 +60842,7 @@ Finally, a first-pass reviewer made the claims below. Try to REFUTE each one wit
       mostly drift;
   (c) the physics of the derivation (W = integral F_s dL with F_s = m(g + a_top), a_top kinematic) is sound.</pre>
 <div class="meta">Record note: task files first added by commit a745a8c (claude[bot]) on branch claude/issue-114-20260929-2125; submitted during the session in row S764, whose commit a745a8c first added the task files; &#x27;who asked&#x27; is that session&#x27;s requester.</div>
-<h3>Output 1: Edison answer file by Edison, 2026-09-29T21:32:24Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/83246e7/analysis/issue-114-work/edison/edison-a74889a5-answer.md">GitHub</a></h3>
+<h3>Output 1: Edison answer file by Edison, 2026-09-29T21:32:24Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/83246e7/analysis/issue-114-work/edison/edison-a74889a5.json">GitHub</a></h3>
 <pre>## Verdict
 
 I would **not use Justin’s final work value as energy dissipated**, or add it to the Bayesian-optimization objective yet. His spring-work integral is a useful starting point, but his script pairs a *transverse* top channel with the vertical base channel, integrates through another collision, and has no defensible velocity/displacement boundary condition. I implemented a corrected **first-impact apparent-work proxy**, not a measurement of dissipated energy. For drops 3–20 its median is **4.665 J per kg of assumed effective top mass**; across specified analysis choices, individual-drop ranges extend from **3.90 to 5.55 J/kg**. These are sensitivity ranges, **not confidence intervals**.

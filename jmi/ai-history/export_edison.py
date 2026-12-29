@@ -17,8 +17,9 @@ redaction as the conversation records (redact.py and redactions.tsv). A query co
 from a task file's "query" (or "task" or "question") field; failing that from a file
 named like query.md or review_prompt.md beside the task; failing that from the
 "Question:" line of a Markdown record (marked query_source "markdown record").
-The answer comes from "formatted_answer" or "answer"; failing that from a Markdown
-file named with the task id. "commit" is the first commit, on the branch where the
+The answer comes from "formatted_answer" or "answer" (or, in a full trajectory, the
+answer in its final environment frame); failing that from a Markdown file named with
+the task id. "commit" is the first commit, on the branch where the
 file was found, that added the file.
 """
 import collections
@@ -139,6 +140,12 @@ def main(mirror, out_path):
             if isinstance(q, str) and q.strip() and not t["query"]:
                 t["query"], t["query_source"] = q, path
             a = rec.get("formatted_answer") or rec.get("answer")
+            if not (isinstance(a, str) and a.strip()):
+                # a full trajectory keeps the answer in its final environment frame
+                frame = rec.get("environment_frame")
+                st = frame.get("state") if isinstance(frame, dict) else None
+                st = st.get("state") if isinstance(st, dict) else None
+                a = st.get("answer") if isinstance(st, dict) else None
             if isinstance(a, str) and a.strip() and len(a) > len(t["answer"]):
                 t["answer"], t["answer_source"] = a, path
             for key in ("job_name", "crow", "job", "task_type"):

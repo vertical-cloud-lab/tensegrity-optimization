@@ -21,7 +21,7 @@ Run by `check_history.py` on the build of 2026-12-29. All checks passed.
 - 805 of 805 prompts are printed character for character in the document the PDF is made from
 - 805 of 805 prompts are given character for character in the companion file
 - PDF text: 40 of 40 randomly chosen prompts are found in the PDF's extracted text (whitespace ignored, since the PDF wraps lines)
-- PDF: 390 pages
+- PDF: 394 pages
 
 ## 3. GitHub links have the right form
 

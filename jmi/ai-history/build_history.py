@@ -777,6 +777,8 @@ def main():
     # numbers quoted in the hand-written sections
     def rows_of(pred):
         return [s for s in sessions if pred(s)]
+    values["n_edison_noquery"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["prompt_text"]))
+    values["n_edison_noanswer"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["outputs"]))
     values["n_edison_nr"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["requester"]))
     values["n_edison_files_only"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific"
                                                 and s["edison"].get("committed_by_sid")
