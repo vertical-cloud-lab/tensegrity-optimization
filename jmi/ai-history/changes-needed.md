@@ -79,7 +79,7 @@ commit `d143503`.
     - `../ai-history/ai-history.pdf`: Supplementary Materials 2, the history
       of the AI prompts and posted outputs (388 pages).
     - `../ai-history/ai-history-outputs.html`: its companion file, every
-      posted output in full (4 MB); upload it if the system takes an HTML
+      posted output in full (8.7 MB); upload it if the system takes an HTML
       supplementary file, otherwise as a zip, or point to it in the
       repository.
 11. **Counts** line: add "Supplementary Materials 2: 388 pages, 5 tables,

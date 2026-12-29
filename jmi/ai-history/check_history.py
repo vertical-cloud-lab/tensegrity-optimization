@@ -276,7 +276,14 @@ def main():
                    and p["items"][0]["kind"] in S.ITEM_KINDS})
     rnd = random.Random(1229)
     sample = rnd.sample(pool, min(40, len(pool)))
-    if live:
+    auth = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.core.remaining"],
+                          capture_output=True, text=True) if live else None
+    if live and auth.returncode != 0:
+        # a rejected or expired token says nothing about the links; report it as such
+        report.append("- not checked: the GitHub API refused the token "
+                      f"({(auth.stdout + auth.stderr).strip()[:120]!r}); set GH_TOKEN and re-run with --live")
+        failures.append("live links (no API access)")
+    elif live:
         ok = 0
         lines = []
         for url, kind, rid, thread in sample:
