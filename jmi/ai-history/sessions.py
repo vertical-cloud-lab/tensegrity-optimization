@@ -1,0 +1,761 @@
+"""Turn the public records into one list of AI sessions.
+
+A session is one request to an AI tool and what the tool posted in reply.
+Everything here is read from records: the Zenodo conversation archive, the
+items posted on GitHub after it (data/post-archive.jsonl), the commit list of
+every branch (data/commits.tsv), the Edison task files and the one Copilot CLI
+session export in the repository. Nothing is inferred about what a person
+thought; where the record is silent the session says "not recorded".
+"""
+
+import glob
+import gzip
+import json
+import os
+import re
+from collections import defaultdict
+from datetime import datetime, timedelta
+
+REPO = "vertical-cloud-lab/tensegrity-optimization"
+GH = f"https://github.com/{REPO}"
+ARCHIVE_DOI = "10.5281/zenodo.25544642"
+ARCHIVE_CONCEPT_DOI = "10.5281/zenodo.25422314"
+ARCHIVE_FILE = "conversations-2026.jsonl.gz"
+CLAUDE_WORKFLOW_ADDED = "2026-06-29T00:00:00Z"   # PR #77, first claude[bot] reply 2026-06-29
+
+BOTS = {"claude[bot]", "Copilot", "copilot-swe-agent[bot]", "claude",
+        "copilot-pull-request-reviewer[bot]", "github-actions[bot]",
+        "github-project-automation[bot]", "dependabot[bot]"}
+
+# People. Names come from the commit trailers (e.g. "Jinkwan Han" on commits
+# from the ctrhjk account) and the author list; sgbaird-alt and sgbaird-yolo
+# are listed with sgbaird because the repository's collaborator record counts
+# "sgbaird (three accounts)" (reviews/2026-09-29-madsen-video-review-part2).
+PERSON = {
+    "sgbaird": "S. G. Baird", "sgbaird-alt": "S. G. Baird", "sgbaird-yolo": "S. G. Baird",
+    "me-madsen": "M. E. Madsen", "achris0520": "A. K. Christiansen",
+    "ctrhjk": "J. Han", "Jeffrayhill1": "J. R. Hill", "JustinBal-Vulp": "J. Bal",
+}
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def is_human(user):
+    return bool(user) and user not in BOTS and not user.endswith("[bot]")
+
+
+def ts(s):
+    """Parse a GitHub or Edison timestamp to a naive UTC datetime."""
+    if not s:
+        return None
+    s = s.replace(" ", "T").replace("+00:00", "Z")
+    s = re.sub(r"\.\d+", "", s)
+    if s.endswith("Z"):
+        s = s[:-1]
+    m = re.match(r"(.*T\d\d:\d\d:\d\d)([+-]\d\d:\d\d)$", s)
+    if m:
+        base = datetime.fromisoformat(m.group(1))
+        sign = 1 if m.group(2)[0] == "+" else -1
+        hh, mm = map(int, m.group(2)[1:].split(":"))
+        return base - sign * timedelta(hours=hh, minutes=mm)
+    return datetime.fromisoformat(s)
+
+
+def iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else ""
+
+
+# ---------------------------------------------------------------- loading
+
+def read_jsonl_gz(path):
+    raw = gzip.open(path, "rb").read().decode("utf-8")
+    # Split on "\n" only: some bodies hold U+2028, which splitlines() would cut.
+    return [json.loads(line) for line in raw.split("\n") if line.strip()]
+
+
+def read_jsonl(path):
+    if not os.path.exists(path):
+        return []
+    raw = open(path, encoding="utf-8").read()
+    return [json.loads(line) for line in raw.split("\n") if line.strip()]
+
+
+ITEM_KINDS = ("issue", "pull_request", "issue_comment", "review_comment", "review")
+
+
+class Records:
+    def __init__(self, archive_path, pending_path):
+        self.archive_recs = read_jsonl_gz(archive_path)
+        self.pending_recs = read_jsonl(pending_path)
+        self.items = {}        # (kind, id) -> latest record
+        self.snapshots = defaultdict(int)
+        self.edits = defaultdict(list)   # node_id -> edit records
+        self.events = {}
+        for r in self.archive_recs:
+            r.setdefault("source", "archive")
+            self._add(r)
+        for r in self.pending_recs:
+            key = (r["kind"], r.get("id"))
+            if r["kind"] in ITEM_KINDS and key in self.items:
+                continue  # the archive copy is the citable one
+            self._add(r)
+        self.threads = {}
+        for (kind, _), r in self.items.items():
+            if kind in ("issue", "pull_request"):
+                self.threads[r["number"]] = r
+        self.by_thread = defaultdict(list)
+        for (kind, _), r in self.items.items():
+            if kind in ("issue_comment", "review_comment", "review"):
+                self.by_thread[r["number"]].append(r)
+        for n in self.by_thread:
+            self.by_thread[n].sort(key=lambda r: (item_time(r), r["id"]))
+        self.events_by_thread = defaultdict(list)
+        for e in self.events.values():
+            self.events_by_thread[e.get("number")].append(e)
+        for n in self.events_by_thread:
+            self.events_by_thread[n].sort(key=lambda e: (e["created_at"], e["id"]))
+
+    def _add(self, r):
+        kind = r["kind"]
+        if kind in ITEM_KINDS:
+            key = (kind, r["id"])
+            self.snapshots[key] += 1
+            old = self.items.get(key)
+            if old is None or r["captured"] >= old["captured"]:
+                self.items[key] = r
+        elif kind == "edit":
+            self.edits[r["node_id"]].append(r)
+        elif kind == "event":
+            old = self.events.get(r["id"])
+            if old is None or r["captured"] >= old["captured"]:
+                self.events[r["id"]] = r
+
+    def revisions(self, item):
+        """Edit records of an item, oldest first (the first is the text as posted)."""
+        es = self.edits.get(item.get("node_id"), [])
+        return sorted(es, key=lambda e: (e.get("edited_at") or "", e.get("captured") or ""))
+
+
+def item_time(r):
+    return r.get("created_at") or r.get("submitted_at") or ""
+
+
+def item_url(r):
+    url = r.get("url") or ""
+    if r["kind"] == "review" and not url:
+        url = f"{GH}/pull/{r['number']}#pullrequestreview-{r['id']}"
+    return url
+
+
+def item_text(r):
+    if r["kind"] == "issue":
+        return f"{r.get('title') or ''}\n\n{r.get('body') or ''}"
+    return r.get("body") or ""
+
+
+def thread_label(rec, n):
+    t = rec.threads.get(n)
+    if not t:
+        return f"#{n}"
+    kind = "PR" if t["kind"] == "pull_request" else "issue"
+    return f"{kind} #{n}"
+
+
+def thread_url(rec, n):
+    t = rec.threads.get(n)
+    if t and t.get("url"):
+        return t["url"]
+    return f"{GH}/issues/{n}"
+
+
+# ---------------------------------------------------------------- commits
+
+def load_commits(path):
+    commits = {}
+    with open(path, encoding="utf-8") as fh:
+        header = fh.readline().rstrip("\n").split("\t")
+        for line in fh:
+            row = dict(zip(header, line.rstrip("\n").split("\t")))
+            commits[row["sha"]] = row
+    return commits
+
+
+MODEL_RX = re.compile(r"Claude (Opus|Fable|Sonnet|Haiku) ([0-9.]+)( \(1M context\))?")
+
+
+def trailer_models(row):
+    out = []
+    for name in row.get("coauthor_names", "").split(";"):
+        m = MODEL_RX.search(name)
+        if m:
+            out.append(f"Claude {m.group(1)} {m.group(2)}" + (" (1M)" if m.group(3) else ""))
+    return out
+
+
+SHA_RX = re.compile(r"(?<![0-9a-f])([0-9a-f]{7,40})(?![0-9a-f])")
+
+
+def shas_in(text, commits, prefix_index):
+    """Commit hashes named in a text that exist in the commit list."""
+    found = []
+    for m in SHA_RX.finditer(text or ""):
+        h = m.group(1)
+        if not re.search(r"[a-f]", h) or not re.search(r"[0-9]", h):
+            continue
+        full = prefix_index.get(h[:7])
+        if full and full.startswith(h) and full not in found:
+            found.append(full)
+    return found
+
+
+# ---------------------------------------------------------------- sessions
+
+CLAUDE_RX = re.compile(r"@claude", re.I)
+CLAUDE_PRINT_RX = re.compile(r"@claude-print", re.I)
+COPILOT_RX = re.compile(r"@copilot", re.I)
+COPILOT_SEL_RX = re.compile(r"@copilot\+([A-Za-z0-9.\-]+)")
+CLAUDE_SEL_RX = re.compile(r"@claude\+([A-Za-z0-9.\-]+)(?::(\w+))?")
+CLAUDE_HEAD_RX = re.compile(r"^\*\*Claude (finished|encountered an error)[^*]*?@([\w\-\[\]]+)'s task")
+RUN_RX = re.compile(r"actions/runs/(\d+)")
+
+
+def copilot_model(sel):
+    s = sel.lower()
+    m = re.match(r"claude-(opus|sonnet|haiku|fable)-([0-9.]+)", s)
+    if m:
+        return f"Claude {m.group(1).title()} {m.group(2)}"
+    if s.startswith("mai-code-1-flash"):
+        return "MAI Code 1 Flash"
+    return sel
+
+
+def new_session(**kw):
+    s = dict(
+        tool="", route="", model="not recorded", model_source="", requester="",
+        thread=None, prompt_items=[], prompt_text="", prompt_first_text=None,
+        outputs=[], run_ids=[], commits=[], status="", notes=[], pending=False,
+        start="", key="",
+    )
+    s.update(kw)
+    return s
+
+
+def prompt_record(rec, item, text_override=None):
+    """The exact prompt text from an item, with its first revision if edited."""
+    revs = rec.revisions(item)
+    final = text_override if text_override is not None else item_text(item)
+    first = None
+    if item["kind"] != "issue" and len(revs) > 1:
+        t0 = revs[0].get("text")
+        if t0 is not None and t0 != final:
+            first = t0
+    return final, first
+
+
+def build_sessions(rec, commits, edison_dir, cli_export):
+    prefix_index = {}
+    for sha in commits:
+        prefix_index.setdefault(sha[:7], sha)
+    sessions = []
+
+    # ---- prompts in conversation items
+    claude_triggers, copilot_triggers = [], []
+    for (kind, _), it in rec.items.items():
+        if kind not in ("issue", "issue_comment", "review_comment", "review"):
+            continue
+        if not is_human(it.get("user")):
+            continue
+        text = item_text(it)
+        if kind == "issue":
+            # the Claude workflow fires on issues opened with @claude in the title or body
+            pass
+        if CLAUDE_RX.search(text):
+            if CLAUDE_PRINT_RX.search(text):
+                claude_triggers.append((it, "print"))
+            else:
+                claude_triggers.append((it, "action"))
+        if COPILOT_RX.search(text) and kind != "issue":
+            copilot_triggers.append(it)
+        elif COPILOT_RX.search(text) and kind == "issue":
+            copilot_triggers.append(it)
+
+    # ---- Claude Code Action sessions
+    csess = {}
+    for it, route in claude_triggers:
+        final, first = prompt_record(rec, it)
+        s = new_session(
+            tool="Claude Code", route="GitHub Action (@claude-print)" if route == "print"
+            else "GitHub Action (@claude)",
+            requester=it["user"], thread=it["number"], prompt_items=[it],
+            prompt_text=final, prompt_first_text=first, start=item_time(it),
+            key=f"{it['kind']}-{it['id']}", pending=it.get("source") == "github-pending",
+        )
+        m = CLAUDE_SEL_RX.search(final)
+        if m:
+            s["model"] = f"requested: {m.group(1)}" + (f" ({m.group(2)} effort)" if m.group(2) else "")
+            s["model_source"] = "selector"
+        if item_time(it) < CLAUDE_WORKFLOW_ADDED:
+            s["notes"].append("posted before the Claude workflow was added (2026-06-29), so no run")
+        csess[s["key"]] = s
+        sessions.append(s)
+
+    by_thread_trig = defaultdict(list)
+    for s in csess.values():
+        by_thread_trig[s["thread"]].append(s)
+    for n in by_thread_trig:
+        by_thread_trig[n].sort(key=lambda s: s["start"])
+
+    bot_items = [r for (k, _), r in rec.items.items()
+                 if k == "issue_comment" and r.get("user") == "claude[bot]"]
+    bot_items.sort(key=lambda r: (r["created_at"], r["id"]))
+    orphans = []
+    for b in bot_items:
+        tb = ts(b["created_at"])
+        m = CLAUDE_HEAD_RX.match((b.get("body") or "").strip())
+        who = m.group(2) if m else None
+        cands = [s for s in by_thread_trig.get(b["number"], [])
+                 if ts(s["start"]) <= tb + timedelta(seconds=5)
+                 and tb - ts(s["start"]) <= timedelta(minutes=90)
+                 and (who is None or who == s["requester"])]
+        target = None
+        for s in cands:                       # earliest unanswered trigger first
+            if not s["outputs"]:
+                target = s
+                break
+        if target is None and cands:          # a retry or a second reply
+            target = cands[-1]
+        if target is None and who is not None:
+            # The reply names someone other than the request's author (for
+            # example a run started by another person's action on the thread).
+            near = [s for s in by_thread_trig.get(b["number"], [])
+                    if ts(s["start"]) <= tb + timedelta(seconds=5)
+                    and tb - ts(s["start"]) <= timedelta(minutes=10) and not s["outputs"]]
+            if near:
+                target = near[-1]
+                target["notes"].append(
+                    f"the reply names @{who}'s task, not the author of this request")
+        if target is None:
+            orphans.append(b)
+            continue
+        target["outputs"].append(b)
+
+    for b in orphans:
+        # A reply whose request is not an @claude item in the archive (for
+        # example a run started by assigning an issue, or a request deleted later).
+        s = new_session(
+            tool="Claude Code", route="GitHub Action (@claude)", requester="",
+            thread=b["number"], prompt_items=[], prompt_text="",
+            start=b["created_at"], key=f"orphan-{b['id']}", outputs=[b],
+            pending=b.get("source") == "github-pending",
+        )
+        m = CLAUDE_HEAD_RX.match((b.get("body") or "").strip())
+        if m:
+            s["requester"] = m.group(2)
+        s["notes"].append("the request that started this run was not found in the record")
+        sessions.append(s)
+
+    for s in sessions:
+        if s["tool"] != "Claude Code":
+            continue
+        text = "\n".join(o.get("body") or "" for o in s["outputs"])
+        s["run_ids"] = sorted(set(RUN_RX.findall(text[:600] if len(s["outputs"]) == 1 else text)))
+        heads = [(o.get("body") or "").strip()[:200] for o in s["outputs"]]
+        if not s["outputs"]:
+            s["status"] = "no reply recorded"
+        elif any(h.startswith("**Claude encountered an error") for h in heads) and not any(
+                h.startswith("**Claude finished") for h in heads):
+            s["status"] = "error"
+        elif any(h.startswith("**Claude finished") for h in heads):
+            s["status"] = "finished"
+        elif any("Claude Code is working" in h for h in heads):
+            s["status"] = "stopped without a final reply"
+        else:
+            s["status"] = "reply posted"
+
+    # ---- Copilot coding agent sessions
+    cop_sessions = []
+    for it in copilot_triggers:
+        final, first = prompt_record(rec, it)
+        s = new_session(
+            tool="GitHub Copilot", route="coding agent (@copilot)", requester=it["user"],
+            thread=it["number"], prompt_items=[it], prompt_text=final,
+            prompt_first_text=first, start=item_time(it),
+            key=f"{it['kind']}-{it['id']}", pending=it.get("source") == "github-pending",
+        )
+        if it["kind"] == "review":
+            extra = [c for (k, _), c in rec.items.items()
+                     if k == "review_comment" and c.get("review_id") == it["id"]]
+            extra.sort(key=lambda c: (c["created_at"], c["id"]))
+            s["prompt_items"] += extra
+        m = COPILOT_SEL_RX.search(final)
+        if m:
+            s["model"] = copilot_model(m.group(1))
+            s["model_source"] = "selector"
+        cop_sessions.append(s)
+    sessions.extend(cop_sessions)
+    cop_by_thread = defaultdict(list)
+    for s in cop_sessions:
+        cop_by_thread[s["thread"]].append(s)
+    for n in cop_by_thread:
+        cop_by_thread[n].sort(key=lambda s: s["start"])
+
+    def norm(t):
+        return re.sub(r"\s+", " ", (t or "")).strip().lower()
+
+    def leading_quote(body):
+        q = []
+        for ln in (body or "").lstrip().split("\n"):
+            if ln.startswith(">"):
+                q.append(ln[1:].strip())
+            else:
+                break
+        return " ".join(q)
+
+    # work sessions from the timeline
+    work = [e for e in rec.events.values() if e["event"] == "copilot_work_started"]
+    work.sort(key=lambda e: (e["created_at"], e["id"]))
+    finished = [e for e in rec.events.values()
+                if e["event"] in ("copilot_work_finished", "copilot_work_finished_failure")]
+    for e in work:
+        e["_finish"] = None
+        for f in sorted(finished, key=lambda f: f["created_at"]):
+            if f.get("number") == e.get("number") and f["created_at"] >= e["created_at"]:
+                e["_finish"] = f
+                break
+    # ---- Copilot code review
+    reviews = [r for (k, _), r in rec.items.items()
+               if k == "review" and r.get("user") == "copilot-pull-request-reviewer[bot]"]
+    for rv in sorted(reviews, key=lambda r: r["submitted_at"]):
+        n = rv["number"]
+        req = [e for e in rec.events_by_thread.get(n, [])
+               if e["event"] == "review_requested" and e.get("requested_reviewer") == "Copilot"
+               and e["created_at"] <= rv["submitted_at"]]
+        comments = [c for (k, _), c in rec.items.items()
+                    if k == "review_comment" and c.get("review_id") == rv["id"]]
+        comments.sort(key=lambda c: (c["created_at"], c["id"]))
+        s = new_session(
+            tool="GitHub Copilot", route="code review", thread=n,
+            requester=req[-1]["actor"] if req else "",
+            start=req[-1]["created_at"] if req else rv["submitted_at"],
+            key=f"review-{rv['id']}", outputs=[rv] + comments, status="review posted",
+        )
+        s["prompt_text"] = ""
+        # the timeline's copilot_work_started event for this review, if any
+        t_req = ts(s["start"])
+        for e in work:
+            te = ts(e["created_at"])
+            if (e.get("number") == n and not e.get("_review")
+                    and timedelta(seconds=-10) <= te - t_req <= timedelta(minutes=5)
+                    and te <= ts(rv["submitted_at"])):
+                e["_review"] = rv["id"]
+                s["_work"] = e
+                break
+        s["notes"].append("started by a review request; there is no prompt text"
+                          if req else "no review request found; there is no prompt text")
+        sessions.append(s)
+
+    unmatched_work = []
+    for e in work:
+        if e.get("_review"):
+            continue
+        te = ts(e["created_at"])
+        cands = [s for s in cop_by_thread.get(e.get("number"), [])
+                 if ts(s["start"]) <= te + timedelta(seconds=5)
+                 and te - ts(s["start"]) <= timedelta(minutes=30)
+                 and not s.get("_work")]
+        if cands:
+            cands[-1]["_work"] = e
+        else:
+            unmatched_work.append(e)
+
+    # Copilot replies (issue comments and review-thread replies)
+    cop_comments = [r for (k, _), r in rec.items.items()
+                    if k in ("issue_comment", "review_comment") and r.get("user") == "Copilot"
+                    and not (k == "review_comment" and r.get("in_reply_to") is None)]
+    cop_comments.sort(key=lambda r: (r["created_at"], r["id"]))
+    new_pr_links = []
+    stray = []
+    for c in cop_comments:
+        tc = ts(c["created_at"])
+        cands = [s for s in cop_by_thread.get(c["number"], []) if ts(s["start"]) <= tc]
+        target = None
+        if c["kind"] == "review_comment":
+            parent = rec.items.get(("review_comment", c.get("in_reply_to")))
+            for s in reversed(cands):
+                ids = {p["id"] for p in s["prompt_items"]}
+                if parent and (parent["id"] in ids or parent.get("review_id") in ids):
+                    target = s
+                    break
+        if target is None:
+            q = norm(leading_quote(c.get("body")))
+            q = re.sub(r"(\.\.\.|…)$", "", q).strip()
+            if q:
+                for s in reversed(cands):
+                    p = norm(s["prompt_text"])
+                    if p.startswith(q[:60]) or q[:60] in p:
+                        target = s
+                        break
+        if target is None and cands:
+            last = cands[-1]
+            if tc - ts(last["start"]) <= timedelta(hours=6):
+                target = last
+        m = re.search(r"opened a new pull request, #(\d+)", c.get("body") or "")
+        if target is not None:
+            target["outputs"].append(c)
+            if m:
+                new_pr_links.append((target, int(m.group(1))))
+        else:
+            stray.append(c)
+
+    # work sessions on new pull requests: find their request
+    first_work_on = {}
+    for e in work:
+        first_work_on.setdefault(e.get("number"), e)
+    linked_new = {n: s for s, n in new_pr_links}
+    assigned = [e for e in rec.events.values()
+                if e["event"] == "assigned" and e.get("assignee") == "Copilot"]
+    for e in unmatched_work:
+        n = e.get("number")
+        thread = rec.threads.get(n)
+        s = new_session(
+            tool="GitHub Copilot", route="coding agent", requester=e.get("actor") or "",
+            thread=n, start=e["created_at"], key=f"work-{e['id']}",
+            pending=e.get("source") == "github-pending",
+        )
+        s["_work"] = e
+        te = ts(e["created_at"])
+        before = [r for r in rec.by_thread.get(n, [])
+                  if is_human(r.get("user")) and r["kind"] in ("review", "review_comment", "issue_comment")
+                  and timedelta(0) <= te - ts(item_time(r)) <= timedelta(minutes=3)]
+        if before and not (first_work_on.get(n) is e and n in linked_new):
+            src = before[-1]
+            if src["kind"] == "review_comment" and src.get("review_id"):
+                rv = rec.items.get(("review", src["review_id"]))
+                if rv and timedelta(0) <= te - ts(item_time(rv)) <= timedelta(minutes=3):
+                    src = rv
+            items = [src]
+            if src["kind"] == "review":
+                extra = [c for (k, _), c in rec.items.items()
+                         if k == "review_comment" and c.get("review_id") == src["id"]]
+                items += sorted(extra, key=lambda c: (c["created_at"], c["id"]))
+            final, first = prompt_record(rec, src)
+            s["prompt_items"] = items
+            s["prompt_text"] = final
+            s["prompt_first_text"] = first
+            secs = int((te - ts(item_time(src))).total_seconds())
+            s["notes"].append(
+                f"request matched by time: the work session started {secs} s after this "
+                f"{src['kind'].replace('_', ' ')}, which does not mention @copilot")
+            sessions.append(s)
+            continue
+        if first_work_on.get(n) is e and n in linked_new:
+            parent = linked_new[n]
+            parent.setdefault("_child_work", []).append(e)
+            continue
+        if first_work_on.get(n) is e and thread and thread.get("user") == "Copilot":
+            body = thread.get("body") or ""
+            mo = re.search(r"<summary>Original prompt</summary>\s*([\s\S]*?)</details>", body)
+            src = None
+            tp = ts(thread["created_at"])
+            for a in sorted(assigned, key=lambda a: a["created_at"]):
+                ta = ts(a["created_at"])
+                iss = rec.threads.get(a.get("number"))
+                if (iss and iss["kind"] == "issue" and timedelta(minutes=-1) <= tp - ta
+                        <= timedelta(minutes=15)):
+                    src = iss
+            if src is not None:
+                final, first = prompt_record(rec, src)
+                s["prompt_items"] = [src]
+                s["prompt_text"] = final
+                s["notes"].append(
+                    f"request: issue #{src['number']}, assigned to Copilot just before it opened "
+                    f"PR #{n}")
+            elif mo:
+                s["prompt_text"] = mo.group(1).strip()
+                s["prompt_items"] = [thread]
+                s["notes"].append(f"request: the 'Original prompt' section of PR #{n}'s description")
+            else:
+                s["notes"].append("the request that started this work session was not found")
+        else:
+            s["notes"].append("the request that started this work session was not found")
+        sessions.append(s)
+
+    # outputs of the work sessions without a matched reply: Copilot comments in the window
+    for s in sessions:
+        if s["tool"] != "GitHub Copilot":
+            continue
+        e = s.get("_work")
+        if e and s["route"] == "code review":
+            s["work_started"] = e["created_at"]
+            continue
+        if e:
+            s["work_started"] = e["created_at"]
+            f = e.get("_finish")
+            s["work_finished"] = f["created_at"] if f else ""
+            s["status"] = ("finished" if f and f["event"] == "copilot_work_finished"
+                           else "failed" if f else "no finish event")
+        else:
+            s["status"] = "reply posted" if s["outputs"] else "no work session or reply recorded"
+        if s.get("_child_work"):
+            s["notes"].append("Copilot opened a new pull request for this request: PR #"
+                              + ", #".join(str(c.get("number")) for c in s["_child_work"]))
+    for c in stray:
+        thread_sessions = [s for s in sessions if s["tool"] == "GitHub Copilot"
+                           and s["thread"] == c["number"] and s.get("_work")
+                           and ts(s["start"]) <= ts(c["created_at"])]
+        if thread_sessions:
+            thread_sessions[-1]["outputs"].append(c)
+        else:
+            s = new_session(tool="GitHub Copilot", route="coding agent", thread=c["number"],
+                            start=c["created_at"], key=f"orphan-{c['id']}", outputs=[c],
+                            status="reply posted")
+            s["notes"].append("the request this reply answers was not found in the record")
+            sessions.append(s)
+
+    # ---- Edison tasks
+    sessions.extend(edison_sessions(edison_dir))
+
+    # ---- the Copilot CLI session export
+    if cli_export and os.path.exists(cli_export):
+        sessions.append(copilot_cli_session(cli_export))
+
+    # ---- local command-line sessions that left only commits
+    sessions.extend(local_commit_sessions(commits))
+
+    # ---- commits and models named in the outputs
+    for s in sessions:
+        text = "\n".join((o.get("body") or "") for o in s["outputs"])
+        s["commits"] = s["commits"] or shas_in(text, commits, prefix_index)
+        if s["tool"] == "Claude Code" and s["commits"]:
+            models = []
+            for sha in s["commits"]:
+                for m in trailer_models(commits[sha]):
+                    if m not in models:
+                        models.append(m)
+            if models:
+                s["model"] = ", ".join(models)
+                s["model_source"] = "commit trailer"
+
+    # ---- order and number
+    sessions.sort(key=lambda s: (s["start"], s["key"]))
+    for i, s in enumerate(sessions, 1):
+        s["sid"] = f"S{i:03d}"
+    return sessions
+
+
+def edison_sessions(edison_dir):
+    out = []
+    by_id = {}
+    for f in sorted(glob.glob(os.path.join(edison_dir, "**", "*.json"), recursive=True)):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if not isinstance(d, dict):
+            continue
+        tid = d.get("task_id") or d.get("id")
+        if not tid or not re.match(r"^[0-9a-f]{8}-", str(tid)):
+            continue
+        e = by_id.setdefault(tid, {"files": [], "query": "", "job": "", "created": "",
+                                   "status": "", "summary": ""})
+        e["files"].append(os.path.relpath(f, os.path.dirname(edison_dir.rstrip("/"))))
+        q = d.get("query") or d.get("task") or ""
+        if q and not e["query"]:
+            e["query"] = q
+        e["job"] = e["job"] or d.get("job") or d.get("job_name") or d.get("crow") or ""
+        e["created"] = e["created"] or d.get("created_at") or ""
+        e["status"] = e["status"] or d.get("status") or ""
+        e["summary"] = e["summary"] or d.get("task_summary") or ""
+    for tid, e in by_id.items():
+        md = [m for m in glob.glob(os.path.join(edison_dir, "**", f"*{tid}*.md"), recursive=True)]
+        if not md:
+            md = [m for m in glob.glob(os.path.join(edison_dir, "**", f"*{tid[:8]}*.md"),
+                                       recursive=True)]
+        answer = open(md[0], encoding="utf-8").read() if md else ""
+        rel_md = os.path.relpath(md[0], os.path.dirname(edison_dir.rstrip("/"))) if md else ""
+        start = iso(ts(e["created"])) if e["created"] else ""
+        s = new_session(
+            tool="Edison Scientific", route=e["job"], model=e["job"] or "not recorded",
+            model_source="job name", start=start, key=f"edison-{tid}",
+            prompt_text=e["query"], status=e["status"] or "submitted (no result file)",
+        )
+        s["edison"] = {"task_id": tid, "files": sorted(e["files"]), "answer_file": rel_md,
+                       "summary": e["summary"]}
+        if answer:
+            s["outputs"] = [{"kind": "edison_answer", "id": tid, "body": answer,
+                             "created_at": start, "url": f"{GH}/blob/HEAD/{rel_md}",
+                             "user": "Edison"}]
+        if not start:
+            s["notes"].append("no submission time in the task files")
+        if not e["query"]:
+            s["notes"].append("the query text is not in the task files")
+        out.append(s)
+    return out
+
+
+def copilot_cli_session(path):
+    text = open(path, encoding="utf-8").read()
+    blocks = re.split(r"\n---\n", text)
+    prompts, replies = [], []
+    for b in blocks:
+        m = re.search(r"<sub>⏱️ ([^<]+)</sub>\s*\n\s*### (👤 User|💬 Copilot)\s*\n([\s\S]*)$", b)
+        if not m:
+            continue
+        body = m.group(3).strip("\n")
+        if m.group(2) == "👤 User":
+            prompts.append((m.group(1), body.strip()))
+        else:
+            replies.append((m.group(1), body.strip()))
+    start = re.search(r"\*\*Started:\*\* ([^\n]+?)\s*$", text, re.M)
+    s = new_session(
+        tool="GitHub Copilot", route="command-line interface (session export)",
+        requester="sgbaird", start="2026-06-09T00:00:00Z", key="copilot-cli-429c438c",
+        prompt_text="\n\n".join(f"[{t}] {p}" for t, p in prompts), status="session export",
+    )
+    s["cli"] = {"file": os.path.basename(path), "prompts": prompts, "replies": replies,
+                "started_local": start.group(1) if start else ""}
+    s["outputs"] = [{"kind": "cli_reply", "id": f"cli-{i}", "body": body,
+                     "created_at": "2026-06-09", "user": "Copilot CLI",
+                     "url": f"{GH}/blob/4647c2c/{os.path.basename(path)}", "offset": t}
+                    for i, (t, body) in enumerate(replies, 1)]
+    s["notes"].append("the only full session log in the repository; committed by S. G. Baird "
+                      "in 4647c2c ('github copilot cli session with Marcus')")
+    return s
+
+
+def local_commit_sessions(commits):
+    """Commits made in local sessions (a person's commit with an AI trailer), grouped by day."""
+    groups = defaultdict(list)
+    for sha, c in commits.items():
+        if c["author"] in ("claude[bot]", "copilot-swe-agent[bot]"):
+            continue
+        names = c.get("coauthor_names", "")
+        if "Copilot Autofix" in names:
+            tool, route = "GitHub Copilot", "Autofix (code scanning)"
+        elif re.search(r"(^|;)Copilot($|;)", names):
+            tool, route = "GitHub Copilot", "command-line interface (commits only)"
+        elif MODEL_RX.search(names):
+            tool, route = "Claude Code", "command-line interface (commits only)"
+        else:
+            continue
+        day = c["author_date"][:10]
+        groups[(tool, route, c["author"], day)].append(c)
+    out = []
+    for (tool, route, author, day), cs in sorted(groups.items(), key=lambda kv: kv[0][3]):
+        cs.sort(key=lambda c: c["author_date"])
+        models = []
+        for c in cs:
+            for m in trailer_models(c):
+                if m not in models:
+                    models.append(m)
+        s = new_session(
+            tool=tool, route=route, requester=author, start=f"{day}T00:00:00Z",
+            key=f"local-{tool}-{day}-{author}", commits=[c["sha"] for c in cs],
+            model=", ".join(models) if models else "not recorded",
+            model_source="commit trailer" if models else "", status="commits only",
+        )
+        s["notes"].append("a local session: the prompts were not recorded, only the commits; "
+                          "commits are grouped by day because the record does not show where "
+                          "one session ends and the next begins")
+        out.append(s)
+    return out
