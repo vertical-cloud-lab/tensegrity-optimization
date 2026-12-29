@@ -39,6 +39,10 @@ Run by `check_history.py` on the build of 2026-12-29. All checks passed.
   - not checked live (pass --live)
 - Records changed by the extra redactions in redactions.tsv: 2
 
-## 6. No em or en dashes in the hand-written text
+## 6. Quotations in the history text are exact
+
+- 57 of 57 quoted passages are found word for word in the records; 53 of them link to the comment, review, issue or pull request they quote, and each of those is found in that item
+
+## 7. No em or en dashes in the hand-written text
 
 - Files with an em or en dash: none

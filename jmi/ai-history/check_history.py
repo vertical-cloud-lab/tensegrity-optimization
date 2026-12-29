@@ -2,7 +2,7 @@
 """Check the AI history against the records, and write checks.md.
 
 1. Coverage: every request, reply, work period, review and Edison task in the
-   records has a row.
+   records has a row (Edison tasks from data/edison-tasks.jsonl, every branch).
 2. Exact text: every prompt in data/prompts.jsonl equals the archived text of
    its record (after the archive-wide rules in redactions.tsv), and the text
    printed in build/ai-history.html, in the companion file and in the PDF
@@ -13,8 +13,11 @@
    REST API returns the record with the same html_url, and the page loads).
 5. Privacy: no credential, private link or personal detail beyond names and
    handles in any published file (flags are listed; known harmless ones are
-   allowed by an explicit list).
-6. Style: no em or en dashes in the hand-written text.
+   allowed by an explicit list). With --live, every other repository linked is
+   checked to load without signing in.
+6. Quotations: every passage quoted in text/history.html is found word for word
+   in the records, and in the very item it links to when it links to one.
+7. Style: no em or en dashes in the hand-written text.
 
 Usage, from the repository root:
     python3 -I jmi/ai-history/check_history.py ARCHIVE.jsonl.gz [--live]
@@ -352,8 +355,34 @@ def main():
     if flags:
         failures.append("privacy flags")
 
+    # ---------------------------------------------------------- 6 quotations
+    section("6. Quotations in the history text are exact")
+    hist = open(os.path.join(HERE, "text", "history.html"), encoding="utf-8").read()
+    by_url = {S.item_url(it): (S.item_text(it) or "") for it in rec.items.values()}
+    pool = list(by_url.values()) + [t.get("query") or "" for t in tasks] + [t.get("answer") or "" for t in tasks]
+    n_q = n_ok = n_linked = 0
+    badq = []
+    for m in re.finditer(r'(?:<a href="([^"]+)">)?“([^”]+)”', hist):
+        url, q = m.group(1), html.unescape(m.group(2))
+        n_q += 1
+        if url and url in by_url:
+            n_linked += 1
+            if q in by_url[url]:
+                n_ok += 1
+            else:
+                badq.append(q[:60] + " (not in the item it links to)")
+        elif any(q in t for t in pool):
+            n_ok += 1
+        else:
+            badq.append(q[:60])
+    report.append(f"- {n_ok} of {n_q} quoted passages are found word for word in the records; "
+                  f"{n_linked} of them link to the comment, review, issue or pull request they quote, "
+                  "and each of those is found in that item" + ("" if not badq else "; not found: " + "; ".join(badq)))
+    if badq:
+        failures.append("quotations in the history text")
+
     # ---------------------------------------------------------- 6 style
-    section("6. No em or en dashes in the hand-written text")
+    section("7. No em or en dashes in the hand-written text")
     dashed = []
     for f in sorted(os.listdir(os.path.join(HERE, "text"))) + ["README.md"]:
         path = os.path.join(HERE, "text", f) if f != "README.md" else os.path.join(HERE, f)

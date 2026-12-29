@@ -426,13 +426,46 @@ def short_gh(url):
     return f"#{m.group(2)}" + (f" {kind}" if kind else "")
 
 
+ROW_OF = {}  # GitHub item id or Edison task id prefix -> row, filled in main()
+
+
 def fill(template, values):
+    """Fill {{name}} from values; {{row:ID}} becomes a link to the row whose prompt or
+    posted output is the GitHub item ID; {{edison:abcd1234}} to the Edison task's row."""
+    def ref(m):
+        kind, key = m.group(1), m.group(2)
+        sid = ROW_OF.get((kind, key))
+        if not sid:
+            raise KeyError(f"text template refers to {kind} {key}, which is in no row")
+        return link("#p-" + sid, sid)
+
     def sub(m):
         k = m.group(1)
         if k not in values:
             raise KeyError(f"text template asks for {{{{{k}}}}}, which build_history.py does not compute")
         return str(values[k])
+    template = re.sub(r"\{\{(row|edison):([0-9a-f]+)\}\}", ref, template)
     return re.sub(r"\{\{(\w+)\}\}", sub, template)
+
+
+PERIODS = [("p1", "2026-01", "2026-06"), ("p2", "2026-06", "2026-08"),
+           ("p3", "2026-08", "2026-10"), ("p4", "2026-10", "2027-01")]
+
+
+def period_values(sessions):
+    """Per-period counts for the history text: p1_n, p1_claude, p1_people, ..."""
+    out = {}
+    for name, lo, hi in PERIODS:
+        ss = [s for s in sessions if lo <= s["month"] < hi]
+        out[f"{name}_n"] = len(ss)
+        for tool, short in (("Claude Code", "claude"), ("GitHub Copilot", "copilot"),
+                            ("Edison Scientific", "edison")):
+            out[f"{name}_{short}"] = sum(1 for s in ss if s["tool"] == tool)
+        people = Counter(s["person"] for s in ss if s["person"])
+        out[f"{name}_people"] = ", ".join(f"{p} {n}" for p, n in people.most_common())
+        out[f"{name}_baird"] = people.get("S. G. Baird", 0)
+        out[f"{name}_others"] = sum(n for p, n in people.items() if p != "S. G. Baird")
+    return out
 
 
 def session_row(s):
@@ -744,6 +777,10 @@ def main():
     # numbers quoted in the hand-written sections
     def rows_of(pred):
         return [s for s in sessions if pred(s)]
+    values["n_edison_nr"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific" and not s["requester"]))
+    values["n_edison_files_only"] = len(rows_of(lambda s: s["tool"] == "Edison Scientific"
+                                                and s["edison"].get("committed_by_sid")
+                                                and not s["edison"].get("parent_sid")))
     notfound = rows_of(lambda s: any("not found" in n for n in s["notes"]))
     st = Counter((s["tool"], s["status"]) for s in sessions)
     raw = open(archive, "rb").read()
@@ -797,6 +834,16 @@ def main():
         p = os.path.join(HERE, "text", f"{name}.html")
         texts[name] = open(p, encoding="utf-8").read() if os.path.exists(p) else f"<p>[{name}]</p>"
 
+    for s in sessions:
+        for it in s["prompt_items"]:
+            if it.get("id") is not None:
+                ROW_OF.setdefault(("row", str(it["id"])), s["sid"])
+        for o in s["outputs"]:
+            if o.get("kind") in S.ITEM_KINDS and o.get("id") is not None:
+                ROW_OF.setdefault(("row", str(o["id"])), s["sid"])
+        if s.get("edison"):
+            ROW_OF[("edison", s["edison"]["task_id"][:8])] = s["sid"]
+    values.update(period_values(sessions))
     hp = os.path.join(HERE, "text", "history.html")
     values["history"] = fill(open(hp, encoding="utf-8").read(), values) if os.path.exists(hp) else ""
     figures(sessions, os.path.join(HERE, "figures"))
