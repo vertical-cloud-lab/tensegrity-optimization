@@ -132,7 +132,9 @@ def result_excerpt(s, n=115):
 def end_time(s):
     times = [S.ts(s["start"])] if s["start"] else []
     for o in s["outputs"]:
-        for f in ("updated_at", "created_at", "submitted_at"):
+        fields = ("created_at",) if o.get("kind") == "pull_request" else (
+            "updated_at", "created_at", "submitted_at")
+        for f in fields:
             if o.get(f) and re.match(r"\d{4}-\d\d-\d\dT", o[f]):
                 times.append(S.ts(o[f]))
     if s.get("work_finished"):
@@ -231,7 +233,8 @@ def derive(sessions, rec, commits):
         s["kept_in"] = where
         came = []
         if cs:
-            came.append(f"{len(cs)} commit{'s' if len(cs) != 1 else ''} named ("
+            came.append(f"{len(cs)} commit{'s' if len(cs) != 1 else ''} "
+                        + ("on its branch (" if s.get("commits_source") == "branch" else "named (")
                         + ", ".join(c["sha"][:7] for c in cs[:3]) + (", …" if len(cs) > 3 else "")
                         + ")")
             came.append("in " + ", ".join(where) if where else "not in main, manuscript or JMI branch")
@@ -239,6 +242,9 @@ def derive(sessions, rec, commits):
         m = re.search(r"opened a new pull request, #(\d+)", text)
         if m:
             came.append(f"new PR #{m.group(1)}")
+        for o in s["outputs"]:
+            if o.get("kind") == "pull_request":
+                came.append(f"opened PR #{o['number']}")
         if "Create PR ➔" in text:
             came.append("branch pushed; PR link offered")
         if s.get("edison"):
@@ -675,8 +681,15 @@ def main():
     rec = S.Records(archive, os.path.join(HERE, "data", "post-archive.jsonl"))
     commits = S.load_commits(os.path.join(HERE, "data", "commits.tsv"))
     S_commits.update(commits)
+    sc = defaultdict(list)
+    scp = os.path.join(HERE, "data", "session-commits.tsv")
+    if os.path.exists(scp):
+        with open(scp, encoding="utf-8") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                sc[row["session_key"]].append(row["sha"])
     sessions = S.build_sessions(rec, commits, os.path.join(ROOT, "edison-trajectories"),
-                                os.path.join(ROOT, "copilot-session-429c438c-d1fb-4183-b5ec-c5483e2c4e38.md"))
+                                os.path.join(ROOT, "copilot-session-429c438c-d1fb-4183-b5ec-c5483e2c4e38.md"),
+                                session_commits=sc)
     derive(sessions, rec, commits)
     c = counts(sessions, rec)
 

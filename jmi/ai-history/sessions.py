@@ -261,7 +261,7 @@ def prompt_record(rec, item, text_override=None):
     return final, first
 
 
-def build_sessions(rec, commits, edison_dir, cli_export):
+def build_sessions(rec, commits, edison_dir, cli_export, session_commits=None):
     prefix_index = {}
     for sha in commits:
         prefix_index.setdefault(sha[:7], sha)
@@ -631,10 +631,63 @@ def build_sessions(rec, commits, edison_dir, cli_export):
     # ---- local command-line sessions that left only commits
     sessions.extend(local_commit_sessions(commits))
 
-    # ---- commits and models named in the outputs
+    # ---- pull requests opened by a session: their description is an output
+    pr_items = [r for (k, _), r in rec.items.items()
+                if k == "pull_request" and r.get("user") in ("claude[bot]", "Copilot")]
+    first_work = {}
+    for e in work:
+        first_work.setdefault(e.get("number"), e)
+    for pr in sorted(pr_items, key=lambda r: r["created_at"]):
+        n = pr["number"]
+        target = None
+        if pr["user"] == "Copilot":
+            e = first_work.get(n)
+            for s in sessions:
+                if e is not None and (s.get("_work") is e or e in s.get("_child_work", [])):
+                    target = s
+                    break
+        else:
+            tp = ts(pr["created_at"])
+            cands = []
+            for s in sessions:
+                if s["tool"] != "Claude Code" or not s["outputs"] or not s["start"]:
+                    continue
+                ends = [ts(o.get("updated_at") or o.get("created_at")) for o in s["outputs"]]
+                if ts(s["start"]) <= tp <= max(ends) + timedelta(minutes=2):
+                    cands.append(s)
+            named = [s for s in cands if any(
+                re.search(rf"(?:/pull/{n}\b|#{n}\b)", o.get("body") or "") for o in s["outputs"])]
+            target = (named or (cands if len(cands) == 1 else [None]))[-1]
+        if target is not None and pr not in target["outputs"]:
+            target["outputs"].append(pr)
+            target["notes"].append(f"opened PR #{n}; its description (as archived) is an output")
+
+    # ---- commits and models named in the outputs, else found on the run's branch
+    session_commits = session_commits or {}
+    bot_of = {"Claude Code": "claude[bot]", "GitHub Copilot": "copilot-swe-agent[bot]"}
     for s in sessions:
         text = "\n".join((o.get("body") or "") for o in s["outputs"])
-        s["commits"] = s["commits"] or shas_in(text, commits, prefix_index)
+        if not s["commits"] and s["tool"] in bot_of and s["start"]:
+            # Only commits the session itself made: the tool's bot account, during
+            # the session. A reply also cites older commits, which are not its own.
+            times = [ts(s["start"])]
+            for o in s["outputs"]:
+                f = o.get("created_at") if o.get("kind") == "pull_request" else (
+                    o.get("updated_at") or o.get("created_at") or o.get("submitted_at"))
+                if f and re.match(r"\d{4}-\d\d-\d\dT", f):
+                    times.append(ts(f))
+            if s.get("work_finished"):
+                times.append(ts(s["work_finished"]))
+            lo, hi = ts(s["start"]) - timedelta(minutes=1), max(times) + timedelta(minutes=2)
+            s["commits"] = [c for c in shas_in(text, commits, prefix_index)
+                            if commits[c]["author"] == bot_of[s["tool"]]
+                            and lo <= ts(commits[c]["author_date"]) <= hi]
+        if not s["commits"] and session_commits.get(s["key"]):
+            s["commits"] = [c for c in session_commits[s["key"]] if c in commits]
+            if s["commits"]:
+                s["commits_source"] = "branch"
+                s["notes"].append("the reply names no commit; the commits listed are the ones its "
+                                  "bot account pushed to the session's branch during the session")
         if s["tool"] == "Claude Code" and s["commits"]:
             models = []
             for sha in s["commits"]:

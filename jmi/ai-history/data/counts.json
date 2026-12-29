@@ -15,12 +15,12 @@
   [
    "Claude Code",
    "not recorded",
-   199
+   236
   ],
   [
    "Claude Code",
    "Claude Fable 5",
-   176
+   151
   ],
   [
    "GitHub Copilot",
@@ -35,7 +35,7 @@
   [
    "Claude Code",
    "Claude Opus 5.5",
-   68
+   78
   ],
   [
    "GitHub Copilot",
@@ -54,27 +54,17 @@
   ],
   [
    "Claude Code",
-   "Claude Opus 5",
-   9
-  ],
-  [
-   "Claude Code",
-   "Claude Opus 5.5, Claude Fable 5",
-   6
-  ],
-  [
-   "Claude Code",
-   "Claude Fable 5.1, Claude Opus 5.5",
+   "Claude Fable 5.1",
    5
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5",
+   4
   ],
   [
    "Edison Scientific",
    "paperqa3-high",
-   3
-  ],
-  [
-   "Claude Code",
-   "Claude Opus 5, Claude Fable 5",
    3
   ],
   [
@@ -85,11 +75,6 @@
   [
    "GitHub Copilot",
    "Claude Haiku 4.5 (selector)",
-   2
-  ],
-  [
-   "Claude Code",
-   "Claude Fable 5, Claude Opus 5",
    2
   ],
   [
@@ -120,36 +105,6 @@
   [
    "Claude Code",
    "requested: opus (max effort) (selector)",
-   1
-  ],
-  [
-   "Claude Code",
-   "Claude Fable 5, Claude Opus 5.5",
-   1
-  ],
-  [
-   "Claude Code",
-   "Claude Fable 5.1, Claude Fable 5",
-   1
-  ],
-  [
-   "Claude Code",
-   "Claude Fable 5.1, Claude Opus 5.5, Claude Fable 5",
-   1
-  ],
-  [
-   "Claude Code",
-   "Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5",
-   1
-  ],
-  [
-   "Claude Code",
-   "Claude Opus 5.5, Claude Fable 5.1",
-   1
-  ],
-  [
-   "Claude Code",
-   "Claude Fable 5, Claude Opus 5.5, Claude Opus 5",
    1
   ]
  ],
@@ -310,10 +265,10 @@
   "Copilot coding agent": 265,
   "Edison": 16
  },
- "kept": 102,
+ "kept": 101,
  "n_sessions": 780,
  "no_followup": 112,
- "output_chars": 3717705,
+ "output_chars": 4137821,
  "pending": 6,
  "prompt_chars": 474988,
  "values": {
@@ -344,7 +299,7 @@
   "n_edison": 16,
   "n_edison_submitted_no_result_file": 1,
   "n_edison_success": 15,
-  "n_kept": 102,
+  "n_kept": 101,
   "n_no_followup": 112,
   "n_pending": 6,
   "n_pending_items": 16,
@@ -352,9 +307,9 @@
   "n_tool_claude_code": 480,
   "n_tool_edison_scientific": 16,
   "n_tool_github_copilot": 284,
-  "n_with_commits": 550,
-  "output_mchars": "3.7",
+  "n_with_commits": 555,
+  "output_mchars": "4.1",
   "prompt_kchars": "475"
  },
- "with_commits": 550
+ "with_commits": 555
 }
