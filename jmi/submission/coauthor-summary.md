@@ -48,6 +48,10 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
   says all authors approved); check your roles in the author contributions;
   send your e-mail address and ORCID iD; answer what you can of the 14
   reviewer questions at the end of `submission/reviewer-read.md`.
+- **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`, the
+  history of the AI prompts and posted outputs): it says "not recorded"
+  wherever the record does not show what a person checked or why an output
+  was kept. Fill in your rows among those listed in `ai-history/README.md`.
 - **Marcus:** every campaign specimen used the captive-core joint (Design F);
   the TPU nozzle hardware and 240 °C; what failed on 2026-10-19 (the 10,000 g
   accelerometer or the CH5 cable); whether the IDETC 2026 extended abstract

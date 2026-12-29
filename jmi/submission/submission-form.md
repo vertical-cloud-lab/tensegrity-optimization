@@ -100,7 +100,9 @@ The code and data behind this paper are public in the GitHub repository <https:/
 
 - the video tracking behind the rebound check: commit [`4e4c0c2`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/4e4c0c2405dce793bcc53369c896ac078fa957f8);
 
-- the joint-design study: commit [`2a644f5`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666).
+- the joint-design study: commit [`2a644f5`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666);
+
+- the history of the AI prompts and posted outputs (Supplementary Materials 2), built from the Zenodo archive of the repository's GitHub conversations (<https://doi.org/10.5281/zenodo.25544642>) by the scripts beside it: directory `jmi/ai-history/` at commit [`7530b91`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/7530b918d3bc8cdb2111bcca6a11fe9b57ed66e3).
 
 The raw drop-tower waveforms (about 9 MB per capture) and the raw high-speed videos are not in the repository, which holds the per-drop records, the tracking results, and annotated frames instead. They are available from the corresponding authors on request.
 
@@ -109,7 +111,7 @@ the commits above **[confirm]**.
 
 **AI and AI-assisted tools statement**
 
-We used AI tools under our direction throughout this project, for code, analysis, figures, and manuscript text, and we reviewed their output at every step. Claude Code (Anthropic) ran mostly as a GitHub Action, from June to December 2026, and in local command-line sessions from September to October 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5, Fable 5, and Fable 5.1. In December 2026 it also recomputed the hypervolume, ranking, and replicate numbers of this version from the archived data and drafted the revisions of this journal version (Claude Opus 5.5). The GitHub Copilot coding agent, mostly with Claude Opus 4.6 to 4.8, worked on the project from March to July 2026, and the Copilot command-line interface and Copilot Autofix were used between March and June 2026. The Edison Scientific platform produced mock peer reviews of earlier drafts, literature and reference checks, the review of the objective choices in Section 3.7, and an audit of the simulated campaign, from May to September 2026. The faster-whisper speech-to-text model transcribed the co-authors' recorded reviews of the draft. Section 2.6 describes how we checked this work, and the repository file `manuscript/AI-USE.md` lists each tool, model, access route, and date range. The human authors have reviewed the manuscript in full and take responsibility for it. **[true only once every author has read this version]**
+We used AI tools under our direction throughout this project, for code, analysis, figures, and manuscript text, and we reviewed their output at every step. Claude Code (Anthropic) ran mostly as a GitHub Action, from June to December 2026, and in local command-line sessions from September to December 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5, Fable 5, and Fable 5.1. In December 2026 it also recomputed the hypervolume, ranking, and replicate numbers of this version from the archived data and drafted the revisions of this journal version (Claude Opus 5.5). The GitHub Copilot coding agent, mostly with Claude Opus 4.6 to 4.8, worked on the project from March to July 2026, and the Copilot command-line interface and Copilot Autofix were used between March and June 2026. The Edison Scientific platform produced mock peer reviews of earlier drafts, literature and reference checks, the review of the objective choices in Section 3.7, and an audit of the simulated campaign, from February to September 2026. The faster-whisper speech-to-text model transcribed the co-authors' recorded reviews of the draft. Supplementary Materials 2 lists every prompt in the public record, word for word, and its companion file gives the tools' posted outputs in full. Section 2.6 describes how we checked this work, and the repository file `manuscript/AI-USE.md` lists each tool, model, access route, and date range. The human authors have reviewed the manuscript in full and take responsibility for it. **[true only once every author has read this version]**
 
 **Financial support and sponsorship**
 
@@ -183,9 +185,11 @@ Opposed reviewers: none.
 | [`../manuscript.docx`](../manuscript.docx) | Manuscript, Word (JMI asks for DOC or DOCX with editable equations and tables) |
 | [`../manuscript.pdf`](../manuscript.pdf) | Manuscript, PDF, for reviewers |
 | [`../supplementary.pdf`](../supplementary.pdf) | Supplementary Materials |
+| [`../ai-history/ai-history.pdf`](../ai-history/ai-history.pdf) | Supplementary Materials 2: the history of the AI prompts and posted outputs (388 pages) |
+| [`../ai-history/ai-history-outputs.html`](../ai-history/ai-history-outputs.html) | Its companion file, every posted output in full (8.7 MB): upload it if the system takes an HTML supplementary file, otherwise as a zip, or point to it in the repository |
 | [`../graphical-abstract/graphical-abstract.png`](../graphical-abstract/graphical-abstract.png) | Graphical abstract, 1418 x 827 px (JMI minimum 1228 x 730 px) |
 | [`cover-letter.pdf`](cover-letter.pdf) (or [`cover-letter.docx`](cover-letter.docx)) | Cover letter, one page |
 | figure files, if asked | `jmi/figures/overview-loop.pdf`, `figures/design-space.pdf`, `figures/analysis/transmissibility-trace-57vqhX-drop50.pdf`, `figures/bo/t3-prism-bo-front-evolution.pdf`, `figures/bo/t3-prism-bo-round4-predicted-vs-actual.pdf`, `figures/analysis/round3-three-print.png` |
 
 Counts: 6 figures and 6 tables in the main text, 7 figures and 9 tables in
-the Supplementary Materials, 79 references in the main reference list.
+the Supplementary Materials, 81 references in the main reference list. Supplementary Materials 2: 388 pages, 5 tables and 2 figures, with a companion HTML file.

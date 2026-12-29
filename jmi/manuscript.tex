@@ -948,11 +948,16 @@ analysis, and figure code, drafted and revised manuscript text, and,
 with the faster-whisper speech-to-text model, transcribed our recorded
 reviews of the draft. An analysis agent (Edison Scientific) produced
 mock reviews and the prespecified review of the objective choices
-(Section~\ref{sec:discussion:review}). Each agent run began from a
-written request on the project's GitHub issues and pull requests, which
-archive every request with its date and order, the agent's reply, and
-its commits. The repository file \texttt{manuscript/AI-USE.md} indexes
-these runs (Data Availability Statement). We checked AI output by recomputing reported numbers from
+(Section~\ref{sec:discussion:review}). Agent runs started on
+GitHub began from a request on the project's issues and pull requests,
+which are archived with the agents' posted replies on
+Zenodo~\citep{tensegrity2026conversations}; the Edison task files are in
+the repository, and local command-line sessions left only their
+commits. Supplementary Materials~2 gives every request in that record
+word for word, with the next comment by a person, and its companion
+file gives each agent's posted reply in full; the repository file
+\texttt{manuscript/AI-USE.md} lists the tools (Data Availability
+Statement). We checked AI output by recomputing reported numbers from
 the archived data, verifying references against Crossref, regenerating
 figures from committed scripts, and reading every edit. The
 AI and AI-assisted tools statement in the Declarations names each tool,
@@ -1804,7 +1809,12 @@ can be browsed at \texttt{\repo/tree/}\textit{commit}:
     Materials: commit
     \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}};
   \item the joint-design study: commit
-    \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}}.
+    \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}};
+  \item the history of the AI prompts and posted outputs
+    (Supplementary Materials~2), built from the Zenodo archive of the
+    repository's GitHub conversations~\citep{tensegrity2026conversations}
+    by the scripts beside it: directory \texttt{jmi/ai-history/} at commit
+    \href{\repo/tree/7530b918d3bc8cdb2111bcca6a11fe9b57ed66e3}{\texttt{7530b91}}.
 \end{itemize}
 The raw drop-tower captures (about \SI{17}{GB}) and the high-speed videos
 (about \SI{56}{GB}) are not in the repository, which holds the per-drop
@@ -1822,7 +1832,7 @@ We used AI tools under our direction throughout this project, for code,
 analysis, figures, and manuscript text, and we reviewed their output at
 every step. Claude Code (Anthropic) ran mostly as a GitHub Action, from
 June to December 2026, and in local command-line sessions from September
-to October 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5,
+to December 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5,
 Fable 5, and Fable 5.1. In December 2026 it also recomputed the
 hypervolume, ranking, and replicate numbers reported here from the
 archived data and drafted the revisions made since the preprint (Claude
@@ -1832,10 +1842,12 @@ command-line interface and Copilot Autofix were used between March and
 June 2026. The Edison Scientific platform produced mock peer reviews of
 earlier drafts, literature and reference checks, the review of the
 objective choices in Section~\ref{sec:discussion:review}, and an audit
-of the simulated campaign, from May to September 2026. The
+of the simulated campaign, from February to September 2026. The
 faster-whisper speech-to-text model transcribed the co-authors' recorded
-reviews of the draft. Section~\ref{sec:methods:ai} describes how we
-checked this work, and the repository file
+reviews of the draft. Supplementary
+Materials~2 lists every prompt in the public record, word for word, and
+its companion file gives the tools' posted outputs in full.
+Section~\ref{sec:methods:ai} describes how we checked this work, and the repository file
 \texttt{manuscript/AI-USE.md} lists each tool, model, access route, and
 date range. \confirm{The human authors have reviewed the manuscript in full and
 take responsibility for it.}
@@ -1862,5 +1874,9 @@ Not applicable.
 The Supplementary Materials (\texttt{supplementary.pdf}) contain
 Supplementary Notes~1 to~\ref{si-si:last} with their figures and
 tables, and their own reference list.
+Supplementary Materials~2 (\texttt{ai-history.pdf}) is the history of
+the AI prompts and posted outputs behind this study
+(Section~\ref{sec:methods:ai}), with a companion file of the outputs in
+full (\texttt{ai-history-outputs.html}).
 
 \end{document}
