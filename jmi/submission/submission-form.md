@@ -102,7 +102,7 @@ The code and data behind this paper are public in the GitHub repository <https:/
 
 - the joint-design study: commit [`2a644f5`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666);
 
-- the history of the AI prompts and posted outputs (Supplementary Materials 2), built from the Zenodo archive of the repository's GitHub conversations (<https://doi.org/10.5281/zenodo.25544642>) by the scripts beside it: directory `jmi/ai-history/` at commit [`3ab1a67`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/3ab1a677dfcc9bc5725f75eb1a007f173066b91d).
+- the history of the AI prompts and posted outputs (Supplementary Materials 2), built from the Zenodo archive of the repository's GitHub conversations (<https://doi.org/10.5281/zenodo.25544642>) by the scripts beside it: directory `jmi/ai-history/` at commit [`e0407c2`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/e0407c27cbb13cbe9ab32c113a93dc6162d8e512).
 
 The raw drop-tower waveforms (about 9 MB per capture) and the raw high-speed videos are not in the repository, which holds the per-drop records, the tracking results, and annotated frames instead. They are available from the corresponding authors on request.
 
