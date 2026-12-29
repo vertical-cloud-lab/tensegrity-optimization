@@ -108,7 +108,11 @@ def result_excerpt(s, n=115):
         return cut("; ".join(subj), n)
     if not s["outputs"]:
         return "no reply recorded"
-    o = s["outputs"][-1] if s["tool"] == "Claude Code" else s["outputs"][0]
+    replies = [o for o in s["outputs"] if o.get("kind") != "pull_request"]
+    prs = [o for o in s["outputs"] if o.get("kind") == "pull_request"]
+    if not replies and prs:
+        return cut(f"opened PR #{prs[0]['number']}: {prs[0].get('title') or ''}", n)
+    o = replies[-1] if s["tool"] == "Claude Code" else replies[0]
     body = (o.get("body") or "").strip()
     if s["route"] == "code review":
         m = re.search(r"## Pull request overview\s+([^\n]+)", body)
@@ -119,11 +123,26 @@ def result_excerpt(s, n=115):
     if lines and lines[0].startswith("**Claude"):
         lines = lines[1:]
     text = "\n".join(lines)
-    m = re.search(r"^#{2,4}\s+(.+)$", text, re.M)
-    if m:
-        return cut(clean_line(m.group(1)), n)
+    generic = re.compile(r"(?i)^(todos?|to-?do list|tasks?|task list|progress|plan|checklist|status|"
+                         r"steps|work items|summary)\W*$")
+    label = re.compile(r"(?i)^(short answer|tl;?dr|answer|bottom line|results?|update|verdict)\W*$")
+    tlines = text.split("\n")
+    for i, ln in enumerate(tlines):
+        m = re.match(r"^#{2,4}\s+(.+)$", ln)
+        if not m:
+            continue
+        h = clean_line(m.group(1))
+        if not h or generic.match(h):
+            continue
+        if label.match(h):
+            for nxt in tlines[i + 1:]:
+                if clean_line(nxt) and not nxt.startswith("#"):
+                    return cut(h + ": " + clean_line(nxt), n)
+            continue
+        return cut(h, n)
     for ln in lines:
-        if ln.strip().startswith(">") or not clean_line(ln) or ln.strip() == "---":
+        st = ln.strip()
+        if st.startswith(">") or not clean_line(ln) or st == "---" or re.match(r"^[-*]\s*\[[ xX]\]", st):
             continue
         return cut(clean_line(ln), n)
     return "(reply has no text)"
