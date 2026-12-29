@@ -17,7 +17,7 @@ archived, and local command-line sessions left only their commits.
 | [`ai-history.pdf`](ai-history.pdf) | Supplementary Materials 2 (388 pages): summary and history, session table, every prompt word for word, what is missing |
 | [`ai-history-outputs.html`](ai-history-outputs.html) | Companion file: every posted output in full, one section per row (`#S001` ...), searchable in a browser |
 | [`checks.md`](checks.md) | Result of `check_history.py`: coverage, exact text, link form, live links, privacy, quotations, style |
-| [`changes-needed.md`](changes-needed.md) | Edits the manuscript, SI, submission form, README and co-author summary need for this file |
+| [`changes-needed.md`](changes-needed.md) | The edits this file needed in the manuscript, SI, submission form, README and co-author summary: listed while another run was editing those files, and made once it had finished |
 | `data/sessions.csv` | The session table, one row per session |
 | `data/prompts.jsonl` | Each row's prompt (exact text, and the first version if it was edited), output references and work events |
 | `data/counts.json` | Every number quoted in the PDF |
