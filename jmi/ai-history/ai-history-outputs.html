@@ -70701,42 +70701,52 @@ This is a history of prompts and posted outputs, not complete session logs. The 
 
 ### Files (`jmi/ai-history/`)
 
-- [`ai-history.pdf`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1d9fe10/jmi/ai-history/ai-history.pdf): Supplementary Materials 2, 388 pages
+- [`ai-history.pdf`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/claude/jmi-ai-history-20261229/jmi/ai-history/ai-history.pdf): Supplementary Materials 2, 390 pages
   1. Summary and history: counts by tool, model, month and person, two figures, the four phases of the project, who directed the work, 26 cases where the AI was wrong and how that was caught, 19 where people overruled it, and the rows that need an author&#x27;s input
-  2. Session table: 861 rows in date order, each with a direct GitHub link and a permalink (version DOI, file, record `id`)
+  2. Session table: 863 rows in date order, each with a direct GitHub link and a permalink (version DOI, file, record `id`)
   3. Every prompt word for word, grouped by thread
   4. A pointer to the companion file of full outputs
   5. What is missing
-- [`ai-history-outputs.html`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1d9fe10/jmi/ai-history/ai-history-outputs.html): every posted output in full (6.8 million characters, 8.7 MB). Each table row links to its entry
-- [`README.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1d9fe10/jmi/ai-history/README.md): sources, rebuild commands, a tested one-line lookup of any record in the Zenodo archive, counts, gaps, and the rows needing input
-- [`checks.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1d9fe10/jmi/ai-history/checks.md): output of `check_history.py`
+- [`ai-history-outputs.html`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/claude/jmi-ai-history-20261229/jmi/ai-history/ai-history-outputs.html): every posted output in full (6.8 million characters, 8.8 MB). Each table row links to its entry
+- [`README.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/claude/jmi-ai-history-20261229/jmi/ai-history/README.md): sources, rebuild commands, a tested one-line lookup of any record in the Zenodo archive, counts, gaps, and the rows needing input
+- [`checks.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/claude/jmi-ai-history-20261229/jmi/ai-history/checks.md): output of `check_history.py`
 - Scripts (`build_history.py`, `sessions.py`, `check_history.py`, the export and fetch scripts) and the extracted data (`data/`)
 
-**Sources:** the Zenodo conversation archive (version DOI 10.5281/zenodo.25544642, collected up to 2026-12-22); 44 items posted on GitHub after it, whose permalinks read &quot;pending&quot;; the Edison task files on every branch; and the commits of every branch.
+**Sources:** the Zenodo conversation archive (version DOI 10.5281/zenodo.25544642, collected up to 2026-12-22); 59 items posted on GitHub after it, fetched on 2026-12-30, whose permalinks read &quot;pending&quot;; the Edison task files on every branch; and the commits of every branch.
 
-**Counts by tool:** Claude Code 480 (GitHub Action 460, plus 20 person-days of local command-line work known only from commits), GitHub Copilot 283 (coding agent 264, code review 15, Autofix 2, command line 2), Edison Scientific 98.
+**Counts by tool:** Claude Code 482 (GitHub Action 462, plus 20 person-days of local command-line work known only from commits), GitHub Copilot 283 (coding agent 264, code review 15, Autofix 2, command line 2), Edison Scientific 98.
 
 ### Checks (all pass)
 
-- Coverage: every request, reply, code review and work period in the archive has a row (460 `@claude`, 216 `@copilot`), and so does each of the 98 Edison tasks
-- Exact text: 713 of 713 prompts match their records, as do 92 of 92 Edison queries; all 805 prompts are exact in the HTML the PDF is printed from and in the companion file
+- Coverage: every request, reply, code review and work period in the archive has a row (462 `@claude`, 216 `@copilot`), and so does each of the 98 Edison tasks
+- Exact text: 715 of 715 prompts match their records, as do 92 of 92 Edison queries; all 807 prompts are exact in the HTML the PDF is printed from and in the companion file
 - Links: every link has the form of its record kind, and 40 of 40 sampled at random resolve live
-- Quotations: all 117 quotations in Section 1 are found word for word
+- Quotations: all 118 quotations in Section 1 are found word for word
 - Privacy: 0 flags (credentials, private links, e-mail addresses, phone numbers)
 - Style: no em or en dashes
-- Layout: the PDF was read page by page and the problems found were fixed; a scripted scan of all 388 pages finds no text outside the margins or boxes, no near-empty pages and no headings stranded at the foot of a page
+- Layout: the PDF was read page by page and the problems found were fixed (on 2026-12-30, every changed page was read again); a scripted scan of all 390 pages finds no text outside the margins or boxes, no near-empty pages and no headings stranded at the foot of a page
 
 ### Changes outside the folder
 
-These were made after the other run on PR #150 finished (21:20 UTC, `1ad474c`), as listed in [`changes-needed.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/1d9fe10/jmi/ai-history/changes-needed.md):
+These were made after the other run on PR #150 finished (21:20 UTC, `1ad474c`), as listed in [`changes-needed.md`](https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/claude/jmi-ai-history-20261229/jmi/ai-history/changes-needed.md):
 
 - **Section 2.6:** what the GitHub record holds, now including local sessions and Edison files, and a pointer to Supplementary Materials 2
 - **AI statement:** local Claude Code sessions ran September to December 2026, not September to October; Edison ran from February 2026, not May (two tasks were created on 2026-02-26); one sentence added on Supplementary Materials 2
-- **Data availability:** a new item for `jmi/ai-history/` at `e0407c2`, and a citation of the Zenodo archive
+- **Data availability:** a new item for `jmi/ai-history/` at the commit of its final build, and a citation of the Zenodo archive
 - **Other files:** the Supplementary Materials section; the SI&#x27;s opening sentence; the submission form (statements, files to upload, and the counts, now 81 references); the `jmi/README.md` row; and a co-author summary bullet
 - **Rebuilt:** `manuscript.pdf` (34 pages), `supplementary.pdf` (27 pages), `manuscript.docx` and `coauthor-summary.pdf` (1 page). No errors, undefined references, overfull boxes or dashes
 
+### Also on this branch (2026-12-30)
+
+Made at Sterling&#x27;s request in [this comment](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/151#issuecomment-8204374650):
+
+- **Marcus&#x27;s answers** ([`8467711`](https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/8467711d75e7cd4672bb2bfd072377bb868fe2f7)): the patch from the PR #76 run ([report](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76#issuecomment-8203780802)), applied unchanged. Every corny7 mention now agrees with the softened abstract: the copies are indications, and that design&#x27;s value is unconfirmed
+- **Submission notes** ([`021cfda`](https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/021cfda60b23e9856c26fb357267bc6150ae9c07)): the article processing charge bullet is gone from the form; Sterling&#x27;s open items are reworded
+- **AI history refreshed:** the post-archive items were refetched on 2026-12-30 and the build rerun (the counts above); the submission-planning sessions stay in
+- **Rebuild:** the data statement cites the AI history&#x27;s final build; the form&#x27;s data and AI statements match the manuscript; every PDF, both Word copies and the graphical abstract are rebuilt. The abstract is 243 words (JMI limit 250) and the same in the PDF, the Word copy and the form
+
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 </pre>
 </section>
 <section id="S862"><h2>S862 · 2026-12-29T23:45:51Z · Claude Code Action (not recorded) · me-madsen</h2>
@@ -71290,7 +71300,7 @@ index aa69c64..aff9461 100644
 &lt;/details&gt;</pre>
 </section>
 <section id="S863"><h2>S863 · 2026-12-30T00:12:32Z · Claude Code Action (Claude Opus 5.5) · sgbaird</h2>
-<div class="meta">PR #151: JMI Supplementary Materials 2: history of the AI prompts and posted outputs · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/151#issuecomment-8204374650">request on GitHub</a> · permalink: pending · status: reply posted · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/8467711d75e7cd4672bb2bfd072377bb868fe2f7">8467711</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/021cfda60b23e9856c26fb357267bc6150ae9c07">021cfda</a></div>
+<div class="meta">PR #151: JMI Supplementary Materials 2: history of the AI prompts and posted outputs · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/151#issuecomment-8204374650">request on GitHub</a> · permalink: pending · status: reply posted · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/8467711d75e7cd4672bb2bfd072377bb868fe2f7">8467711</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/021cfda60b23e9856c26fb357267bc6150ae9c07">021cfda</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/1c57bcb2e7b9abd0684a32cbaf2a321cb4c2addb">1c57bcb</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/a59f1297e11b7095ef6e5c22860ca4ef282206d3">a59f129</a></div>
 <h3>Prompt</h3><pre>@claude Land Marcus&#x27;s answers on this PR&#x27;s branch (`claude/jmi-ai-history-20261229`) and refresh the package for submission on Thu Dec 31. Commit directly here; no new branch or PR. Push after each part. Don&#x27;t submit anything, publish a release or Zenodo record, or contact co-authors.
 
 **1. Marcus&#x27;s answers.** The run on PR #76 finished the edits but couldn&#x27;t push them. Its report has the patch and the extraction command: [comment](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76#issuecomment-8203780802). I checked that the patch applies cleanly to `1d9fe10`. Keep its softened corny7 wording: the copies are indications, and that design&#x27;s value is unconfirmed. Make every other mention agree with it (conclusions, highlights, SI, submission form, co-author summary, graphical abstract).
@@ -71315,8 +71325,9 @@ In your final comment, link the rebuilt files at the new commit, and list what i
 - [x] Read the PR #76 report (patch and extraction command) and the current state of the branch
 - [x] **1. Marcus&#x27;s answers** ([`8467711`](https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/8467711d75e7cd4672bb2bfd072377bb868fe2f7)): patch applied unchanged to `1d9fe10`; the contributions list, hypervolume and discussion paragraphs, limitations, conclusions, SI replicate note, cover letter and READMEs now agree with the abstract (copies are indications, the design&#x27;s value is unconfirmed)
 - [x] **2. Submission notes** ([`021cfda`](https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/021cfda60b23e9856c26fb357267bc6150ae9c07)): &quot;Article processing charge&quot; bullet deleted; Sterling&#x27;s entry reworded as asked
-- [ ] **3. AI history**: post-archive items refetched, commits re-exported, outputs file and PDF rebuilt (863 rows, 390 pages), submission-planning sessions kept, `check_history.py` passes; quoted counts updated. Committing next
-- [ ] **4. Rebuild and check**: data statement to cite the new AI-history commit; every PDF, the Word copies and the graphical abstract; look at each changed page; abstract length within JMI&#x27;s limit and identical in PDF, Word copy and form
+- [x] **3. AI history** ([`1c57bcb`](https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/1c57bcb2e7b9abd0684a32cbaf2a321cb4c2addb)): post-archive items refetched, commits re-exported, outputs file and PDF rebuilt (863 rows, 390 pages), submission-planning sessions kept, `check_history.py` passes; quoted counts updated
+- [x] **4. Rebuild and check** ([`a59f129`](https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/a59f1297e11b7095ef6e5c22860ca4ef282206d3)): every PDF, the Word copies and the graphical abstract rebuilt; changed pages read; abstract 243 words (JMI limit 250), identical in the PDF, the Word copy and the form; the form&#x27;s data and AI statements synced with the manuscript
+- [ ] Last pass: the history refetched once more so that it holds the PR description&#x27;s current text, then the data statement pointed at that build
 - [ ] Final comment: links to the rebuilt files at the new commit, and what is still open for each author
 
 [View job run](https://github.com/vertical-cloud-lab/tensegrity-optimization/actions/runs/52643639512) · [branch `claude/jmi-ai-history-20261229`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/claude/jmi-ai-history-20261229)</pre>

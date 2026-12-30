@@ -1,4 +1,6 @@
 sha	author_date	author	committer	subject	coauthor_names	on_main	on_manuscript	on_jmi
+a59f1297e11b7095ef6e5c22860ca4ef282206d3	2026-12-30T00:39:08Z	claude[bot]	claude[bot]	JMI: data statement cites jmi/ai-history/ at 1c57bcb; form synced with the manuscript; every PDF, the Word copies and the graphical abstract rebuilt	Sterling G. Baird;Claude Opus 5.5	0	0	0
+1c57bcb2e7b9abd0684a32cbaf2a321cb4c2addb	2026-12-30T00:33:40Z	claude[bot]	claude[bot]	AI history: items posted after the archive refetched on 2026-12-30 and commits re-exported; 863 sessions, PDF 390 pages, all checks pass	Sterling G. Baird;Claude Opus 5.5	0	0	0
 021cfda60b23e9856c26fb357267bc6150ae9c07	2026-12-30T00:17:43Z	claude[bot]	claude[bot]	JMI submission notes: article processing charge bullet removed from the form; Sterling's open items in the co-author summary reworded	Sterling G. Baird;Claude Opus 5.5	0	0	0
 8467711d75e7cd4672bb2bfd072377bb868fe2f7	2026-12-30T00:17:38Z	claude[bot]	claude[bot]	JMI: Marcus's answers landed from the PR #76 report; every corny7 mention now calls its value unconfirmed and its copies indications	Sterling G. Baird;Claude Opus 5.5	0	0	0
 1d9fe1076d960382e41532617db1850450a6ce51	2026-12-29T21:39:53Z	claude[bot]	claude[bot]	JMI: data statement cites jmi/ai-history/ at e0407c2; manuscript PDF and Word copy rebuilt	Sterling G. Baird;Claude Opus 5.5	0	0	0
