@@ -14,7 +14,7 @@ archived, and local command-line sessions left only their commits.
 
 | File | What it is |
 |---|---|
-| [`ai-history.pdf`](ai-history.pdf) | Supplementary Materials 2 (388 pages): summary and history, session table, every prompt word for word, what is missing |
+| [`ai-history.pdf`](ai-history.pdf) | Supplementary Materials 2 (390 pages): summary and history, session table, every prompt word for word, what is missing |
 | [`ai-history-outputs.html`](ai-history-outputs.html) | Companion file: every posted output in full, one section per row (`#S001` ...), searchable in a browser |
 | [`checks.md`](checks.md) | Result of `check_history.py`: coverage, exact text, link form, live links, privacy, quotations, style |
 | [`changes-needed.md`](changes-needed.md) | The edits this file needed in the manuscript, SI, submission form, README and co-author summary: listed while another run was editing those files, and made once it had finished |
@@ -61,7 +61,7 @@ python3 -I jmi/ai-history/check_history.py /tmp/zen/c.jsonl.gz --live
 
 Zenodo cannot link to one comment, so each row's permalink gives the version
 DOI, the file name and the record `id` (for a comment, the number at the end
-of its GitHub link). This prints the archived record (tested 2026-12-29):
+of its GitHub link). This prints the archived record (tested 2026-12-30):
 
 ```bash
 curl -sL https://zenodo.org/api/records/25544642/files/conversations-2026.jsonl.gz/content | gunzip | jq -sc 'map(select(.id == 4028660275)) | max_by(.captured) | {kind, url, user, created_at, body}'
@@ -73,27 +73,27 @@ Computed by `build_history.py` (all in `data/counts.json`):
 
 | Tool | Sessions | Access routes |
 |---|--:|---|
-| Claude Code | 480 | GitHub Action 460; local command line, known only from commits, 20 person-days |
+| Claude Code | 482 | GitHub Action 462; local command line, known only from commits, 20 person-days |
 | GitHub Copilot | 283 | coding agent 264; code review 15; Autofix 2; command line 2 |
 | Edison Scientific | 98 | literature and data-analysis jobs |
-| **All** | **861** | 2026-02-26 to 2026-12-29 |
+| **All** | **863** | 2026-02-26 to 2026-12-30 |
 
-- By person: S. G. Baird 642, M. E. Madsen 114, J. Han 51, A. K. Christiansen 13, J. Bal 11, not recorded 30 (PDF Table 5).
-- By month: Feb 2, Mar 29, Apr 9, May 206, Jun 100, Jul 180, Aug 184, Sep 55, Oct 46, Nov 32, Dec 18 (PDF Table 4).
-- 806 sessions have a prompt in the record, given word for word; the posted outputs run to 6.8 million characters.
-- 551 sessions made commits, and 98 have a commit in the history of main, the manuscript branch or the JMI branch.
+- By person: S. G. Baird 643, M. E. Madsen 115, J. Han 51, A. K. Christiansen 13, J. Bal 11, not recorded 30 (PDF Table 5).
+- By month: Feb 2, Mar 29, Apr 9, May 206, Jun 100, Jul 180, Aug 184, Sep 55, Oct 46, Nov 32, Dec 20 (PDF Table 4).
+- 808 sessions have a prompt in the record, given word for word; the posted outputs run to 6.8 million characters.
+- 552 sessions made commits, and 99 have a commit in the history of main, the manuscript branch or the JMI branch.
 
 ## Gaps
 
 PDF Section 5 states them in full. In short:
 
 - No full session logs: Claude Code transcripts are not public, Copilot coding-agent logs were not archived, and 20 person-days of local Claude Code work (and 1 of the Copilot command line) left only commits, as did 2 Copilot Autofix sessions.
-- No reasons are recorded in any structured form; "not recorded" marks every place for the authors to fill in. For 71 sessions the thread has no later comment by a person.
+- No reasons are recorded in any structured form; "not recorded" marks every place for the authors to fill in. For 73 sessions the thread has no later comment by a person.
 - 11 sessions whose request is not in the record (S016, S032, S038, S039, S040, S147, S150, S154, S158, S182, S201), mostly Copilot work periods started without a comment.
 - 8 Claude Code requests with no reply, 14 runs that ended in an error, 6 that stopped mid-run; 9 failed Copilot sessions and 8 Copilot requests with neither a work period nor a reply.
-- 334 sessions with no model in the record: 239 Claude Code sessions (no model trailer on their commits, or no commits), 92 Copilot sessions (Copilot's default model is not recorded) and 3 Edison tasks (no job name in their files).
+- 335 sessions with no model in the record: 240 Claude Code sessions (no model trailer on their commits, or no commits), 92 Copilot sessions (Copilot's default model is not recorded) and 3 Edison tasks (no job name in their files).
 - 6 Edison tasks with no query in their files, 4 with no answer, and 29 whose submitter the record does not show.
-- 5 sessions posted after the archive version (permalink "pending"), including the one that built this file.
+- 7 sessions posted after the archive version (permalink "pending"), including the one that built this file.
 - Attachments (images, videos) are in the archive's separate attachments file, not here.
 
 ## Rows most in need of an author's input
@@ -117,7 +117,7 @@ human answer (PDF Section 1.6 gives the quotations and links):
 - S839 (2026-11-27): two nonexistent references replaced; the authors were asked to confirm the replacements.
 - S842 (2026-11-28): contacts and suggested reviewers; the JMI package includes a reviewer list.
 - S855 (2026-12-20): drop-tower operating limits set by the AI; J. R. Hill's agreement not recorded.
-- S860 (2026-12-29): the JMI abstract and conclusions rewritten around the results check; no reply recorded.
+- S860 (2026-12-29): the JMI abstract and conclusions rewritten around the results check; M. E. Madsen's answers softened the claim (S862) and S. G. Baird kept the softer wording (S863), but whether to wait for a new test of the best design is still open.
 
 Everywhere else, "not recorded" in the table marks what the authors may fill
 in: what a person checked or changed, and why an output was kept.

@@ -188,11 +188,11 @@ Opposed reviewers: none.
 | [`../manuscript.docx`](../manuscript.docx) | Manuscript, Word (JMI asks for DOC or DOCX with editable equations and tables) |
 | [`../manuscript.pdf`](../manuscript.pdf) | Manuscript, PDF, for reviewers |
 | [`../supplementary.pdf`](../supplementary.pdf) | Supplementary Materials |
-| [`../ai-history/ai-history.pdf`](../ai-history/ai-history.pdf) | Supplementary Materials 2: the history of the AI prompts and posted outputs (388 pages) |
-| [`../ai-history/ai-history-outputs.html`](../ai-history/ai-history-outputs.html) | Its companion file, every posted output in full (8.7 MB): upload it if the system takes an HTML supplementary file, otherwise as a zip, or point to it in the repository |
+| [`../ai-history/ai-history.pdf`](../ai-history/ai-history.pdf) | Supplementary Materials 2: the history of the AI prompts and posted outputs (390 pages) |
+| [`../ai-history/ai-history-outputs.html`](../ai-history/ai-history-outputs.html) | Its companion file, every posted output in full (8.8 MB): upload it if the system takes an HTML supplementary file, otherwise as a zip, or point to it in the repository |
 | [`../graphical-abstract/graphical-abstract.png`](../graphical-abstract/graphical-abstract.png) | Graphical abstract, 1418 x 827 px (JMI minimum 1228 x 730 px) |
 | [`cover-letter.pdf`](cover-letter.pdf) (or [`cover-letter.docx`](cover-letter.docx)) | Cover letter, one page |
 | figure files, if asked | `jmi/figures/overview-loop.pdf`, `figures/design-space.pdf`, `figures/analysis/transmissibility-trace-57vqhX-drop50.pdf`, `figures/bo/t3-prism-bo-front-evolution.pdf`, `figures/bo/t3-prism-bo-round4-predicted-vs-actual.pdf`, `figures/analysis/round3-three-print.png` |
 
 Counts: 6 figures and 6 tables in the main text, 7 figures and 9 tables in
-the Supplementary Materials, 81 references in the main reference list. Supplementary Materials 2: 388 pages, 5 tables and 2 figures, with a companion HTML file.
+the Supplementary Materials, 81 references in the main reference list. Supplementary Materials 2: 390 pages, 5 tables and 2 figures, with a companion HTML file.
