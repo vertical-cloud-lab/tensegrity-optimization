@@ -46,8 +46,9 @@ We have written the results as the evidence supports them. The model ranked
 its final batch before testing with a Spearman correlation of 0.82. The value
 of the best single print of that batch (0.803) is unconfirmed: three later
 copies, tested in sessions with instrument faults, read 0.91 to 0.97. High-speed
-video showed that the second objective, a rebound index, mainly ranks
-specimens by stiffness. The paper gives the hypervolume with and without
+video of 27 specimens suggests that the second objective, a rebound index,
+mainly tracks stiffness rather than the energy a specimen absorbs. The paper
+gives the hypervolume with and without
 that print and for other reference points, and reports the campaign as it
 was run. The code and data are public
 (<https://github.com/vertical-cloud-lab/tensegrity-optimization>, software

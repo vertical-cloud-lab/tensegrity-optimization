@@ -129,8 +129,8 @@ with that print and 35\% without it, and the percentage depends strongly
 on the reference point. Three prints of one batch put print-to-print
 scatter in transmissibility near 1\% once sessions failing a seating or
 drift check were set aside, and those sessions held every large
-deviation. High-speed video showed that the rebound index mainly ranks
-specimens by stiffness, not by energy absorbed. We report the campaign
+deviation. High-speed video of 27 specimens suggests that the rebound
+index mainly tracks stiffness, not energy absorbed. We report the campaign
 as run, with its data and code.
 
 \medskip
@@ -299,10 +299,10 @@ application scale.
     design on re-test; the copies of the best one point the same way,
     read as indications rather than measurements
     (Sections~\ref{sec:results:batches} and~\ref{sec:results:copies}).
-  \item A check of the second objective against high-speed video, which
-    shows that on this rig the rebound index mainly ranks specimens by
-    stiffness rather than by the energy they absorb
-    (Section~\ref{sec:methods:testing}).
+  \item A check of the second objective against high-speed video of 27
+    specimens, three drops each. The sample is small, but it suggests that
+    on this rig the rebound index mainly tracks stiffness rather than the
+    energy a specimen absorbs (Section~\ref{sec:methods:testing}).
   \item A simulation-only benchmark in which multi-objective BO reached
     93\% of a best-known reference hypervolume after 45 designs, against
     76.5 to 79.1\% for three space-filling samplers and a compass search at the same budget,
@@ -737,10 +737,11 @@ velocity change $\Delta v$. Weighting by the specimen's weighed mass $m$
 keeps grams in the objective, because equal rebound fractions on
 specimens of different mass are not equivalent outcomes for a payload.
 We intended the index to penalize motion sent back to the payload. On
-this rig it measures something narrower: a low value mostly marks a
-stiff specimen, not one that absorbs more energy (next paragraph). We
-therefore report the rebound index as the campaign ran it and do not
-read a low value as better energy absorption.
+this rig it may measure something narrower: video of 27 specimens
+suggests that a low value mostly marks a stiff specimen, not one that
+absorbs more energy (below). We therefore report the rebound index as
+the campaign ran it and do not read a low value as better energy
+absorption.
 We adopted $I_{\mathrm{reb}}$ after the final batch. The optimizer that
 recommended batches 2 to 4 minimized the first-power form
 $E_{\mathrm{reb}} = e_{\mathrm{reb}}\, m\, g\, h$ (in mJ, with $h$ the
@@ -756,39 +757,48 @@ loss index $\mathrm{VLI} = 1 - e_{\mathrm{reb}}$, which spans 0.937 to
 re-prints).
 
 \paragraph{What the rebound fraction measures} The rebound fraction is
-a timing index, not a coefficient of restitution. We tracked the
-instrumented top vertex in high-speed video (\SI{959}{fps}, three drops
-per specimen) for the 27 specimens of batch 4 and the first two prints
-of batch 3 (Supplementary Note~\siref{si:rebound}). After impact the vertex rises
-12.5 to \SI{28.4}{mm} back toward its resting height rather than
-leaving in free flight, where the ballistic reading implies a hop of
-only 0.3 to \SI{5.9}{mm}. The video's ratio of rebound to arrival speed
-is about four times the ballistic estimate (the ballistic value is a median 0.24 of the video ratio), and the
-two rank the specimens similarly but loosely (Spearman $\rho = 0.52$,
-$p = 0.005$). The measured $\Delta v$ also includes the carriage's
-bounce off the mat (0.56 to \SI{0.64}{m/s} in seven filmed drops),
-which inflates it by about the same factor for every design. We
-therefore use $e_{\mathrm{reb}}$ only to rank designs, and
-$I_{\mathrm{reb}}$ is a ranking score, not a measured energy.
+a timing index, not a coefficient of restitution. We compared it with
+high-speed video (\SI{959}{fps}) of 27 specimens, the nine of batch 4
+and the first two prints of batch 3, three filmed drops each
+(Supplementary Note~\siref{si:rebound}). We tracked the top vertex that
+carries the accelerometer and took its rebound speed as its largest
+upward velocity within \SI{50}{ms} of impact. Only four of the 27, the
+wide, high-twist designs of batch 4, visibly deform, so the video
+suggests what the index measures rather than establishing it, and we do
+not use it to accept or reject the index. The video shows no free-flight
+hop of the kind the timing reading assumes (0.3 to \SI{5.9}{mm} high,
+starting at impact): the vertex moves with the specimen, which rides
+the carriage as the carriage rebounds off the mat at 0.62 to
+\SI{0.88}{m/s}. The vertex's peak upward speed, 0.68 to
+\SI{1.75}{m/s}, is a median 6.2 times the ballistic hop speed, and the
+campaign's rebound fraction does not rank the filmed specimens like the
+video does (Spearman $\rho = 0.37$, $p = 0.055$). The measured
+$\Delta v$ also includes the carriage's rebound, which inflates it by a
+similar amount for every design. We therefore do not read
+$e_{\mathrm{reb}}$ as a rebound speed or $I_{\mathrm{reb}}$ as an
+energy; we report both as the campaign ran them.
 
-A second analysis of the same videos, which tracked the top vertex and
-the specimen's center of mass separately (Supplementary Note~\siref{si:rebound}),
-shows what that ranking reflects. The specimen's base rides the
-carriage. A stiff specimen barely deforms and rides the carriage back up
-while the polyurethane mat absorbs the impact, so it scores a low
-rebound fraction without absorbing much energy itself. A soft specimen
-deforms, isolates its top vertex (a lower $t_{180}$), and springs back,
-so it scores high. Across the 27 filmed specimens the video rebound
-ratio falls as $t_{180}$ rises (Spearman $\rho = -0.65$ for the top
-vertex and $-0.72$ for the center of mass), and in this analysis the
-campaign's timing-based fraction ranks the specimens like the video
-ratio only at $\rho = 0.37$ to 0.42 ($p = 0.055$ and 0.03). On the
-wide, high-twist designs, the event the pipeline takes as the second
-contact is the tendons snapping taut 40 to \SI{55}{ms} after impact,
-not a landing. On this rig, $I_{\mathrm{reb}}$ is therefore mainly an
-index of stiffness, and the two objectives conflict through stiffness
-rather than through two separate mechanisms. We report it as the
-campaign ran it. The pipeline searches for the second contact between 15 and
+The same video suggests what the index tracks instead
+(Supplementary Note~\siref{si:rebound}). The specimen's base rides the
+carriage. A stiff specimen barely deforms and rides the carriage back
+up while the polyurethane mat takes the impact, so its vertex returns
+little more than the carriage's rebound. A compliant specimen deforms,
+isolates its top vertex (a lower $t_{180}$), and springs back. Across
+the 27 filmed specimens the video's ratio of rebound to arrival speed
+falls as $t_{180}$ rises (Spearman $\rho = -0.65$, $p = 0.0002$, for
+the top vertex and $-0.72$ for the center of mass), but the four
+compliant designs carry most of this trend ($\rho = -0.44$,
+$p = 0.035$, among the other 23). The campaign's own rebound fraction
+points the same way on these specimens ($\rho = -0.52$, $p = 0.006$
+against $t_{180}$). In video of replicate copies of two of the wide,
+high-twist designs, the specimens fold at impact and snap upright 40 to
+\SI{55}{ms} later with their feet still on the plate, so on those
+designs the event the pipeline takes as the second contact may be the
+tendons pulling taut rather than a landing. Together these observations
+suggest that on this rig $I_{\mathrm{reb}}$ mainly tracks stiffness and
+that the two objectives conflict through stiffness rather than through
+two separate mechanisms; more filmed specimens would be needed to
+establish it. The pipeline searches for the second contact between 15 and
 \SI{70}{ms} after impact (Supplementary Table~\siref{tab:si-processing}). Three of the
 35 first-print sessions have a mean $t_{\mathrm{second}}$ within
 \SI{0.7}{ms} of the start of that window (r2d2c6, drran3, and corny4,
@@ -844,8 +854,8 @@ two-objective minimization of the transmissibility $t_{180}$, which
 bounds the peak shock the payload feels during impact, and the
 mass-weighted rebound index $I_{\mathrm{reb}}$, which was meant to
 penalize the motion thrown back into it afterward
-(Eq.~\eqref{eq:objectives}; on this rig it mostly tracks stiffness,
-Section~\ref{sec:methods:testing}). The optimizer recommended batches
+(Eq.~\eqref{eq:objectives}; on this rig it appears mostly to track
+stiffness, Section~\ref{sec:methods:testing}). The optimizer recommended batches
 2 to 4 under the first-power form $E_{\mathrm{reb}}$, any later batch
 minimizes $I_{\mathrm{reb}}$, and every measured specimen has both
 values, so later results stay comparable with the existing front. We
@@ -1008,9 +1018,9 @@ discuss what these results establish and what they do not.
     corny7 ($t_{180} = 0.803$); three copies printed later read 0.91 to
     0.97 (Section~\ref{sec:results:copies}). Both axes are minimized (the
     optimizer used the first-power form $E_{\mathrm{reb}}$ of the
-    vertical axis), but a low $I_{\mathrm{reb}}$ mostly marks a stiff specimen
-    rather than one that absorbs more energy
-    (Section~\ref{sec:methods:testing}).}
+    vertical axis), but the video check suggests that a low
+    $I_{\mathrm{reb}}$ mostly marks a stiff specimen rather than one that
+    absorbs more energy (Section~\ref{sec:methods:testing}).}
   \label{fig:front-evolution}
 \end{figure*}
 
@@ -1035,7 +1045,7 @@ specimens far exceeds the 0.17 to 0.48\% within-session per-drop CV,
 but one specimen per geometry cannot separate geometry effects from
 print-to-print variation. The best attenuator also had the largest
 $I_{\mathrm{reb}}$ (\SI{46.9}{mg}), as the stiffness reading of
-Section~\ref{sec:methods:testing} predicts for a compliant specimen, so
+Section~\ref{sec:methods:testing} would predict for a compliant specimen, so
 the seed front is nondegenerate,
 although the apparent trade-off rests largely on that one specimen
 (Spearman $\rho = -0.39$, $p = 0.38$ over the seven mapped Sobol
@@ -1204,7 +1214,7 @@ tall, low-twist corner. The model sent five of the nine prints to that
 corner because it predicted the lowest $E_{\mathrm{reb}}$ there (6.35
 to \SI{7.65}{mJ}, against 8.45 to \SI{9.63}{mJ} for the wide family),
 and all five amplify the peak shock ($t_{180} = 1.046$ to 1.088), as
-the stiffness reading of the rebound index predicts. Before scaling to
+the stiffness reading of the rebound index would predict. Before scaling to
 the mass target, the five share $R$, $H$, $\theta$, and $d_t$ at bounds of
 the design box, and trials 40 and 44 differ only in PLA infill (18 and
 19\%). Those two read $t_{180} = 1.088$ (drift-flagged) and 1.048, and
@@ -1571,14 +1581,15 @@ unconfirmed (its copies, tested in sessions with instrument faults, read
 print, corny9 at 0.877, is within print-to-print scatter of the best
 seed specimen (0.893). The attenuators also score high on the rebound
 index. Specimens corny8 and corny9 have the lowest velocity loss indices
-of the batch (0.940 and 0.938), and in the video check the share of
-arrival speed returned rises as $t_{180}$ falls (Spearman
-$\rho = -0.59$ over 27 specimens in the first video analysis;
-Supplementary Note~\siref{si:rebound}). Under the
-stiffness reading of Section~\ref{sec:methods:testing}, this is one
-property seen twice rather than a trade-off between two mechanisms:
-compliant specimens isolate the top vertex and spring back, and stiff
-ones ride the carriage.
+of the batch (0.940 and 0.938), and in the video of 27 specimens the
+share of arrival speed returned rises as $t_{180}$ falls (Spearman
+$\rho = -0.65$, $p = 0.0002$), a trend carried mostly by the four
+wide, high-twist designs ($\rho = -0.44$, $p = 0.035$, among the other
+23; Supplementary Note~\siref{si:rebound}). With this few filmed
+specimens the stiffness reading of Section~\ref{sec:methods:testing}
+is a suggestion: if compliant specimens isolate the top vertex and
+spring back while stiff ones ride the carriage, the apparent trade-off
+is one property seen twice rather than two mechanisms.
 
 \subsection{Prespecified Review of the Objective Choices}
 \label{sec:discussion:review}
@@ -1594,13 +1605,13 @@ understate design-level uncertainty. The campaign responded to all
 three. The three prints of batch 3 measured the understatement directly,
 at an order of magnitude in $t_{180}$, and a re-analysis that learns the
 noise instead of supplying it ranks held-out designs above chance on both
-objectives (Section~\ref{sec:results:audits}). The video check
-(Section~\ref{sec:methods:testing}) showed that the ballistic reading
-does not give the hop speed and ranks specimens only loosely like the
-measured rebound (Spearman $\rho = 0.52$), so $e_{\mathrm{reb}}$ stays a ranking index rather
-than a physical quantity. The later video analysis went further and
-showed that the ranking mostly reflects stiffness, which the review had
-not anticipated. The between-seat
+objectives (Section~\ref{sec:results:audits}). In the video check
+(Section~\ref{sec:methods:testing}) the vertex made no ballistic hop,
+and the ballistic fraction did not rank the 27 filmed specimens like
+the video did (Spearman $\rho = 0.37$, $p = 0.055$), so
+$e_{\mathrm{reb}}$ stays the index the campaign optimized rather than a
+physical quantity. The video also suggests that the index mostly
+reflects stiffness, which the review had not anticipated. The between-seat
 replication rule now gates every extreme, and the constant-printed-mass
 projection holds batch masses within about 3\% of target, which narrows
 the seed batch's mass confound (Section~\ref{sec:results:seed}). We
@@ -1616,8 +1627,9 @@ loop reported here is small (36 first prints in four batches) and slow
 (one plate per cycle). It differs from them in three ways: a dynamic, two-material target
 measured on a rig that was not built for automation, a measured error
 budget that shows how much of a single-print extreme survives
-re-printing, and an objective that an independent measurement showed to
-track stiffness. All three matter more in an automated loop,
+re-printing, and a check of an objective against an independent
+measurement, which suggests that it tracks stiffness. All three matter
+more in an automated loop,
 where a faulty session or a misread objective would otherwise be
 folded into the model with no person to catch it. Relative
 to Pajunen et~al.~\cite{pajunen2019design}, we vary the geometry under an
@@ -1656,8 +1668,9 @@ is to drop its first print again, on a healthy seat and in the same
 session as its copies. The objective needs the same attention as the
 hardware. A rebound measure that separates the specimen's own energy
 loss from the carriage's motion, for example from video of the
-specimen's center of mass or from a force and displacement record,
-should replace the timing-based index before the next batch. The next
+specimen's center of mass or from a force and displacement record, and
+that is checked on more filmed specimens than the 27 here, should
+replace the timing-based index before the next batch. The next
 step toward a metamaterial is to tile the best cells into small
 lattices, as has been done with simplex-based
 cells~\citep{sabounizawadzka2024experimental}, and test whether the
@@ -1681,11 +1694,14 @@ are the only ones tested more than once. Every other single-specimen
 extreme is provisional until a clean re-seat or replicate, and the
 batch-4 hypervolume gain depends on two such specimens, one of which
 (corny7) is unconfirmed: its copies, tested in sessions with instrument
-faults, read 0.09 to 0.14 higher. The second objective
-does not measure what it was meant to: on this rig the rebound index
-mainly ranks specimens by stiffness, so the front's rebound axis is not
-a measure of energy absorbed by the specimen, and the campaign did not
-optimize energy absorption. Ten first-print sessions that the seat
+faults, read 0.09 to 0.14 higher. The second objective is not a
+validated measure of the energy a specimen absorbs: its rebound fraction
+assumes a ballistic hop that the filmed vertex did not make, and video
+of 27 specimens, three drops each, suggests that on this rig the index
+mainly tracks stiffness. The front's rebound axis is therefore not a
+measure of energy absorbed by the specimen, and the campaign did not
+optimize energy absorption. The video sample is too small to establish
+what the index does measure. Ten first-print sessions that the seat
 gauge flags were never re-seated, and four rebound fractions, two of
 them on the final front (drran3 and r2d2c6), are bounded by the
 second-contact search window. We have not re-processed the raw
@@ -1738,10 +1754,10 @@ the campaign has not shown a design that reproducibly beats the best
 seed specimen (0.893). The dominated
 hypervolume grew 56\% over the Sobol seed front as measured and 35\%
 without that print, and the percentage depends strongly on the
-reference point. The second objective, a rebound index, mainly ranked
-specimens by stiffness on this rig rather than by the energy they
-absorb, so the front's apparent trade-off largely reflects one
-property.
+reference point. High-speed video of 27 specimens suggests that the
+second objective, a rebound index, mainly tracked stiffness on this rig
+rather than the energy a specimen absorbs, in which case the front's
+apparent trade-off largely reflects one property.
 
 Two findings apply to other closed loops on printed hardware. First, a
 single print is weak evidence. Printing one batch's nine designs three
@@ -1754,8 +1770,9 @@ and the copies of the best one, read as indications, point the same
 way. A closed loop on printed hardware therefore
 needs replicates of any candidate that would change a decision.
 Second, an objective computed from a sensor signal should be checked
-against an independent measurement before the campaign optimizes it,
-as the video check did here only after the final batch. In a
+against an independent measurement, on enough specimens to settle the
+question, before the campaign optimizes it; the video check here came
+only after the final batch and covers 27 specimens. In a
 simulation-only benchmark, BO collected 93\% of the best-known
 hypervolume in 45 designs where three space-filling samplers and a
 compass search collected 76.5 to 79.1\%, but on a control objective
@@ -1833,11 +1850,13 @@ can be browsed at \texttt{\repo/tree/}\textit{commit}:
   \item the full-sampler rerun of the leave-one-design-out cross-validation
     (top row of Supplementary Figure~\siref{fig:si-logocv}): commit
     \href{\repo/tree/1e17c3e1c0a19b4ac692500e29301f473fe78e24}{\texttt{1e17c3e}};
-  \item the video tracking behind the rebound check: commit
-    \href{\repo/tree/4e4c0c2405dce793bcc53369c896ac078fa957f8}{\texttt{4e4c0c2}},
-    and the second, center-of-mass analysis in the Supplementary
-    Materials: commit
-    \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}};
+  \item the video tracking behind the rebound check (the instrumented
+    top vertex as re-tracked on 2026-12-05, its peak rebound speed, and
+    the center-of-mass analysis): commit
+    \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}},
+    with the numbers quoted here recomputed from it by
+    \texttt{jmi/\allowbreak results-check/\allowbreak video.sh} at commit
+    \href{\repo/tree/675d221c8ce7b71e3516e298518c2f157ce4639e}{\texttt{675d221}};
   \item the joint-design study: commit
     \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}};
   \item the history of the AI prompts and posted outputs

@@ -33,8 +33,8 @@ have; listed again at the end).
 | S4 | "Supports a corny7 transmissibility near 0.90" overreaches. | fixed: "consistent with about 0.90 to 0.94 ... they do not fix it more closely" |
 | S5 | Ranking check quoted only the favorable copy readings. | fixed: adds $\rho = 0.77$ ($p = 0.021$) at 0.940 |
 | S6 | Copy range stated two ways (0.90 to 0.97 and 0.09 to 0.14 below). | fixed: session means 0.91 to 0.97 everywhere (paper, graphical abstract, cover letter, form, summary); the 0.09 to 0.14 sentence names the design-level readings |
-| S7 | $\rho = -0.59$ and $-0.65$/$-0.72$ for one relation. | fixed: $-0.59$ is named as the first video analysis |
-| S8 | "Ranks specimens similarly to the measured rebound" overstates. | fixed: "only loosely ($\rho = 0.52$)" |
+| S7 | $\rho = -0.59$ and $-0.65$/$-0.72$ for one relation. | fixed: $-0.59$ is named as the first video analysis. 2026-12-30: that analysis followed the wrong vertex and is no longer quoted; the paper gives $-0.65$ ($p = 0.0002$) from the corrected tracking and says that four designs carry most of it |
+| S8 | "Ranks specimens similarly to the measured rebound" overstates. | fixed: "only loosely ($\rho = 0.52$)". 2026-12-30: with the corrected tracking the ballistic fraction does not clearly rank the specimens like the video ($\rho = 0.37$, $p = 0.055$), and the paper says so |
 | S9 | Prior self-driving labs described as having no person in the loop. | fixed: "without a person in each cycle" |
 | S10 | Conclusions quoted the learned-noise surrogate's sensitivities as if they chose the batches. | fixed: removed |
 | S11 | "The family the acquisition had favored since batch 2" is unsupported. | fixed: removed |
@@ -51,7 +51,7 @@ have; listed again at the end).
 | S22 | Trials 40 and 44 share one geometry (infill 18 vs 19%); tall designs sit at box bounds. | fixed: checked against `manuscript/data/t3-prism-bo-round4-predictions.csv` and disclosed in the batch-4 paragraph ($I_{reb}$ 15.6 vs 4.1 mg) |
 | S23 | Input counts 5, 6 and 12. | no change: the batch-2 fit used 5 geometry inputs and later fits added weighed mass (6); authors to confirm what "6 to 12" counts |
 | S24 | 93% simulation result without its caveat. | fixed: the contributions list now gives the control-pair result |
-| S25 | SI "no ratio exceeds 0.39" is undefined. | authors |
+| S25 | SI "no ratio exceeds 0.39" is undefined. | fixed 2026-12-30: "no filmed drop returns more than 0.39 of its arrival speed" |
 | S26 | Replicate plan endpoints E1 to E4 cited but not included. | authors |
 | S27 | "This version" wording implies an undisclosed earlier version. | fixed: "since the preprint"; the cover letter discloses the arXiv submission |
 | S28 | Acknowledgments name no one and sit outside Declarations. | partly: moved into Declarations; names are an author decision (marked in violet) |
@@ -64,7 +64,7 @@ Fixed: 1 (heading hyphenation), 2 (SI title break), 3 (caption path removed,
 qNEHVI defined at first use), 4 (Ye et al. cited), 5, 6 (percent without a
 space in PDF and Word), 7, 8 (spread given as two print-to-print standard
 deviations), 9 (reference now points to Section 2.1), 10 (p. 7), 11, 12, 13,
-15, 21 (G defined; inch units remain), 22 (commit 4e4c0c2 cited), 24 in part
+15, 21 (G defined; inch units remain), 22 (commit 4e4c0c2 cited; since 2026-12-30 the corrected tracking, dff8299), 24 in part
 (labels "1.", "Fash. Text."), 25.
 
 Left: 3 (Fig. 1 label overlap and 5 pt labels), 10 (p. 24), 14 (corny2 copies

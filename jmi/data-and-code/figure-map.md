@@ -51,10 +51,11 @@ and reproduce the committed outputs.
 | Supplementary Table 9 | `tab:si-sim-campaign` | Table S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 | Supplementary Figure 7 | `fig:si-sim-campaign` | Fig. S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 
-The SI paragraph "Second video analysis: what the rebound index ranks" has
-no figure or table; its numbers are in
-`analysis/issue-134-video-velocity/README_round7_center_of_mass.md` and
-`README.md` @ `dff8299`.
+The video check (Section 2.3, Section 3.7 and Supplementary Note 8) has no
+figure or table. `jmi/results-check/video.sh` recomputes its numbers from
+`analysis/issue-134-video-velocity/results/round6_*.csv`,
+`tip_rise_after_impact_per_clip.csv` and `round7_com_per_clip.csv` @
+`dff8299`; the output is `jmi/results-check/video.txt`.
 
 ## Graphical abstract and the Word copy
 
@@ -186,7 +187,10 @@ that the arXiv version does not have:
   ρ = 0.37 (p = 0.055) and 0.42 (p = 0.03) in `README.md` L194 to L196 of
   the same folder, @ `dff8299` on `claude/issue-134-20261228-2039` (no PR), a
   descendant of the cited `4e4c0c2`. The JMI Data Availability Statement
-  still cites only `4e4c0c2`.
+  still cites only `4e4c0c2`. **Since 2026-12-30** Supplementary Note 8 is
+  rewritten from the corrected tracking alone, the statement cites
+  `dff8299` in place of `4e4c0c2`, and `jmi/results-check/video.sh`
+  recomputes every number.
 
 ### What was searched
 

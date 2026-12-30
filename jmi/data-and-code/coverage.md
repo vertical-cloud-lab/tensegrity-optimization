@@ -50,7 +50,7 @@ commit.
 
 | Content | Path | Branch @ commit | Size | Cited | In Zenodo v0.1.0 | LICENSE at commit |
 |---|---|---|---|---|---|---|
-| Data snapshot behind every table and figure | `manuscript/data/` | `copilot/vertical-cloud-labtensegrity-optimization` (PR 76) @ `7fce855` | 198 files, 4.9 MB (of which `sim/` 151 files, 2.7 MB; `video-check/` 4 files) | Yes | No (only `57vqhX_Signal50.csv`, at the root) | No |
+| Data snapshot behind every table and figure | `manuscript/data/` | `copilot/vertical-cloud-labtensegrity-optimization` (PR 76) @ `7fce855` | 198 files, 4.9 MB (of which `sim/` 151 files, 2.7 MB; `video-check/` 4 files, from the first video tracking, which followed the wrong vertex; since 2026-12-30 the paper uses `dff8299` instead) | Yes | No (only `57vqhX_Signal50.csv`, at the root) | No |
 | Generated LaTeX tables | `manuscript/tables/` | PR 76 @ `7fce855` | 3 files, 5.8 kB | Yes | No | No |
 | Figure and table scripts | `scripts/figures/`, `scripts/analysis/`, `Makefile` figure targets | PR 76 @ `7fce855` | 21 files, 0.19 MB; 2 files, 0.05 MB | Yes | No (main's `Makefile` builds only the proposal) | No |
 | Surrogate re-analysis and LOGO-CV baselines (SI Figs. S5, S6) | `analysis/bo-review/`, `analysis/logocv-baselines/` | PR 76 @ `7fce855` | 701 files, 9.4 MB; 408 files, 32.1 MB | Yes | No (PNG copies of the two figures only) | No |
@@ -70,8 +70,8 @@ commit.
 | Rig characterization and pre-campaign drop studies (SI drop-tower section, Fig. 3 specimen) | rest of `data/drop-tests/` (largest: `500drops-nobot/` 948 MB, `500drops/` 782 MB, `print-defects/` 273 MB) | PR 86 @ `f6471ad` | `data/drop-tests/` total 2,287 files, 5,019.8 MB | Yes (same commit) | No (seven July 2026 zips and the 57vqhX signals at the root are related raw captures) | No |
 | Simulators and the simulation-only campaign | `simulations/` (39 `.py` files, 0.64 MB; `outputs/bo_contrast/` 104 files, 4.8 MB) | `copilot/explore-simulations-for-tensegrity` (PR 33) @ `94e53a8` | 980 files, 97.7 MB | Yes | No | No |
 | LOGO-CV full-NUTS rerun (top row of SI Fig. S6) and its driver | `analysis/cv-signal-audit/` (`data/full-nuts-rerun/` 5 files, 0.85 MB) | `claude/cv-signal-audit-20260922` (PR 111) @ `1e17c3e` (tip `6964ac2`) | 28 files, 1.6 MB | No | No | No |
-| Video tracking behind the rebound check | `analysis/issue-134-video-velocity/` (7 `.py` files, 70 kB; `results/` 0.6 MB) | `claude/issue-134-20261116-1959` (no PR) @ `4e4c0c2` | 264 files, 5.1 MB | Yes | No | No at `4e4c0c2`; yes on the descendants `claude/issue-134-20261215-2311` and `claude/issue-134-20261228-2039`, which merged main |
-| Second video analysis (round 7, center of mass), used only by the JMI SI | `analysis/issue-134-video-velocity/` (18 `.py` files, 0.25 MB) | `claude/issue-134-20261228-2039` (no PR) @ `dff8299` (contains `4e4c0c2`) | 539 files, 48.4 MB | No (the JMI draft also cites only `4e4c0c2`) | No | Yes |
+| First video tracking (rounds 1 to 3, 2026-11-16; followed the wrong vertex, no longer cited since 2026-12-30) | `analysis/issue-134-video-velocity/` (7 `.py` files, 70 kB; `results/` 0.6 MB) | `claude/issue-134-20261116-1959` (no PR) @ `4e4c0c2` | 264 files, 5.1 MB | No (cited until 2026-12-30) | No | No at `4e4c0c2`; yes on the descendants `claude/issue-134-20261215-2311` and `claude/issue-134-20261228-2039`, which merged main |
+| Video tracking behind the rebound check (rounds 4 to 7: the instrumented vertex re-tracked on 2026-12-05, its peak rebound speed, the center of mass); `jmi/results-check/video.sh` recomputes the quoted numbers | `analysis/issue-134-video-velocity/` (18 `.py` files, 0.25 MB) | `claude/issue-134-20261228-2039` (no PR) @ `dff8299` (contains `4e4c0c2`) | 539 files, 48.4 MB | Yes (since 2026-12-30) | No | Yes |
 | Joint-design study and the SI Fig. S1 generator | `cad/joint-design/` (41 `.scad` and `.sh` files, 58 kB) | `copilot/explore-joint-design-for-petg-tpu` (PR 39) @ `2a644f5` | 115 files, 26.3 MB | Yes | No | No |
 | Fig. 3 raw capture | `57vqhX_Signal50.csv` (root) | main (added 2026-07-30, `5f59e18`) | 1.9 MB | Indirectly (copy in `manuscript/data/`) | Yes | Yes (main) |
 | arXiv Fig. 1 BO panel source (replaced in the JMI draft) | `figures/overview-updated.png` | main, added `e50d1b8`, last changed `fe1ba28` (both 2026-03-14) | 5.3 MB | No | Yes | Yes (main) |
@@ -138,7 +138,9 @@ In "Availability of data and materials" of the JMI draft
 - `jmi/results-check/` is cited by branch name; `b608e40` (unchanged at
   `2097cbb`) would pin it.
 - The SI's second video analysis rests on `dff8299`, which the list does not
-  cite (it cites `4e4c0c2`).
+  cite (it cites `4e4c0c2`). **Done on 2026-12-30:** every video number now
+  comes from `dff8299`, the only video commit cited, and
+  `jmi/results-check/video.sh` recomputes them.
 - The raw drop-tower waveforms are "available from the corresponding authors
   on request", while the repository's manifests point to public BYU Box
   shares; the statement and the manifests should agree.
@@ -169,8 +171,8 @@ it).
    objective); the drop-test pipeline and the seven campaign check-in folders
    from `f6471ad` (40 MB); `simulations/` from `94e53a8` (98 MB, or about
    6 MB for the code, the write-ups and `outputs/bo_contrast/`);
-   `analysis/issue-134-video-velocity/` from `4e4c0c2` (5 MB), or from
-   `dff8299` (48 MB) if the JMI SI keeps its second video analysis;
+   `analysis/issue-134-video-velocity/` from `dff8299` (48 MB; the first
+   tracking at `4e4c0c2` is no longer cited);
    `analysis/cv-signal-audit/` from `1e17c3e` (1.6 MB), which the statement
    does not cite but SI Fig. S6 depends on; `edison-trajectories/bo-objectives-review/`
    and `manuscript/AI-USE.md`.

@@ -29,9 +29,11 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
 3. *Hypervolume.* The 56% gain is 35 to 38% with corny7 at its copy readings,
    and 35% without it (new Table 4). The percentage also depends strongly on
    the reference point (Supplementary table).
-4. *Rebound index.* From the video analysis on issue 134, the paper now says
-   that a low m·e² mostly marks a stiff specimen, not one that absorbs more
-   energy: where the index is defined, in the results, and in the limitations.
+4. *Rebound index.* Now from the corrected video tracking of issue 134. Video
+   of 27 specimens (three drops each) suggests that a low m·e² mostly marks a
+   stiff specimen, not one that absorbs more energy; the paper says "suggests"
+   and reports the index as run. The campaign's rebound fraction does not
+   clearly rank the filmed specimens like the video does (ρ = 0.37, p = 0.055).
 5. *Framing.* The loop is called human-in-the-loop, not autonomous. The
    introduction presents the prism as a candidate unit cell for metamaterials,
    without lattice claims, and compares the work with self-driving labs

@@ -3,7 +3,9 @@
 Three questions decide what the *Journal of Materials Informatics* version of the paper can
 claim. Every number below is recomputed from the committed snapshot in
 [`manuscript/data/`](../../manuscript/data/) by [`run.sh`](run.sh) (gawk only), and its output is
-[`results.txt`](results.txt). The replicate records are on the drop-test branch,
+[`results.txt`](results.txt). The video numbers of section 2 are recomputed by
+[`video.sh`](video.sh) from the issue 134 tracking at `dff8299` (output
+[`video.txt`](video.txt)). The replicate records are on the drop-test branch,
 `copilot/add-drop-test-protocol-again` at `f6471ad`, in `data/drop-tests/1sne-checkin/`
 (`README.md` and `ch5-fault-and-replicates.md`).
 
@@ -98,25 +100,35 @@ that the model learned something: it ranked untested designs before they were pr
 
 ## 2. The rebound index $I_\mathrm{reb} = m e^2$ (issue 134)
 
-Read through Marcus's 2026-12-28 comment and the round-7 reply (`dff8299` on
-`claude/issue-134-20261228-2039`). What the paper has to say:
+Read through Marcus's 2026-12-28 comment, the round-7 reply (`dff8299` on
+`claude/issue-134-20261228-2039`), and Justin's corrected report and comment of 2026-12-30
+(issue 134, comment 8212012595). [`video.sh`](video.sh) (gawk, with [`video.awk`](video.awk))
+recomputes every video number in the paper (Sections 2.3 and 3.7, Supplementary Note 8) from the
+round-6 and round-7 results at `dff8299`; its output is [`video.txt`](video.txt). The first
+tracking (2026-11-16, `4e4c0c2`) followed a neighboring vertex, so the paper no longer uses it.
+Justin's comment says too few specimens were filmed to establish significance, so the paper
+treats the video as suggestive. What the paper says:
 
-- **On this rig a low value mostly means a stiff specimen, not one that absorbs energy.** The
-  bottom joints ride the carriage. A stiff specimen barely deforms, rides the carriage back up
-  while the mat absorbs the impact, and scores low. A soft specimen deforms, isolates the top
-  (lower $t_{180}$) and springs back, so it scores high. Video tip ratios fall as $t_{180}$ rises
-  (Spearman $\rho = -0.65$ for the tip, $-0.72$ for the center of mass, 27 specimens).
-- **The campaign's timing-based $e$ is a weak proxy even for returned motion.** It ranks
-  specimens like the video tip ratio only at $\rho = 0.37$ to 0.42 (round 6), and on the wide
-  family its second event is the cables snapping taut 40 to 55 ms after impact, not a landing.
-- **So the two objectives pull against each other through stiffness,** and part of the front's
-  growth (batch 2 almost entirely, on the $I_\mathrm{reb}$ axis) rewarded stiff,
+- **Video of 27 specimens, three drops each, suggests that on this rig a low value mostly means
+  a stiff specimen, not one that absorbs energy.** The bottom joints ride the carriage. A stiff
+  specimen barely deforms, rides the carriage back up while the mat absorbs the impact, and
+  scores low. A soft specimen deforms, isolates the top (lower $t_{180}$) and springs back, so it
+  scores high. Video tip ratios fall as $t_{180}$ rises (Spearman $\rho = -0.65$, $p = 0.0002$,
+  for the tip; $-0.72$ for the center of mass), but the four wide, high-twist designs carry most
+  of the trend ($\rho = -0.44$, $p = 0.035$, among the other 23).
+- **The campaign's timing-based $e$ does not clearly rank the specimens like the video.**
+  Spearman $\rho = 0.37$ ($p = 0.055$) with the base $\Delta v$ and 0.42 ($p = 0.03$) with the
+  video's arrival speed. The vertex makes no ballistic hop: its peak speed is a median 6.2 times
+  the hop speed the timing implies. On the wide family the second event may be the cables
+  snapping taut 40 to 55 ms after impact (replicate video, PR #97), not a landing.
+- **So the two objectives may pull against each other through stiffness,** and part of the
+  front's growth (batch 2 almost entirely, on the $I_\mathrm{reb}$ axis) may have rewarded stiff,
   shock-amplifying specimens. Five of the nine batch-4 prints went to the tall corner the model
   predicted would rebound least; all five amplify.
 - **Marcus's open questions** (center of mass, $e > 1$, the integrated velocity at $r = 0.88$)
   are answered on issue 134; none of them rescues $I_\mathrm{reb}$ as an energy measure. The
-  discussion there is still open, so the paper reports the index as run and states what it
-  measures, without proposing a replacement.
+  discussion there is still open, so the paper reports the index as run and keeps the limitation
+  that it is not a validated measure of absorbed energy, without proposing a replacement.
 
 ## 3. Re-processing (J211 filter corner, wider rebound window): not run here
 

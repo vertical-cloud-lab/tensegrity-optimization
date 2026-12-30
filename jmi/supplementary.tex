@@ -4,8 +4,10 @@
 %
 % Started on 2026-12-29 from manuscript/supplementary.tex. Changes: JMI
 % numbering (Supplementary Note/Figure/Table N), the interim replicate-study
-% record of 2026-10-17 in place of the withheld paragraph, the second video
-% analysis of the rebound index, and the hypervolume reference-point table.
+% record of 2026-10-17 in place of the withheld paragraph, the video check
+% of the rebound index from the corrected issue #134 tracking (commit
+% dff8299; numbers recomputed by results-check/video.sh), and the
+% hypervolume reference-point table.
 %
 % Build (from jmi/): pdflatex supplementary; biber supplementary;
 %   pdflatex supplementary; pdflatex supplementary
@@ -108,9 +110,10 @@ hypercube sampling), RH (relative humidity), and CV (coefficient of
 variation). The two objectives are the transmissibility $t_{180}$ and the
 mass-weighted rebound index $I_{\mathrm{reb}} = m\,e_{\mathrm{reb}}^2$;
 the optimizer that recommended batches 2 to 4 minimized the first-power
-form $E_{\mathrm{reb}} = e_{\mathrm{reb}}\,m\,g\,h$ instead. On this rig
-a low rebound index mostly marks a stiff specimen rather than one that
-absorbs more energy (Supplementary Note~\ref{si:rebound}).
+form $E_{\mathrm{reb}} = e_{\mathrm{reb}}\,m\,g\,h$ instead. High-speed
+video of 27 specimens suggests that on this rig a low rebound index mostly
+marks a stiff specimen rather than one that absorbs more energy
+(Supplementary Note~\ref{si:rebound}).
 
 % -----------------------------------------------------------------------------
 \section{Positioning Against Prior Work}
@@ -770,10 +773,11 @@ and reserving print capacity for replicate specimens. The main text
 records how the campaign responded to these recommendations. We
 printed and tested the batch-3 plate three times, which measured
 the print-to-print scatter directly and produced the between-seat
-replication rule. The video check of Supplementary Note~\ref{si:rebound} showed that
-the ballistic reading does not give the rebound speed but ranks
-specimens similarly to the tracked rebound, so the rebound fraction
-remains a ranking index and a candidate constraint. The campaign
+replication rule. In the video check of Supplementary Note~\ref{si:rebound}
+the ballistic reading neither gives the rebound speed nor clearly ranks
+the 27 filmed specimens like the tracked rebound, so the rebound fraction
+remains the index the campaign optimized and a candidate constraint, not
+a validated measure. The campaign
 surrogate ingested per-session standard errors throughout, with the
 replication evidence carried as an interpretation bound rather than as
 an inflated noise term; the learned-noise re-analysis of
@@ -787,74 +791,101 @@ print-to-print and seating variation. Its drop tests are not complete.
 \section{Rebound Index: Video Check and First Power Versus Square}
 \label{si:rebound}
 % -----------------------------------------------------------------------------
-\paragraph{Video check of the rebound fraction.} We tracked the
-accelerometer-bearing top vertex in the \SI{959}{fps} clips of the 27
-specimens of batch 4 and the first two prints of batch 3, three filmed
-drops each (\href{\repo/issues/134}{issue~\#134}). The seed batch and
-batch 2 have no video, and the third-print and replicate specimens were
-filmed too far out to identify the instrumented vertex. Velocity is the
+\paragraph{Video check of the rebound fraction.} We compared the
+campaign's rebound fraction with high-speed video (\SI{959}{fps}) of the
+27 specimens of batch 4 and the first two prints of batch 3, three filmed
+drops each (81 drops; \href{\repo/issues/134}{issue~\#134}). The seed
+batch and batch 2 have no video, and the clips of the third print and
+the replicate specimens, filmed zoomed out, have not been tracked. We
+tracked the top vertex that the accelerometer
+cable enters. A first tracking of the same clips (November 2026)
+followed a neighboring top vertex; every number here comes from the
+re-tracked instrumented vertex (December 2026). Velocity is the vertical
 frame-to-frame displacement scaled by the specimen's printed overall
-height over its apparent height in pixels, averaged over \SI{20}{ms}
-windows that end \SI{5}{ms} before impact and begin \SI{5}{ms} after it.
-The vertex arrives at 4.48 to \SI{4.92}{m/s} and leaves at 0.42 to
-\SI{0.73}{m/s}, so its ratio of rebound to arrival speed (vertical
-components) is 0.088 to 0.154. The ballistic rebound fraction
-$e_{\mathrm{reb}}$ of the same specimens is 0.014 to 0.063, a median of
-0.24 times the video ratio (range 0.12 to 0.50), and the two rank the
-specimens similarly but loosely (Spearman $\rho = 0.52$, $p = 0.005$,
-$n = 27$). The ballistic reading assumes a free-flight hop of 0.3 to
-\SI{5.9}{mm} that starts at impact, whereas the video shows the vertex
-rising 12.5 to \SI{28.4}{mm} (median \SI{18.9}{mm}) back toward its
-resting height, mostly without leaving the carriage. The base $\Delta v$
-agrees with the video's total velocity change of the vertex (arrival
-plus rebound) to 1.4\% on average, an independent check of the video
-scale. A separate check of seven batch-4 drops measured the carriage
-bouncing back off the mat at 0.56 to \SI{0.64}{m/s}
-(\href{\repo/pull/97}{PR~\#97}), so the measured $\Delta v$ of 5.1 to
-\SI{5.4}{m/s} is the arrival speed plus that bounce. The video ratio
-falls as $t_{180}$ rises (Spearman $\rho = -0.59$, $p = 0.001$,
-$n = 27$): the attenuating designs return a larger share of their arrival
-speed. The second analysis below traces this to stiffness.
-The per-specimen values and statistics are archived with the manuscript
-data (\texttt{video-check/}); the tracking code and figures are at commit
-\href{\repo/tree/4e4c0c2}{4e4c0c2} (issue~\#134).
+height over its height in pixels. The arrival speed is the mean over the
+\SI{20}{ms} that end \SI{5}{ms} before impact, and the rebound speed is
+the largest upward velocity, averaged over three frames (\SI{3.1}{ms}),
+within \SI{50}{ms} after impact.
 
-\paragraph{Second video analysis: what the rebound index ranks.} A second
-analysis of the same clips, carried out in December 2026 and discussed
-on \href{\repo/issues/134}{issue~\#134}, tracked the top vertex and the
-specimen's center of mass separately and compared both with the
-carriage. It changes how the rebound index should be read. The
-specimen's base rides the carriage, so the motion the top vertex returns
-is the sum of the carriage's bounce off the mat and the specimen's own
-spring-back. For the tall, low-twist designs ($\theta = 40^\circ$) the
-carriage accounts for about 92\% of the center-of-mass peak rebound
-speed; for the wide, high-twist designs ($\theta \approx 80^\circ$) it
-accounts for about 27\%, and the rest is the specimen's own
-spring-back. A stiff specimen therefore rides the carriage back up
-while the mat absorbs the impact and scores a low rebound fraction
-without absorbing much energy itself, and a compliant specimen deforms,
-isolates its top vertex (a low $t_{180}$), and springs back, so it scores
-high. Across the 27 filmed specimens the video ratio of rebound to
-arrival speed falls as $t_{180}$ rises (Spearman $\rho = -0.65$ for the
-top vertex and $-0.72$ for the center of mass, whose ratios span 0.145
-to 0.220), and no ratio exceeds 0.39, so nothing in the video implies a
-rebound faster than the arrival. In this analysis the campaign's
-ballistic $e_{\mathrm{reb}}$ ranks the specimens like the video ratio
-only at $\rho = 0.37$ ($p = 0.055$) when normalized by the base
-$\Delta v$ and $\rho = 0.42$ ($p = 0.03$) when normalized by the video's
-arrival speed. On this rig the index is thus mainly a stiffness index,
-and the anticorrelation of the two objectives is one property seen
-twice rather than a trade-off between two mechanisms. The main text
-reports the campaign as it ran, on the index it optimized, and does not
-read a low $I_{\mathrm{reb}}$ as better energy absorption.
+The vertex arrives at 4.49 to \SI{4.86}{m/s}. On the way back up it
+peaks at 0.68 to \SI{1.28}{m/s} on the 23 tall, low-twist designs
+($\theta = 40^\circ$), 1.6 to \SI{8.8}{ms} after impact, and at 1.41 to
+\SI{1.75}{m/s} on the four wide, high-twist designs
+($\theta = 80^\circ$, corny6 to corny9), 26 to \SI{38}{ms} after impact.
+Its ratio of rebound to arrival speed is 0.14 to 0.28 on the first group
+and 0.31 to 0.39 on the second, and the three drops of a specimen agree
+closely (largest standard deviation 0.025). The ballistic reading does
+not describe this motion. It assumes a free-flight hop of 0.3 to
+\SI{5.9}{mm} that starts at impact at 0.08 to \SI{0.34}{m/s}, whereas
+the vertex's peak speed is a median 6.2 times larger (range 2.7 to 15.8),
+and after the peak the vertex, held by the structure and riding the
+carriage, rises only 13 to \SI{27}{mm} on the $40^\circ$ designs and 8
+to \SI{12}{mm} on the $80^\circ$ designs, against 23 to \SI{87}{mm} and
+93 to \SI{162}{mm} in free flight from the peak. The campaign's
+$e_{\mathrm{reb}}$ of the same specimens is 0.014 to 0.063, a median of
+0.14 times the video ratio (range 0.06 to 0.32), and it does not rank
+the specimens like the video does (Spearman $\rho = 0.37$, $p = 0.055$,
+$n = 27$; $\rho = 0.42$, $p = 0.03$, with the video's arrival speed in
+place of $\Delta v$). The base $\Delta v$ of 5.10 to \SI{5.41}{m/s} is
+the carriage's whole change of velocity: it differs from the carriage's
+tracked arrival speed plus its peak rebound speed (0.62 to
+\SI{0.88}{m/s}) by $-0.09 \pm \SI{0.18}{m/s}$ (mean and standard
+deviation over specimens), an independent check of the video scale, and
+exceeds the vertex's arrival speed by \SI{0.63}{m/s} on average. It
+varies little between specimens, so it inflates the denominator of
+$e_{\mathrm{reb}}$ by a similar amount for every design. The video ratio
+falls as $t_{180}$ rises (Spearman $\rho = -0.65$, $p = 0.0002$,
+$n = 27$), but the four $80^\circ$ designs, which have the lowest
+$t_{180}$ and the highest ratios, carry most of this trend (among the
+other 23, $\rho = -0.44$, $p = 0.035$).
+
+\paragraph{What the rebound index may rank.} The same tracks, compared
+with the carriage's, suggest why. The specimen's base rides the
+carriage, so the motion the top vertex returns is the sum of the
+carriage's bounce off the mat and the specimen's own spring-back. On the
+$40^\circ$ designs the vertex peaks together with the carriage and only
+\SI{0.13}{m/s} faster on average, and at the peak of the specimen's
+center of mass (taken as the mean of the vertex and carriage
+velocities) the carriage supplies about 92\% of the speed. On the
+$80^\circ$ designs the vertex peaks 0.77 to \SI{1.09}{m/s} above the
+carriage, 22 to \SI{32}{ms} after it, and the carriage supplies about
+27\% of the center-of-mass peak; the rest is the specimen's own
+spring-back. A stiff specimen would then ride the carriage back up while
+the mat absorbs the impact and score a low rebound fraction without
+absorbing much energy itself, and a compliant specimen would deform,
+isolate its top vertex (a low $t_{180}$) and spring back, scoring high.
+The center-of-mass ratio (0.145 to 0.220) falls as $t_{180}$ rises
+slightly more clearly than the vertex ratio (Spearman $\rho = -0.72$,
+$p = 3 \times 10^{-5}$; among the $40^\circ$ designs $\rho = -0.57$,
+$p = 0.004$). No filmed drop returns more than 0.39 of its arrival
+speed, so nothing in the video implies a rebound faster than the
+arrival. Replicate copies of two wide designs (corny7 and corny8),
+filmed for the replicate study, fold on impact and snap upright 40 to
+\SI{55}{ms} later with their feet on the plate
+(\href{\repo/pull/97}{PR~\#97}), which may be the second contact that
+sets $t_{\mathrm{second}}$. These observations rest on 27 specimens
+filmed three times each, only four of which visibly deform, and the
+issue~\#134 analysis notes that too few specimens were filmed to
+establish significance. We therefore read them as suggesting, not
+establishing, that on this rig the index mainly tracks stiffness and
+that the anticorrelation of the two objectives is one property seen
+twice. The main text reports the campaign as it ran, on the index it
+optimized, and does not read a low $I_{\mathrm{reb}}$ as better energy
+absorption. The per-specimen and per-drop values are in
+\texttt{results/\allowbreak round6\_*.csv} and
+\texttt{results/\allowbreak round7\_*.csv} under
+\texttt{analysis/\allowbreak issue-134-video-velocity/} at commit
+\href{\repo/tree/dff8299}{dff8299}, and
+\texttt{jmi/\allowbreak results-check/\allowbreak video.sh} recomputes
+every number in this note from them.
 
 \paragraph{First power versus square.} Returned kinetic energy scales
 with the \emph{square} of a velocity ratio, so $I_{\mathrm{reb}}$ weights
 rebound the way an energy-based score would. It is still not an energy.
 Multiplied by $g h$, it would give the kinetic energy of the whole
 specimen at the hop speed, but only the top-vertex subassembly moves,
-and the video check above shows that the ballistic reading of the
-second contact does not give the hop speed. Squaring also halves the
+and in the video check above the vertex does not make the ballistic hop
+that the reading of the second contact assumes. Squaring also halves the
 leverage of mass, because ranking by $m\,e_{\mathrm{reb}}^2$ is the same
 as ranking by $\sqrt{m}\,e_{\mathrm{reb}}$. The change of form moves the
 record only at the margins. Because $g h$ is the same for every drop,
@@ -1077,8 +1108,9 @@ detector sits at its \SI{15}{ms} floor, or finds several candidates, in
 all six corny7 and corny8 sessions: the knock rings for longer than the
 start of the search window. High-speed video of these sessions shows the
 wide corny7 and corny8 cells folding and snapping upright 40 to
-\SI{55}{ms} after impact, so on these designs the later burst in the
-top-vertex signal is the tendons re-tensioning rather than a landing.
+\SI{55}{ms} after impact, which suggests that on these designs the later
+burst in the top-vertex signal is the tendons re-tensioning rather than
+a landing.
 The corny2 copies give $E_{\mathrm{reb}}$ of 9.81, 7.02, and
 \SI{9.06}{mJ} against \SI{9.22}{mJ} for the first print.
 
@@ -1386,8 +1418,8 @@ stands for the accelerometer. Each drop starts at \SI{5.30}{m/s}, the
 mean base velocity change $\Delta v$ of the campaign sessions. By the
 video check of Supplementary Note~\ref{si:rebound}, $\Delta v$ includes the
 carriage's bounce off the mat, so this start speed is about
-\SI{0.6}{m/s} above the measured arrival speed (4.48 to
-\SI{4.92}{m/s}). Each drop runs for
+\SI{0.7}{m/s} above the mean arrival speed of the filmed top vertex
+(\SI{4.62}{m/s}; range 4.49 to \SI{4.86}{m/s}). Each drop runs for
 \SI{40}{ms} at a \SI{20}{\micro s} time step. The simulator reports
 $t_{180}$ as the ratio of the CFC-180-filtered peak accelerations at
 the top vertex and the base, using the SAE~J211/1 Appendix~C recipe

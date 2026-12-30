@@ -61,9 +61,14 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
 - Hypervolume: 56% as reported, 35 to 38% with corny7 at its copy readings,
   35% without corny7 (Table 4), and strongly dependent on the reference
   point (Supplementary Table 7).
-- The rebound index is described as what it mostly measures on this rig,
-  stiffness (issue 134), where it is defined, in the results and in the
-  limitations. The campaign optimized it, and the paper reports it as run.
+- The rebound index: high-speed video of 27 specimens, three drops each,
+  suggests that on this rig it mostly tracks stiffness (issue 134). The
+  paper says so, as a suggestion, where the index is defined, in the
+  results and in the limitations; the campaign optimized it, and the paper
+  reports it as run. The video numbers come from the corrected tracking
+  (commit `dff8299`) and are recomputed by `results-check/video.sh`; the
+  first tracking (`4e4c0c2`) followed the wrong vertex and is no longer
+  cited.
 - The re-processing with the SAE J211 filter corner and a wider rebound
   window was not possible: the raw captures are on Box rather than in the
   repository, batch 2 lacks manifests for seven of its nine sessions, and

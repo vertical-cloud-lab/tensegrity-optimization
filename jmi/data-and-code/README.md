@@ -25,9 +25,9 @@ it:
 | Bayesian-optimization campaign code, experiment states, predictions, slicer projects, CAD | `claude/issue-98-20260821-0103` @ `65ff978` | No |
 | Drop-test pipeline and per-drop session records, replicate records | `copilot/add-drop-test-protocol-again` @ `f6471ad` | No |
 | Simulators and the simulation-only campaign | `copilot/explore-simulations-for-tensegrity` @ `94e53a8` | No |
-| Video tracking (rebound check, and the second analysis in the SI) | `4e4c0c2`, `dff8299` (no PR) | No |
+| Video tracking behind the rebound check (issue 134, the instrumented vertex re-tracked in December 2026; the first tracking at `4e4c0c2` followed the wrong vertex and is no longer cited) | `dff8299` (no PR) | No |
 | Joint study (Supplementary Figure 1) | `copilot/explore-joint-design-for-petg-tpu` @ `2a644f5` | No |
-| JMI results check, redrawn Figure 1 panel, graphical abstract | this branch @ `6dcaa96` | No |
+| JMI results check, redrawn Figure 1 panel, graphical abstract | this branch @ `6dcaa96`; the video check (`results-check/video.sh`) @ `675d221` | No |
 | Raw accelerometer captures (about 17 GB) | public BYU Box folders, listed in `box-ids.json` manifests @ `f6471ad` | No |
 | High-speed videos (about 56 GB) | BYU Box | No |
 
