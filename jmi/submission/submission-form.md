@@ -40,7 +40,7 @@ manufacturing; closed-loop experimentation; shock attenuation
 
 ## Authors (order as in the manuscript; affiliations unchanged)
 
-All five: Department of Mechanical Engineering, Brigham Young University,
+All six: Department of Mechanical Engineering, Brigham Young University,
 Provo, UT 84602, USA.
 
 | # | Author | E-mail | ORCID | Notes |
@@ -48,15 +48,18 @@ Provo, UT 84602, USA.
 | 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 | equal contribution (1 to 3) |
 | 2 | Audrey K. Christiansen | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
 | 3 | Jinkwan Han | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
-| 4 | Jeffrey R. Hill | jeff.hill@byu.edu | **[to add]** | equal contribution (4 and 5); corresponding author |
-| 5 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 | equal contribution (4 and 5); corresponding author; submitting author |
+| 4 | Justin Bal | **[to add]** | **[to add]** | not in either equal-contribution group |
+| 5 | Jeffrey R. Hill | jeff.hill@byu.edu | **[to add]** | equal contribution (5 and 6); corresponding author |
+| 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 | equal contribution (5 and 6); corresponding author; submitting author |
 
 Marcus Madsen gave the e-mail and ORCID in row 1 on PR #76 (2026-12-29); the ORCID’s
-check digit is valid. Sterling Baird gave the ORCID in row 5 on PR #151
+check digit is valid. Sterling Baird gave the ORCID in row 6 on PR #151
 (2026-12-30); its check digit is valid, and the public ORCID record carries
 his name. Rows 2 and 3 assume BYU e-mail addresses, as decided
-for all five authors on 2026-09-15, but Audrey and Jinkwan still have to
-approve the addresses and give their ORCIDs.
+for the five original authors on 2026-09-15, but Audrey and Jinkwan still have to
+approve the addresses and give their ORCIDs. Justin Bal became an author
+on PR #151 (2026-12-30), fourth and outside the co-first group; his
+e-mail address and ORCID iD are still to add.
 
 Correspondence: Jeffrey R. Hill and Sterling G. Baird, Department of
 Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
@@ -79,15 +82,18 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 [`credit-draft.md`](credit-draft.md)]**
 
 Conceptualization: Baird SG, Hill JR. Methodology: Madsen ME,
-Christiansen AK, Han J, Baird SG. Investigation (printing and drop
-testing): Madsen ME, Christiansen AK, Han J. Validation (replicate
-study): Christiansen AK, Han J **[confirm]**. Data curation: Madsen ME,
-Han J. Software, formal analysis and visualization: Baird SG, with the AI
-tools named below. Resources (drop tower and laboratory): Hill JR.
-Supervision: Hill JR, Baird SG. Project administration: Baird SG. Funding
-acquisition: Hill JR, Baird SG **[confirm]**. Writing, original draft:
-Baird SG. Writing, review and editing: Madsen ME, Christiansen AK, Han J,
-Hill JR, Baird SG.
+Christiansen AK, Han J, Bal J **[confirm]**, Baird SG. Investigation
+(printing and drop testing): Madsen ME, Christiansen AK, Han J.
+Validation: Christiansen AK, Han J **[confirm]** (replicate study), Bal J
+**[confirm]** (video check of the rebound measurement). Data curation:
+Madsen ME, Han J. Formal analysis: Baird SG, with the AI tools named
+below; Bal J **[confirm]** (high-speed video). Software and
+visualization: Baird SG, with the AI tools named below. Resources (drop
+tower and laboratory): Hill JR. Supervision: Hill JR, Baird SG. Project
+administration: Baird SG. Funding acquisition: Hill JR, Baird SG
+**[confirm]**. Writing, original draft: Baird SG. Writing, review and
+editing: Madsen ME, Christiansen AK, Han J, Bal J **[confirm]**, Hill JR,
+Baird SG.
 
 **Availability of data and materials**
 
@@ -153,11 +159,11 @@ comment field for that reviewer. If the form has no such field, add both
 to the cover letter after "Suggested reviewers are listed in the
 submission form."
 
-1. Filipe Amarante dos Santos met once with the student authors, on
-   2026-07-23, and gave general feedback on the project; he is not a
+1. Filipe Amarante dos Santos met once with student authors of this work,
+   on 2026-07-23, and gave general feedback on the project; he is not a
    co-author or collaborator on this work.
-2. Juan E. Florez-Coronel met with the student authors in October 2026 and
-   sent comments on our optimization code, some of which led to the
+2. Juan E. Florez-Coronel met with student authors of this work in October
+   2026 and sent comments on our optimization code, some of which led to the
    re-analysis of the surrogate model that the paper reports; he is not a
    co-author or collaborator on this work.
 
@@ -179,12 +185,21 @@ What the project's threads show, checked on 2026-12-30:
   The learned-noise re-analysis in Section 3.4 and Supplementary Figures 5
   and 6 (`analysis/bo-review/` at `7fce855`) answers that review. The
   threads do not record the October meeting; that date is Sterling's.
+- **Justin Bal** (an author since 2026-12-30): neither contact names him.
+  His first post on the repository is on 2026-09-29 ([issue #114](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/114)),
+  after the Santos meeting, and the threads do not say who attended the
+  October meeting with Florez-Coronel. The notes above therefore say
+  "student authors of this work", not "the student authors". **[Justin:
+  say if you met either of them]**
 - **Both:** neither is an author or one of the project's collaborators
   (Dotov and Gu, [issue #135](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/135)); neither is on the JMI
   boards or a guest editor of the special topic; and their OpenAlex records
-  (all works since 2021, scanned locally for the five author surnames)
-  show no work co-authored with any author. Neither is at BYU or at one of
-  Sterling's institutions.
+  (all works since 2021, scanned locally for the five original author
+  surnames) show no work co-authored with any author. For Bal, added on
+  2026-12-30, their works since 2021 listed by their ORCID records and
+  Crossref (Santos 21, Florez-Coronel 1) were scanned locally for the
+  surname, with no match. Neither is at BYU or at one of Sterling's
+  institutions.
 
 Editors with ties to the authors (for the editor's information, if the
 form asks): Taylor D. Sparks (Junior Editorial Board; Sterling's PhD
@@ -210,7 +225,10 @@ publication list and institutions (BYU, Colorado School of Mines, NASA
 Langley, University of Utah, Acceleration Consortium, Meta). The authors'
 names were not sent to any outside service. All five pass all four checks:
 no co-authored work since 2021, not at BYU, not a guest editor, no shared
-institution with Sterling.
+institution with Sterling. On 2026-12-30 the five and the two alternates
+were also checked for the new author, Bal: their works since 2021 listed by
+their ORCID records and Crossref, scanned locally, have no co-author with
+that surname.
 
 | # | Reviewer | Affiliation | E-mail (official page) | Why this reviewer |
 |---|---|---|---|---|

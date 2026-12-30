@@ -23,8 +23,8 @@ Dear Professor Zhang and Guest Editors,
 
 We submit our manuscript "Experiment-Driven Bayesian Optimization of the
 Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures"
-by Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han, Jeffrey R. Hill and
-Sterling G. Baird for consideration as a Research Article. This article is
+by Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han, Justin Bal,
+Jeffrey R. Hill and Sterling G. Baird for consideration as a Research Article. This article is
 for the Special Topic AI-Driven Inverse Design and Automated Platforms for
 Metamaterials.
 

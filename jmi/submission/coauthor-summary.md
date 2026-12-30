@@ -50,9 +50,12 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
 9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper,
    and his ORCID iD is in the form and the Word copy. Licenses: MIT for code,
    CC BY 4.0 for data and figures, now stated in the paper and the repository.
-   The Acknowledgments thank Justin Bal for the video analysis of issue 134.
    Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
    with their earlier feedback to the students declared to the editor.
+10. *Justin Bal is an author* (Sterling, PR #151, 2026-12-30): fourth, outside
+   the co-first group, so the Acknowledgments no longer thank him. His roles
+   are violet drafts: methodology, validation and formal analysis of the
+   high-speed video, and review and editing.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
@@ -75,6 +78,8 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
   or mdt6ja from the July print-defects study? Confirm the Validation role.
 - **Jinkwan:** confirm the Validation role and the account of plate 1 in the
   Supplementary replicate record.
+- **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
+  send your ORCID iD and e-mail address.
 - **Jeff:** your roles (conceptualization, resources, supervision, funding);
   the Mentored Research Grant award number and any other funding; agreement
   to JMI as co-corresponding author.
