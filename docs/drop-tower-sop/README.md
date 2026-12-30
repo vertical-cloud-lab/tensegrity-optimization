@@ -82,3 +82,10 @@ any shank length and an empty hole shows that a key is missing.
   `python keyholder.py <output-dir>`.
 
 <img src="safety-key-holder/render-with-keys.jpg" width="260" alt="Safety key holder with both keys in it (rendering; the keys are simplified)">
+
+## Camera remote (Sony RM-VPR1)
+
+[`camera-remote/`](camera-remote/README.md) has the specifications and
+operating instructions of the Sony RM-VPR1, the wired remote used to start the
+camera from outside the exclusion zone (SOP section 6.3), with notes on using it
+with the RX100 IV at the drop tower. Added 2026-12-30.
