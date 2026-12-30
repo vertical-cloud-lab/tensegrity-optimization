@@ -17,10 +17,10 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
 
 **Changes since the version you last read** (your group review of 2026-11-05)
 
-1. *November (JMD and arXiv versions).* Methods, Results and Discussion were
-   condensed; the analysis filter is now described as it was run; the AI use
-   is disclosed in full. The arXiv preprint (2026-11-28, CC BY 4.0) is still
-   on hold in moderation.
+1. *November drafts.* Methods, Results and Discussion were condensed; the
+   analysis filter is now described as it was run; the AI use is disclosed in
+   full. The arXiv submission (2026-11-28) was never announced, and Sterling
+   asked arXiv to withdraw it (2026-12-30); a ChemRxiv preprint is planned.
 2. *The best design is no longer the headline.* corny7's 0.803 is one print.
    Its three copies, tested on 2026-10-17 in sessions with instrument faults,
    read 0.91 to 0.97, so the paper calls the design's value unconfirmed. It

@@ -56,8 +56,8 @@ the MIT license for code and **CC BY 4.0** for data and figures.
 - **Code:** the repository has the MIT license on main since 2026-12-09
   ([PR #146](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/146)),
   but none of the commits the paper cites contains the file.
-- **Data and figures:** CC BY 4.0, the same license as the arXiv preprint
-  and as JMI's published articles.
+- **Data and figures:** CC BY 4.0, the same license as the planned
+  ChemRxiv preprint and as JMI's published articles.
 - **In the repository:** `LICENSE` (main's MIT file, byte for byte),
   `LICENSE-data` (CC BY 4.0) and `LICENSES.md` (which files each covers,
   and the third-party files that keep their own terms) were added at the

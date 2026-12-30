@@ -1,7 +1,8 @@
 # Code and data coverage of the paper
 
 Written 2026-12-29 for the Journal of Materials Informatics (JMI) adaptation
-of the arXiv version (`arxiv/main.tex`) and its Supplementary Information
+of the arXiv draft (`arxiv/main.tex`; submitted 2026-11-28, never announced,
+withdrawal requested 2026-12-30) and its Supplementary Information
 (`manuscript/supplementary.tex`). For each code or data location the paper
 depends on: where it lives, its size, whether Zenodo v0.1.0 holds it, and
 whether a LICENSE file covers it. The figure-by-figure view is in
@@ -106,7 +107,7 @@ are only on Box.
   code and data with no stated terms.
 - MIT is a software license. Whether it is meant to cover the measurement
   data, photographs and videos as well is for the authors to decide and state;
-  the arXiv preprint itself is CC BY 4.0.
+  the arXiv draft was submitted under CC BY 4.0.
 - **Decided on 2026-12-30** (PR #151): MIT for code, CC BY 4.0 for data and
   figures. `LICENSE`, `LICENSE-data` and `LICENSES.md` were added at the root
   of the JMI AI-history branch, and the JMI Data Availability Statement says

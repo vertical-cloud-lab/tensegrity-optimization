@@ -55,10 +55,9 @@ was run. The code and data are public
 archive <https://doi.org/10.5281/zenodo.25076912>), and the Supplementary
 Materials hold the full replicate record.
 
-An earlier version of this manuscript was submitted to arXiv on 28 November
-2026 under a CC BY 4.0 license (submission 8442248). It is still in
-moderation, so it has no arXiv identifier or DOI yet; we will send both to
-the editorial office when they are assigned. \textcolor{toconfirm}{[Keep or
+We plan to post a preprint of this manuscript on ChemRxiv under a CC BY 4.0
+license and will send its DOI to the editorial office once it is assigned.
+\textcolor{toconfirm}{[Keep or
 delete: An extended abstract of early campaign results was presented at the
 ASME IDETC-CIE 2026 conference.]} The manuscript is not under consideration
 elsewhere, and all authors have approved this submission. We used AI tools in

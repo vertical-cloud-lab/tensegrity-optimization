@@ -66,11 +66,15 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 
 ## Preprint and prior dissemination
 
-- **Preprint:** submitted to arXiv on 2026-11-28 under CC BY 4.0
-  (submission `submit/8442248`). It is on hold in moderation, so it has no
-  arXiv identifier or DOI yet. JMI's editorial policies ask for the
-  preprint's DOI and license; the cover letter gives the license and says
-  the DOI will follow.
+- **Preprint:** none posted. The authors plan to post one on ChemRxiv
+  under CC BY 4.0 (files and form fields in
+  [`../chemrxiv/`](../chemrxiv/CHEMRXIV-SUBMISSION.md)). JMI's editorial
+  policies (section 12.1) allow preprints and ask for the preprint's DOI and
+  license; the cover letter gives the plan and the license and says the DOI
+  will follow.
+- *Not to paste:* the arXiv submission of 2026-11-28 (`submit/8442248`) was
+  never announced. Sterling asked arXiv to withdraw it on 2026-12-30; arXiv
+  has not confirmed yet.
 - **Conference:** an extended abstract of early campaign results was
   presented at ASME IDETC-CIE 2026 (Track DAC-10) **[confirm, and whether
   it is in the proceedings]**.
@@ -124,7 +128,7 @@ Before publication we will archive on Zenodo a version that includes all of the 
 
 **AI and AI-assisted tools statement**
 
-We used AI tools under our direction throughout this project, for code, analysis, figures, and manuscript text, and we reviewed their output at every step. Claude Code (Anthropic) ran mostly as a GitHub Action, from June to December 2026, and in local command-line sessions from September to December 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5, Fable 5, and Fable 5.1. In December 2026 it also recomputed the hypervolume, ranking, and replicate numbers reported here from the archived data and drafted the revisions made since the preprint (Claude Opus 5.5). The GitHub Copilot coding agent, mostly with Claude Opus 4.6 to 4.8, worked on the project from March to July 2026, and the Copilot command-line interface and Copilot Autofix were used between March and June 2026. The Edison Scientific platform produced mock peer reviews of earlier drafts, literature and reference checks, the review of the objective choices in Section 3.7, and an audit of the simulated campaign, from February to September 2026. The faster-whisper speech-to-text model transcribed the co-authors' recorded reviews of the draft. Supplementary Materials 2 lists every prompt in the public record, word for word, with a guide to the team's technical discussion on GitHub, and its companion file gives the tools' posted outputs and that discussion in full. Section 2.6 describes how we checked this work, and the repository file `manuscript/AI-USE.md` lists each tool, model, access route, and date range. The human authors have reviewed the manuscript in full and take responsibility for it. **[true only once every author has read this version]**
+We used AI tools under our direction throughout this project, for code, analysis, figures, and manuscript text, and we reviewed their output at every step. Claude Code (Anthropic) ran mostly as a GitHub Action, from June to December 2026, and in local command-line sessions from September to December 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5, Fable 5, and Fable 5.1. In December 2026 it also recomputed the hypervolume, ranking, and replicate numbers reported here from the archived data and drafted the text revisions made in December 2026 (Claude Opus 5.5). The GitHub Copilot coding agent, mostly with Claude Opus 4.6 to 4.8, worked on the project from March to July 2026, and the Copilot command-line interface and Copilot Autofix were used between March and June 2026. The Edison Scientific platform produced mock peer reviews of earlier drafts, literature and reference checks, the review of the objective choices in Section 3.7, and an audit of the simulated campaign, from February to September 2026. The faster-whisper speech-to-text model transcribed the co-authors' recorded reviews of the draft. Supplementary Materials 2 lists every prompt in the public record, word for word, with a guide to the team's technical discussion on GitHub, and its companion file gives the tools' posted outputs and that discussion in full. Section 2.6 describes how we checked this work, and the repository file `manuscript/AI-USE.md` lists each tool, model, access route, and date range. The human authors have reviewed the manuscript in full and take responsibility for it. **[true only once every author has read this version]**
 
 **Financial support and sponsorship**
 

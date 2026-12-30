@@ -53,7 +53,7 @@ have; listed again at the end).
 | S24 | 93% simulation result without its caveat. | fixed: the contributions list now gives the control-pair result |
 | S25 | SI "no ratio exceeds 0.39" is undefined. | fixed 2026-12-30: "no filmed drop returns more than 0.39 of its arrival speed" |
 | S26 | Replicate plan endpoints E1 to E4 cited but not included. | authors |
-| S27 | "This version" wording implies an undisclosed earlier version. | fixed: "since the preprint"; the cover letter discloses the arXiv submission |
+| S27 | "This version" wording implies an undisclosed earlier version. | fixed: "since the preprint"; the cover letter discloses the arXiv submission. 2026-12-30: the arXiv submission was never announced and its withdrawal was requested, so the AI statement now says "the text revisions made in December 2026" and the cover letter says the authors plan to post a preprint on ChemRxiv |
 | S28 | Acknowledgments name no one and sit outside Declarations. | partly: moved into Declarations; names are an author decision (marked in violet) |
 | S29 | Four sentences that sell rather than inform. | fixed: all four rewritten |
 | S30 | Repetition of the stiffness and corny7 caveats; Section 2.6 repeats the AI statement. | authors (a cut the authors should make, since each caveat sits where a reader may land) |
@@ -71,7 +71,7 @@ Left: 3 (Fig. 1 label overlap and 5 pt labels), 10 (p. 24), 14 (corny2 copies
 quoted in $E_{reb}$), 16 (walking-aid tips, part of the authors' plan), 17
 (Limitations is one long paragraph), 18 to 20 and 23 (SI tables and draft
 wording that needs the authors), 24 (missing DOIs for refs. 6, 7, 10; spacing
-in some DOIs; "2nd ed."), 26 and 27 (Figs. 4 and 5 come from the preprint
+in some DOIs; "2nd ed."), 26 and 27 (Figs. 4 and 5 come from the November 2026
 figure scripts), 28 to 31 (layout; JMI typesets accepted papers), 32 (keyword
 "mechanical metamaterials" kept: the paper calls the prism a candidate unit
 cell).
