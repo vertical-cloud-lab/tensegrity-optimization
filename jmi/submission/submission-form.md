@@ -13,6 +13,7 @@ one, edit the other.
   through the journal's online system (link on the
   [author instructions](https://www.oaepublish.com/jmi/author_instructions)).
 - **Article type:** Research Article.
+- **Submitting author:** Sterling G. Baird (decided on PR #151, 2026-12-30).
 - **Special topic:** AI-Driven Inverse Design and Automated Platforms for
   Metamaterials ([topic page](https://www.oaepublish.com/specials/jmi.10531);
   guest editors Ankit Agrawal, Jie Wang, Sheng Sun). Closes 2026-12-31. The
@@ -48,7 +49,7 @@ Provo, UT 84602, USA.
 | 2 | Audrey K. Christiansen | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
 | 3 | Jinkwan Han | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
 | 4 | Jeffrey R. Hill | jeff.hill@byu.edu | **[to add]** | equal contribution (4 and 5); corresponding author |
-| 5 | Sterling G. Baird | sterling.baird@byu.edu | **[to add]** | equal contribution (4 and 5); corresponding author; submitting author **[confirm]** |
+| 5 | Sterling G. Baird | sterling.baird@byu.edu | **[to add]** | equal contribution (4 and 5); corresponding author; submitting author |
 
 Marcus Madsen gave the e-mail and ORCID in row 1 on PR #76 (2026-12-29); the ORCID’s
 check digit is valid. Rows 2 and 3 assume BYU e-mail addresses, as decided

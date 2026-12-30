@@ -47,6 +47,7 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
    the connector to its extension cable; Audrey printed the replicate plates
    and Jinkwan tested plate 1 (now a draft Validation role). The paper also
    gives the batch-4 test dates and when the seat gauge was introduced.
+9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
@@ -72,6 +73,6 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
   the Mentored Research Grant award number and any other funding; agreement
   to JMI as co-corresponding author.
 - **Sterling:** submit now with these claims, or wait for a corny7 re-test;
-  who submits; a Zenodo version that holds every commit the paper cites; the
-  reviewer list; naming the student behind the video analysis in the
+  a Zenodo version that holds every commit the paper cites; the reviewer
+  list; naming the student behind the video analysis in the
   Acknowledgments.
