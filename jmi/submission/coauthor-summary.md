@@ -10,17 +10,17 @@ header-includes:
 
 # Tensegrity paper for JMI: what changed and what you need to confirm
 
-Prepared 2026-12-29 for submission to the *Journal of Materials Informatics*
-special topic on metamaterials on **Thursday 2026-12-31**. Files: `jmi/` on the
-branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
-`supplementary.pdf`, `submission/cover-letter.pdf`.
+Prepared 2026-12-29, updated 2026-12-30, for submission to the *Journal of
+Materials Informatics* special topic on metamaterials on **Thursday
+2026-12-31**. Files: `jmi/` on the branch `claude/jmi-ai-history-20261229`
+(PR #151): `manuscript.pdf`, `supplementary.pdf`, `submission/cover-letter.pdf`.
 
 **Changes since the version you last read** (your group review of 2026-11-05)
 
 1. *November drafts.* Methods, Results and Discussion were condensed; the
-   analysis filter is now described as it was run; the AI use is disclosed in
-   full. The arXiv submission (2026-11-28) was never announced, and Sterling
-   asked arXiv to withdraw it (2026-12-30); a ChemRxiv preprint is planned.
+   filter is described as it was run; the AI use is disclosed in full. The
+   arXiv submission was never announced and is being withdrawn; a ChemRxiv
+   preprint is planned instead.
 2. *The best design is no longer the headline.* corny7's 0.803 is one print.
    Its three copies, tested on 2026-10-17 in sessions with instrument faults,
    read 0.91 to 0.97, so the paper calls the design's value unconfirmed. It
@@ -29,11 +29,10 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
 3. *Hypervolume.* The 56% gain is 35 to 38% with corny7 at its copy readings,
    and 35% without it (new Table 4). The percentage also depends strongly on
    the reference point (Supplementary table).
-4. *Rebound index.* Now from the corrected video tracking of issue 134. Video
-   of 27 specimens (three drops each) suggests that a low m·e² mostly marks a
-   stiff specimen, not one that absorbs more energy; the paper says "suggests"
-   and reports the index as run. The campaign's rebound fraction does not
-   clearly rank the filmed specimens like the video does (ρ = 0.37, p = 0.055).
+4. *Rebound index.* From the corrected video tracking of issue 134, video of
+   27 specimens (three drops each) suggests that a low m·e² mostly marks a
+   stiff specimen, not one that absorbs more energy. The campaign's rebound
+   fraction does not clearly rank them like the video ($\rho = 0.37$, $p = 0.055$).
 5. *Framing.* The loop is called human-in-the-loop, not autonomous. The
    introduction presents the prism as a candidate unit cell for metamaterials,
    without lattice claims, and compares the work with self-driving labs
@@ -49,28 +48,28 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
    the connector to its extension cable; Audrey printed the replicate plates
    and Jinkwan tested plate 1 (now a draft Validation role). The paper also
    gives the batch-4 test dates and when the seat gauge was introduced.
-9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper,
-   and his ORCID iD is in the form and the Word copy. Licenses: MIT for code,
-   CC BY 4.0 for data and figures, now stated in the paper and the repository.
+9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper
+   (his ORCID iD is in). Licenses: MIT for code, CC BY 4.0 for data and
+   figures, stated in the paper and the repository.
    Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
    with their earlier feedback to the students declared to the editor.
 10. *Justin Bal is an author* (Sterling, PR #151, 2026-12-30): fourth, outside
    the co-first group, so the Acknowledgments no longer thank him. His roles
    are violet drafts: methodology, validation and formal analysis of the
-   high-speed video, and review and editing.
+   high-speed video, and review and editing. Supplementary Materials 2 now
+   also gives the team's posts on GitHub.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
 - **Everyone:** read the PDF and say you approve submission (the cover letter
-  says all authors approved); check your roles in the author contributions;
-  send your ORCID iD and approve your BYU e-mail address (Marcus's are in,
-  and Sterling's ORCID iD);
-  answer what you can of the reviewer questions at the end of
-  `submission/reviewer-read.md`.
-- **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`, the
-  history of the AI prompts, posted outputs and technical discussion): it
-  says "not recorded" wherever the record does not show what a person
-  checked or why an output was kept. Fill in your rows among those listed in `ai-history/README.md`.
+  says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
+  your roles; send your ORCID iD and approve your BYU e-mail address
+  (Marcus's are in, and Sterling's ORCID iD); answer what you can of the
+  reviewer questions at the end of `submission/reviewer-read.md`.
+- **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
+  in your "not recorded" rows listed in `ai-history/README.md`, and check the
+  paraphrases of your notes on outside feedback (its Section 4.4: Marcus
+  five, Audrey two, Sterling one).
 - **Marcus:** the TPU nozzle hardware and 240 °C; whether the IDETC 2026
   extended abstract is in the proceedings; whether the sensor mounting in the
   violet Methods text is right, and how the specimen was held on the plate;
@@ -81,9 +80,14 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
 - **Jinkwan:** confirm the Validation role and the account of plate 1 in the
   Supplementary replicate record.
 - **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
-  send your ORCID iD and e-mail address.
+  send your ORCID iD and e-mail; say whether you met F. A. Santos or J. E.
+  Florez-Coronel; check Sections 2.3, 3.6 and 3.7 and Supplementary Note 8
+  against your corrected report.
 - **Jeff:** your roles (conceptualization, resources, supervision, funding);
   the Mentored Research Grant award number and any other funding; agreement
   to JMI as co-corresponding author.
-- **Sterling:** submit now with these claims, or wait for a corny7 re-test;
-  a Zenodo version that holds every commit the paper cites.
+- **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
+  holding every cited commit; Justin's advice not to use the video ratio
+  (the paper keeps the index as run and calls the video suggestive);
+  ChemRxiv only after arXiv confirms the withdrawal; a license note for
+  non-authors' posts in Supplementary Materials 2.

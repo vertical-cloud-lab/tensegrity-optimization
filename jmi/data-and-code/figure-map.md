@@ -51,7 +51,7 @@ and reproduce the committed outputs.
 | Supplementary Table 9 | `tab:si-sim-campaign` | Table S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 | Supplementary Figure 7 | `fig:si-sim-campaign` | Fig. S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 
-The video check (Section 2.3, Section 3.7 and Supplementary Note 8) has no
+The video check (Sections 2.3, 3.6 and 3.7 and Supplementary Note 8) has no
 figure or table. `jmi/results-check/video.sh` recomputes its numbers from
 `analysis/issue-134-video-velocity/results/round6_*.csv`,
 `tip_rise_after_impact_per_clip.csv` and `round7_com_per_clip.csv` @
