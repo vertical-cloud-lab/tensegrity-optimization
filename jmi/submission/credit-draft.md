@@ -37,5 +37,5 @@ Initials", which is the form the manuscript uses.
    (Madsen, Christiansen and Han; Hill and Baird). Keep them?
 3. Should the student who did the video analysis of the rebound
    ([#134](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/134))
-   be named in the Acknowledgments? The manuscript thanks the student
-   without a name.
+   be named in the Acknowledgments? Yes: Sterling decided on PR #151
+   (2026-12-30) to thank Justin Bal by name, and the manuscript now does.
