@@ -90,6 +90,10 @@
   Provo, UT 84602, USA}}
 \date{}
 
+% Text in violet is a draft that the authors still have to confirm.
+\definecolor{toconfirm}{RGB}{142,68,173}
+\newcommand{\confirm}[1]{\textcolor{toconfirm}{#1}}
+
 \begin{document}
 \maketitle
 
@@ -117,9 +121,9 @@ top-to-base peak accelerations, and by a rebound index combining mass
 and a timing-based rebound fraction, both minimized. Most
 specimens amplified the peak shock. The model ranked the final batch
 before testing with a Spearman correlation of 0.82. That batch's best
-single print reached a transmissibility of 0.803, but three later
-copies read 0.91 to 0.97 in sessions with recording faults, no better
-than the best seed specimen (0.893). The dominated hypervolume grew 56\%
+single print reached a transmissibility of 0.803; three later copies,
+tested in sessions with instrument faults, read 0.91 to 0.97, so that
+design's value is unconfirmed. The dominated hypervolume grew 56\%
 with that print and 35\% without it, and the percentage depends strongly
 on the reference point. Three prints of one batch put print-to-print
 scatter in transmissibility near 1\% once sessions failing a seating or
@@ -282,16 +286,17 @@ application scale.
     the drop measurements, carries each specimen's printed mass, and
     recommends each next batch. Over four measured batches
     (36 specimens), its prospective ranking of the final batch held
-    (Spearman $\rho = 0.82$), although the best single print it found
-    did not reproduce on later copies
+    (Spearman $\rho = 0.82$), although the value of the best single
+    print it found is unconfirmed
     (Sections~\ref{sec:methods:bo}, \ref{sec:results:batches},
     and~\ref{sec:results:copies}).
   \item A measured error budget for drop-tower ranking of printed
     specimens. Three prints of one nine-design batch show that
     print-to-print and seating variation exceed the within-session
     scatter, a broadband seat gauge flags the largest single-print
-    errors, and three single-print extremes, the best one included,
-    moved toward the rest of their design on re-test
+    errors, and two single-print extremes moved toward the rest of their
+    design on re-test; the copies of the best one point the same way,
+    read as indications rather than measurements
     (Sections~\ref{sec:results:batches} and~\ref{sec:results:copies}).
   \item A check of the second objective against high-speed video, which
     shows that on this rig the rebound index mainly ranks specimens by
@@ -598,9 +603,10 @@ We printed every specimen in one dual-nozzle job on a Bambu Lab~H2D,
 with PLA struts and TPU tension elements, so the build needs no filament
 swap (Fig.~\ref{fig:overview}, Make panel). The TPU tendons are anchored
 \emph{inside} the ends of each PLA strut. The cables meeting at a strut
-end join within a printed cage, a captive TPU core inside a PLA shell
-(Design~F of the joint study in Supplementary Note~\siref{si:joints}), and leave it
-through discrete outlets. This keeps the soft-rigid interface in
+end join in a ball of TPU held captive inside the PLA shell of the
+strut end (the captive-core joint, Design~F of the joint study in
+Supplementary Note~\siref{si:joints}, used for every specimen), and
+leave it through discrete outlets. This keeps the soft-rigid interface in
 internal pockets rather than at an exposed surface. It inverts the
 material roles of the wrapping strategy of Ye
 et~al.~\cite{ye2023multimaterial}, in which a soft skin covers a rigid
@@ -642,10 +648,15 @@ coefficient of variation was 0.54\% with no drift, and we checked every
 campaign session against this baseline (Supplementary Note~\siref{si:drop}).
 
 \paragraph{Instrumentation and signal processing} A single-axis
-piezoelectric accelerometer on the carriage plate recorded the base
-input and triggered the acquisition, and a triaxial accelerometer
-(Dytran 3133A4) seated in a printed pocket at the specimen's top vertex
-recorded the transmitted response. We cross-calibrated the two
+piezoelectric shock accelerometer (PCB 350C04, rated range
+\SI{5000}{G}) on the carriage plate recorded the base input and
+triggered the acquisition, and a triaxial accelerometer (Dytran 3133A4)
+at the specimen's top vertex recorded the transmitted response.
+\confirm{The specimen CAD prints a PLA pocket on each top vertex, so the
+pockets are included in the weighed mass. We seated the top sensor
+(about \SI{1}{g}) in one pocket with wax and tied its cable off to the
+fixture, and the base sensor was also held with wax. [Authors: confirm,
+and state how the specimen was held on the plate.]} We cross-calibrated the two
 base-capable channels in place over 15 co-located drops (ratio
 $0.953 \pm 0.001$ at matched filtering). We sampled at \SI{1.25}{MHz}
 over a \SI{100}{ms} record with a \SI{2}{ms} pre-trigger and low-pass
@@ -1083,8 +1094,8 @@ grow as specimens are added, and we ran no budget-matched physical
 baseline, so the comparison the data support is against the campaign's
 own Sobol seed. The simulated campaign (Section~\ref{sec:results:sim})
 supplies a budget-matched comparison, in simulation. Second, the batch-4
-gain rests on two single-seating specimens, and the one that carries
-most of it did not reproduce. On its own, corny7 supplies 38\% of the total
+gain rests on two single-seating specimens, and the value of the one
+that carries most of it is unconfirmed. On its own, corny7 supplies 38\% of the total
 gain, and corny7 and corny6 together 71\%. Three copies of corny7
 printed later read 0.91 to 0.97 (Section~\ref{sec:results:copies}).
 With corny7 at those readings the total gain is 35 to 38\%, the same as
@@ -1218,11 +1229,16 @@ four attenuators pass the seat gauge (0.98 to 1.06), but under the
 between-seat rule their values are single-seating measurements. One
 session (corny5) carries a drift flag, and corny6 was
 erratic (per-drop CV 2.0\%) but attenuates under any reading of its
-record. We defined the seat gauge after batch 3, and only the three
-prints of that batch were screened with it. Applied retrospectively, it
-flags 10 of the 35 first-print sessions (two seed, five of batch 2, one
-of batch 3, and two of batch 4), among them r2d2c3 (gauge 1.86), the
-highest transmissibility in the campaign. None of these was re-seated,
+record. We tested batch 4 on 2026-09-12 (corny1 to corny3) and
+2026-09-14 (corny4 to corny9). We had introduced the seat gauge on
+2026-09-12, while checking the first two prints of batch 3, and the
+batch-4 check-in of 2026-09-15 flagged corny1 (gauge 1.24) and corny3
+(1.17). It asked for re-seats of corny7 first, then corny9, corny5,
+corny6, and those two, and none of them was run before testing stopped
+on 2026-10-19. Applied to every first print, the gauge flags 10 of the
+35 sessions (two seed, five of batch 2, one of batch 3, and two of
+batch 4), among them r2d2c3 (gauge 1.86), the highest transmissibility
+in the campaign. None of these was re-seated,
 and Tables~\ref{tab:seed-results} and~\ref{tab:batch-results} report
 them unscreened.
 
@@ -1317,15 +1333,23 @@ intend: black rather than white PLA, 0.5 to \SI{0.9}{g} more mass (the
 corny7 copies weigh 20.23 to \SI{20.27}{g} against \SI{19.62}{g}), and
 a test day five weeks later. We tested the nine plate-1 copies on
 2026-10-17 (Table~\ref{tab:copies}), and two faults affected that
-evening. For one hour an intermittent fault on the base-input channel,
-which also triggers the acquisition, mistimed 56 of 70 captures, which
-left two valid drops each for two of the corny7 copies. Separately,
+evening. For one hour the cable of the base accelerometer, whose channel
+also triggers the acquisition, kept losing and regaining contact, which
+mistimed 56 of 70 captures and left two valid drops each for two of the
+corny7 copies. Separately,
 every session on the six corny7 and corny8 copies showed a knocking
 top-vertex sensor, a spike of about \SI{0.1}{ms} at impact onset that
 reads the transmissibility high and fails the seat gauge. Within those
 sessions $t_{180}$ rises with the per-drop gauge, by 0.092 per unit of
-gauge. Two days later the base-input instrumentation failed, and testing
-stopped with plates 2 and 3 untested (Supplementary Note~\siref{si:rankstability}).
+gauge. Two days later the same cable broke at the connector that joins
+it to the extension cable running to the recorder, and testing stopped
+with plates 2 and 3 untested (Supplementary Note~\siref{si:rankstability}).
+The operators doubt that any of the plate-1 record is usable, because
+the cable was probably losing contact before it broke. In the recording
+its faults are confined to that hour: before and after it, the base
+channel's peaks agree with the recorder's own peak detection (median
+difference about 0.1\%). We therefore report the copies, and we read
+them below as indications rather than as measurements of the designs.
 
 \begin{table*}[!tbp]
   \centering
@@ -1373,15 +1397,16 @@ with the 0.0087 measured across the three prints of batch 3.
 
 They do not establish corny7's design value. Every corny7 session
 failed the seat gauge, two of the three copies have two valid drops
-each, the copies differ from the first print in PLA color, mass, and
+each, both recorded during the cable fault, the copies differ from the
+first print in PLA color, mass, and
 test day, and the first print was never dropped again beside them. The
 replicate plan, written before any copy was printed, sends a specimen
 more than three print-to-print standard deviations from its design
 median back for a re-seat. On plate 1 that specimen is the first print
 of corny7, 0.09 to 0.14 below the design-level readings of its copies
-(0.895 to 0.940, Table~\ref{tab:copies}). It is the third
-single-print extreme in this campaign to move toward the rest of its
-design on re-test, after drran7 (1.251, then 1.029 and 1.045) and
+(0.895 to 0.940, Table~\ref{tab:copies}). If those readings hold, it
+is the third single-print extreme in this campaign to move toward the
+rest of its design on re-test, after drran7 (1.251, then 1.029 and 1.045) and
 drran8 (0.980, then 1.011 and 0.996). The copies are consistent with a
 corny7 transmissibility of about 0.90 to 0.94, level with the best seed
 specimen (6lhxfy, 0.893) and with the best other batch-4 print (corny9,
@@ -1539,8 +1564,9 @@ the design space crosses into attenuation. Batch 4 answered it with four
 attenuators from the wide, high-twist, thin-cable family, and the model
 ranked the nine batch-4 specimens before any was printed
 ($\rho = 0.82$). The campaign did not deliver a confirmed improvement
-over the best seed specimen. The best single print, corny7 at 0.803, did
-not reproduce on its copies (0.91 to 0.97), and the next-best batch-4
+over the best seed specimen. The best single print, corny7 at 0.803, is
+unconfirmed (its copies, tested in sessions with instrument faults, read
+0.91 to 0.97), and the next-best batch-4
 print, corny9 at 0.877, is within print-to-print scatter of the best
 seed specimen (0.893). The attenuators also score high on the rebound
 index. Specimens corny8 and corny9 have the lowest velocity loss indices
@@ -1623,8 +1649,8 @@ specimens, but those sessions were
 not designed as fatigue tests, so interface durability remains open, and
 pull-out and fatigue characterization of the internal-anchor joint is
 planned. The replicate study has two untested plates of corny7, corny8,
-and corny2 copies (Section~\ref{sec:results:copies}). Once the
-base-input instrumentation is repaired, the most direct test of corny7
+and corny2 copies (Section~\ref{sec:results:copies}). Once the base
+accelerometer's cable is replaced and strain-relieved, the most direct test of corny7
 is to drop its first print again, on a healthy seat and in the same
 session as its copies. The objective needs the same attention as the
 hardware. A rebound measure that separates the specimen's own energy
@@ -1653,7 +1679,8 @@ instrument faults. The batch-3 designs and those three batch-4 designs
 are the only ones tested more than once. Every other single-specimen
 extreme is provisional until a clean re-seat or replicate, and the
 batch-4 hypervolume gain depends on two such specimens, one of which
-(corny7) read 0.09 to 0.14 higher in the readings of its copies. The second objective
+(corny7) is unconfirmed: its copies, tested in sessions with instrument
+faults, read 0.09 to 0.14 higher. The second objective
 does not measure what it was meant to: on this rig the rebound index
 mainly ranks specimens by stiffness, so the front's rebound axis is not
 a measure of energy absorbed by the specimen, and the campaign did not
@@ -1704,9 +1731,10 @@ high-twist, thin-cable family, which gave all four of the batch's
 attenuators, and a tall corner where it predicted the least rebound,
 which gave five amplifiers; its prospective ranking of the batch held
 (Spearman $\rho = 0.82$). The final batch's best single print read
-0.803, but three copies printed later read 0.91 to 0.97 in sessions
-with recording faults, so the campaign has not shown a design that
-reproducibly beats the best seed specimen (0.893). The dominated
+0.803; three copies printed later, tested in sessions with instrument
+faults, read 0.91 to 0.97, so that design's value is unconfirmed, and
+the campaign has not shown a design that reproducibly beats the best
+seed specimen (0.893). The dominated
 hypervolume grew 56\% over the Sobol seed front as measured and 35\%
 without that print, and the percentage depends strongly on the
 reference point. The second objective, a rebound index, mainly ranked
@@ -1719,9 +1747,10 @@ single print is weak evidence. Printing one batch's nine designs three
 times put the print-to-print
 standard deviation of the transmissibility at 0.009, an order of
 magnitude above the standard error of a session mean; a broadband seat
-gauge flagged both of the largest single-print errors; and three
-single-print extremes, the best one included, moved toward the rest of
-their design on re-test. A closed loop on printed hardware therefore
+gauge flagged both of the largest single-print errors; and two
+single-print extremes moved toward the rest of their design on re-test,
+and the copies of the best one, read as indications, point the same
+way. A closed loop on printed hardware therefore
 needs replicates of any candidate that would change a decision.
 Second, an objective computed from a sensor signal should be checked
 against an independent measurement before the campaign optimizes it,
@@ -1738,9 +1767,8 @@ untested.
 % =============================================================================
 % Back matter, in the order of JMI's author instructions
 % =============================================================================
-% Text in violet is a draft that the authors still have to confirm.
-\definecolor{toconfirm}{RGB}{142,68,173}
-\newcommand{\confirm}[1]{\textcolor{toconfirm}{#1}}
+% Text in violet (\confirm, defined in the preamble) is a draft that the
+% authors still have to confirm.
 
 \section*{Declarations}
 
@@ -1757,7 +1785,8 @@ now a co-author.]}
 evidence for each role is in \texttt{jmi/submission/credit-draft.md}.]}
 Conceptualization: Baird SG, Hill JR. Methodology: Madsen ME,
 Christiansen AK, Han J, Baird SG. Investigation (printing and drop
-testing): Madsen ME, Christiansen AK, Han J. Data curation: Madsen ME,
+testing): Madsen ME, Christiansen AK, Han J. Validation (replicate
+study): \confirm{Christiansen AK, Han J}. Data curation: Madsen ME,
 Han J. Software, formal analysis and visualization: Baird SG, with the
 AI tools named below. Resources (drop tower and laboratory): Hill JR.
 Supervision: Hill JR, Baird SG. Project administration: Baird SG.

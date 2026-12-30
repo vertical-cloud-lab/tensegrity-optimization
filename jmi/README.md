@@ -54,8 +54,10 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
 
 - The best batch-4 design is no longer the headline. corny7's 0.803 is one
   print; its three copies from the 2026-10-17 replicate plates read 0.91 to
-  0.97 in sessions with recording faults. A new subsection and Table 5
-  report them, and Supplementary Table 6 lists every session.
+  0.97 in sessions with instrument faults, so the paper calls the design's
+  value unconfirmed and reads the copies as indications, not measurements.
+  A new subsection and Table 5 report them, and Supplementary Table 6 lists
+  every session.
 - Hypervolume: 56% as reported, 35 to 38% with corny7 at its copy readings,
   35% without corny7 (Table 4), and strongly dependent on the reference
   point (Supplementary Table 7).
@@ -75,7 +77,7 @@ Text and format:
 - JMI's section order (Introduction; Materials and Methods; Results and
   Discussion; Conclusions). The old Background is now Introduction 1.1 to
   1.3, and the Discussion is part of Results and Discussion.
-- A 245-word abstract and six keywords.
+- A 243-word abstract and six keywords.
 - The prism is presented as a candidate unit cell, without lattice claims;
   the loop is called human-in-the-loop, not autonomous; the work is set
   against self-driving-lab studies, the Brown group's included. Every new

@@ -22,9 +22,10 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
    is disclosed in full. The arXiv preprint (2026-11-28, CC BY 4.0) is still
    on hold in moderation.
 2. *The best design is no longer the headline.* corny7's 0.803 is one print.
-   The three copies from the 2026-10-17 plates read 0.91 to 0.97, about level
-   with the best seed specimen (0.893). The paper now reports those copies
-   (new Table 5 and a Supplementary table of every session).
+   Its three copies, tested on 2026-10-17 in sessions with instrument faults,
+   read 0.91 to 0.97, so the paper calls the design's value unconfirmed. It
+   reports those copies as indications, not measurements (new Table 5 and a
+   Supplementary table of every session).
 3. *Hypervolume.* The 56% gain is 35 to 38% with corny7 at its copy readings,
    and 35% without it (new Table 4). The percentage also depends strongly on
    the reference point (Supplementary table).
@@ -36,31 +37,37 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
    without lattice claims, and compares the work with self-driving labs
    (Brown group included); 23 new references, each checked against Crossref.
 6. *Format.* JMI's section order (Discussion is now part of Results and
-   Discussion), a 245-word abstract, a Declarations block with draft author
+   Discussion), a 243-word abstract, a Declarations block with draft author
    contributions, a graphical abstract, and a Word copy. Fig. 1's
    optimization panel was redrawn from plotting code.
 7. *A correction found while checking.* Methods said Ax 0.4 ran the early rounds;
    the record shows Ax 0.5.0 for every fit, and the text now says so.
+8. *Marcus's answers (PR #76, 2026-12-29).* Every specimen used the
+   captive-core joint; on 2026-10-19 the base accelerometer's cable broke at
+   the connector to its extension cable; Audrey printed the replicate plates
+   and Jinkwan tested plate 1 (now a draft Validation role). The paper also
+   gives the batch-4 test dates and when the seat gauge was introduced.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved); check your roles in the author contributions;
-  send your e-mail address and ORCID iD; answer what you can of the 14
-  reviewer questions at the end of `submission/reviewer-read.md`.
+  send your ORCID iD and approve your BYU e-mail address (Marcus's are in);
+  answer what you can of the reviewer questions at the end of
+  `submission/reviewer-read.md`.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`, the
   history of the AI prompts and posted outputs): it says "not recorded"
   wherever the record does not show what a person checked or why an output
   was kept. Fill in your rows among those listed in `ai-history/README.md`.
-- **Marcus:** every campaign specimen used the captive-core joint (Design F);
-  the TPU nozzle hardware and 240 °C; what failed on 2026-10-19 (the 10,000 g
-  accelerometer or the CH5 cable); whether the IDETC 2026 extended abstract
-  is in the proceedings; how the specimen and top sensor are mounted, and
-  why corny1 and corny3 were not re-seated.
+- **Marcus:** the TPU nozzle hardware and 240 °C; whether the IDETC 2026
+  extended abstract is in the proceedings; whether the sensor mounting in the
+  violet Methods text is right, and how the specimen was held on the plate;
+  why the re-seats asked for on 2026-09-15 (corny1 and corny3 among them)
+  were not run.
 - **Audrey:** is the specimen on the carriage in Fig. 1 a campaign specimen,
-  or mdt6ja from the July print-defects study?
-- **Jinkwan:** is the GitHub account `ctrhjk` yours? Who ran the 2026-10-17
-  replicate plates and their drops?
+  or mdt6ja from the July print-defects study? Confirm the Validation role.
+- **Jinkwan:** confirm the Validation role and the account of plate 1 in the
+  Supplementary replicate record.
 - **Jeff:** your roles (conceptualization, resources, supervision, funding);
   the Mentored Research Grant award number and any other funding; agreement
   to JMI as co-corresponding author.

@@ -46,14 +46,26 @@ dropped on 2026-10-17. Two recording faults hit that evening:
 - They can't say why the first print read low. The copies differ from it in PLA spool (black
   instead of white), mass (+0.6 g, +3 %), print job and test day. The print files are identical.
 - The first print itself was never re-dropped. Plates 2 and 3 were printed but never dropped:
-  testing stopped on 2026-10-19 when the base accelerometer broke (issue 115), and no repair is
+  testing stopped on 2026-10-19 when the base accelerometer's cable broke at the connector to its
+  extension cable (issue 115; Marcus Madsen on PR #76, 2026-12-29), and no repair is
   recorded since.
 
-**Reading for the paper:** 0.803 is a single-print value that the only replicate evidence does
-not support. The supported statement is that the design attenuates, at roughly 0.90 (0.88 to
-0.94) on the copies, which is level with the best seed specimen (6lhxfy, 0.893), not 10 % below
-it. This is the third single-print extreme in the campaign to regress on re-test, after drran7
-(1.251 to 1.03 and 1.04) and drran8 (0.980 to 1.01 and 1.00).
+**Reading for the paper:** 0.803 is a single-print value, and corny7's value is unconfirmed.
+Read as indications rather than measurements, the copies say that the design attenuates, at
+roughly 0.90 (0.88 to 0.94), which is level with the best seed specimen (6lhxfy, 0.893), not
+10 % below it. If those readings hold, this is the third single-print extreme in the campaign to
+regress on re-test, after drran7 (1.251 to 1.03 and 1.04) and drran8 (0.980 to 1.01 and 1.00).
+
+**Update, 2026-12-30.** Marcus Madsen (PR #76, 2026-12-29) doubts that any plate-1 data is
+usable, because the base accelerometer's cable was probably losing contact before it broke on
+2026-10-19. In the recording, the cable's faults are confined to 17:18 to 18:17 on 2026-10-17
+(`f6471ad:data/drop-tests/1sne-checkin/ch5-fault-and-replicates.md`). Before and after that
+hour the base channel's peaks agree with the recorder's own peak detection (median difference
+0.07 % before, 0.11 % after), and the velocity change of 1sne73 (median 5.37 m/s) lies inside
+batch 4's range (5.33 to 5.47 m/s). Two corny7 copies have only fault-hour drops, and the third
+(1sne73) fails the seat gauge, so every corny7 copy is compromised one way or the other. The
+paper therefore calls corny7's value unconfirmed rather than not reproduced, and reads the
+copies as indications, not measurements.
 
 ### Hypervolume with and without corny7
 

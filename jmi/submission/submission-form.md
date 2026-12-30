@@ -31,9 +31,9 @@ Multi-Material 3D-Printed Tensegrity-Inspired Structures
 Running title, if asked (6 words): Bayesian Optimization of Printed
 Tensegrity Cells
 
-## Abstract (245 words; limit 250)
+## Abstract (243 words; limit 250)
 
-Tensegrity-inspired cells, which pair rigid struts with soft tendons, are candidate unit cells for impact-absorbing architected materials, but their transmitted shock is hard to predict by simulation. We report a human-in-the-loop Bayesian optimization campaign in which every evaluation is a physical drop test of a three-strut prism printed in one piece from polylactic acid (PLA) and thermoplastic polyurethane (TPU). A fully Bayesian Gaussian-process surrogate recommended three batches of nine designs after a quasi-random seed batch, and we printed, weighed, and tested each specimen and returned the results to the model. Designs were scored by transmissibility, a ratio of filtered top-to-base peak accelerations, and by a rebound index combining mass and a timing-based rebound fraction, both minimized. Most specimens amplified the peak shock. The model ranked the final batch before testing with a Spearman correlation of 0.82. That batch’s best single print reached a transmissibility of 0.803, but three later copies read 0.91 to 0.97 in sessions with recording faults, no better than the best seed specimen (0.893). The dominated hypervolume grew 56% with that print and 35% without it, and the percentage depends strongly on the reference point. Three prints of one batch put print-to-print scatter in transmissibility near 1% once sessions failing a seating or drift check were set aside, and those sessions held every large deviation. High-speed video showed that the rebound index mainly ranks specimens by stiffness, not by energy absorbed. We report the campaign as run, with its data and code.
+Tensegrity-inspired cells, which pair rigid struts with soft tendons, are candidate unit cells for impact-absorbing architected materials, but their transmitted shock is hard to predict by simulation. We report a human-in-the-loop Bayesian optimization campaign in which every evaluation is a physical drop test of a three-strut prism printed in one piece from polylactic acid (PLA) and thermoplastic polyurethane (TPU). A fully Bayesian Gaussian-process surrogate recommended three batches of nine designs after a quasi-random seed batch, and we printed, weighed, and tested each specimen and returned the results to the model. Designs were scored by transmissibility, a ratio of filtered top-to-base peak accelerations, and by a rebound index combining mass and a timing-based rebound fraction, both minimized. Most specimens amplified the peak shock. The model ranked the final batch before testing with a Spearman correlation of 0.82. That batch’s best single print reached a transmissibility of 0.803; three later copies, tested in sessions with instrument faults, read 0.91 to 0.97, so that design’s value is unconfirmed. The dominated hypervolume grew 56% with that print and 35% without it, and the percentage depends strongly on the reference point. Three prints of one batch put print-to-print scatter in transmissibility near 1% once sessions failing a seating or drift check were set aside, and those sessions held every large deviation. High-speed video showed that the rebound index mainly ranks specimens by stiffness, not by energy absorbed. We report the campaign as run, with its data and code.
 
 ## Keywords (6; limit 3 to 6)
 
@@ -47,11 +47,16 @@ Provo, UT 84602, USA.
 
 | # | Author | E-mail | ORCID | Notes |
 |---|---|---|---|---|
-| 1 | Marcus E. Madsen | **[to add]** | **[to add]** | equal contribution (1 to 3) |
-| 2 | Audrey K. Christiansen | **[to add]** | **[to add]** | equal contribution (1 to 3) |
-| 3 | Jinkwan Han | **[to add]** | **[to add]** | equal contribution (1 to 3) |
+| 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 | equal contribution (1 to 3) |
+| 2 | Audrey K. Christiansen | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
+| 3 | Jinkwan Han | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
 | 4 | Jeffrey R. Hill | jeff.hill@byu.edu | **[to add]** | equal contribution (4 and 5); corresponding author |
 | 5 | Sterling G. Baird | sterling.baird@byu.edu | **[to add]** | equal contribution (4 and 5); corresponding author; submitting author **[confirm]** |
+
+Marcus Madsen gave the e-mail and ORCID in row 1 on PR #76 (2026-12-29); the ORCID’s
+check digit is valid. Rows 2 and 3 assume BYU e-mail addresses, as decided
+for all five authors on 2026-09-15, but Audrey and Jinkwan still have to
+approve the addresses and give their ORCIDs.
 
 Correspondence: Jeffrey R. Hill and Sterling G. Baird, Department of
 Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
@@ -75,7 +80,8 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 
 Conceptualization: Baird SG, Hill JR. Methodology: Madsen ME,
 Christiansen AK, Han J, Baird SG. Investigation (printing and drop
-testing): Madsen ME, Christiansen AK, Han J. Data curation: Madsen ME,
+testing): Madsen ME, Christiansen AK, Han J. Validation (replicate
+study): Christiansen AK, Han J **[confirm]**. Data curation: Madsen ME,
 Han J. Software, formal analysis and visualization: Baird SG, with the AI
 tools named below. Resources (drop tower and laboratory): Hill JR.
 Supervision: Hill JR, Baird SG. Project administration: Baird SG. Funding

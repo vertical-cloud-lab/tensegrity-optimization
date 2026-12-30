@@ -225,8 +225,8 @@ per-print flow offset rather than random scatter.
 We developed the strut-to-cable junction through an OpenSCAD study of five
 candidate joints (Supplementary Figure~\ref{fig:si-joints}; Designs~A to E: anchor-bulb, dovetail, TPU-sleeve overmold,
 eyelet-loop, and TPU-rebar), followed by a sixth, captive-core design
-(Design~F). Every campaign specimen uses Design~F, a captive TPU core inside
-a PLA shell. At each strut end the tendons meet in a TPU core that is too
+(Design~F). Every campaign specimen uses Design~F, a ball of TPU held
+captive inside a PLA shell. At each strut end the tendons meet in a TPU core that is too
 large to pass back out through the shell's tendon bores. The joint therefore
 holds mechanically even though PLA and TPU bond weakly, and the shell keeps
 the soft tendon away from layer-line failure at the transition. The campaign CAD
@@ -576,10 +576,26 @@ stack, the selected mat does not measurably compact over 100-drop
 sessions.
 
 \paragraph{Sensors and calibration.} Base input: single-axis piezoelectric
-accelerometer on the carriage plate (\SI{1.059}{mV/G}, full scale
-\SI{9443}{G}). Top response: Dytran 3133A4 triaxial accelerometer
-(X/Y/Z 0.690/0.667/\SI{0.734}{mV/G}) seated in a printed pocket at the top
-vertex, mounted per ISO~5348. We retired an earlier single-axis channel
+shock accelerometer on the carriage plate, a PCB 350C04 (\SI{1.059}{mV/G}
+as calibrated; rated range \SI{5000}{G}, overload \SI{50000}{G}, mass
+\SI{5.4}{g}, per its data sheet). The laboratory calls it the
+\SI{10000}{G} accelerometer: the recorder's full scale for this channel,
+\SI{9443}{G}, is its \SI{10}{V} input range divided by the sensitivity,
+not the sensor's rating. Top response: Dytran 3133A4 triaxial accelerometer
+(X/Y/Z 0.690/0.667/\SI{0.734}{mV/G}; rated range \SI{5000}{G}) seated in a
+printed pocket at the top vertex, mounted per ISO~5348. The specimen CAD
+prints a PLA pocket, sized to the sensor, on each of the three top
+vertices, so the pockets are part of each weighed mass. The run notes
+of the drop-test record describe the top sensor as held in its pocket
+with wax and its cable as tied off to a rod of the fixture, and the base
+sensor as held with wax; the record does not state how the campaign
+specimens were held on the plate.
+% TODO (lab): confirm the mounting (wax in the pocket, cable tied off,
+% base sensor waxed), the top sensor's mass (listed at about 0.03 oz,
+% roughly 1 g), and how specimens were held on the plate during the
+% campaign (free-standing, or tied to the plate bolts as the drop-tower
+% SOP of 2026-12-20 specifies). Asked on PR #76, 2026-12-29.
+We retired an earlier single-axis channel
 after range clipping. We cross-calibrated the two base-capable channels in
 place over 15 co-located drops. The ratio was $0.953 \pm 0.001$ at
 CFC-180 (per-drop $0.952 \pm 0.004$) and stable across drop heights
@@ -976,25 +992,32 @@ printed in black PLA and the batch-4 struts in white PLA.
 
 We drop-tested the nine plate-1 specimens on 2026-10-17, in one evening
 of 20-drop sessions under the standard protocol, and two faults affected
-the recording. From 17:18 to 18:17, an intermittent fault on the
-base-input channel (CH5), which also triggers the acquisition, set off
-the trigger away from the impact. Of the 70 captures in that hour, 56
-are mistimed and contain no impact. The channel was healthy before and
-after that hour. Separately, every session on the six corny7 and corny8
+the recording. From 17:18 to 18:17, the cable of the base accelerometer
+(channel CH5), which also triggers the acquisition, kept losing and
+regaining contact and set off the trigger away from the impact. Of the
+70 captures in that hour, 56 are mistimed and contain no impact. The
+failures grew more frequent toward the end of the hour and stopped
+between 18:17 and 18:23, while the specimen was being changed. Before
+and after that hour the channel's peaks agree with the recorder's own
+peak detection (median difference about 0.1\%). Separately, every session on the six corny7 and corny8
 copies showed a knocking top-vertex sensor. The knock is a spike of
 about \SI{0.1}{ms} at impact onset, up to \SI{3500}{G}, that reads the
 transmissibility high and fails the seat gauge of Supplementary Note~\ref{si:drop}.
-In the three corny2 sessions the knock appeared on only two drops. On 2026-10-19 the
-input-channel instrumentation failed and drop testing stopped, with
-plates~2 and~3 printed and weighed but untested. The laboratory records
-disagree on which part failed: the drop-tower issue (\#115) reports the
-single-axis base accelerometer, and the plate-1 check-in reports the
-cable of that channel (CH5). No repair had been recorded by 2026-12-29.
+In the three corny2 sessions the knock appeared on only two drops. On
+2026-10-19 the same cable broke, at the connector that joins it to the
+extension cable running to the recorder, and drop testing stopped, with
+plates~2 and~3 printed and weighed but untested. The operators doubt
+that any of the plate-1 record is usable, because the cable was probably
+losing contact for some time before it broke; in the recording its
+failures are confined to the hour above. No repair had been recorded by
+2026-12-29.
 
 The main text reports the plate-1 record (Table~\ref{ms-tab:copies} there, with the
 first prints of the same designs). We report it, rather than withhold
 it, because it is the only replicate evidence for the batch's best
-single print, corny7. Supplementary Table~\ref{tab:si-plate1} gives the
+single print, corny7. As there, we read the copies as indications
+rather than as measurements of the designs, so corny7's value remains
+unconfirmed. Supplementary Table~\ref{tab:si-plate1} gives the
 per-session detail. Three readings bracket the knock: all valid drops
 (the standard pipeline), only the drops whose own gauge is below 1.145,
 and every drop corrected to a gauge of 1.03 with the slope pooled over

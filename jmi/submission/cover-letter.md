@@ -43,9 +43,9 @@ it, and a check of whether a measured objective means what it was meant to
 mean.
 
 We have written the results as the evidence supports them. The model ranked
-its final batch before testing with a Spearman correlation of 0.82. The best
-single print of that batch did not reproduce: three later copies read 0.91
-to 0.97 against its 0.803, no better than the best seed specimen. High-speed
+its final batch before testing with a Spearman correlation of 0.82. The value
+of the best single print of that batch (0.803) is unconfirmed: three later
+copies, tested in sessions with instrument faults, read 0.91 to 0.97. High-speed
 video showed that the second objective, a rebound index, mainly ranks
 specimens by stiffness. The paper gives the hypervolume with and without
 that print and for other reference points, and reports the campaign as it
