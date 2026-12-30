@@ -68,9 +68,9 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
   answer what you can of the reviewer questions at the end of
   `submission/reviewer-read.md`.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`, the
-  history of the AI prompts and posted outputs): it says "not recorded"
-  wherever the record does not show what a person checked or why an output
-  was kept. Fill in your rows among those listed in `ai-history/README.md`.
+  history of the AI prompts, posted outputs and technical discussion): it
+  says "not recorded" wherever the record does not show what a person
+  checked or why an output was kept. Fill in your rows among those listed in `ai-history/README.md`.
 - **Marcus:** the TPU nozzle hardware and 240 °C; whether the IDETC 2026
   extended abstract is in the proceedings; whether the sensor mounting in the
   violet Methods text is right, and how the specimen was held on the plate;

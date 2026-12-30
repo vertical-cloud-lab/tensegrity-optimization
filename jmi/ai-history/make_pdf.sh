@@ -40,9 +40,19 @@ na, nb = pymupdf.open(a).page_count, pymupdf.open(b).page_count
 if na != nb:
     sys.exit(f"page count changed between passes ({na} to {nb}); re-run")
 doc = pymupdf.open(b)
+title = ("Supplementary Materials 2: History of the AI prompts, posted outputs and technical "
+         "discussion behind this study")
+# Chrome drops the space at a line break of a wrapped heading in the outline; restore the title
+toc = doc.get_toc(simple=False)
+for entry in toc:
+    if entry[1] != title and entry[1].replace(" ", "") == title.replace(" ", ""):
+        entry[1] = title
+        doc.set_toc(toc)
+        break
 doc.set_metadata({
-    "title": "Supplementary Materials 2: History of the AI prompts and posted outputs behind this study",
-    "author": "Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han, Jeffrey R. Hill, Sterling G. Baird",
+    "title": title,
+    "author": "Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han, Justin Bal, Jeffrey R. Hill, "
+              "and Sterling G. Baird",
     "subject": "Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material "
                "3D-Printed Tensegrity-Inspired Structures",
     "creator": "jmi/ai-history/build_history.py and make_pdf.sh (headless Chrome)",

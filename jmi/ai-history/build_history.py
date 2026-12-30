@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Build Supplementary Materials 2: the history of AI prompts and posted outputs.
+"""Build Supplementary Materials 2: the history of the AI prompts, posted outputs
+and technical discussion behind this study.
 
-Reads the public records (see sessions.py) and writes, in this folder:
+Reads the public records (see sessions.py and discussion.py) and writes, in this folder:
 
   build/ai-history.html       the document the PDF is printed from
-  ai-history-outputs.html     companion file: every prompt and posted output in full
+  ai-history-outputs.html     companion file: Part 1, every prompt and posted output in
+                              full; Part 2, every post by a person, by thread
   data/sessions.csv           the session table as data
   data/prompts.jsonl          the exact prompt text of every session (for the checks)
+  data/discussion.jsonl       every post by a person: entry in Part 2 or left out, and why
   data/counts.json            the counts quoted in the summary
   figures/*.svg               the figures
 
@@ -36,9 +39,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import sessions as S  # noqa: E402
+import discussion as D  # noqa: E402
 
 ARCHIVE_MD5 = "711af174f9ec976351912909fa8469d0"
 COMPANION = "ai-history-outputs.html"
+TITLE = ("Supplementary Materials 2: History of the AI prompts, posted outputs and technical "
+         "discussion behind this study")
 TOOLS = ["Claude Code", "GitHub Copilot", "Edison Scientific"]
 TOOL_COLOR = {"Claude Code": "#257de0", "GitHub Copilot": "#f47230",
               "Edison Scientific": "#00b894"}
@@ -589,7 +595,7 @@ a { color: #1a4f9c; text-decoration: none; }
 code, pre, .mono { font-family: 'DejaVu Sans Mono', 'Noto Color Emoji', monospace; }
 code { font-size: 0.86em; }
 .authors { margin: 0 0 2pt; } .affil { font-size: 9.5pt; color: #333; margin-bottom: 12pt; }
-.toc { font-size: 10pt; margin: 6pt 0 10pt; } .toc div { margin: 1pt 0; }
+.toc { font-size: 10pt; margin: 6pt 0 10pt; break-inside: avoid; } .toc div { margin: 1pt 0; }
 .toc .pg { float: right; }
 table.counts { border-collapse: collapse; font-size: 8.5pt; margin: 4pt 0 10pt; }
 table.counts th, table.counts td { border-bottom: 0.5pt solid #bbb; padding: 1.5pt 6pt; text-align: left;
@@ -622,6 +628,14 @@ pre { font-size: 7.4pt; line-height: 1.28; white-space: pre-wrap; overflow-wrap:
 .box { border: 0.6pt solid #999; padding: 5pt 8pt; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
 ul { margin: 0 0 7pt 0; padding-left: 16pt; } li { margin: 0 0 3pt; text-align: justify; }
 .small { font-size: 9pt; }
+.guide p { margin-bottom: 5pt; }
+.keep { break-inside: avoid; }
+p.cap { break-after: avoid; }
+table.dindex, table.dpara { width: 100%; font-size: 7.4pt; line-height: 1.24; }
+table.dindex td, table.dpara td { overflow-wrap: anywhere; }
+table.dindex thead, table.dpara thead { display: table-header-group; }
+table.dindex tr, table.dpara tr { break-inside: avoid; }
+table.dindex .date, table.dpara .date { white-space: nowrap; }
 """
 
 
@@ -669,11 +683,69 @@ def counts_tables(c, sessions):
     return t1, t2, t3, t4
 
 
+# ---------------------------------------------------------------- the technical discussion
+
+DISC_COLS = [("records", "Posts by people in the record"), ("entries", "Entries in Part 2"),
+             ("prompts", "of them prompts"), ("paraphrased", "of them paraphrased"),
+             ("left_empty", "Left out: empty"), ("left_automatic", "Left out: automatic")]
+
+
+def disc_tables(disc, dc):
+    """Tables 6 to 8 of Section 4: counts, index of threads, paraphrased entries."""
+    rows = ['<table class="counts" id="tab-disc-counts"><thead><tr><th>Kind of post</th>'
+            + "".join(f"<th class=num>{esc(h)}</th>" for _, h in DISC_COLS) + "</tr></thead><tbody>"]
+    tot = Counter()
+    for k in D.KINDS:
+        b = dc["by_kind"][k]
+        tot.update(b)
+        rows.append(f'<tr data-kind="{k}"><td>{esc(D.KIND_PLURAL[k])}</td>'
+                    + "".join(f"<td class=num>{b.get(f, 0)}</td>" for f, _ in DISC_COLS) + "</tr>")
+    rows.append('<tr data-kind="all"><td><b>All</b></td>'
+                + "".join(f"<td class=num><b>{tot.get(f, 0)}</b></td>" for f, _ in DISC_COLS)
+                + "</tr></tbody></table>")
+    t6 = "".join(rows)
+
+    rows = ['<table class="counts dindex"><colgroup><col style="width:38%"><col style="width:5.5%">'
+            '<col style="width:8.5%"><col style="width:23%"><col style="width:9%"><col style="width:9%">'
+            '<col style="width:7%"></colgroup><thead><tr><th>Thread</th><th>Kind</th>'
+            '<th class=num>Entries (prompts)</th><th>People</th><th>First</th><th>Last</th>'
+            '<th>Part 2</th></tr></thead><tbody>']
+    for n, t in sorted(disc["threads"].items()):
+        rows.append(
+            f'<tr data-thread="{n}" data-entries="{len(t["entries"])}" data-prompts="{t["n_prompts"]}">'
+            f'<td>{link(t["url"], "#" + str(n))} {esc(t["title"])}</td>'
+            f'<td>{"PR" if t["kind"] == "pull_request" else "issue"}</td>'
+            f'<td class=num>{len(t["entries"])} ({t["n_prompts"]})</td>'
+            f'<td>{esc(", ".join(t["people"]))}</td><td class="date">{t["first"]}</td>'
+            f'<td class="date">{t["last"]}</td><td>{link(COMPANION + "#T" + str(n), "T" + str(n))}</td></tr>')
+    rows.append("</tbody></table>")
+    t7 = "".join(rows)
+
+    paras = sorted((e for e in disc["entries"].values() if e["mode"] == "paraphrase"),
+                   key=lambda e: (S.item_time(e["item"]), e["item"]["id"]))
+    rows = ['<table class="counts dpara"><colgroup><col style="width:8.5%"><col style="width:6%">'
+            '<col style="width:11%"><col style="width:17%"><col style="width:46.5%"><col style="width:11%">'
+            '</colgroup><thead><tr><th>Date</th><th>Thread</th><th>Posted by</th><th>Outside the team</th>'
+            '<th>Paraphrase</th><th>Links</th></tr></thead><tbody>']
+    for e in paras:
+        r, p = e["item"], e["para"]
+        rows.append(
+            f'<tr data-id="{r["id"]}"><td class="date">{S.item_time(r)[:10]}</td>'
+            f'<td>{link(disc["threads"][r["number"]]["url"], "#" + str(r["number"]))}</td>'
+            f'<td>{esc(S.PERSON.get(r["user"]) or r["user"])}</td><td>{esc(p["outside_person"])}</td>'
+            f'<td>{esc(p["paraphrase"])}' + (f' (Prompt, {esc(", ".join(e["prompt_sids"]))}.)' if e["prompt_sids"] else "")
+            + f'</td><td>{link(S.item_url(r), short_gh(S.item_url(r)))}<br>'
+            f'{link(COMPANION + "#D" + str(r["id"]), "Part 2")}</td></tr>')
+    rows.append("</tbody></table>")
+    t8 = "".join(rows)
+    return t6, t7, t8
+
+
 def build_main_html(sessions, rec, c, values, texts):
     t1, t2, t3, t4 = counts_tables(c, sessions)
     values = dict(values, table_tools=t1, table_models=t2, table_months=t3, table_people=t4)
     out = ["<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-           "<title>Supplementary Materials 2: History of the AI prompts and posted outputs</title>"
+           f"<title>{esc(TITLE)}</title>"
            f"<style>{CSS}</style></head><body>"]
     out.append(fill(texts["front"], values))
     out.append(fill(texts["summary"], values))
@@ -709,42 +781,99 @@ def build_main_html(sessions, rec, c, values, texts):
                    f' <span class="small nowrap">({len(ss)} session{"s" if len(ss) != 1 else ""})</span></h3>')
         for s in ss:
             out.append(prompt_block(s, rec))
+    # the technical discussion: guide, rule and counts, index, paraphrased entries
+    out.append(fill(texts["discussion"], values))
     out.append(fill(texts["outputs"], values))
     out.append(fill(texts["missing"], values))
     out.append("</body></html>")
     return "\n".join(out)
 
 
-def build_companion(sessions, rec, values):
+COMPANION_CSS = (
+    "body{font-family:'Liberation Serif',Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;"
+    "line-height:1.4;color:#111} pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.35 'DejaVu Sans Mono',"
+    "monospace;background:#f6f6f6;border-left:3px solid #bbb;padding:.4rem .6rem} .meta{font-size:.85rem;color:#333}"
+    " section{border-top:1px solid #999;margin-top:1.6rem;padding-top:.4rem} h2{font-size:1.1rem;margin:.2rem 0}"
+    " h3{font-size:.95rem;margin:.8rem 0 .2rem} a{color:#1a4f9c}"
+    " h1.part{font-size:1.45rem;margin:2.4rem 0 .6rem;padding-top:.6rem;border-top:3px double #555}"
+    " .entry{margin:.9rem 0 .2rem} .entry h3{font-weight:normal;font-size:.9rem;margin:0 0 .15rem}"
+    " .entry .note{font-size:.85rem;color:#333;margin:.1rem 0 .2rem}"
+    " .para{background:#fbf7e9;border-left:3px solid #c9b56b;padding:.4rem .6rem;margin:.2rem 0}"
+    " .ai{font-size:.85rem;color:#444;margin:.5rem 0 .5rem 1.2rem;font-style:italic}"
+    " table.tidx,table.left{border-collapse:collapse;font-size:.85rem;width:100%}"
+    " table.tidx td,table.tidx th,table.left td,table.left th{border-bottom:1px solid #ccc;padding:.15rem .35rem;"
+    "text-align:left;vertical-align:top} .nowrap{white-space:nowrap}"
+)
+
+
+def entry_block(e):
+    """One post by a person in Part 2: header, notes, then the text word for word
+    (or, for feedback from outside the team, a paraphrase)."""
+    r = e["item"]
+    when = S.item_time(r).replace("T", " ").replace("Z", " UTC")
+    kind = esc(D.KIND_LABEL[r["kind"]])
+    if r["kind"] == "review_comment":
+        kind += f' on <code>{esc(r.get("path") or "")}</code>'
+    if r["kind"] == "review":
+        kind += f' ({esc(D.REVIEW_STATE.get(r.get("state"), (r.get("state") or "").lower()))})'
+    zen = "Zenodo: pending" if e["pending"] else f'Zenodo id {r["id"]}'
+    url = S.item_url(r)
+    head = (f'<h3><b>{esc(D.person_label(r["user"]))}</b> · {esc(when)} · {kind} · '
+            f'<a class="gh" href="{esc(url, quote=True)}">GitHub</a> · {zen}</h3>')
+    notes = []
+    if e["prompt_sids"]:
+        sids = e["prompt_sids"]
+        notes.append(("Prompt, session " if len(sids) == 1 else "Prompt, sessions ")
+                     + ", ".join(link("#" + x, x) for x in sids)
+                     + (" (its full text, with any first version, is in Part 1)" if e["mode"] == "paraphrase"
+                        else ""))
+    if e["tool_written"]:
+        notes.append("the post says it was written by Claude Code")
+    if e["edited"]:
+        notes.append("edited after posting; this is the latest captured text")
+    note = f'<div class="note">{"; ".join(notes)}.</div>' if notes else ""
+    if e["mode"] == "paraphrase":
+        p = e["para"]
+        body = (f'<p class="para"><b>Paraphrase</b> of a post that reports feedback from outside the team '
+                f'({esc(p["outside_person"])}): {esc(p["paraphrase"])} The full text is on GitHub, at the link '
+                f'above.</p>')
+    else:
+        body = f"<pre>{esc(D.entry_text(r))}</pre>"
+    return (f'<div class="entry {e["mode"]}" id="D{r["id"]}" data-kind="{r["kind"]}" '
+            f'data-thread="{r["number"]}">{head}{note}{body}</div>')
+
+
+def ai_line(x):
+    r0 = x["items"][0]
+    when = S.item_time(r0).replace("T", " ").replace("Z", " UTC")
+    more = len(x["items"]) - 1
+    return (f'<div class="ai">{esc(when)} · {esc(D.ai_label(r0))}'
+            + (f" and {more} more post{'s' if more > 1 else ''} of the same session" if more else "")
+            + f', session {link("#" + x["sid"], x["sid"])}: full text in Part 1</div>')
+
+
+def build_companion(sessions, rec, values, texts, disc):
     out = ["<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-           "<title>Supplementary Materials 2, companion: prompts and posted outputs in full</title>"
-           "<style>body{font-family:'Liberation Serif',Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;"
-           "line-height:1.4;color:#111} pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.35 'DejaVu Sans Mono',"
-           "monospace;background:#f6f6f6;border-left:3px solid #bbb;padding:.4rem .6rem} .meta{font-size:.85rem;color:#333}"
-           " section{border-top:1px solid #999;margin-top:1.6rem;padding-top:.4rem} h2{font-size:1.1rem;margin:.2rem 0}"
-           " h3{font-size:.95rem;margin:.8rem 0 .2rem} a{color:#1a4f9c}</style></head><body>"]
-    out.append("<h1>Supplementary Materials 2, companion file: every prompt and posted output in full</h1>")
-    out.append(fill(
-        "<p>Companion to <i>Supplementary Materials 2: History of the AI prompts and posted outputs</i> of the "
-        "paper “Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed "
-        "Tensegrity-Inspired Structures”. Each section is one session, with the anchor of its row number "
-        "(for example <code>#S001</code>). It holds the prompt exactly as recorded and every output the tool "
-        "posted, exactly as recorded: for Claude Code the final text of its progress comment, for the Copilot "
-        "coding agent its replies, for Copilot code review the review and its comments, and for Edison the "
-        "answer file. Text is reproduced as it appears in the Zenodo archive (version DOI {{archive_doi}}), "
-        "including the archive's own redactions, or, for items marked pending, as fetched from GitHub on "
-        "{{build_date}} with the same redaction rules. {{n_sessions}} sessions; {{output_mchars}} million "
-        "characters of output.</p>", values))
+           f"<title>{esc(TITLE)}: companion file</title>"
+           f"<style>{COMPANION_CSS}</style></head><body>"]
+    out.append("<h1>Supplementary Materials 2, companion file: the AI prompts, posted outputs and "
+               "technical discussion in full</h1>")
+    out.append(fill(texts["companion_intro"], values))
+    # ---- Part 1
+    out.append('<h1 class="part" id="part1">Part 1. Prompts and posted outputs, by session</h1>')
+    out.append(fill(texts["part1_intro"], values))
     for s in sessions:
         out.append(f'<section id="{s["sid"]}"><h2>{s["sid"]} · {esc(s["start"])} · '
                    f'{esc(s["tool_label"])} ({esc(s["model_label"])}) · '
                    f'{esc(s["requester"] or "requester not recorded")}</h2>')
         th = f'{S.thread_label(rec, s["thread"])}: {thread_title(rec, s["thread"])}' if s["thread"] else ""
+        back = (f' · the thread in Part 2: {link("#T" + str(s["thread"]), "T" + str(s["thread"]))}'
+                if s["thread"] in disc["threads"] else "")
         out.append(f'<div class="meta">{esc(th)} · {link(s["prompt_url"], "request on GitHub")} · '
                    f'permalink: {esc(s["permalink"] or "none")} · status: {esc(s["status"])}'
                    + (f' · runs: {", ".join(esc(r) for r in s["run_ids"])}' if s["run_ids"] else "")
                    + (f' · commits: {", ".join(link(S.GH + "/commit/" + c, c[:7]) for c in s["commits"])}'
-                      if s["commits"] else "") + "</div>")
+                      if s["commits"] else "") + back + "</div>")
         if s.get("cli"):
             for t, p in s["cli"]["prompts"]:
                 out.append(f"<h3>Prompt at {esc(t)}</h3><pre>{esc(p)}</pre>")
@@ -773,8 +902,65 @@ def build_companion(sessions, rec, values):
         if not s["outputs"]:
             out.append("<p><i>No output recorded.</i></p>")
         out.append("</section>")
+    # ---- Part 2
+    out.append('<h1 class="part" id="part2">Part 2. Technical discussion, by thread</h1>')
+    out.append(fill(texts["part2_intro"], values))
+    out.append('<section id="index"><h2>Threads</h2><table class="tidx"><thead><tr><th>Thread</th>'
+               '<th>Entries (prompts)</th><th>People</th><th>First</th><th>Last</th></tr></thead><tbody>')
+    for n, t in sorted(disc["threads"].items()):
+        out.append(f'<tr><td>{link("#T" + str(n), ("PR" if t["kind"] == "pull_request" else "Issue") + " #" + str(n))}'
+                   f': {esc(t["title"])}</td><td>{len(t["entries"])} ({t["n_prompts"]})</td>'
+                   f'<td>{esc(", ".join(t["people"]))}</td><td class="nowrap">{t["first"]}</td>'
+                   f'<td class="nowrap">{t["last"]}</td></tr>')
+    out.append(f'</tbody></table><p class="meta">Posts by people left out: '
+               f'{link("#left-out", "the list at the end of Part 2")}.</p></section>')
+    for n, t in sorted(disc["threads"].items()):
+        kind = "PR" if t["kind"] == "pull_request" else "Issue"
+        out.append(f'<section id="T{n}" class="thread"><h2>{kind} #{n}: {esc(t["title"])}</h2>')
+        out.append(f'<div class="meta">{link(t["url"], "the thread on GitHub")} · {len(t["entries"])} '
+                   f'entr{"ies" if len(t["entries"]) != 1 else "y"} by people ({t["n_prompts"]} of them '
+                   f'prompts{", " + str(t["n_para"]) + " paraphrased" if t["n_para"] else ""}) · '
+                   f'{esc(", ".join(t["people"]))} · {t["first"]} to {t["last"]} · '
+                   f'{link("#index", "list of threads")}</div>')
+        for x in t["rows"]:
+            out.append(entry_block(x["entry"]) if x["type"] == "entry" else ai_line(x))
+        out.append("</section>")
+    out.append('<section id="left-out"><h2>Posts by people left out</h2>')
+    out.append(fill(texts["left_out_intro"], values))
+    out.append('<table class="left"><thead><tr><th>Record</th><th>Thread</th><th>Posted by</th><th>Date (UTC)</th>'
+               '<th>Kind</th><th>Reason</th></tr></thead><tbody>')
+    for x in sorted(disc["left_out"], key=lambda x: (S.item_time(x["item"]), x["item"]["id"])):
+        r = x["item"]
+        out.append(f'<tr id="X{r["id"]}" data-kind="{r["kind"]}" data-reason="{x["code"]}">'
+                   f'<td>{link(S.item_url(r), str(r["id"]))}</td>'
+                   f'<td>{esc(S.thread_label(rec, r["number"]))}</td><td>{esc(D.person_label(r["user"]))}</td>'
+                   f'<td class="nowrap">{esc(S.item_time(r)[:16].replace("T", " "))}</td>'
+                   f'<td>{esc(D.KIND_LABEL[r["kind"]])}</td><td>{esc(x["code"])}: {esc(x["reason"])}</td></tr>')
+    out.append("</tbody></table></section>")
     out.append("</body></html>")
     return "\n".join(out)
+
+
+def extra_redaction_counts(archive):
+    """Matches of each rule in redactions.tsv in the latest copy of every item (the copy
+    the build uses: the archive's, else the pending one), by the rule's key."""
+    from redact import count_extra
+    latest = {}
+    pending = S.read_jsonl(os.path.join(HERE, "data", "post-archive.jsonl"))
+    for r in S.read_jsonl_gz(archive) + pending:
+        if r.get("kind") not in S.ITEM_KINDS:
+            continue
+        key = (r["kind"], r["id"])
+        if r.get("source") == "github-pending" and key in latest:
+            continue
+        old = latest.get(key)
+        if old is None or r["captured"] >= old["captured"]:
+            latest[key] = r
+    tot = Counter()
+    for r in latest.values():
+        for f in ("body", "title"):
+            tot.update(count_extra(r.get(f) or ""))
+    return tot
 
 
 def main():
@@ -848,6 +1034,7 @@ def main():
         meta = json.load(open(mp))
     values.update({
         "first_date": min(s["date"] for s in sessions if s["date"]),
+        "last_sid": sessions[-1]["sid"],
         "last_date": max(s["date"] for s in sessions if s["date"]),
         "first_pending_date": min((S.item_time(r)[:10] for r in pending_items), default=""),
         "n_prompts_verbatim": sum(1 for s in sessions if s["prompt_text"]),
@@ -873,6 +1060,7 @@ def main():
                                         for lab, n in red.most_common()),
         "n_extra_links": extra_links,
         "n_extra_redacted": len(set(rec.redacted)),
+        **{f"n_red_{k}": n for k, n in extra_redaction_counts(archive).items()},
         "n_commits": len(commits),
         "n_branches": meta.get("branches", "all"),
     })
@@ -881,7 +1069,8 @@ def main():
         values.update(json.load(open(extra_path)))
 
     texts = {}
-    for name in ("front", "summary", "table_intro", "prompts_intro", "outputs", "missing"):
+    for name in ("front", "summary", "table_intro", "prompts_intro", "discussion", "outputs", "missing",
+                 "companion_intro", "part1_intro", "part2_intro", "left_out_intro"):
         p = os.path.join(HERE, "text", f"{name}.html")
         texts[name] = open(p, encoding="utf-8").read() if os.path.exists(p) else f"<p>[{name}]</p>"
 
@@ -895,6 +1084,10 @@ def main():
         if s.get("edison"):
             ROW_OF[("edison", s["edison"]["task_id"][:8])] = s["sid"]
     values.update(period_values(sessions))
+    disc = D.build(rec, sessions)
+    dc = D.counts(disc, rec)
+    values.update({k: v for k, v in dc.items() if k != "by_kind"})
+    values["table_disc_counts"], values["table_disc_index"], values["table_paraphrased"] = disc_tables(disc, dc)
     hp = os.path.join(HERE, "text", "history.html")
     values["history"] = fill(open(hp, encoding="utf-8").read(), values) if os.path.exists(hp) else ""
     figures(sessions, os.path.join(HERE, "figures"))
@@ -902,7 +1095,7 @@ def main():
     with open(os.path.join(HERE, "build", "ai-history.html"), "w", encoding="utf-8") as fh:
         fh.write(build_main_html(sessions, rec, c, values, texts))
     with open(os.path.join(HERE, COMPANION), "w", encoding="utf-8") as fh:
-        fh.write(build_companion(sessions, rec, values))
+        fh.write(build_companion(sessions, rec, values, texts, disc))
 
     with open(os.path.join(HERE, "data", "sessions.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -930,6 +1123,17 @@ def main():
                 "work_events": [e["id"] for e in ([s["_work"]] if s.get("_work") else [])
                                 + s.get("_child_work", [])],
             }, ensure_ascii=False) + "\n")
+    with open(os.path.join(HERE, "data", "discussion.jsonl"), "w", encoding="utf-8") as fh:
+        rows = [(e["item"], "entry", e["mode"], "", e) for e in disc["entries"].values()]
+        rows += [(x["item"], "left out", x["code"], x["reason"], None) for x in disc["left_out"]]
+        for r, st, code, why, e in sorted(rows, key=lambda x: (x[0]["number"], S.item_time(x[0]), x[0]["id"])):
+            fh.write(json.dumps({
+                "id": r["id"], "kind": r["kind"], "thread": r["number"], "user": r["user"],
+                "person": S.PERSON.get(r["user"], ""), "time": S.item_time(r), "url": S.item_url(r),
+                "permalink": permalink(r), "status": st, "mode": code, "reason": why,
+                "prompt_rows": (e or {}).get("prompt_sids", []), "tool_written": bool((e or {}).get("tool_written")),
+                "edited": bool((e or {}).get("edited")),
+            }, ensure_ascii=False) + "\n")
     cj = {k: (dict(v) if isinstance(v, Counter) else v) for k, v in c.items()
           if k not in ("by_month_tool", "by_person_tool", "by_model", "by_status")}
     cj["by_month_tool"] = {m: dict(v) for m, v in sorted(c["by_month_tool"].items())}
@@ -937,9 +1141,12 @@ def main():
     cj["by_model"] = [[t, m, n] for (t, m), n in c["by_model"].most_common()]
     cj["by_status"] = [[t, st, n] for (t, st), n in c["by_status"].most_common()]
     cj["values"] = {k: v for k, v in values.items() if not k.startswith("table_")}
+    cj["discussion_by_kind"] = dc["by_kind"]
     with open(os.path.join(HERE, "data", "counts.json"), "w", encoding="utf-8") as fh:
         json.dump(cj, fh, indent=1, ensure_ascii=False, sort_keys=True)
-    print(f"{len(sessions)} sessions; outputs {c['output_chars']:,} characters")
+    print(f"{len(sessions)} sessions; outputs {c['output_chars']:,} characters; technical discussion: "
+          f"{dc['n_disc_entries']} entries ({dc['n_disc_prompts']} prompts, {dc['n_disc_para']} paraphrased) "
+          f"in {dc['n_disc_threads']} threads, {dc['n_disc_left']} left out")
 
 
 if __name__ == "__main__":

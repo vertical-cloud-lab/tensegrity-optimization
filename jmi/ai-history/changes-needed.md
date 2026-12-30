@@ -128,3 +128,58 @@ said, and the archive citation adds one.
     the AI prompts and posted outputs): it says 'not recorded' wherever the
     record does not show what a person checked or why an output was kept.
     Fill in your rows among those listed in `ai-history/README.md`."
+
+## The new title, 2026-12-30
+
+On 2026-12-30 the file became "Supplementary Materials 2: History of the AI
+prompts, posted outputs and technical discussion behind this study": it now
+also gives the team's own posts on GitHub (Section 4 of the PDF, a guide and
+an index; Part 2 of the companion file, every post word for word). Listed by
+the run that made the change, which touched only `jmi/ai-history/`; line
+numbers refer to commit `ba4c188`. Each place below still says "the history
+of the AI prompts and posted outputs" or gives the old size.
+
+**Status:** items 14 to 18 were made on PR #151 on 2026-12-30, in the
+commit that brought this folder into the branch ("JMI part 3"); the
+data statement's commit for this folder is re-pinned, and item 19 done, in
+the rebuild of part 5.
+
+14. **`jmi/manuscript.tex`**
+    - Availability of data and materials (line 1844): "the history of the AI
+      prompts and posted outputs (Supplementary Materials~2)" becomes "the
+      history of the AI prompts, posted outputs and technical discussion
+      (Supplementary Materials~2)", and the commit after it becomes the one
+      that holds the final build of this folder.
+    - Supplementary Materials (lines 1907 to 1910): "is the history of the AI
+      prompts and posted outputs behind this study
+      (Section~\ref{sec:methods:ai}), with a companion file of the outputs in
+      full" becomes "is the history of the AI prompts, posted outputs and
+      technical discussion behind this study (Section~\ref{sec:methods:ai}),
+      with a companion file that gives the outputs and the team's posts in
+      full".
+    - Use of AI Tools (lines 967 to 969) and the AI statement (lines 1877 to
+      1879) describe what the file gives for the prompts and outputs, which
+      is still true; they may add "and the team's own posts on the
+      project's issues and pull requests, thread by thread".
+15. **`jmi/supplementary.tex`** (lines 97 and 98): "gives the history of the
+    AI prompts and posted outputs behind this study" becomes "gives the
+    history of the AI prompts, posted outputs and technical discussion behind
+    this study".
+16. **`jmi/submission/submission-form.md`**
+    - Availability of data and materials (line 113): as item 14.
+    - Files to upload (lines 251 and 252): the PDF row becomes
+      "Supplementary Materials 2: the history of the AI prompts, posted
+      outputs and technical discussion (400 pages)"; the companion row
+      becomes "Its companion file: every posted output and every post by a
+      person on the project's GitHub, in full (10.3 MB)".
+    - Counts (line 258): "Supplementary Materials 2: 390 pages, 5 tables and
+      2 figures" becomes "Supplementary Materials 2: 400 pages, 8 tables
+      and 2 figures".
+17. **`jmi/README.md`** (line 17): "the history of the AI prompts and posted
+    outputs" becomes "the history of the AI prompts, posted outputs and
+    technical discussion".
+18. **`jmi/submission/coauthor-summary.md`** (lines 65 and 66): the same
+    change of title; the authors may also be asked to check the 8 entries
+    paraphrased from feedback outside the team (Section 4.4 of the PDF).
+19. Rebuild `manuscript.pdf`, `supplementary.pdf`, `manuscript.docx` and
+    `coauthor-summary.pdf`.

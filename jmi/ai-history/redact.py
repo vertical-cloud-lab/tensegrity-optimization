@@ -89,7 +89,8 @@ def extra_rules():
         _EXTRA = []
         with open(path, encoding="utf-8", newline="") as fh:
             for row in csv.DictReader(fh, delimiter="\t"):
-                _EXTRA.append((re.compile(row["pattern"]), row["replacement"], row["reason"]))
+                _EXTRA.append((re.compile(row["pattern"]), row["replacement"], row["reason"],
+                               row.get("key") or ""))
     return _EXTRA
 
 
@@ -97,6 +98,14 @@ def apply_extra(text):
     """Apply redactions.tsv to a text; returns the text unchanged if nothing matches."""
     if not text:
         return text
-    for rx, rep, _ in extra_rules():
+    for rx, rep, *_ in extra_rules():
         text = rx.sub(rep, text)
     return text
+
+
+def count_extra(text):
+    """How many times each rule of redactions.tsv matches a text, by the rule's key."""
+    out = {}
+    for rx, _, _, key in extra_rules():
+        out[key] = out.get(key, 0) + len(rx.findall(text or ""))
+    return out
