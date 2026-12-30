@@ -35,14 +35,14 @@ Materials Informatics* special topic on metamaterials on **Thursday
    fraction does not clearly rank them like the video ($\rho = 0.37$, $p = 0.055$).
 5. *Framing.* The loop is called human-in-the-loop, not autonomous. The
    introduction presents the prism as a candidate unit cell for metamaterials,
-   without lattice claims, and compares the work with self-driving labs
-   (Brown group included); 23 new references, each checked against Crossref.
+   without lattice claims, and compares the work with self-driving labs; 23
+   new references, each checked against Crossref.
 6. *Format.* JMI's section order (Discussion is now part of Results and
    Discussion), a 243-word abstract, a Declarations block with draft author
    contributions, a graphical abstract, and a Word copy. Fig. 1's
    optimization panel was redrawn from plotting code.
-7. *A correction found while checking.* Methods said Ax 0.4 ran the early rounds;
-   the record shows Ax 0.5.0 for every fit, and the text now says so.
+7. *A correction found while checking.* Methods now says Ax 0.5.0 ran every
+   fit, as the record shows (not Ax 0.4).
 8. *Marcus's answers (PR #76, 2026-12-29).* Every specimen used the
    captive-core joint; on 2026-10-19 the base accelerometer's cable broke at
    the connector to its extension cable; Audrey printed the replicate plates
@@ -50,8 +50,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
    gives the batch-4 test dates and when the seat gauge was introduced.
 9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper
    (his ORCID iD is in). Licenses: MIT for code, CC BY 4.0 for data and
-   figures, stated in the paper and the repository.
-   Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
+   figures. Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
    with their earlier feedback to the students declared to the editor.
 10. *Justin Bal is an author* (Sterling, PR #151, 2026-12-30): fourth, outside
    the co-first group, so the Acknowledgments no longer thank him. His roles
@@ -82,7 +81,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
 - **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
   send your ORCID iD and e-mail; say whether you met F. A. Santos or J. E.
   Florez-Coronel; check Sections 2.3, 3.6 and 3.7 and Supplementary Note 8
-  against your corrected report.
+  against your report, and its "even energy generation" (p. 5) against the
+  largest filmed speed ratio, 0.39.
 - **Jeff:** your roles (conceptualization, resources, supervision, funding);
   the Mentored Research Grant award number and any other funding; agreement
   to JMI as co-corresponding author.
