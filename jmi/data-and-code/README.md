@@ -48,19 +48,25 @@ What a new Zenodo version needs, in short (details at the end of
 None of this was done in this session: the request was not to publish a
 release or a Zenodo record.
 
-## License: a proposal for Sterling
+## License: decided on 2026-12-30
+
+Sterling decided on [PR #151](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/151):
+the MIT license for code and **CC BY 4.0** for data and figures.
 
 - **Code:** the repository has the MIT license on main since 2026-12-09
   ([PR #146](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/146)),
-  but none of the commits the paper cites contains the file. Keep MIT, and
-  make sure the archived version contains it.
-- **Data, figures and photographs:** MIT is a software license. Propose
-  **CC BY 4.0** for them, the same license as the arXiv preprint and as
-  JMI's published articles. A short `LICENSE-data` file or a paragraph in
-  the README on main would state it.
-
-The manuscript's Data Availability Statement says this, with the proposal
-in violet for the authors to confirm.
+  but none of the commits the paper cites contains the file.
+- **Data and figures:** CC BY 4.0, the same license as the arXiv preprint
+  and as JMI's published articles.
+- **In the repository:** `LICENSE` (main's MIT file, byte for byte),
+  `LICENSE-data` (CC BY 4.0) and `LICENSES.md` (which files each covers,
+  and the third-party files that keep their own terms) were added at the
+  root of the JMI AI-history branch (PR #151). They reach main when that
+  branch is merged. Main's `CITATION.cff` still says `license: MIT`; list
+  both licenses there when the files land on main.
+- **In the paper:** the Data Availability Statement states both licenses,
+  says they apply to every cited commit whether or not it contains the
+  license files, and points to `LICENSES.md`. It has no violet text left.
 
 ## Changes made to the manuscript from this check
 

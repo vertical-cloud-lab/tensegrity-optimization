@@ -107,6 +107,10 @@ are only on Box.
 - MIT is a software license. Whether it is meant to cover the measurement
   data, photographs and videos as well is for the authors to decide and state;
   the arXiv preprint itself is CC BY 4.0.
+- **Decided on 2026-12-30** (PR #151): MIT for code, CC BY 4.0 for data and
+  figures. `LICENSE`, `LICENSE-data` and `LICENSES.md` were added at the root
+  of the JMI AI-history branch, and the JMI Data Availability Statement says
+  the terms apply to every commit it cites.
 
 ## Statements to revisit
 

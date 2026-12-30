@@ -19,7 +19,7 @@ the backup venue.
 | [`results-check/`](results-check/) | Part 1: corny7's replicate records, hypervolume with and without corny7, the rebound index, the re-processing status |
 | [`figures/`](figures/) | Figure 1 with its Bayesian-optimization panel redrawn from plotting code |
 | [`graphical-abstract/`](graphical-abstract/) | Graphical abstract (PNG, 1418 x 827 px) and its source |
-| [`data-and-code/`](data-and-code/) | Figure and table map, pinned environment, Zenodo coverage, license proposal |
+| [`data-and-code/`](data-and-code/) | Figure and table map, pinned environment, Zenodo coverage, the license decision (the license files are [`../LICENSES.md`](../LICENSES.md), [`../LICENSE`](../LICENSE) and [`../LICENSE-data`](../LICENSE-data)) |
 | [`submission/`](submission/) | Cover letter, text for the submission form, CRediT evidence, one-page summary for the co-authors, record of the reviewer read and its fixes ([`reviewer-read.md`](submission/reviewer-read.md)) |
 | [`tools/`](tools/) | Bibliography generator, Word build, citation style |
 

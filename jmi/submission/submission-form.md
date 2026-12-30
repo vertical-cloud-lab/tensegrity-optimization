@@ -92,7 +92,7 @@ Hill JR, Baird SG.
 **Availability of data and materials**
 
 
-The code and data behind this paper are public in the GitHub repository <https://github.com/vertical-cloud-lab/tensegrity-optimization>. The repository carries the MIT license, added to its main branch on 2026-12-09; the campaign commits cited below predate that file. **[Proposed: the MIT license for code and CC BY 4.0 for data, figures, and photographs, stated in the repository for every commit below.]** Version v0.1.0 of the repository is archived on Zenodo (<https://doi.org/10.5281/zenodo.25076912>), but it holds only the repository's main branch, and the campaign code and data live on other branches. We therefore cite each part by the commit that holds it; each can be browsed at `https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/`*commit*:
+The code and data behind this paper are public in the GitHub repository <https://github.com/vertical-cloud-lab/tensegrity-optimization>. Its code is released under the MIT license, and its data and figures under the Creative Commons Attribution 4.0 International license (CC BY 4.0). The repository file `LICENSES.md` sets out these terms, which apply to every commit cited below whether or not that commit contains the license files; the third-party files it lists keep their own terms. Version v0.1.0 of the repository is archived on Zenodo (<https://doi.org/10.5281/zenodo.25076912>), but it holds only the repository's main branch, and the campaign code and data live on other branches. We therefore cite each part by the commit that holds it; each can be browsed at `https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/`*commit*:
 
 - the data snapshot behind every table and figure, with the scripts that regenerate them, the cross-validation fold records, the surrogate re-analysis, and the inventory of AI-tool use (`manuscript/AI-USE.md`): commit [`7fce855`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/7fce855563f6aa372911d6562cbebe8124553ea3);
 
@@ -114,7 +114,7 @@ The code and data behind this paper are public in the GitHub repository <https:/
 
 The raw drop-tower captures (about 17 GB) and the high-speed videos (about 56 GB) are not in the repository, which holds the per-drop records, the tracking results, and annotated frames instead. The raw captures are on public Brigham Young University Box folders, listed in the manifests committed with each session at `f6471ad` (batch 2 has manifests for two of its nine sessions); the videos are available from the corresponding authors on request.
 
-**[Before publication we will archive on Zenodo a version that includes all of the commits above, and the raw captures as a separate dataset.]**
+Before publication we will archive on Zenodo a version that includes all of the commits above, and the raw captures as a separate dataset.
 
 **AI and AI-assisted tools statement**
 
