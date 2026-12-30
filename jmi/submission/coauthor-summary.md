@@ -47,13 +47,15 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
    the connector to its extension cable; Audrey printed the replicate plates
    and Jinkwan tested plate 1 (now a draft Validation role). The paper also
    gives the batch-4 test dates and when the seat gauge was introduced.
-9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper.
+9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper,
+   and his ORCID iD is in the form and the Word copy.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved); check your roles in the author contributions;
-  send your ORCID iD and approve your BYU e-mail address (Marcus's are in);
+  send your ORCID iD and approve your BYU e-mail address (Marcus's are in,
+  and Sterling's ORCID iD);
   answer what you can of the reviewer questions at the end of
   `submission/reviewer-read.md`.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`, the
