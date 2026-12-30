@@ -51,6 +51,8 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
    and his ORCID iD is in the form and the Word copy. Licenses: MIT for code,
    CC BY 4.0 for data and figures, now stated in the paper and the repository.
    The Acknowledgments thank Justin Bal for the video analysis of issue 134.
+   Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
+   with their earlier feedback to the students declared to the editor.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
@@ -77,5 +79,4 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
   the Mentored Research Grant award number and any other funding; agreement
   to JMI as co-corresponding author.
 - **Sterling:** submit now with these claims, or wait for a corny7 re-test;
-  a Zenodo version that holds every commit the paper cites; the reviewer
-  list.
+  a Zenodo version that holds every commit the paper cites.

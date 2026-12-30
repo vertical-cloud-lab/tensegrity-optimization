@@ -138,6 +138,70 @@ All authors declared that there are no conflicts of interest.
 
 ## Suggested reviewers
 
+Sterling chose these two on PR #151 (2026-12-30). Both have given the
+authors feedback before, so each has a note for the editor below. JMI's
+editorial policies (section 8.4) let a reviewer with a related interest
+evaluate a manuscript when the editors are well informed of it.
+
+| # | Reviewer | Affiliation | E-mail | Why this reviewer |
+|---|---|---|---|---|
+| 1 | Filipe Amarante dos Santos | Associate Professor, Department of Civil Engineering, NOVA School of Science and Technology (NOVA FCT), NOVA University Lisbon, Portugal | fpas@fct.unl.pt (official [department page](https://www.dec.fct.unl.pt/pessoas/docentes/filipe-p-santos); his [faculty site](https://docentes.fct.unl.pt/fpas) has a contact form instead) | Printed tensegrity structures: "Toward a Novel Energy-Dissipation Metamaterial with Tensegrity Architecture" (*Adv. Mater.* 2023, https://doi.org/10.1002/adma.202300639), which the paper cites, and "Tensegrity metastructure with tunable stiffness, strength, and energy dissipation" (*Extreme Mech. Lett.* 2025, https://doi.org/10.1016/j.eml.2025.102420). |
+| 2 | Juan E. Florez-Coronel | PhD student, Department of Mechanical Engineering, Texas A&M University, USA | Sterling has the address | Bayesian optimization: "Multiobjective Batch Bayesian Optimization of Shape-Memory Polymer Hook Fasteners for Programmable Interlocking Systems" (ASME SMASIS 2026, https://doi.org/10.1115/smasis2026-190820) and "Mapping of microstructure transitions during rapid alloy solidification using Bayesian-guided phase-field simulations" (*Acta Mater.* 2025, https://doi.org/10.1016/j.actamat.2025.121354). |
+
+**Notes for the editor**, one per reviewer. Paste each into the form's
+comment field for that reviewer. If the form has no such field, add both
+to the cover letter after "Suggested reviewers are listed in the
+submission form."
+
+1. Filipe Amarante dos Santos met once with the student authors, on
+   2026-07-23, and gave general feedback on the project; he is not a
+   co-author or collaborator on this work.
+2. Juan E. Florez-Coronel met with the student authors in October 2026 and
+   sent comments on our optimization code, some of which led to the
+   re-analysis of the surrogate model that the paper reports; he is not a
+   co-author or collaborator on this work.
+
+What the project's threads show, checked on 2026-12-30:
+
+- **Santos:** he agreed by e-mail to meet ([PR #41, 2026-07-16](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/41#issuecomment-4994551651)),
+  and Marcus posted the meeting notes on 2026-07-23
+  ([PR #41](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/41#issuecomment-5060966013)): comments on the approach
+  as a whole (without prestress the printed cells are tensegrity-inspired;
+  drop tests are hard to model; try FEA and quasi-static tests; ways to
+  print a prestressed cell), which led to the literature survey on
+  [issue #87](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/87). He offered to meet again; no second meeting
+  is recorded.
+- **Florez-Coronel:** Jinkwan e-mailed him on 2026-09-03 to discuss
+  Bayesian optimization, with Audrey, Marcus and Sterling copied
+  ([PR #41](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/41#issuecomment-5519225828)). Sterling posted his
+  written review of the optimization code, eight points addressed to
+  "Jinkwan and team", on [PR #121 on 2026-11-10](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-6772622592).
+  The learned-noise re-analysis in Section 3.4 and Supplementary Figures 5
+  and 6 (`analysis/bo-review/` at `7fce855`) answers that review. The
+  threads do not record the October meeting; that date is Sterling's.
+- **Both:** neither is an author or one of the project's collaborators
+  (Dotov and Gu, [issue #135](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/135)); neither is on the JMI
+  boards or a guest editor of the special topic; and their OpenAlex records
+  (all works since 2021, scanned locally for the five author surnames)
+  show no work co-authored with any author. Neither is at BYU or at one of
+  Sterling's institutions.
+
+Editors with ties to the authors (for the editor's information, if the
+form asks): Taylor D. Sparks (Junior Editorial Board; Sterling's PhD
+advisor and a frequent co-author), Sergei V. Kalinin (Associate Editor;
+co-author with Sterling, 2023 and 2026), Jason Hattrick-Simpers (Junior
+Editorial Board; co-author with Sterling, 2026).
+
+Opposed reviewers: none.
+
+### Backups, if the form asks for more
+
+The earlier list. Andrea Micheletti (B4) agreed in July 2026 to meet with
+the students ([PR #41, 2026-07-16](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/41#issuecomment-4994551651));
+no meeting notes were posted, so ask Marcus whether it happened, and if
+Micheletti is listed, declare the contact to the editor as for the two
+above.
+
 Checked on 2026-12-29 by an agent session against each candidate's
 OpenAlex record (all works since 2021, matched by author ID and ORCID,
 scanned locally for the five author surnames), the official faculty
@@ -150,11 +214,11 @@ institution with Sterling.
 
 | # | Reviewer | Affiliation | E-mail (official page) | Why this reviewer |
 |---|---|---|---|---|
-| 1 | Julián J. Rimoli | University of California, Irvine (Mechanical and Aerospace Engineering) | jrimoli@uci.edu | Co-authored "Design and impact response of 3D-printable tensegrity-inspired structures" (*Mater. Des.* 2019, https://doi.org/10.1016/j.matdes.2019.107966): printed tensegrity-inspired cells under impact. Becomes UC Irvine's Dean of Engineering on 2027-01-01, so may decline. |
-| 2 | Aldair E. Gongora | Lawrence Livermore National Laboratory (Materials Engineering Division) | gongora1@llnl.gov | Lead author of "A Bayesian experimental autonomous researcher for mechanical design" (*Sci. Adv.* 2020, https://doi.org/10.1126/sciadv.aaz1708): Bayesian optimization with printed and mechanically tested structures. Often co-authors with Keith A. Brown (excluded below), a second-degree tie only. |
-| 3 | Miguel A. Bessa | Brown University (School of Engineering) | miguel_bessa@brown.edu | Co-authored "Multi-objective Bayesian optimisation of spinodoid cellular structures for crush energy absorption" (*Comput. Methods Appl. Mech. Eng.* 2025, https://doi.org/10.1016/j.cma.2025.117890). |
-| 4 | Andrea Micheletti | University of Rome Tor Vergata (Civil Engineering and Computer Science Engineering) | micheletti@ing.uniroma2.it | Co-authored "Fabrication and experimental characterisation of a bistable tensegrity-like unit for lattice metamaterials" (*Addit. Manuf.* 2022, https://doi.org/10.1016/j.addma.2022.102946): a printed tensegrity unit cell for metamaterials. |
-| 5 | Dennis M. Kochmann | ETH Zurich (Mechanical and Process Engineering) | dmk@ethz.ch | Co-authored "Spatially-graded 3D-printed viscoelastic truss metamaterials for impact trajectory control and energy absorption" (*Theor. Appl. Mech. Lett.* 2024, https://doi.org/10.1016/j.taml.2024.100553). Heads his department, so may decline. |
+| B1 | Julián J. Rimoli | University of California, Irvine (Mechanical and Aerospace Engineering) | jrimoli@uci.edu | Co-authored "Design and impact response of 3D-printable tensegrity-inspired structures" (*Mater. Des.* 2019, https://doi.org/10.1016/j.matdes.2019.107966): printed tensegrity-inspired cells under impact. Becomes UC Irvine's Dean of Engineering on 2027-01-01, so may decline. |
+| B2 | Aldair E. Gongora | Lawrence Livermore National Laboratory (Materials Engineering Division) | gongora1@llnl.gov | Lead author of "A Bayesian experimental autonomous researcher for mechanical design" (*Sci. Adv.* 2020, https://doi.org/10.1126/sciadv.aaz1708): Bayesian optimization with printed and mechanically tested structures. Often co-authors with Keith A. Brown (excluded below), a second-degree tie only. |
+| B3 | Miguel A. Bessa | Brown University (School of Engineering) | miguel_bessa@brown.edu | Co-authored "Multi-objective Bayesian optimisation of spinodoid cellular structures for crush energy absorption" (*Comput. Methods Appl. Mech. Eng.* 2025, https://doi.org/10.1016/j.cma.2025.117890). |
+| B4 | Andrea Micheletti | University of Rome Tor Vergata (Civil Engineering and Computer Science Engineering) | micheletti@ing.uniroma2.it | Co-authored "Fabrication and experimental characterisation of a bistable tensegrity-like unit for lattice metamaterials" (*Addit. Manuf.* 2022, https://doi.org/10.1016/j.addma.2022.102946): a printed tensegrity unit cell for metamaterials. |
+| B5 | Dennis M. Kochmann | ETH Zurich (Mechanical and Process Engineering) | dmk@ethz.ch | Co-authored "Spatially-graded 3D-printed viscoelastic truss metamaterials for impact trajectory control and energy absorption" (*Theor. Appl. Mech. Lett.* 2024, https://doi.org/10.1016/j.taml.2024.100553). Heads his department, so may decline. |
 
 Alternates, in order:
 
@@ -176,14 +240,6 @@ Left off on purpose:
   Optimization for Artificial Intelligence-Guided Design", *J. Mech. Des.*
   2026, https://doi.org/10.1115/1.4070429), but his current affiliation
   could not be confirmed.
-
-Editors with ties to the authors (for the editor's information, if the
-form asks): Taylor D. Sparks (Junior Editorial Board; Sterling's PhD
-advisor and a frequent co-author), Sergei V. Kalinin (Associate Editor;
-co-author with Sterling, 2023 and 2026), Jason Hattrick-Simpers (Junior
-Editorial Board; co-author with Sterling, 2026).
-
-Opposed reviewers: none.
 
 ## Files to upload
 
