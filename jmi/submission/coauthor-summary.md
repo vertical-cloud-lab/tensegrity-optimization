@@ -72,6 +72,6 @@ branch `claude/jmi-submission-20261229` (PR #150): `manuscript.pdf`,
   the Mentored Research Grant award number and any other funding; agreement
   to JMI as co-corresponding author.
 - **Sterling:** submit now with these claims, or wait for a corny7 re-test;
-  the fee waiver; who submits; a Zenodo version that holds every commit the
-  paper cites; the reviewer list; naming the student behind the video
-  analysis in the Acknowledgments.
+  who submits; a Zenodo version that holds every commit the paper cites; the
+  reviewer list; naming the student behind the video analysis in the
+  Acknowledgments.

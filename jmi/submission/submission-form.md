@@ -19,9 +19,6 @@ one, edit the other.
   cover letter carries the required sentence "This article is for the
   Special Topic AI-Driven Inverse Design and Automated Platforms for
   Metamaterials."
-- **Article processing charge:** USD 2600. The JMI notes record an
-  invitation to submit; ask the inviting editor to confirm any waiver in
-  writing before paying **[confirm]**.
 
 ## Title (14 words)
 
