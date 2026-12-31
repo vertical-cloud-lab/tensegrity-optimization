@@ -79,6 +79,14 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   the current numbers and says so.
 - Methods: Ax 0.5.0 for every fit (the arXiv draft said Ax 0.4 for the early
   rounds; no record supports that).
+- Printing and fixture (Madsen, PR #76, 2026-12-31): the arXiv SI said the
+  TPU printed through a 0.4 mm nozzle before the TPU High Flow kit of
+  2026-08-17. Every archived slicer project sets 0.6 mm on both extruders,
+  and the 0.4 came from a filament preset's name, so the SI now gives
+  0.6 mm, with the nozzle before the kit in violet until Audrey confirms
+  it. Methods and the SI now describe the three elastic cords that held
+  each specimen on the base plate, and the AMS HT unit and TPU assist
+  module that fed the TPU.
 
 Text and format:
 
