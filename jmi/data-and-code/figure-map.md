@@ -4,7 +4,7 @@ Each figure and table of [`../manuscript.tex`](../manuscript.tex) and
 [`../supplementary.tex`](../supplementary.tex), in JMI numbering, with the
 code that makes it. Commits are on this repository; "PR 76 @ `7fce855`" is
 the branch `copilot/vertical-cloud-labtensegrity-optimization` at the commit
-the Data Availability Statement cites, and `make` targets are in that
+that Supplementary Note 18 (Data and Code Map) cites, and `make` targets are in that
 commit's `Makefile`. The software versions are in
 [`environment.yml`](environment.yml).
 
@@ -81,7 +81,7 @@ Supplementary Tables 8 and 9; the figures keep their numbers.
 
 - **PR 76 branch** is `copilot/vertical-cloud-labtensegrity-optimization`.
   Every figure and table generator in the paper except the joint montages sits
-  on it at `7fce855`, the commit the Data Availability Statement cites.
+  on it at `7fce855`, the commit Supplementary Note 18 cites.
   Nothing under `scripts/`, `analysis/`, `figures/`, `manuscript/data/` or
   `manuscript/tables/` changes between `7fce855` and the branch tip `7df1f9f`,
   or on `claude/jmi-submission-20261229` (tip `2097cbb`), so the same files
@@ -189,11 +189,11 @@ that the arXiv version does not have:
   `analysis/issue-134-video-velocity/README_round7_center_of_mass.md`, and
   ρ = 0.37 (p = 0.055) and 0.42 (p = 0.03) in `README.md` L194 to L196 of
   the same folder, @ `dff8299` on `claude/issue-134-20261228-2039` (no PR), a
-  descendant of the cited `4e4c0c2`. The JMI Data Availability Statement
-  still cites only `4e4c0c2`. **Since 2026-12-30** Supplementary Note 8 is
-  rewritten from the corrected tracking alone, the statement cites
-  `dff8299` in place of `4e4c0c2`, and `jmi/results-check/video.sh`
-  recomputes every number.
+  descendant of `4e4c0c2`, which the paper cited until 2026-12-30. **Since
+  2026-12-30** Supplementary Note 8 is rewritten from the corrected tracking
+  alone, the paper cites `dff8299` in place of `4e4c0c2` (since 2026-12-31
+  in Supplementary Note 18), and `jmi/results-check/video.sh` recomputes
+  every number.
 
 ### What was searched
 

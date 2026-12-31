@@ -42,8 +42,9 @@ What a new Zenodo version needs, in short (details at the end of
    not a persistent identifier. Decide which videos to deposit.
 3. Leave the nine third-party article PDFs in `literature/` out of the
    archive.
-4. Then cite the new version DOI in the Data Availability Statement in place
-   of the seven commits.
+4. Then cite the new version DOI in the Data Availability Statement and in
+   Supplementary Note 18 (Data and Code Map), in place of the commits that
+   Note 18 lists.
 
 None of this was done in this session: the request was not to publish a
 release or a Zenodo record.
@@ -75,9 +76,14 @@ the MIT license for code and **CC BY 4.0** for data and figures.
 - Methods said "Ax 0.4 for the early rounds and Ax 0.5.0 from the batch-3
   refit". The record shows Ax 0.5.0 for every fit (PR 102 comments
   5364709143 and 5676579391); the text now says so.
-- The Data Availability Statement now states the license scope, pins
-  `jmi/results-check/` and `jmi/figures/` at `6dcaa96`, cites `1e17c3e`
-  and `dff8299`, and points to the public Box folders instead of saying the
+- **Since 2026-12-31 the commit pins are in Supplementary Note 18** (Data
+  and Code Map), which the Data Availability Statement points to; the
+  statement keeps the licenses, the pointer to `LICENSES.md` and where the
+  raw captures and videos are. The pins listed next were first made in the
+  statement itself.
+- The Data Availability Statement then stated the license scope, pinned
+  `jmi/results-check/` and `jmi/figures/` at `6dcaa96`, cited `1e17c3e`
+  and `dff8299`, and pointed to the public Box folders instead of saying the
   raw captures are only available on request.
 
 ## What was not checked

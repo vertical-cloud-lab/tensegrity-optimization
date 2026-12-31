@@ -88,16 +88,20 @@ Materials Informatics* special topic on metamaterials on **Thursday
    Limitations said 0.09 to 0.14). For JMI's policy on AI (author
    instructions, section 7.1), Section 2.6 names each tool, model and maker,
    and the AI statement is also titled "Declaration of Generative AI Use"
-   and uses the journal's sentences. The Acknowledgments no longer thank the
-   undergraduate researchers, who are the first three authors. The Word copy
-   now starts with the title.
-13. *Shorter version (draft, for Sterling to approve; 2026-12-31).* This
-   copy's main text is about 1,500 words shorter (31 pages, 73 references)
+   and uses the journal's sentences. The Word copy now starts with the
+   title.
+13. *Shorter version (Sterling approved it; PR #153, merged 2026-12-31).*
+   The main text is about 1,500 words shorter (31 pages, 73 references)
    and removes no result. Each caveat is stated once where it matters; the
    contributions list is a paragraph; the hypervolume and Limitations
    paragraphs are shorter; the section on the prespecified review is now
    in Supplementary Note 7; and the list of commits is now Supplementary
    Note 18. The abstract and Conclusions are unchanged.
+
+14. *Final round (Sterling, 2026-12-31).* The AI declaration and the cover
+   letter's paragraph on AI use are final, with a plain reason in the
+   journal's "due to" clause. The Acknowledgments section is removed: no
+   one outside the author list is named.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
@@ -134,8 +138,4 @@ Materials Informatics* special topic on metamaterials on **Thursday
   agreement to JMI as co-corresponding author.
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; Justin's advice not to use the video ratio; ChemRxiv only after arXiv
-  confirms the withdrawal; how to raise the AI use with the journal (violet
-  paragraph in the cover letter, and the violet reason in the declaration);
-  the graduate co-mentor in the Acknowledgments (name them, with their
-  consent, or delete the section); J. E. Florez-Coronel's e-mail for the
-  form; whether to take the shorter version of the main text (draft PR).
+  confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form.

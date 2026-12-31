@@ -47,7 +47,8 @@ root MIT license cannot license.
 ## Locations the paper depends on
 
 "Cited" means the Data Availability Statement of `arxiv/main.tex` names the
-commit.
+commit. In the JMI version the commits are listed in Supplementary Note 18
+(Data and Code Map), to which its Data Availability Statement points.
 
 | Content | Path | Branch @ commit | Size | Cited | In Zenodo v0.1.0 | LICENSE at commit |
 |---|---|---|---|---|---|---|
@@ -89,10 +90,13 @@ commit.
 | Full-size photographs (Fig. 2c, SI Fig. S4, Fig. 1 panels) | Attachments of issue 98, PR 35 and PR 102 comments; slide 23 of the group IDETC deck | not measured | No (downscaled Fig. 1 and 2 sources are in `figures/photos/overview-src/` @ `7fce855`) |
 | Requests, agent replies and reviews that `AI-USE.md` indexes | GitHub issue and PR threads | 1,685 conversation comments | No |
 
-The Data Availability Statement names the videos as not public, but not the
-raw accelerometer captures: the per-drop records it cites at `f6471ad` are
-the series tables and metrics, while the waveforms they were computed from
-are only on Box.
+The arXiv draft's Data Availability Statement names the videos as not
+public, but not the raw accelerometer captures: the per-drop records it
+cites at `f6471ad` are the series tables and metrics, while the waveforms
+they were computed from are only on Box. The JMI statement names both (the
+public Box folders for the captures, the videos on request), and
+Supplementary Note 18 cites the per-drop records and the Box manifests at
+`f6471ad`.
 
 ## License coverage
 
@@ -111,7 +115,8 @@ are only on Box.
 - **Decided on 2026-12-30** (PR #151): MIT for code, CC BY 4.0 for data and
   figures. `LICENSE`, `LICENSE-data` and `LICENSES.md` were added at the root
   of the JMI AI-history branch, and the JMI Data Availability Statement says
-  the terms apply to every commit it cites.
+  the terms apply to every commit the paper cites (the commits are listed in
+  Supplementary Note 18).
 
 ## Statements to revisit
 
@@ -128,7 +133,8 @@ states the license scope and proposes CC BY 4.0 for data, pins
 `jmi/results-check/` and `jmi/figures/` at `6dcaa96`, cites `dff8299`
 and `1e17c3e`, and points to the public Box folders for the raw
 captures; the JMI Methods now say Ax 0.5.0 for every fit. The arXiv
-files are left as submitted.
+files are left as submitted. **Since 2026-12-31** the commit list is
+Supplementary Note 18 (Data and Code Map), and the statement points to it.
 
 In "Availability of data and materials" of the JMI draft
 (`jmi/manuscript.tex` L1719 to L1759 @ `2097cbb`):
@@ -167,15 +173,15 @@ it).
    for SI Fig. S1, and for the JMI version `jmi/figures/` (the redrawn BO
    panel and its gawk and pgfplots code) and `jmi/results-check/` from
    `2097cbb`.
-2. **The code and records the statement cites on other branches:** `bo/` and
+2. **The code and records that Supplementary Note 18 cites on other branches:** `bo/` and
    `cad/t3-prism/` from `65ff978` (201 MB; or `f66c363`, which adds the I_reb
    objective); the drop-test pipeline and the seven campaign check-in folders
    from `f6471ad` (40 MB); `simulations/` from `94e53a8` (98 MB, or about
    6 MB for the code, the write-ups and `outputs/bo_contrast/`);
    `analysis/issue-134-video-velocity/` from `dff8299` (48 MB; the first
    tracking at `4e4c0c2` is no longer cited);
-   `analysis/cv-signal-audit/` from `1e17c3e` (1.6 MB), which the statement
-   does not cite but SI Fig. S6 depends on; `edison-trajectories/bo-objectives-review/`
+   `analysis/cv-signal-audit/` from `1e17c3e` (1.6 MB), which SI Fig. S6
+   depends on and Supplementary Note 18 cites; `edison-trajectories/bo-objectives-review/`
    and `manuscript/AI-USE.md`.
 3. **A decision on the rest of `data/drop-tests/` (5.0 GB):** needed only to
    reproduce the rig characterization in the SI; large for a code archive.
@@ -193,6 +199,6 @@ it).
    photographs, and the nine third-party article PDFs in `literature/` left
    out of the archive (for example with `export-ignore` in `.gitattributes`,
    if the workflow archives GitHub's source zip).
-7. **The paper:** a Data Availability Statement that cites the new version DOI
-   (and the concept DOI) instead of six commits, and that names where the raw
+7. **The paper:** a Data Availability Statement and a Supplementary Note 18
+   that cite the new version DOI (and the concept DOI) instead of the commits, and that names where the raw
    captures and videos are.

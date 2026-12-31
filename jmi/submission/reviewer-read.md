@@ -102,7 +102,9 @@ Each answerable in a line or two; the reviewer would likely ask most of them.
    F; the labels are still open.*
 6. What does "no ratio exceeds 0.39" (SI p. 13) measure? (S25)
 7. Should the replicate plan (endpoints E1 to E4) go into the SI? (S26)
-8. Who should the Acknowledgments name? (S28)
+8. Who should the Acknowledgments name? (S28) *Settled by Baird
+   (2026-12-31): no one outside the author list is named, so the section is
+   removed.*
 9. Is the batch-4 ranking more than a two-cluster effect? Within the tall
    family $\rho = -0.10$ ($n = 5$).
 10. Would the learned-noise model have chosen different batches, and do the box

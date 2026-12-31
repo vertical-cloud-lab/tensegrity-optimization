@@ -60,15 +60,12 @@ license and will send its DOI to the editorial office once it is assigned.
 \textcolor{toconfirm}{[Keep or
 delete: An extended abstract of early campaign results was presented at the
 ASME IDETC-CIE 2026 conference.]} The manuscript is not under consideration
-elsewhere, and all authors have approved this submission. We used AI tools in
-this work and describe them in the AI and AI-assisted tools statement.
-\textcolor{toconfirm}{[Proposed in place of that sentence; Sterling to decide
-how to raise this with the journal: AI tools were integral to how this work
-was done. Under our direction, coding agents wrote most of the analysis and
-figure code and drafted text, and we checked their output. We disclose this
-under the journal's policy on methodological use of AI (author instructions,
-section 7.1). Section 2.6 and the Declaration of Generative AI Use name each
-tool, model and maker.]} The
+elsewhere, and all authors have approved this submission. AI tools were
+integral to how this work was done. Under our direction, coding agents wrote
+most of the analysis and figure code and drafted text, and we checked their
+output. We disclose this under the journal's policy on methodological use of
+AI (author instructions, section 7.1). Section 2.6 and the Declaration of
+Generative AI Use name each tool, model and maker. The
 authors declare no conflicts of interest. We declare that there is no
 academic misconduct in this manuscript. Suggested reviewers are listed in
 the submission form.
