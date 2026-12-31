@@ -72,11 +72,12 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 
 *Not to paste:* the cover letter says that all authors have approved this
 submission. In this repository, Sterling Baird (PR #151, comment
-8259298080) and Jinkwan Han (PR #151, comment 8266441126) have approved it
-in writing, both on 2026-12-31; Jinkwan's approval names the JMI
-submission, not the ChemRxiv preprint. Marcus Madsen, Audrey Christiansen,
-Justin Bal and Jeff Hill have not approved it here yet, and approvals given
-elsewhere, for example by e-mail, are not recorded here.
+8259298080), Jinkwan Han (PR #151, comment 8266441126) and Marcus Madsen
+(PR #151, comment 8267154486) have approved it in writing, all three on
+2026-12-31; Jinkwan's and Marcus's approvals name the JMI submission, not
+the ChemRxiv preprint. Audrey Christiansen, Justin Bal and Jeff Hill have
+not approved it here yet, and approvals given elsewhere, for example by
+e-mail, are not recorded here.
 
 ## Preprint and prior dissemination
 
