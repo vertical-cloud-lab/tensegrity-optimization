@@ -116,7 +116,7 @@ The code and data behind this paper are public in the GitHub repository <https:/
 
 - the full-sampler rerun of the leave-one-design-out cross-validation (top row of Supplementary Figure 6): commit [`1e17c3e`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/1e17c3e1c0a19b4ac692500e29301f473fe78e24);
 
-- the video tracking behind the rebound check (the instrumented top vertex as re-tracked on 2026-12-05, its peak rebound speed, and the center-of-mass analysis): commit [`dff8299`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c), with the numbers quoted here recomputed from it by `jmi/results-check/video.sh` at commit [`675d221`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/675d221c8ce7b71e3516e298518c2f157ce4639e);
+- the video tracking behind the rebound check (the instrumented top vertex as re-tracked on 2026-12-05, its rebound speed as the peak and, for comparison, as a 20 ms mean, and the center-of-mass analysis): commit [`dff8299`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c), with the numbers quoted here recomputed from it by `jmi/results-check/video.sh` at commit [`846eb6b`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/846eb6b2c4bf0945360062b5babcd8a2e3d75459);
 
 - the joint-design study: commit [`2a644f5`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666);
 
