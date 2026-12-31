@@ -6,6 +6,13 @@ in this project and the outputs they posted, and of the team's own technical
 discussion on GitHub (every post by a person on the project's issues and pull
 requests), built from public records by the committed scripts below.
 
+License: CC BY 4.0, like the paper's data and figures, except that posts by
+people who are not authors of the paper (the lab members ronnie-guymon and
+timothy-commins) remain their own, as does anything quoted from people
+outside the team; neither is covered by that license. The PDF says so on
+its title page and the companion file in its opening paragraph; the
+repository's [`LICENSES.md`](../../LICENSES.md) gives the terms.
+
 It is a history of prompts, posted outputs and the team's posts, not a set of
 complete session logs. The full Claude Code transcripts (tool calls and
 reasoning) are not in a public archive, the GitHub Copilot coding-agent

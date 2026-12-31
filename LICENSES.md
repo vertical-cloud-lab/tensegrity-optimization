@@ -2,7 +2,7 @@
 
 This repository holds the code and data behind the paper "Experiment-Driven
 Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed
-Tensegrity-Inspired Structures" (Madsen, Christiansen, Han, Hill and Baird).
+Tensegrity-Inspired Structures" (Madsen, Christiansen, Han, Bal, Hill and Baird).
 The paper's "Availability of data and materials" states the same terms:
 
 | What | License | File |
@@ -30,3 +30,19 @@ its own terms.
 This list comes from a search on 2026-12-30 of the file names and file
 headers on this branch, on main and at every commit the paper cites. Add
 any third-party file committed later to the table.
+
+## Posts and quotations by people who are not authors
+
+The paper's Supplementary Materials 2 (`jmi/ai-history/`) reproduces the
+project's GitHub posts, and is licensed like the data, under CC BY 4.0,
+with two exceptions:
+
+- **Posts by people who are not authors of the paper**, the lab members
+  ronnie-guymon and timothy-commins, remain their own and are not covered
+  by the CC BY 4.0 license.
+- **Anything quoted from people outside the team**, such as an e-mail or a
+  review passed on in a post, remains its authors' and is not covered by
+  either license above. This holds wherever the quotation appears in the
+  repository, for example in Supplementary Materials 2 or in the write-up
+  of the outside review in `analysis/bo-review/`. Supplementary Materials 2
+  paraphrases most such feedback instead of quoting it (its Section 4.4).
