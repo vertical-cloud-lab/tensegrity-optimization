@@ -63,7 +63,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
   your roles; send your ORCID iD and approve your BYU e-mail address
-  (Marcus's are in, and Sterling's ORCID iD); answer what you can of the
+  (Marcus's and Jinkwan's are in, and Sterling's ORCID iD); answer what you can of the
   reviewer questions at the end of `submission/reviewer-read.md`.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
   in your "not recorded" rows listed in `ai-history/README.md`, and check the

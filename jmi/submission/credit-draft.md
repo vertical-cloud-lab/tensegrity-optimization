@@ -33,9 +33,10 @@ Initials", which is the form the manuscript uses.
 
 ## Questions that decide the paragraph
 
-1. Is the GitHub account `ctrhjk` Jinkwan Han? Yes: Madsen named `ctrhjk` as
-   Jinkwan on PR #76 (2026-12-29), and the drop-tower SOP commit `be4fbdd`
-   carries the trailer "Jinkwan Han" with that account.
+1. Is the GitHub account `ctrhjk` Jinkwan Han? Yes: Jinkwan Han confirmed it
+   on PR #76 (2026-12-30). Madsen had named `ctrhjk` as Jinkwan on PR #76
+   (2026-12-29), and the drop-tower SOP commit `be4fbdd` carries the trailer
+   "Jinkwan Han" with that account.
 2. Equal contributions: the author line keeps the two groups of the
    November 2026 draft (Madsen, Christiansen and Han; Hill and Baird). Keep
    them? Justin Bal, an author since 2026-12-30, is in neither.
