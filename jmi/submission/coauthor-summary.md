@@ -103,7 +103,9 @@ Materials Informatics* special topic on metamaterials on **Thursday
    journal's "due to" clause. The Acknowledgments section is removed: no
    one outside the author list is named.
 
-**What each of you needs to confirm** (violet text in the PDF marks drafts)
+**What each of you needs to confirm** (violet text in the PDF marks drafts;
+if no answer comes by 4 pm Mountain Standard Time on 2026-12-31, Sterling
+uses the true fallback text in `submission/fallbacks.md`)
 
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check

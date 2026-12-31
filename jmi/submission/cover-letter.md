@@ -57,8 +57,8 @@ to the commit that holds it.
 
 We plan to post a preprint of this manuscript on ChemRxiv under a CC BY 4.0
 license and will send its DOI to the editorial office once it is assigned.
-\textcolor{toconfirm}{[Keep or
-delete: An extended abstract of early campaign results was presented at the
+\textcolor{toconfirm}{[Marcus: keep or
+delete. An extended abstract of early campaign results was presented at the
 ASME IDETC-CIE 2026 conference.]} The manuscript is not under consideration
 elsewhere, and all authors have approved this submission. AI tools were
 integral to how this work was done. Under our direction, coding agents wrote

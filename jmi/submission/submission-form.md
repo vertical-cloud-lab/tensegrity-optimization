@@ -82,7 +82,7 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
   never announced. Sterling asked arXiv to withdraw it on 2026-12-30; arXiv
   has not confirmed yet.
 - **Conference:** an extended abstract of early campaign results was
-  presented at ASME IDETC-CIE 2026 (Track DAC-10) **[confirm, and whether
+  presented at ASME IDETC-CIE 2026 (Track DAC-10) **[Marcus: confirm, and whether
   it is in the proceedings]**.
 - **Elsewhere:** not under consideration by another journal.
 
@@ -117,7 +117,7 @@ During the preparation of this work, the authors used Claude Code, GitHub Copilo
 **Financial support and sponsorship**
 
 This work was supported by the Brigham Young University Mentored Research
-Grant program **[award number; any other support, such as the Utah NASA
+Grant program **[Jeff: award number; any other support, such as the Utah NASA
 Space Grant Consortium]**. The funder had no role in the design of the
 study, in the collection, analysis, or interpretation of data, or in the
 writing of the manuscript. **[Jeff or Sterling: confirm; JMI's author

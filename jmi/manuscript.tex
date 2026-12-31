@@ -411,12 +411,13 @@ truncated-tetrahedral, prism-based, and octahedral variants), and the
 unit-cell tiling (the number of cells $N_x \times N_y \times N_z$ and
 their orientation relative to the impact). This paper holds the last
 two groups fixed at a single three-strut $T_3$ prism, so every variable
-of the present search space is continuous. \confirm{We also hold the
-material pair fixed, PLA struts and TPU 85A tendons, so that the
+of the present search space is continuous. We also hold the
+material pair fixed, PLA struts and TPU 85A tendons\confirm{, so that the
 strut-end joint (Section~\ref{sec:methods:fabrication}) and the print
-process are the same for every specimen. From batch 3 the search varies how the two materials print,
+process are the same for every specimen [Marcus: confirm the reason]}.
+From batch 3 the search varies how the two materials print,
 through the infill densities and filament settings below, but not the
-materials themselves. [Authors: confirm the reason.]}
+materials themselves.
 
 \paragraph{Design family and search-space evolution} The reference
 instance of this family is a three-strut $T_3$-prism-inspired cell with
@@ -557,7 +558,7 @@ clogged. A cold pull and the removal of a PLA fragment found inside the
 extruder cleared it, we fitted Bambu's TPU High Flow hotend with a
 \SI{0.6}{mm} nozzle at the same time, and TPU printed with far fewer
 problems afterwards. \confirm{The standard TPU nozzle it replaced was
-also \SI{0.6}{mm}. [Authors: confirm; the archived slicer projects set
+also \SI{0.6}{mm}. [Audrey: confirm; the archived slicer projects set
 \SI{0.6}{mm}.]} The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
 lists the print parameters transcribed from the archived slicer
 projects (Supplementary Note~\siref{si:process}).
@@ -598,7 +599,7 @@ pockets are included in the weighed mass. We secured the top sensor
 (about \SI{1}{g}) by placing wax inside one pocket, pressing the sensor
 in against the wax, and wrapping tape around the outside of the pocket
 in the same way each time. \confirm{We tied the sensor's cable off to
-the fixture and taped the base sensor to the base plate. [Authors:
+the fixture and taped the base sensor to the base plate. [Marcus:
 confirm.]} We cross-calibrated the two
 base-capable channels in place over 15 co-located drops (ratio
 $0.953 \pm 0.001$ at matched filtering). We sampled at \SI{1.25}{MHz}
@@ -1699,8 +1700,9 @@ untested.
 \section*{Declarations}
 
 \subsection*{Authors' contributions}
-\confirm{[Draft from the project record, for each author to confirm; the
-evidence for each role is in \texttt{jmi/submission/credit-draft.md}.]}
+\confirm{[Draft from the project record; the roles in violet are for Bal J,
+Christiansen AK, Han J, Hill JR and Baird SG to confirm; the evidence for each role
+is in \texttt{jmi/submission/credit-draft.md}.]}
 Conceptualization: Baird SG, Hill JR. Methodology: Madsen ME,
 Christiansen AK, Han J, \confirm{Bal J}, Baird SG. Investigation
 (printing and drop testing): Madsen ME, Christiansen AK, Han J.
@@ -1771,7 +1773,7 @@ content and accept full responsibility for the published material.
 
 \subsection*{Financial support and sponsorship}
 This work was supported by the Brigham Young University Mentored
-Research Grant program \confirm{[award number]}. \confirm{The funder
+Research Grant program \confirm{[award number: Jeff]}. \confirm{The funder
 had no role in the design of the study, in the collection, analysis, or
 interpretation of data, or in the writing of the manuscript. [Jeff or
 Sterling: confirm.]}
