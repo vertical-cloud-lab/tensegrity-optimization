@@ -42,7 +42,7 @@ from printing one batch three times, the replication rule that follows from
 it, and a check of whether a measured objective means what it was meant to
 mean.
 
-We have written the results as the evidence supports them. The model ranked
+The model ranked
 its final batch before testing with a Spearman correlation of 0.82. The value
 of the best single print of that batch (0.803) is unconfirmed: three later
 copies, tested in sessions with instrument faults, read 0.91 to 0.97. High-speed
