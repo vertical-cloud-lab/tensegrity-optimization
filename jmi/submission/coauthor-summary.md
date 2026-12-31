@@ -91,6 +91,13 @@ Materials Informatics* special topic on metamaterials on **Thursday
    and uses the journal's sentences. The Acknowledgments no longer thank the
    undergraduate researchers, who are the first three authors. The Word copy
    now starts with the title.
+13. *Shorter version (draft, for Sterling to approve; 2026-12-31).* This
+   copy's main text is about 1,500 words shorter (31 pages, 73 references)
+   and removes no result. Each caveat is stated once where it matters; the
+   contributions list is a paragraph; the hypervolume and Limitations
+   paragraphs are shorter; the section on the prespecified review is now
+   in Supplementary Note 7; and the list of commits is now Supplementary
+   Note 18. The abstract and Conclusions are unchanged.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 

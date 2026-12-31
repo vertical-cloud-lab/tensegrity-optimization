@@ -98,8 +98,8 @@ These Supplementary Materials give the design, fabrication, test, and
 analysis details behind the main text, with the Supplementary Notes,
 Figures, and Tables that it cites. Where a detail is recorded in the
 project repository (\href{\repo}{\repo}), we link the pull request (PR)
-or issue that holds it; the Availability of Data and Materials statement
-of the main text lists the repository's contents. A second file,
+or issue that holds it; Supplementary
+Note~\ref{si:datamap} lists the repository's contents by commit. A second file,
 Supplementary Materials~2 (\texttt{ai-history.pdf}), gives the history
 of the AI prompts, posted outputs and technical discussion behind this
 study. Citations use the
@@ -781,7 +781,9 @@ third print is the first replicate data collected after the gauge was
 defined (\mbox{2026-09-12}). Batch 4 was tested on \mbox{2026-09-12}
 (corny1 to corny3) and \mbox{2026-09-14} (corny4 to corny9), the dates
 in the recorder's file headers, and its check-in of \mbox{2026-09-15}
-asked for six re-seats, none of which was run before drop testing
+asked for six re-seats (corny7 first, then corny9, corny5, corny6, and
+the two sessions that failed the gauge, corny1 and corny3), none of
+which was run before drop testing
 stopped on \mbox{2026-10-19}. The third print's one gross outlier (dran35, 10.1\% above its design's
 median over the three prints) read 2.43, and its other eight sessions
 read 1.01 to 1.06. Over all 27 batch-3 sessions, the four at or above
@@ -806,21 +808,27 @@ deferred to a load-frame campaign. The optimizer recommended batches 2 to
 adopted the mass-weighted rebound index $I_{\mathrm{reb}}$, built on the
 square of the rebound fraction, which the paper reports and any later
 batch minimizes. We specified in advance an
-adversarial review of the objective choices, run with the Edison
+adversarial, data-first review of the objective choices, run with the Edison
 Scientific analysis agent (task \texttt{3e398131}, archived in the
-repository). It
+repository); the review had to commit to its own objective set from the
+raw campaign files before reading ours. It found that the rebound
+fraction rests on an unvalidated ballistic reading of the second
+contact, that the apparent seed-batch trade-off depends on the single
+strongest attenuator (main text, Section~\ref{ms-sec:results:seed}), and
+that per-drop standard errors understate design-level uncertainty. It
 recommended accounting for specimen-level rather than per-drop noise, treating
 the rebound fraction as a candidate constraint pending a
 restrained-versus-unrestrained validation with synchronized video,
-and reserving print capacity for replicate specimens. The main text
-records how the campaign responded to these recommendations. We
+and reserving print capacity for replicate specimens. The campaign
+responded as follows. We
 printed and tested the batch-3 plate three times, which measured
 the print-to-print scatter directly and produced the between-seat
 replication rule. In the video check of Supplementary Note~\ref{si:rebound}
 the ballistic reading neither gives the rebound speed nor clearly ranks
 the 27 filmed specimens like the tracked rebound, so the rebound fraction
 remains the index the campaign optimized and a candidate constraint, not
-a validated measure. The campaign
+a validated measure. The video also suggests that the index mostly
+reflects stiffness, which the review had not anticipated. The campaign
 surrogate ingested per-session standard errors throughout, with the
 replication evidence carried as an interpretation bound rather than as
 an inflated noise term; the learned-noise re-analysis of
@@ -951,6 +959,13 @@ does not read a low $I_{\mathrm{reb}}$ as better energy absorption. The per-spec
 \href{\repo/tree/dff8299}{dff8299}, and
 \texttt{jmi/\allowbreak results-check/\allowbreak video.sh} recomputes
 every number in this note from them.
+
+\paragraph{Velocity loss index.} As a dimensionless descriptor of
+rebound, the velocity loss index
+$\mathrm{VLI} = 1 - e_{\mathrm{reb}}$ spans 0.937 to 0.986 across the 54
+campaign specimens (first prints and batch-3 re-prints). The batch-4
+attenuators corny8 and corny9 have the lowest values of their batch
+(0.940 and 0.938).
 
 \paragraph{First power versus square.} Returned kinetic energy scales
 with the \emph{square} of a velocity ratio, so $I_{\mathrm{reb}}$ weights
@@ -1263,6 +1278,10 @@ committed data snapshot and with gawk only, are in
   \end{tabular}
 \end{table}
 
+At the main text's reference, corny7 on its own supplies 38\% of the
+total gain as measured, and corny7 and corny6 together 71\%
+(Table~\ref{ms-tab:hv} of the main text).
+
 \paragraph{The unweighed seed specimen.} Specimen amdjwm completed a
 seed session ($t_{180} = 0.9805$, $e_{\mathrm{reb}} = 0.0296$;
 Table~\ref{ms-tab:seed-results} of the main text) but was never weighed,
@@ -1415,7 +1434,10 @@ re-audit of the main text replaced this trajectory once replicates
 entered the record, because plain LOOCV leaks a held-out print's twin
 into training. The comparison between the two is descriptive rather than
 a controlled ablation, since the states differ in specimen count, fold
-structure, and the presence of the repeat data.
+structure, and the presence of the repeat data. The fits that generated
+the batches ran in Ax~0.5.0 with BoTorch~0.13 (main text,
+Section~\ref{ms-sec:methods:bo}); the seed batch's Sobol draw does not
+record its Ax version.
 
 \begin{figure}[ht]
   \centering
@@ -1655,7 +1677,7 @@ proposed the best-known denominator and the exact tests used here.
 
 % -----------------------------------------------------------------------------
 \section{Rebound Fraction from the Integrated Accelerometer}
-\label{si:integral}\label{si:last}
+\label{si:integral}
 % -----------------------------------------------------------------------------
 This note reports a check made on 2026-12-31, after the campaign: the
 rebound fraction of every drop-tested specimen recomputed from the top
@@ -1840,6 +1862,80 @@ Figure~\ref{fig:si-integral} from them.
     plotted on their own scale.}
   \label{fig:si-integral}
 \end{figure}
+
+\clearpage
+% -----------------------------------------------------------------------------
+\section{Data and Code Map}
+\label{si:datamap}\label{si:last}
+% -----------------------------------------------------------------------------
+This note maps each table, figure, and analysis of the paper to the
+commit of the project repository (\url{\repo}) that holds it; the
+Availability of Data and Materials statement of the main text gives the
+license terms and the location of the raw captures and videos. Version
+v0.1.0 of the repository is archived on Zenodo
+(\url{https://doi.org/10.5281/zenodo.25076912}), but it holds only the
+repository's main branch, and the campaign code and data live on other
+branches. We therefore cite each part by the commit that holds it; each
+can be browsed at \texttt{\repo/tree/}\textit{commit}:
+\begin{itemize}
+  \item the data snapshot behind every table and figure, with the scripts
+    that regenerate them, the cross-validation fold records, the surrogate
+    re-analysis, and the inventory of AI-tool use
+    (\texttt{manuscript/AI-USE.md}): commit
+    \href{\repo/tree/7fce855563f6aa372911d6562cbebe8124553ea3}{\texttt{7fce855}};
+  \item the hypervolume, ranking, and replicate numbers of
+    Tables~\ref{ms-tab:hv} and~\ref{ms-tab:copies} of the main text, recomputed from
+    that snapshot, and the plotting code of the optimization panel of
+    Fig.~\ref{ms-fig:overview} of the main text: directories \texttt{jmi/results-check/} and
+    \texttt{jmi/figures/} at commit
+    \href{\repo/tree/6dcaa9604a0638b1c012a9ad90c707ac2d1d2e99}{\texttt{6dcaa96}};
+    the later checks of the unweighed seed specimen, the ranking of each
+    batch, and the acquisition's reference point (\texttt{amdjwm.sh},
+    \texttt{batchrho.sh}, and \texttt{refpoint.py} in the same directory):
+    commit
+    \href{\repo/tree/fea8fd2425181274ef8202a3b8fe230e08223a0d}{\texttt{fea8fd2}};
+  \item the Bayesian-optimization campaign code, with the experiment
+    state, recommendations, and archived predictions of each round, the
+    slicer project of each printed batch, and the parametric CAD model of
+    the $T_3$ prism: commit
+    \href{\repo/tree/65ff9788a363025746463a463f10d3da7456ac11}{\texttt{65ff978}};
+  \item the drop-test processing pipeline, the per-drop records of the
+    campaign sessions, and the replicate-study records of 2026-10-17:
+    commit
+    \href{\repo/tree/f6471adb34cb5f2d0eba571d5005f4e250241fec}{\texttt{f6471ad}};
+  \item the exploratory simulation study and the simulation-only campaign:
+    commit
+    \href{\repo/tree/94e53a8efa331bb53855f971d998d95e5ef89b14}{\texttt{94e53a8}};
+  \item the full-sampler rerun of the leave-one-design-out cross-validation
+    (top row of Supplementary Figure~\ref{fig:si-logocv}): commit
+    \href{\repo/tree/1e17c3e1c0a19b4ac692500e29301f473fe78e24}{\texttt{1e17c3e}};
+  \item the video tracking behind the rebound check (the instrumented
+    top vertex as re-tracked on 2026-12-05, its rebound speed as the peak
+    and, for comparison, as a \SI{20}{ms} mean, and the center-of-mass
+    analysis): commit
+    \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}},
+    with the numbers quoted in the paper recomputed from it by
+    \texttt{jmi/\allowbreak results-check/\allowbreak video.sh} at commit
+    \href{\repo/tree/846eb6b2c4bf0945360062b5babcd8a2e3d75459}{\texttt{846eb6b}};
+  \item the integration re-analysis of the rebound fraction, made after
+    the campaign (Supplementary Note~\ref{si:integral}): commit
+    \href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{\texttt{bf42428}},
+    with the numbers quoted in the paper recomputed from it by
+    \texttt{jmi/\allowbreak results-check/\allowbreak integral.py} at commit
+    \href{\repo/tree/6e4786fcfde90f216663ccde1b8a8b1fa4937f78}{\texttt{6e4786f}};
+  \item the joint-design study: commit
+    \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}};
+  \item the history of the AI prompts, posted outputs and technical
+    discussion (Supplementary Materials~2), built from the Zenodo archive of the
+    repository's GitHub conversations
+    (\url{https://doi.org/10.5281/zenodo.25544642})
+    by the scripts beside it: directory \texttt{jmi/ai-history/} at commit
+    \href{\repo/tree/4523a3f5cbbe09604ef3212a26d97c65be90e377}{\texttt{4523a3f}}.
+\end{itemize}
+The manifests that list the Box folders of the raw drop-tower captures
+are committed with each session at \texttt{f6471ad}. Before publication
+we will archive on Zenodo a version that includes all of the commits
+above.
 
 \clearpage
 \enlargethispage{3\baselineskip}
