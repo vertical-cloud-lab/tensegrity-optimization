@@ -1,0 +1,37 @@
+# Video check by design (tables at dff8299; arrival-speed sweep at bf42428)
+
+specimens 27, designs 18 (filmed as two prints: 9)
+twist   40 deg: 21 specimens, 13 designs | video ratio 0.14 to 0.23 | tip peak - carriage peak -0.17 to +0.36 m/s | peak compression of the tip toward the carriage -0.3 to 1.7 mm
+twist 61.5 deg:  2 specimens,  1 designs | video ratio 0.24 to 0.28 | tip peak - carriage peak +0.43 to +0.52 m/s | peak compression of the tip toward the carriage 1.0 to 1.9 mm
+twist   80 deg:  4 specimens,  4 designs | video ratio 0.31 to 0.39 | tip peak - carriage peak +0.77 to +1.09 m/s | peak compression of the tip toward the carriage 6.3 to 15.9 mm
+
+## Video ratio against t180
+specimens, all: -0.65 (p = 0.000213, n = 27) | without the four at 80 deg: -0.44 (p = 0.0353, n = 23) | at 40 deg only: -0.26 (p = 0.246, n = 21)
+designs, all: -0.70 (p = 0.0012, n = 18) | without the four at 80 deg: -0.36 (p = 0.203, n = 14) | at 40 deg only: -0.20 (p = 0.505, n = 13)
+designs, leaving out the session of drran7 (t180 = 1.251, failed the seat gauge): all -0.86 (p = 4.32e-06, n = 18) | without 80 deg: -0.71 (p = 0.00482, n = 14) | at 40 deg only: -0.63 (p = 0.0205, n = 13)
+
+## Campaign rebound fraction
+against the video ratio: specimens +0.37 (p = 0.0549, n = 27) | designs +0.46 (p = 0.0528, n = 18)
+against t180: specimens -0.52 (p = 0.00555, n = 27) | designs -0.32 (p = 0.191, n = 18)
+against the peak compression: specimens +0.58 (p = 0.00135, n = 27)
+ranks of the four 80 deg specimens among the 27 (27 = highest): [8, 18, 25, 26]
+
+## Two filmed prints of the nine batch-3 designs (Pearson r between print 1 and print 2)
+video ratio                r = +0.98
+campaign rebound fraction  r = -0.24
+t180                       r = -0.19
+
+## Arrival speed
+free fall from 1.524 m: 5.47 m/s; video vertex arrival 4.49 to 4.86 (mean 4.62), 82 to 89% of it
+base delta v 5.10 to 5.41 (mean 5.25); less the filmed carriage rebound: mean 4.54 m/s
+top-channel integral to its first peak over the filmed change of velocity (arrival + peak): mean 1.061, sd 0.027
+
+## Supplementary Note 17: total hypervolume gain against one arrival speed for every specimen, reference (1.35, 3500 mg)
+v0 = 4.40 m/s: gain 9.8%; final front corny7 6lhxfy ajhby6 drran1 drran2 drran5
+v0 = 4.62 m/s: gain 13.2%; final front corny7 6lhxfy ajhby6 drran1 drran2 drran5
+v0 = 4.86 m/s: gain 15.3%; final front corny7 6lhxfy ajhby6 drran1 drran2 drran5
+v0 = 5.25 m/s: gain 17.2%; final front corny7 6lhxfy ajhby6 drran1 drran2 drran5
+v0 = 5.47 m/s: gain 17.9%; final front corny7 6lhxfy ajhby6 drran1 drran2 drran5
+
+## Center of mass (round 7): e_com against t180
+all: -0.72 (p = 2.73e-05, n = 27) | without the four at 80 deg: -0.57 (p = 0.00425, n = 23) | at 40 deg only (without the two prints at 61.5 deg): -0.44 (p = 0.0465, n = 21)
