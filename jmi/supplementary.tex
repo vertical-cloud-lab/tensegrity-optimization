@@ -1868,6 +1868,7 @@ Figure~\ref{fig:si-integral} from them.
 \section{Data and Code Map}
 \label{si:datamap}\label{si:last}
 % -----------------------------------------------------------------------------
+\enlargethispage{3\baselineskip}
 This note maps each table, figure, and analysis of the paper to the
 commit of the project repository (\url{\repo}) that holds it; the
 Availability of Data and Materials statement of the main text gives the
@@ -1878,22 +1879,23 @@ repository's main branch, and the campaign code and data live on other
 branches. We therefore cite each part by the commit that holds it; each
 can be browsed at \texttt{\repo/tree/}\textit{commit}:
 \begin{itemize}
-  \item the data snapshot behind every table and figure, with the scripts
-    that regenerate them, the cross-validation fold records, the surrogate
+  \item the data snapshot behind the campaign's tables and figures, with
+    the scripts that regenerate them, the cross-validation fold records, the surrogate
     re-analysis, and the inventory of AI-tool use
     (\texttt{manuscript/AI-USE.md}): commit
     \href{\repo/tree/7fce855563f6aa372911d6562cbebe8124553ea3}{\texttt{7fce855}};
-  \item the hypervolume, ranking, and replicate numbers of
-    Tables~\ref{ms-tab:hv} and~\ref{ms-tab:copies} of the main text, recomputed from
-    that snapshot, and the plotting code of the optimization panel of
-    Fig.~\ref{ms-fig:overview} of the main text: directories \texttt{jmi/results-check/} and
-    \texttt{jmi/figures/} at commit
-    \href{\repo/tree/6dcaa9604a0638b1c012a9ad90c707ac2d1d2e99}{\texttt{6dcaa96}};
-    the later checks of the unweighed seed specimen, the ranking of each
-    batch, and the acquisition's reference point (\texttt{amdjwm.sh},
-    \texttt{batchrho.sh}, and \texttt{refpoint.py} in the same directory):
-    commit
-    \href{\repo/tree/fea8fd2425181274ef8202a3b8fe230e08223a0d}{\texttt{fea8fd2}};
+  \item the scripts that recompute, from the archived data, the numbers
+    that this paper adds to the campaign record, with their outputs: the
+    hypervolume, ranking, and replicate numbers of
+    Tables~\ref{ms-tab:hv} and~\ref{ms-tab:copies} of the main text
+    (\texttt{run.sh}), the ranking of each batch (\texttt{batchrho.sh}),
+    the acquisition's reference point (\texttt{refpoint.py}), the
+    unweighed seed specimen (\texttt{amdjwm.sh}), and the video and
+    integration checks below (\texttt{video.sh} and \texttt{integral.py}),
+    all in \texttt{jmi/\allowbreak results-check/}; and the plotting code of
+    the optimization panel of Fig.~\ref{ms-fig:overview} of the main text
+    (\texttt{jmi/figures/}): commit
+    \href{\repo/tree/6a2e11c70625a8cb79c0163a96a891c76310d5e3}{\texttt{6a2e11c}};
   \item the Bayesian-optimization campaign code, with the experiment
     state, recommendations, and archived predictions of each round, the
     slicer project of each printed batch, and the parametric CAD model of
@@ -1915,22 +1917,22 @@ can be browsed at \texttt{\repo/tree/}\textit{commit}:
     analysis): commit
     \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}},
     with the numbers quoted in the paper recomputed from it by
-    \texttt{jmi/\allowbreak results-check/\allowbreak video.sh} at commit
-    \href{\repo/tree/846eb6b2c4bf0945360062b5babcd8a2e3d75459}{\texttt{846eb6b}};
+    \texttt{video.sh} (above);
   \item the integration re-analysis of the rebound fraction, made after
     the campaign (Supplementary Note~\ref{si:integral}): commit
     \href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{\texttt{bf42428}},
-    with the numbers quoted in the paper recomputed from it by
-    \texttt{jmi/\allowbreak results-check/\allowbreak integral.py} at commit
-    \href{\repo/tree/6e4786fcfde90f216663ccde1b8a8b1fa4937f78}{\texttt{6e4786f}};
+    with the numbers quoted in the paper recomputed from it, and
+    Supplementary Figure~\ref{fig:si-integral} drawn, by
+    \texttt{integral.py} (above);
   \item the joint-design study: commit
     \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}};
   \item the history of the AI prompts, posted outputs and technical
     discussion (Supplementary Materials~2), built from the Zenodo archive of the
     repository's GitHub conversations
     (\url{https://doi.org/10.5281/zenodo.25544642})
-    by the scripts beside it: directory \texttt{jmi/ai-history/} at commit
-    \href{\repo/tree/4523a3f5cbbe09604ef3212a26d97c65be90e377}{\texttt{4523a3f}}.
+    by the scripts beside it, with records fetched from GitHub up to
+    16:24~UTC on 2026-12-31: directory \texttt{jmi/ai-history/} at commit
+    \href{\repo/tree/6a2e11c70625a8cb79c0163a96a891c76310d5e3}{\texttt{6a2e11c}}.
 \end{itemize}
 The manifests that list the Box folders of the raw drop-tower captures
 are committed with each session at \texttt{f6471ad}. Before publication

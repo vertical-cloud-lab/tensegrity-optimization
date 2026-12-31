@@ -17,7 +17,7 @@ and reproduce the committed outputs.
 
 | JMI | Label | arXiv | Generator | How to run |
 |---|---|---|---|---|
-| Figure 1 | `fig:overview` | Fig. 1 | Layout `jmi/figures/overview-loop.tex`; Design panel `jmi/figures/bo-panel.awk` (gawk, synthetic GP and expected improvement) and `bo-panel.tex` (pgfplots), this branch @ `6dcaa96`. Photo crops: `scripts/figures/build_overview_photos.py`, PR 76 @ `7fce855` | `cd jmi/figures && gawk -f bo-panel.awk && pdflatex bo-panel && pdflatex overview-loop` |
+| Figure 1 | `fig:overview` | Fig. 1 | Layout `jmi/figures/overview-loop.tex`; Design panel `jmi/figures/bo-panel.awk` (gawk, synthetic GP and expected improvement) and `bo-panel.tex` (pgfplots), this branch @ `6a2e11c`. Photo crops: `scripts/figures/build_overview_photos.py`, PR 76 @ `7fce855` | `cd jmi/figures && gawk -f bo-panel.awk && pdflatex bo-panel && pdflatex overview-loop` |
 | Figure 2 | `fig:design-space` | Fig. 2 | `scripts/figures/build_design_space_figure.py`, PR 76 @ `7fce855` | `make figure-design-space` |
 | Figure 3 | `fig:transmissibility-trace` | Fig. 3 | `scripts/figures/build_transmissibility_trace_figure.py`, PR 76 @ `7fce855` | run the script (no `make` target) |
 | Figure 4 | `fig:front-evolution` | Fig. 4 | `scripts/figures/build_front_evolution_figure.py`, PR 76 @ `7fce855` | `make figure-front-evolution` |
@@ -26,7 +26,7 @@ and reproduce the committed outputs.
 | Table 1 | `tab:design-vars` | Table 1 | Hand-typed; check against `SHAPE_PARAMETERS` and `PROCESS_SPECS` in `bo/t3_prism_bo_campaign.py` @ `65ff978` | none |
 | Table 2 | `tab:seed-results` | Table 2 | Hand-typed; check against `manuscript/data/t3-prism-bo-batch-drop-results.csv`, `t3-prism-bo-batch-print-key.csv` and `t3-prism-rebound-index-numbers.json` @ `7fce855` | none |
 | Table 3 | `tab:batch-results` | Table 3 | `scripts/figures/build_batch_results_table.py` (standard library only), PR 76 @ `7fce855`; writes `manuscript/tables/batch-results.tex` | run the script |
-| Table 4 | `tab:hv` | new | `jmi/results-check/run.sh` (gawk: `hv.awk`, `hv_scenarios.awk`) on `manuscript/data/pareto_rebound_index_variants_articles.csv`, this branch @ `6dcaa96`; the LaTeX is typed from `results.txt` | `jmi/results-check/run.sh > jmi/results-check/results.txt` |
+| Table 4 | `tab:hv` | new | `jmi/results-check/run.sh` (gawk: `hv.awk`, `hv_scenarios.awk`) on `manuscript/data/pareto_rebound_index_variants_articles.csv`, this branch @ `6a2e11c`; the LaTeX is typed from `results.txt` | `jmi/results-check/run.sh > jmi/results-check/results.txt` |
 | Table 5 | `tab:copies` | new | Hand-typed from `data/drop-tests/1sne-checkin/` (`README.md`, `ch5-fault-and-replicates.md`) @ `f6471ad`, written there by `scripts/analysis/drop_test_1sne_checkin_analysis.py` and `drop_test_1sne_ch5_replicates_analysis.py`; the 0.895 and 0.904 readings and the hypervolume columns are in `jmi/results-check/` | none |
 | Table 6 | `tab:sim-campaign` | Table 4 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855`, from `manuscript/data/sim/` (copies of `simulations/outputs/` @ `94e53a8`) | `make sim` |
 
@@ -44,14 +44,14 @@ and reproduce the committed outputs.
 | Supplementary Table 5 | `tab:si-processing` | Table S5 | Hand-typed from the constants of `scripts/analysis/drop_test_campaign_analysis.py` @ `f6471ad` | none |
 | Supplementary Table 6 | `tab:si-plate1` | new | Hand-typed from `data/drop-tests/1sne-checkin/` @ `f6471ad` (as Table 5) | none |
 | Supplementary Figure 4 | `fig:si-replicate-specimens` | Fig. S4 | `scripts/figures/build_replicate_photo_panel.py`, PR 76 @ `7fce855` (fetches the issue 98 photos with `gh api`) | run the script with `python -P` |
-| Supplementary Table 7 | `tab:si-hv-reference` | new | `jmi/results-check/run.sh` @ `6dcaa96` (reference-point section of `results.txt`) | as Table 3 |
+| Supplementary Table 7 | `tab:si-hv-reference` | new | `jmi/results-check/run.sh` @ `6a2e11c` (reference-point section of `results.txt`) | as Table 3 |
 | Supplementary Table 8 | `tab:si-round3-repeatability` | Table S6 | Hand-typed from `manuscript/data/t3-prism-bo-round3-three-print.csv` and `-stats.json` (written by the Figure 6 script) | none |
 | Supplementary Figure 5 | `fig:si-importance` | Fig. S5 | `analysis/bo-review/plot_fixes.py`, PR 76 @ `7fce855`; fits in the second environment of `environment.yml` (BoTorch 0.18.1) | `make figure-si-surrogate` |
 | Supplementary Figure 6 | `fig:si-logocv` | Fig. S6 | `analysis/bo-review/plot_fixes.py`, PR 76 @ `7fce855`; top-row data copied from `analysis/cv-signal-audit/data/full-nuts-rerun/` @ `1e17c3e` | `make figure-si-surrogate` |
 | Supplementary Table 9 | `tab:si-sim-campaign` | Table S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 | Supplementary Figure 7 | `fig:si-sim-campaign` | Fig. S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 | Supplementary Table 10 | `tab:si-integral` | (new) | Hand-typed from `jmi/results-check/integral.txt`, which `integral.py` computes from `analysis/issue-134-video-velocity/results/round8_*.csv` @ `bf42428` | `python3 jmi/results-check/integral.py > jmi/results-check/integral.txt` |
-| Supplementary Figure 8 | `fig:si-integral` | (new) | `jmi/results-check/integral.py` (writes `jmi/figures/si-integral-fronts.pdf`) @ `6e4786f`, from `bf42428` | same command |
+| Supplementary Figure 8 | `fig:si-integral` | (new) | `jmi/results-check/integral.py` (writes `jmi/figures/si-integral-fronts.pdf`) @ `6a2e11c`, from `bf42428` | same command |
 
 The video check (Sections 2.3, 3.6 and 3.7 and Supplementary Note 8) has no
 figure or table. `jmi/results-check/video.sh` recomputes its numbers from

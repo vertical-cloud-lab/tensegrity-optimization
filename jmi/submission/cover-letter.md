@@ -51,9 +51,9 @@ mainly tracks stiffness rather than the energy a specimen absorbs. The paper
 gives the hypervolume with and without
 that print and for other reference points, and reports the campaign as it
 was run. The code and data are public
-(<https://github.com/vertical-cloud-lab/tensegrity-optimization>, software
-archive <https://doi.org/10.5281/zenodo.25076912>), and the Supplementary
-Materials hold the full replicate record.
+(<https://github.com/vertical-cloud-lab/tensegrity-optimization>), and the
+Supplementary Materials hold the full replicate record and map each result
+to the commit that holds it.
 
 We plan to post a preprint of this manuscript on ChemRxiv under a CC BY 4.0
 license and will send its DOI to the editorial office once it is assigned.
