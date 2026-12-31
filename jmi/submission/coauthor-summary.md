@@ -88,7 +88,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
   Florez-Coronel; check Sections 2.3, 3.6 and 3.7 and Supplementary Note 8
   against your report, and its "even energy generation" (p. 5) against the
   largest filmed speed ratio, 0.39.
-- **Jeff:** your ORCID iD; your roles (conceptualization, resources,
+- **Jeff:** confirm the ORCID iD now in the form, 0000-0001-8427-0494
+  (taken from your public ORCID record); your roles (conceptualization, resources,
   supervision, funding); the Mentored Research Grant award number and any
   other funding; agreement to JMI as co-corresponding author.
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version

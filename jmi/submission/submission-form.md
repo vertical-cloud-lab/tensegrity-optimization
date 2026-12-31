@@ -49,7 +49,7 @@ Provo, UT 84602, USA.
 | 2 | Audrey K. Christiansen | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 | equal contribution (1 to 3) |
 | 4 | Justin Bal | **[to add]** | **[to add]** | not in either equal-contribution group |
-| 5 | Jeffrey R. Hill | jeff.hill@byu.edu | **[to add]** | equal contribution (5 and 6); corresponding author |
+| 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 | equal contribution (5 and 6); corresponding author |
 | 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 | equal contribution (5 and 6); corresponding author; submitting author |
 
 Marcus Madsen gave the e-mail and ORCID in row 1 on PR #76 (2026-12-29); the ORCID’s
@@ -57,7 +57,11 @@ check digit is valid. Jinkwan Han gave the e-mail and ORCID in row 3 on
 PR #76 (2026-12-30), and confirmed there that `ctrhjk` is Jinkwan's GitHub
 account; the ORCID’s check digit is valid. Sterling Baird gave the ORCID in row 6 on PR #151
 (2026-12-30); its check digit is valid, and the public ORCID record carries
-his name. Row 2 assumes a BYU e-mail address, as decided
+his name. The ORCID in row 5 comes from Jeff Hill's public ORCID record,
+which lists BYU Mechanical Engineering and Sandia National Laboratories,
+and Crossref gives the same iD for him on his 2026 tensegrity paper
+(doi:10.3390/machines14020212); its check digit is valid, and Jeff still
+has to confirm it. Row 2 assumes a BYU e-mail address, as decided
 for the five original authors on 2026-09-15, but Audrey still has to
 approve the address and give an ORCID iD. Justin Bal became an author
 on PR #151 (2026-12-30), fourth and outside the co-first group; his

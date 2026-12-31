@@ -106,7 +106,7 @@ the person who submits; it invites the others to link theirs.
 | 2 | Audrey K. Christiansen | **[BYU e-mail, pending approval]** | **[Audrey]** |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 |
 | 4 | Justin Bal | **[Justin]** | **[Justin]** |
-| 5 | Jeffrey R. Hill | jeff.hill@byu.edu | **[Jeff]** |
+| 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 |
 | 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 |
 
 ## Before posting
