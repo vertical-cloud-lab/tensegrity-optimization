@@ -64,7 +64,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
    also gives the team's posts on GitHub.
 11. *Marcus's review of the draft (PR #76, 2026-12-31; PR #152).* The top
    sensor is held with wax inside its pocket and taped around the outside,
-   and the cord tension was not recorded (both now plain text). The main
+   the base sensor with wax and tape over it, and the cord tension was not
+   measured (all plain text; the last two from his answers on PR #151). The main
    text has fewer dates and less detail on the plate-1 faults (the full
    record stays in Supplementary Note 11), and no longer mentions felt.
    Methods says why the rebound fraction is squared and that no printed
@@ -118,9 +119,9 @@ uses the true fallback text in `submission/fallbacks.md`)
   prompt S823).
 - **Marcus:** whether the IDETC 2026 extended abstract was presented and
   is in the ASME proceedings (its paper number or DOI if so); two violet
-  drafts: the rest of the sensor mounting (cable tied off to the fixture,
-  base sensor taped to the base plate, as the run notes say) and the reason
-  the materials are not a design variable; ask Jinkwan to weigh amdjwm
+  drafts: whether the top sensor's cable was tied off to the fixture in
+  the campaign, as the run notes before it say, and the reason the
+  materials are not a design variable; ask Jinkwan to weigh amdjwm
   when he is next on campus. If the IDETC sentence stays in the cover
   letter, JMI also asks for the conference's city and dates.
 - **Audrey:** two violet drafts: the TPU nozzle before the High Flow kit
