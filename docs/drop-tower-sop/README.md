@@ -1,5 +1,28 @@
 # Drop tower SOP (CB 152A)
 
+**Revision 1.1, 2026-12-31:
+[`drop-tower-sop-rev1.1.docx`](drop-tower-sop-rev1.1.docx)** is revision 1.0
+with the accelerometer wire protector added ([`wire-protector/`](wire-protector/README.md)).
+It has no comments and no tracked changes, and it needs the signatures in
+section 19 before use, as revision 1.0 does. Revision 1.0 below is unchanged.
+
+| File | What it is |
+| --- | --- |
+| [`drop-tower-sop-rev1.1.docx`](drop-tower-sop-rev1.1.docx) | The SOP to release (35 pages). Changes from 1.0: a sentence, procedure step 4, a verification bullet and a stop bullet in section 9.5; Appendix H in the "Secure accelerometer slack" row of Appendix A; the wire protector in the preventive step of the CH5 cable row of Appendix E; the new Appendix H (description and Figure H1); revision 1.1 in section 19, the document control table and the footer; the table of contents rebuilt. |
+| [`drop-tower-sop-rev1.1-preview.pdf`](drop-tower-sop-rev1.1-preview.pdf) | The same document rendered with LibreOffice (with Carlito, which has the same letter widths as Calibri). Every heading that was in 1.0 is on the same page as in the 1.0 preview; Appendix H is on pages 34 and 35. |
+| [`drop-tower-sop-rev1.1-edits-tracked.docx`](drop-tower-sop-rev1.1-edits-tracked.docx) | Not for release. Revision 1.0 with the 1.1 edits as tracked changes by "Claude", dated 2026-12-31, so each one can be checked or rejected. Its table of contents is still the 1.0 one. |
+| [`preview-rev1.1-pages.png`](preview-rev1.1-pages.png) | Pages 19 (section 9.5), 34 and 35 (Appendix H) of the preview. |
+| [`preview-rev1.1-tracked-9.5.png`](preview-rev1.1-tracked-9.5.png) | Page 19 of the tracked copy, with the section 9.5 edits shown. |
+
+The 1.1 files are made by [`tools/build_rev1.1.py`](tools/build_rev1.1.py),
+which runs [`tools/plan_wire_protector.py`](tools/plan_wire_protector.py) (the
+edits, as tracked changes) on an unpacked copy of the 1.0 file, then accepts them
+and rebuilds the table of contents with [`tools/finalize.py`](tools/finalize.py)
+and [`tools/pages.py`](tools/pages.py):
+`python tools/build_rev1.1.py . <work-dir>` from this folder.
+
+## Revision 1.0
+
 **Revision 1.0, 2026-12-20: the release version is
 [`drop-tower-sop-rev1.0.docx`](drop-tower-sop-rev1.0.docx).** It has no
 comments and no tracked changes. It is the 2026-12-19 review copy below with
@@ -89,3 +112,14 @@ any shank length and an empty hole shows that a key is missing.
 operating instructions of the Sony RM-VPR1, the wired remote used to start the
 camera from outside the exclusion zone (SOP section 6.3), with notes on using it
 with the RX100 IV at the drop tower. Added 2026-12-30.
+
+## Accelerometer wire protector
+
+[`wire-protector/`](wire-protector/README.md) has the CAD (STEP and STL), a
+labeled rendering and the measured dimensions of the printed bracket that holds
+an accelerometer cable on the drop tower. It was made after the CH5 cable broke
+at its connector in October 2026; designed by Audrey Christiansen, modified by
+Jinkwan Han, printed 2026-12-21 on the H2D. It is in SOP revision 1.1 (section
+9.5 and Appendix H). Added 2026-12-31.
+
+<img src="wire-protector/render.png" width="260" alt="Accelerometer wire protector (rendering of the CAD file)">

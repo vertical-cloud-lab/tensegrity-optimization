@@ -106,9 +106,9 @@ def labeled(ax, im, project, labels):
     for text, p, (tx, ty) in labels:
         x, y = project(p)
         ax.annotate(text, xy=(x, y), xycoords="data", xytext=(tx, ty), textcoords="axes fraction",
-                    fontsize=10, ha="center", va="center",
-                    arrowprops=dict(arrowstyle="-", color="0.2", lw=0.9, shrinkA=0, shrinkB=0),
-                    bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.55", lw=0.6))
+                    fontsize=7, ha="center", va="center",
+                    arrowprops=dict(arrowstyle="-", color="0.2", lw=0.6, shrinkA=0, shrinkB=0),
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="0.55", lw=0.4))
 
 
 def main():
@@ -124,11 +124,11 @@ def main():
     labels_a = [
         ("drum", (30.5, 62.0, -60.0), (0.62, 0.20)),
         ("pegs with heads (3)", (30.5, 20.3, -82.6), (0.20, 0.10)),
-        ("curved cable guide", (30.5, 54.0, -14.0), (0.42, 0.93)),
+        ("curved cable guide", (30.5, 54.0, -14.0), (0.36, 0.93)),
         ("curved cable guide", (30.5, 31.5, -20.0), (0.30, 0.68)),
-        ("snap-in cable clip", (2.5, 25.4, 5.0), (0.12, 0.83)),
-        ("snap-in cable clip", (36.8, 99.0, 5.0), (0.70, 0.93)),
-        ("lugs, 6.35 mm holes (2)", (80.0, 89.0, -31.8), (0.88, 0.45)),
+        ("snap-in cable clip", (2.5, 25.4, 5.0), (0.17, 0.80)),
+        ("snap-in cable clip", (36.8, 99.0, 5.0), (0.72, 0.93)),
+        ("lugs (2),\n6.35 mm holes", (80.0, 89.0, -31.8), (0.88, 0.40)),
         ("flange", (88.9, 130.0, 0.0), (0.90, 0.80)),
     ]
     labels_b = [
@@ -137,13 +137,14 @@ def main():
         ("back of the wall,\nunder the flange", (60.0, 101.6, -60.0), (0.70, 0.18)),
         ("floor", (30.0, 40.0, -101.6), (0.18, 0.14)),
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(13, 6.6), dpi=150)
+    # sized for a 6.5 in wide page, so the labels print at 7 pt
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 3.4), dpi=300)
     labeled(axes[0], im_a, proj_a, labels_a)
     labeled(axes[1], im_b, proj_b, labels_b)
-    axes[0].set_title("(a) front", loc="left", fontsize=12)
-    axes[1].set_title("(b) back and underside", loc="left", fontsize=12)
+    axes[0].set_title("(a) front", loc="left", fontsize=8)
+    axes[1].set_title("(b) back and underside", loc="left", fontsize=8)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.94, bottom=0.01, wspace=0.03)
-    fig.savefig(os.path.join(outdir, "render-labeled.png"), dpi=150, facecolor="white")
+    fig.savefig(os.path.join(outdir, "render-labeled.png"), dpi=300, facecolor="white")
     print("wrote", outdir)
 
 

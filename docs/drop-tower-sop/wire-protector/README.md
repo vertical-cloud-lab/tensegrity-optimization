@@ -5,7 +5,7 @@ that a pull on the cable is taken by the bracket instead of the sensor's
 connector. It was made after the CH5 accelerometer (PCB 350C04) cable broke
 at its connector: the signal was intermittent on 2026-10-17, the cable had
 broken by 2026-10-19, and drop tower use was halted
-([issue #115](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/115#issuecomment-6985797393)).
+([issue #115](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/115#issuecomment-6277017048)).
 
 - Designed by Audrey Christiansen
   ([@achris0520](https://github.com/achris0520)) and modified by Jinkwan Han
