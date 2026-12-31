@@ -16,15 +16,16 @@ their commits.
 
 | File | What it is |
 |---|---|
-| [`ai-history.pdf`](ai-history.pdf) | Supplementary Materials 2 (400 pages): summary and history, session table, every prompt word for word, a guide to the technical discussion with an index of its threads (Section 4), what is missing |
+| [`ai-history.pdf`](ai-history.pdf) | Supplementary Materials 2 (400 pages): summary and history, session table, every prompt word for word (except the outside review quoted in S823, which is paraphrased), a guide to the technical discussion with an index of its threads (Section 4), what is missing |
 | [`ai-history-outputs.html`](ai-history-outputs.html) | Companion file (10.3 MB), searchable in a browser. Part 1: every posted output in full, one section per row (`#S001` ...). Part 2: the technical discussion, every post by a person thread by thread in date order (`#T134` for a thread, `#D` and the record id for a post) |
-| [`checks.md`](checks.md) | Result of `check_history.py`: coverage, exact text, link form, live links, privacy, quotations, style, and for Part 2 coverage, exact text, paraphrases and links |
+| [`checks.md`](checks.md) | Result of `check_history.py`: coverage, exact text (with the one listed exception, S823), link form, live links, privacy, quotations, style, for Part 2 coverage, exact text, paraphrases and links, and that no passage of the outside review quoted in S823 is left in any file here |
 | [`changes-needed.md`](changes-needed.md) | The edits this file needs in the manuscript, SI, submission form, README and co-author summary, listed while another run was editing those files: items 1 to 13 were made once it had finished; items 14 to 19, for the new title of 2026-12-30, are still to be made |
 | `data/sessions.csv` | The session table, one row per session |
-| `data/prompts.jsonl` | Each row's prompt (exact text, and the first version if it was edited), output references and work events |
+| `data/prompts.jsonl` | Each row's prompt as Section 3 gives it (exact text, and the first version if it was edited; for S823, with the quoted outside review paraphrased), output references and work events |
 | `data/counts.json` | Every number quoted in the PDF |
 | `data/discussion.jsonl` | One line per post by a person: entry of Part 2 (word for word or paraphrased) or left out with the reason, its link, permalink and prompt rows |
 | `data/paraphrased.tsv` | The entries of Part 2 given as a paraphrase because they report feedback from outside the team, with the person and the paraphrase (PDF Table 8) |
+| `data/paraphrased-prompts.tsv` | The paraphrases that replace, block by block, the outside review quoted in the one prompt that quotes outside feedback (S823), in Section 3 and Part 1; `check_history.py` allows this listed exception and no other |
 | `data/post-archive.jsonl` | Items posted on GitHub after the archive version (marked "pending") |
 | `data/edison-tasks.jsonl` | The Edison tasks found on every branch, with query and answer |
 | `data/commits.tsv`, `data/session-commits.tsv`, `data/pr-heads.tsv` | Commits of every branch, each session's own commits, pull-request branches |
@@ -86,7 +87,7 @@ Computed by `build_history.py` (all in `data/counts.json`):
 
 - By person: S. G. Baird 645, M. E. Madsen 115, J. Han 51, A. K. Christiansen 13, J. Bal 11, not recorded 30 (PDF Table 5).
 - By month: Feb 2, Mar 29, Apr 9, May 206, Jun 100, Jul 180, Aug 184, Sep 55, Oct 46, Nov 32, Dec 22 (PDF Table 4).
-- 810 sessions have a prompt in the record, given word for word; the posted outputs run to 6.9 million characters.
+- 810 sessions have a prompt in the record, given word for word, except that the outside review quoted in S823 is paraphrased; the posted outputs run to 6.9 million characters.
 - 553 sessions made commits, and 99 have a commit in the history of main, the manuscript branch or the JMI branch.
 
 ## Technical discussion (Part 2 of the companion file)
@@ -101,7 +102,14 @@ as one-line pointers to their sessions in Part 1. Entries that report feedback
 from people outside the team (e-mails, meeting notes, a review passed on by a
 team member) are given as a short paraphrase with the GitHub link instead of
 the full text; the team, for this purpose, is the six authors and the lab
-members ronnie-guymon and timothy-commins.
+members ronnie-guymon and timothy-commins. The one such post that is also a
+prompt (S823, which quotes J. E. Florez-Coronel's review point by point) is
+given in Section 3 and Part 1 with S. G. Baird's own words word for word and
+each quoted block replaced by its paraphrase in `data/paraphrased-prompts.tsv`.
+A search of the archive, the pending items and the Edison task files found no
+other passage of the review seven or more words long (only its author's name
+and affiliation), and `check_history.py` (check 12) confirms that none is left
+in any file of this folder.
 
 | Kind of post | Posts by people | Entries | of them prompts | paraphrased | Left out: empty | Left out: automatic |
 |---|--:|--:|--:|--:|--:|--:|
@@ -153,7 +161,7 @@ human answer (PDF Section 1.6 gives the quotations and links):
 - S842 (2026-11-28): contacts and suggested reviewers; the JMI package includes a reviewer list.
 - S855 (2026-12-20): drop-tower operating limits set by the AI; J. R. Hill's agreement not recorded.
 - S860 (2026-12-29): the JMI abstract and conclusions rewritten around the results check; M. E. Madsen's answers softened the claim (S862) and S. G. Baird kept the softer wording (S863), but whether to wait for a new test of the best design is still open.
-- S865 (2026-12-30): the 8 paraphrases of feedback from outside the team in Part 2 (PDF Table 8), written by the AI in place of the full text, and the choice of posts left out; the authors should check that each paraphrase is fair and that no other post needs the same treatment.
+- S865 (2026-12-30): the 8 paraphrases of feedback from outside the team in Part 2 (PDF Table 8), written by the AI in place of the full text, and the choice of posts left out; the authors should check that each paraphrase is fair and that no other post needs the same treatment. The same applies to the paraphrases that replace the review quoted in S823 (`data/paraphrased-prompts.tsv`, added on 2026-12-31 at S. G. Baird's request).
 
 Everywhere else, "not recorded" in the table marks what the authors may fill
 in: what a person checked or changed, and why an output was kept.

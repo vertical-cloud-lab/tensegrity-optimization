@@ -16,10 +16,13 @@ Run by `check_history.py` on the build of 2026-12-30. All checks passed.
 ## 2. Prompt text matches the records exactly
 
 - 92 of 92 Edison queries equal the query in the task files (after redaction), character for character
-- 717 of 717 prompts equal the text of their archived (or pending) record, character for character
+- 716 of 716 prompts equal the text of their archived (or pending) record, character for character
 - 17 of 17 edited prompts give the first revision exactly as the archive's edit record holds it
+- Listed exceptions (PROMPT_EXCEPTIONS in this script, data/paraphrased-prompts.tsv): 1; no other prompt may differ from its record
+  - S823 (record 6772622592): 9 quoted blocks of feedback from Juan E. Florez-Coronel (PhD student, Mechanical Engineering, Texas A&M University), each replaced by its listed paraphrase; every other line equals the record character for character: yes
 - 809 of 809 prompts are printed character for character in the document the PDF is made from
 - 809 of 809 prompts are given character for character in the companion file
+- In both, the listed exception (S823) is given as in data/prompts.jsonl, under a note that its quoted feedback from outside the team is paraphrased
 - PDF text: 40 of 40 randomly chosen prompts are found in the PDF's extracted text (whitespace ignored, since the PDF wraps lines)
 - PDF: 400 pages
 
@@ -140,3 +143,8 @@ Run by `check_history.py` on the build of 2026-12-30. All checks passed.
   - ok: https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/52#issuecomment-5062717542 (API html_url matches, page HTTP 200)
   - ok: https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/97#issuecomment-5219838882 (API html_url matches, page HTTP 200)
   - ok: https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/148 (API html_url matches, page HTTP 200)
+
+## 12. Outside feedback quoted in a prompt is not reproduced anywhere
+
+- Runs of 7 words taken from the quoted blocks of the listed exception: 457; files searched: 29 (the companion file, the PDF's source and text, README.md, data/ and text/)
+- Runs found in a published file: none

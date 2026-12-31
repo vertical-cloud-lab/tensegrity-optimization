@@ -6,7 +6,10 @@
 2. Exact text: every prompt in data/prompts.jsonl equals the archived text of
    its record (after the archive-wide rules in redactions.tsv), and the text
    printed in build/ai-history.html, in the companion file and in the PDF
-   equals data/prompts.jsonl.
+   equals data/prompts.jsonl. The one exception is listed in PROMPT_EXCEPTIONS
+   below: a prompt that quotes outside feedback, which must equal its record
+   with each quoted block replaced by the paraphrase listed for it in
+   data/paraphrased-prompts.tsv and every other line unchanged.
 3. Link form: every GitHub link in the session table has the form of its
    record kind and carries the record's thread number and id.
 4. Live links: a random sample of 40 record links is checked on GitHub (the
@@ -38,6 +41,10 @@
    Section 4 of the PDF points to a record that exists; every anchor that the
    PDF or the companion file links to exists. With --live, a random sample of
    20 entry links is checked on GitHub as in 4.
+12. Outside feedback quoted in a prompt: no run of 7 or more words of the
+   quoted blocks that the exception of 2 replaces (taken from the archive at
+   check time) is left in any file this folder publishes, the PDF's text
+   included, other than the person's name and affiliation.
 
 Usage, from the repository root:
     python3 -I jmi/ai-history/check_history.py ARCHIVE.jsonl.gz [--live]
@@ -71,6 +78,11 @@ ALLOWED_FLAGS = [
     r"^350H EB$",                              # J. R. Hill's office (work address), in the signature
                                                # of his own e-mail reply on PR #12 (Part 2)
 ]
+# The only prompt allowed to differ from its record (check 2): S823, S. G. Baird's
+# comment on PR #121 that quotes J. E. Florez-Coronel's review point by point. Its
+# quoted blocks are replaced by the paraphrases in data/paraphrased-prompts.tsv.
+PROMPT_EXCEPTIONS = {6772622592: "S823"}
+SHINGLE = 7
 GH = S.GH
 FORMS = {
     "issue_comment": re.compile(rf"^{re.escape(GH)}/(issues|pull)/(\d+)#issuecomment-(\d+)$"),
@@ -524,6 +536,22 @@ def main():
     section("2. Prompt text matches the records exactly")
     n_cmp = n_eq = n_first = n_first_eq = 0
     bad = []
+    listed = D.read_para_prompts()
+    para_tsv = D.read_paraphrased()
+    exc_lines, exc_bad = [], []
+    if set(listed) != set(PROMPT_EXCEPTIONS):
+        exc_bad.append(f"data/paraphrased-prompts.tsv lists {sorted(listed)}, the check allows only "
+                       f"{sorted(PROMPT_EXCEPTIONS)}")
+    with open(D.PARA_PROMPTS, encoding="utf-8", newline="") as fh:
+        for t in csv.DictReader(fh, delimiter="\t"):
+            rid = int(t["record_id"])
+            if PROMPT_EXCEPTIONS.get(rid) != t["row"]:
+                exc_bad.append(f"{rid}: row {t['row']} in data/paraphrased-prompts.tsv")
+            rep = t["replacement"]
+            if not (rep.startswith("[Paraphrased") and rep.endswith("]")) or re.search('["“”\n]', rep):
+                exc_bad.append(f"{rid} block {t['block']}: not one bracketed line starting [Paraphrased, "
+                               "without quotation marks")
+    exc_quoted = {}      # record id -> the quoted text the exception takes out (for check 12)
     for p in prompts:
         if not p["items"]:
             continue
@@ -533,8 +561,44 @@ def main():
             continue
         if it0["kind"] == "pull_request":
             continue  # 'Original prompt' sections are compared below by containment
-        n_cmp += 1
         want = S.item_text(item)
+        if it0["id"] in PROMPT_EXCEPTIONS and it0["id"] in listed:
+            rid, reps = it0["id"], listed[it0["id"]]
+            ok = True
+            if p["row"] != PROMPT_EXCEPTIONS[rid]:
+                exc_bad.append(f"{rid} is the prompt of {p['row']}, not {PROMPT_EXCEPTIONS[rid]}")
+                ok = False
+            if rid not in para_tsv:
+                exc_bad.append(f"{rid}: not a paraphrased entry of Part 2 (data/paraphrased.tsv)")
+                ok = False
+            blocks = D.quoted_blocks(want)
+            if len(blocks) != len(reps):
+                exc_bad.append(f"{p['row']}: the record has {len(blocks)} quoted blocks, "
+                               f"data/paraphrased-prompts.tsv lists {len(reps)}")
+                ok = False
+            else:
+                if p["prompt"] != D.paraphrase_quotes(want, reps):
+                    exc_bad.append(f"{p['row']}: not the record with its quoted blocks replaced as listed")
+                    ok = False
+                # independently: the lines outside the quoted blocks are the record's, in order
+                kept = [x for x in p["prompt"].split("\n") if x.rstrip("\r") not in reps]
+                orig = [x for i, x in enumerate(want.split("\n"))
+                        if not any(a <= i < b for a, b in blocks)]
+                if kept != orig:
+                    exc_bad.append(f"{p['row']}: a line outside the quoted blocks differs from the record")
+                    ok = False
+            if p.get("prompt_as_first_posted") is not None:
+                revs = rec.revisions(item)
+                if not (revs and p["prompt_as_first_posted"] == D.paraphrase_quotes(revs[0].get("text"), reps)):
+                    exc_bad.append(f"{p['row']} (first version)")
+                    ok = False
+            exc_quoted[rid] = D.quoted_text(want)
+            exc_lines.append(f"{p['row']} (record {rid}): {len(blocks)} quoted blocks of feedback from "
+                             f"{para_tsv.get(rid, {}).get('outside_person', '?')}, each replaced by its listed "
+                             "paraphrase; every other line equals the record character for character: "
+                             + ("yes" if ok else "no"))
+            continue
+        n_cmp += 1
         if p["prompt"] == want:
             n_eq += 1
         else:
@@ -546,6 +610,9 @@ def main():
                 n_first_eq += 1
             else:
                 bad.append(p["row"] + " (first version)")
+    missing_exc = sorted(set(PROMPT_EXCEPTIONS) - set(exc_quoted))
+    if missing_exc:
+        exc_bad.append(f"listed exceptions not found among the prompts: {missing_exc}")
     # Edison queries against the task files (after the same redaction)
     from redact import apply_extra, redact
     tq = {t["task_id"]: t["query"] for t in tasks}
@@ -563,8 +630,15 @@ def main():
                   "character for character" + ("" if not bad else f"; differing: {', '.join(bad[:20])}"))
     report.append(f"- {n_first_eq} of {n_first} edited prompts give the first revision exactly as the "
                   "archive's edit record holds it")
+    report.append(f"- Listed exceptions (PROMPT_EXCEPTIONS in this script, data/paraphrased-prompts.tsv): "
+                  f"{len(exc_lines)}; no other prompt may differ from its record")
+    report.extend(f"  - {x}" for x in exc_lines)
+    if exc_bad:
+        report.append("  - problems: " + "; ".join(exc_bad))
     if bad:
         failures.append("exact text: prompts.jsonl vs archive")
+    if exc_bad:
+        failures.append("exact text: the listed exception")
     # rendered copies
     # newline="" keeps "\r\n" in prompts as written; universal newlines would turn them into "\n"
     main_html = open(os.path.join(HERE, "build", "ai-history.html"), encoding="utf-8", newline="").read()
@@ -585,10 +659,20 @@ def main():
         pres = [html.unescape(x) for x in re.findall(r"<pre[^>]*>([\s\S]*?)</pre>", m.group(2))]
         if p["prompt"] and not p["key"].startswith("copilot-cli") and p["prompt"] not in pres:
             mism_comp.append(row)
+    for rid, row in PROMPT_EXCEPTIONS.items():
+        mm = re.search(rf'<div class="prompt" id="p-{row}">([\s\S]*?)</div></div>', main_html)
+        mc = re.search(rf'<section id="{row}">([\s\S]*?)</section>', comp)
+        if not (mm and 'class="pnote para-note">Paraphrased in part:' in mm.group(1)):
+            mism_main.append(f"{row} (no note that the quoted feedback is paraphrased)")
+        if not (mc and "<h3>Prompt (paraphrased in part)</h3>" in mc.group(1)
+                and '<p class="para">Paraphrased in part:' in mc.group(1)):
+            mism_comp.append(f"{row} (no note that the quoted feedback is paraphrased)")
     report.append(f"- {n_r - len(mism_main)} of {n_r} prompts are printed character for character in "
                   "the document the PDF is made from" + ("" if not mism_main else f"; differing: {mism_main[:20]}"))
     report.append(f"- {n_r - len(mism_comp)} of {n_r} prompts are given character for character in the "
                   "companion file" + ("" if not mism_comp else f"; differing: {mism_comp[:20]}"))
+    report.append(f"- In both, the listed exception ({', '.join(PROMPT_EXCEPTIONS.values())}) is given as in "
+                  "data/prompts.jsonl, under a note that its quoted feedback from outside the team is paraphrased")
     if mism_main or mism_comp:
         failures.append("exact text: rendered copies")
     pdf = os.path.join(HERE, "ai-history.pdf")
@@ -805,6 +889,41 @@ def main():
         failures.append("style")
 
     part2_checks(rec, prompts, main_html, comp, flat, live, report, failures, section)
+
+    # ---------------------------------------------------------- 12 outside feedback in prompts
+    section("12. Outside feedback quoted in a prompt is not reproduced anywhere")
+
+    def words(t):
+        return re.findall(r"[a-z0-9]+", html.unescape(re.sub(r"<[^>]+>", " ", t or "")).lower())
+    pub = {f: open(os.path.join(HERE, f), encoding="utf-8").read() for f in
+           ["ai-history-outputs.html", "build/ai-history.html", "README.md", "checks.md"]
+           + [os.path.join("data", x) for x in sorted(os.listdir(os.path.join(HERE, "data")))]
+           + [os.path.join("text", x) for x in sorted(os.listdir(os.path.join(HERE, "text")))]
+           if os.path.exists(os.path.join(HERE, f))}
+    if os.path.exists(pdf):
+        import pymupdf
+        pub["ai-history.pdf (text)"] = "".join(pg.get_text() for pg in pymupdf.open(pdf))
+    pub_sh = {f: {" ".join(w[i:i + SHINGLE]) for i in range(len(w) - SHINGLE + 1)}
+              for f, w in ((f, words(t)) for f, t in pub.items())}
+    left = []
+    n_sh = 0
+    for rid, qt in exc_quoted.items():
+        w = words(qt)
+        # the person's name and affiliation are given on purpose (Table 8), so runs inside them are allowed
+        own = " ".join(words(para_tsv.get(rid, {}).get("outside_person", "")))
+        sh = {" ".join(w[i:i + SHINGLE]) for i in range(len(w) - SHINGLE + 1)}
+        sh = {x for x in sh if x not in own}
+        n_sh += len(sh)
+        for f, have in pub_sh.items():
+            hit = sh & have
+            if hit:
+                left.append(f"{rid} in {f}: {len(hit)} runs")
+    report.append(f"- Runs of {SHINGLE} words taken from the quoted blocks of the listed exception: {n_sh}; "
+                  f"files searched: {len(pub)} (the companion file, the PDF's source and text, README.md, data/ "
+                  "and text/)")
+    report.append("- Runs found in a published file: " + ("none" if not left else "; ".join(left)))
+    if left or not exc_quoted:
+        failures.append("outside feedback quoted in a prompt")
 
     head = ["# Checks of the AI history (Supplementary Materials 2)", "",
             f"Run by `check_history.py` on the build of {max((r['captured'] for r in rec.pending_recs), default='')[:10]}. "

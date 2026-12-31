@@ -3,7 +3,7 @@
 <p>Companion to <i>Supplementary Materials 2: History of the AI prompts, posted outputs and technical discussion behind this study</i>, for the paper “Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures”. It is one web page in two parts, which the browser's find command can search. <a href="#part1">Part 1</a> gives each AI session's prompt and posted outputs in full, one section per row of the session table (anchors such as <code>#S001</code>). <a href="#part2">Part 2</a> gives the team's technical discussion on GitHub: every post by a person, thread by thread (anchors such as <code>#T134</code> for a thread and <code>#D</code> followed by the record id for a post), with a one-line pointer to Part 1 for each post by an AI tool. Text is reproduced as it appears in the Zenodo archive (version DOI 10.5281/zenodo.25544642), with the archive's own redactions and the further ones listed in Section 6 of the PDF, or, for items marked pending, as fetched from GitHub on 2026-12-30 with the same redaction rules.</p>
 
 <h1 class="part" id="part1">Part 1. Prompts and posted outputs, by session</h1>
-<p>Each section is one session, with the anchor of its row number (for example <code>#S001</code>). It holds the prompt exactly as recorded and every output the tool posted, exactly as recorded: for Claude Code the final text of its progress comment, for the Copilot coding agent its replies, for Copilot code review the review and its comments, and for Edison the answer file. When the session's thread is in Part 2, the line under the section's heading ends with a link to it. 865 sessions; 6.9 million characters of output.</p>
+<p>Each section is one session, with the anchor of its row number (for example <code>#S001</code>). It holds the prompt exactly as recorded, except that in S823 the review from outside the team that the prompt quotes is paraphrased (Section 4.4 of the PDF), and every output the tool posted, exactly as recorded: for Claude Code the final text of its progress comment, for the Copilot coding agent its replies, for Copilot code review the review and its comments, and for Edison the answer file. When the session's thread is in Part 2, the line under the section's heading ends with a link to it. 865 sessions; 6.9 million characters of output.</p>
 
 <section id="S001"><h2>S001 · 2026-02-26T02:56:32Z · Edison (paperqa3-high) · requester not recorded</h2>
 <div class="meta"> · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/blob/acf7f0a/edison-trajectories/1400ca69-3ef4-4847-8b0a-f457e34617b1.json">request on GitHub</a> · permalink: repository files (no Zenodo record), commit acf7f0a · status: success</div>
@@ -67499,54 +67499,45 @@ No commits, no Onshape edits.</pre>
 </section>
 <section id="S823"><h2>S823 · 2026-11-10T16:16:03Z · Claude Code Action (Claude Opus 5.5) · sgbaird</h2>
 <div class="meta">PR #121: Request C: generated batch-results table, print parameters, full-NUTS LOGO-CV, Data Availability, AI disclosure · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-6772622592">request on GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 6772622592 · status: finished · runs: 42852820605 · commits: <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/f5d3da1a924caa6a2d4bd6d62d84fdb79cd92905">f5d3da1</a>, <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/commit/348c5e4c5b01b7c97b3afdd5155d3dd8039f960f">348c5e4</a> · the thread in Part 2: <a href="#T121">T121</a></div>
-<h3>Prompt</h3><pre>Oof, this is spot on and very helpful. I ought to have been much more thorough. Kicking myself. Here&#x27;s me thinking by pointing it to Honegumi docs, it&#x27;s going to implement it in a sensible way..
+<h3>Prompt (paraphrased in part)</h3><p class="para">Paraphrased in part: this prompt quotes feedback from outside the team (Juan E. Florez-Coronel (PhD student, Mechanical Engineering, Texas A&amp;M University)), and each of the 9 quoted blocks is replaced by a paraphrase in square brackets, as for the other outside feedback (Section 4.4 of the PDF). The rest of the prompt is word for word; the full text is on GitHub, at the link above.</p><pre>Oof, this is spot on and very helpful. I ought to have been much more thorough. Kicking myself. Here&#x27;s me thinking by pointing it to Honegumi docs, it&#x27;s going to implement it in a sensible way..
 
 @claude
 
-&gt; Hi Jinkwan and team,
-&gt; 
-&gt; I went through the code, Ax snapshots and some of the repo. Here are some questions and suggestions on the BO methods:
-&gt; Each objective observation goes in as (mean, SEM), with the SEM built from drop-to-drop scatter, so the GP treats noise as known and small. The reprints of the same design differ by far more than those SEMs allow: z-scores up to about 100 on t180, and up to 3x on rebound. The comment near line 790 says the reprints let Ax infer the noise floor, but Ax only infers noise when no SEM is given. Could you compare fixed noise against inferred noise and against replicate-based SEMs using grouped cross-validation?
+[Paraphrased: from here the post quotes, one point at a time, a review by J. E. Florez-Coronel, from outside the team, sent by e-mail, with S. G. Baird&#x27;s reply after each point. The review&#x27;s own words are not given here; the full post is on GitHub at https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-6772622592. The review questioned standard errors supplied as fixed noise, the missing objective thresholds, filament settings replaced after the optimization and confounded with batches, the lack of a standard Gaussian-process baseline, and the feature importances and sampler settings. Point 1: standard errors supplied as fixed noise.]
 
 Do this.
 
-&gt; No objective thresholds or acquisition classes are set, Ax therefore infers a reference point that has been tight in every snapshot: roughly t180 ≤ 1.01 to 1.07 and rebound ≤ 6.2 mJ. Any candidate outside that box gets zero hypervolume credit. That includes designs like the current best attenuator. The reported progress uses (1.35, 15 mJ). Setting threshold= on both objectives and pinning botorch_acqf_class (e.g. qLogNEHVI) would make the acquisition and the reports measure the same thing.
+[Paraphrased, point 2: the missing objective thresholds.]
 
 Yeah, we probably should have set these thresholds, even if that was partway through the campaign. Set these thresholds and see how that affects the batch 5 suggested experiments.
 
-&gt; Filament settings are changed after batch optimization. Ax optimizes all 12 parameters per article, but a plate can only print at one filament setting. The script therefore replaces Ax&#x27;s filament values with a single Sobol point afterward, so the printed batch is not the one the acquisition chose. Your own check shows predictions shifting by up to 86% of a posterior sd. Could you fix the filament point first (e.g. via process_bounds in gen_search_space) and let Ax optimize the remaining parameters around it?
+[Paraphrased, point 3: filament settings replaced after the optimization.]
 
 Double yikes.. I thought this was what we were doing already. Or maybe I missed this (find where in this repo I talked about this). Check our implementations. Honegumi with fixed_features should be able to take care of this.
 
-&gt; Filament effects can&#x27;t be separated from batch effects. Filament settings change only between batches, so the GP sees any batch difference (spool, humidity, test sessions) as a filament effect. Would you drop those four parameters from the model, or add a batch term, until an experiment varies them on purpose? One such experiment would be printing the same designs at several filament settings.
+[Paraphrased, point 4: filament settings confounded with batches.]
 
 Hmm.. good point. I wonder if this would be a case for using batch number as part of the search space. Attempt and explore this.
 
 I&#x27;m not sure if we have a complete enough accounting of historical humidity and drying cycles to see if there are correlations there. Likewise, probably better, but maybe not perfect, for spool switches.
 
-&gt; SAASBO versus a standard GP. The cross-validation has only been run on SAASBO. A standard GP with one lengthscale per input (ARD) under the same grouped cross-validation would show whether the cost of the fully Bayesian model is buying anything.
+[Paraphrased, point 5: the lack of a standard Gaussian-process baseline.]
 
 This was explored in this PR, right?
 
-&gt; The t180 feature importances are close to uniform, which may mean the model is close to flat. The raw lengthscales would tell.
+[Paraphrased, point 6: the feature importances.]
 
 Feature importance here are just the inverse length scales, I&#x27;m pretty sure, but go ahead and check.
 
-&gt; No importances exist yet for the 12-parameter model.
+[Paraphrased, point 7: feature importances for the 12-parameter model.]
 
 Do this.
 
-&gt; MCMC settings are left at defaults and differ between runs, so a stability check across seeds and sample counts would help.
+[Paraphrased, point 8: the sampler settings.]
 
 Check this.
 
-&gt; Happy to talk through any of these.
-&gt; Best,
-&gt; _____________________
-&gt; Juan E Florez-Coronel
-&gt; PhD Student
-&gt; Mechanical Engineering
-&gt; Texas A&amp;M University</pre>
+[Paraphrased: the review ends with an offer to discuss the points, and the reviewer&#x27;s name and affiliation.]</pre>
 <h3>Output 1: comment by claude[bot], 2026-11-10T16:16:36Z · <a href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-6772635392">GitHub</a> · permalink: 10.5281/zenodo.25544642, conversations-2026.jsonl.gz, id 6772635392</h3>
 <pre>**Claude finished @sgbaird&#x27;s task in 47m 41s** —— [View job](https://github.com/vertical-cloud-lab/tensegrity-optimization/actions/runs/42852820605)
 
@@ -71530,7 +71521,7 @@ That write-up says the earlier agreement &quot;came from the wrong tip&quot;. Th
 <h1 class="part" id="part2">Part 2. Technical discussion, by thread</h1>
 <p>Part 2 holds every issue and pull request description, comment, review comment and review written by a person in the record: 1180 entries in 136 threads (67 issues and 69 pull requests), from 2026-03-09 to 2026-12-30. 742 of them are prompts, which Part 1 and Section 3 of the PDF also give; the other 438 did not ask an AI tool for anything. Within a thread the entries are in date order (UTC), so that the thread reads as a conversation. Section 4 of the PDF gives a short guide to the main discussions and the same index of threads.</p>
 <p>Each entry gives the author (the name, with the GitHub account in brackets; the undergraduate lab members ronnie-guymon and timothy-commins by account, since the record gives no name), the date and time, the kind of post, its GitHub link and its Zenodo record id ("pending" for a post made after the archive version), and then the text word for word: the latest captured copy, after the same redactions as the prompts. A prompt is marked with its session row. 39 entries say in their own text that Claude Code wrote them (a footer such as "Generated with Claude Code", or a note "Written by Claude Code from Sterling's prompt"); they are given like the others, since a person posted them. Each post by an AI tool appears in its place as a one-line pointer to its session in Part 1; consecutive posts of one session share a line.</p>
-<p>8 entries report feedback from people outside the team, or are notes of meetings with them. For these Part 2 gives a short paraphrase and the GitHub link instead of the full text; Section 4.4 of the PDF lists them for the authors to check. Left out are 11 posts by people (empty: 10; automatic: 1), listed with their reasons <a href="#left-out">at the end of this part</a>. The 18 empty review records of the Copilot coding agent, which belong to no session, are not shown.</p>
+<p>8 entries report feedback from people outside the team, or are notes of meetings with them. For these Part 2 gives a short paraphrase and the GitHub link instead of the full text; Section 4.4 of the PDF lists them for the authors to check. One of them is a prompt (S823), which Part 1 gives with the quoted feedback paraphrased in the same way and the rest word for word. Left out are 11 posts by people (empty: 10; automatic: 1), listed with their reasons <a href="#left-out">at the end of this part</a>. The 18 empty review records of the Copilot coding agent, which belong to no session, are not shown.</p>
 
 <section id="index"><h2>Threads</h2><table class="tidx"><thead><tr><th>Thread</th><th>Entries (prompts)</th><th>People</th><th>First</th><th>Last</th></tr></thead><tbody>
 <tr><td><a href="#T1">Issue #1</a>: Get started on this repo</td><td>1 (1)</td><td>S. G. Baird</td><td class="nowrap">2026-03-09</td><td class="nowrap">2026-03-09</td></tr>
@@ -79567,7 +79558,7 @@ For this repo the nozzles must be **0.6 mm (both H2D nozzles)**.
 
 Do this also</pre></div>
 <div class="ai">2026-11-10 01:05:59 UTC · Claude Code reply, session <a href="#S821">S821</a>: full text in Part 1</div>
-<div class="entry paraphrase" id="D6772622592" data-kind="issue_comment" data-thread="121"><h3><b>S. G. Baird (sgbaird)</b> · 2026-11-10 16:16:03 UTC · comment · <a class="gh" href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-6772622592">GitHub</a> · Zenodo id 6772622592</h3><div class="note">Prompt, session <a href="#S823">S823</a> (its full text, with any first version, is in Part 1).</div><p class="para"><b>Paraphrase</b> of a post that reports feedback from outside the team (Juan E. Florez-Coronel (PhD student, Mechanical Engineering, Texas A&amp;M University)): S. G. Baird passes on J. E. Florez-Coronel&#x27;s review of the campaign&#x27;s Bayesian optimization, calls it very helpful, and asks Claude to check or act on each point. The review questioned standard errors supplied as fixed noise, the missing objective thresholds, filament settings replaced after the optimization and confounded with batches, the lack of a standard Gaussian-process baseline, and the feature importances and sampler settings. The full text is on GitHub, at the link above.</p></div>
+<div class="entry paraphrase" id="D6772622592" data-kind="issue_comment" data-thread="121"><h3><b>S. G. Baird (sgbaird)</b> · 2026-11-10 16:16:03 UTC · comment · <a class="gh" href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-6772622592">GitHub</a> · Zenodo id 6772622592</h3><div class="note">Prompt, session <a href="#S823">S823</a> (Part 1 gives the prompt with the feedback it quotes paraphrased in the same way, and the rest word for word).</div><p class="para"><b>Paraphrase</b> of a post that reports feedback from outside the team (Juan E. Florez-Coronel (PhD student, Mechanical Engineering, Texas A&amp;M University)): S. G. Baird passes on J. E. Florez-Coronel&#x27;s review of the campaign&#x27;s Bayesian optimization, calls it very helpful, and asks Claude to check or act on each point. The review questioned standard errors supplied as fixed noise, the missing objective thresholds, filament settings replaced after the optimization and confounded with batches, the lack of a standard Gaussian-process baseline, and the feature importances and sampler settings. The full text is on GitHub, at the link above.</p></div>
 <div class="ai">2026-11-10 16:16:36 UTC · Claude Code reply, session <a href="#S823">S823</a>: full text in Part 1</div>
 <div class="entry full" id="D7155001933" data-kind="issue_comment" data-thread="121"><h3><b>S. G. Baird (sgbaird)</b> · 2026-11-25 06:38:22 UTC · comment · <a class="gh" href="https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-7155001933">GitHub</a> · Zenodo id 7155001933</h3><div class="note">Prompt, session <a href="#S835">S835</a>.</div><pre>@claude I want to see the updated LOGO-CV parity plots where the fixes have been applied, perhaps rendered and hosted on GitHub html preview or something like that with plotly. Same with feature importance. Something that could potentially go into the paper to show that the model is learning something.</pre></div>
 <div class="ai">2026-11-25 06:38:48 UTC · Claude Code reply, session <a href="#S835">S835</a>: full text in Part 1</div>

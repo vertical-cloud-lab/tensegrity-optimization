@@ -525,6 +525,41 @@ def pre(text):
     return f"<pre{style}>{esc(text)}</pre>"
 
 
+def paraphrase_prompts(sessions):
+    """Replace each block of outside feedback quoted in a listed prompt by its paraphrase
+    (data/paraphrased-prompts.tsv; discussion.paraphrase_quotes). The prompt's other lines
+    stay word for word. Every listed record must be a paraphrased entry of Part 2
+    (data/paraphrased.tsv) and the prompt of exactly one session."""
+    listed = D.read_para_prompts()
+    para = D.read_paraphrased()
+    done = Counter()
+    for s in sessions:
+        it0 = s["prompt_items"][0] if s["prompt_items"] else None
+        if it0 is None or it0.get("id") not in listed:
+            continue
+        rid = it0["id"]
+        if rid not in para:
+            raise SystemExit(f"data/paraphrased-prompts.tsv: {rid} is not in data/paraphrased.tsv")
+        s["prompt_text"] = D.paraphrase_quotes(s["prompt_text"], listed[rid])
+        if s["prompt_first_text"] is not None:
+            s["prompt_first_text"] = D.paraphrase_quotes(s["prompt_first_text"], listed[rid])
+        s["quotes_paraphrased"] = {"record_id": rid, "outside_person": para[rid]["outside_person"],
+                                   "blocks": len(listed[rid])}
+        done[rid] += 1
+    bad = [rid for rid in listed if done[rid] != 1]
+    if bad:
+        raise SystemExit(f"data/paraphrased-prompts.tsv: not the prompt of exactly one session: {bad}")
+
+
+def para_prompt_note(s, where):
+    """The note that marks a prompt whose quoted outside feedback is paraphrased."""
+    q = s["quotes_paraphrased"]
+    return (f'Paraphrased in part: this prompt quotes feedback from outside the team '
+            f'({esc(q["outside_person"])}), and each of the {q["blocks"]} quoted blocks is replaced by a '
+            f'paraphrase in square brackets, as for the other outside feedback ({where}). '
+            f'The rest of the prompt is word for word; the full text is on GitHub, at the link above.')
+
+
 def prompt_block(s, rec):
     head = (f'<div class="pmeta"><b>{s["sid"]}</b> · {esc(s["start"].replace("T", " ").replace("Z", " UTC"))}'
             f' · {esc(s["requester"] or "requester not recorded")} · {esc(s["tool_label"])}'
@@ -537,6 +572,8 @@ def prompt_block(s, rec):
         for t, p in s["cli"]["prompts"]:
             parts.append(f'<div class="plabel">At {esc(t)} into the session:</div>{pre(p)}')
     elif s["prompt_text"]:
+        if s.get("quotes_paraphrased"):
+            parts.append(f'<div class="pnote para-note">{para_prompt_note(s, "Section 4.4")}</div>')
         if s["prompt_first_text"] is not None:
             parts.append('<div class="plabel">As first posted:</div>'
                          + pre(s["prompt_first_text"]) +
@@ -624,6 +661,8 @@ pre { orphans: 3; widows: 3; }
 pre { font-size: 7.4pt; line-height: 1.28; white-space: pre-wrap; overflow-wrap: anywhere;
       background: #f6f6f6; border-left: 1.5pt solid #bbb; padding: 3pt 5pt; margin: 0 0 3pt; }
 .pnote, .pout { font-size: 8pt; margin-top: 2pt; }
+.para-note { background: #fbf7e9; border-left: 1.5pt solid #c9b56b; padding: 2pt 5pt; margin: 2pt 0 3pt;
+             break-after: avoid; }
 .pout { color: #222; }
 .box { border: 0.6pt solid #999; padding: 5pt 8pt; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
 ul { margin: 0 0 7pt 0; padding-left: 16pt; } li { margin: 0 0 3pt; text-align: justify; }
@@ -825,8 +864,8 @@ def entry_block(e):
         sids = e["prompt_sids"]
         notes.append(("Prompt, session " if len(sids) == 1 else "Prompt, sessions ")
                      + ", ".join(link("#" + x, x) for x in sids)
-                     + (" (its full text, with any first version, is in Part 1)" if e["mode"] == "paraphrase"
-                        else ""))
+                     + ((" (Part 1 gives the prompt with the feedback it quotes paraphrased in the same "
+                         "way, and the rest word for word)") if e["mode"] == "paraphrase" else ""))
     if e["tool_written"]:
         notes.append("the post says it was written by Claude Code")
     if e["edited"]:
@@ -881,8 +920,11 @@ def build_companion(sessions, rec, values, texts, disc):
             if s["prompt_first_text"] is not None:
                 out.append(f"<h3>Prompt as first posted</h3><pre>{esc(s['prompt_first_text'])}</pre>")
             if s["prompt_text"]:
-                out.append(f"<h3>Prompt{' as archived' if s['prompt_first_text'] is not None else ''}</h3>"
-                           f"<pre>{esc(s['prompt_text'])}</pre>")
+                note = (f'<p class="para">{para_prompt_note(s, "Section 4.4 of the PDF")}</p>'
+                        if s.get("quotes_paraphrased") else "")
+                out.append(f"<h3>Prompt{' as archived' if s['prompt_first_text'] is not None else ''}"
+                           f"{' (paraphrased in part)' if s.get('quotes_paraphrased') else ''}</h3>"
+                           f"{note}<pre>{esc(s['prompt_text'])}</pre>")
             for extra in s["prompt_items"][1:]:
                 out.append(f"<h3>Review comment on <code>{esc(extra.get('path') or '')}</code> "
                            f"({link(S.item_url(extra), 'GitHub')}, id {extra['id']})</h3>"
@@ -980,6 +1022,7 @@ def main():
     sessions = S.build_sessions(rec, commits, os.path.join(HERE, "data", "edison-tasks.jsonl"),
                                 os.path.join(ROOT, "copilot-session-429c438c-d1fb-4183-b5ec-c5483e2c4e38.md"),
                                 session_commits=sc)
+    paraphrase_prompts(sessions)
     derive(sessions, rec, commits)
     c = counts(sessions, rec)
 
@@ -1037,7 +1080,12 @@ def main():
         "last_sid": sessions[-1]["sid"],
         "last_date": max(s["date"] for s in sessions if s["date"]),
         "first_pending_date": min((S.item_time(r)[:10] for r in pending_items), default=""),
-        "n_prompts_verbatim": sum(1 for s in sessions if s["prompt_text"]),
+        "n_prompts_recorded": sum(1 for s in sessions if s["prompt_text"]),
+        "n_prompts_verbatim": sum(1 for s in sessions if s["prompt_text"] and not s.get("quotes_paraphrased")),
+        "n_prompts_para": sum(1 for s in sessions if s.get("quotes_paraphrased")),
+        "prompt_para_rows": ", ".join(link("#p-" + s["sid"], s["sid"]) for s in sessions
+                                      if s.get("quotes_paraphrased")),
+        "prompt_para_rows_plain": ", ".join(s["sid"] for s in sessions if s.get("quotes_paraphrased")),
         "n_cli_replies": sum(len(s["cli"]["replies"]) for s in sessions if s.get("cli")),
         "n_cli_prompts": sum(len(s["cli"]["prompts"]) for s in sessions if s.get("cli")),
         "n_local_claude": sum(1 for s in sessions if s["tool_label"] == "Claude Code CLI (commits only)"),
@@ -1086,6 +1134,13 @@ def main():
     values.update(period_values(sessions))
     disc = D.build(rec, sessions)
     dc = D.counts(disc, rec)
+    # outside feedback quoted in a prompt is paraphrased in Section 3 and Part 1 as well
+    by_sid = {s["sid"]: s for s in sessions}
+    unlisted = [e["item"]["id"] for e in disc["entries"].values() if e["mode"] == "paraphrase"
+                and any(not by_sid[x].get("quotes_paraphrased") for x in e["prompt_sids"])]
+    if unlisted:
+        raise SystemExit(f"paraphrased entries given in full as prompts: {unlisted}; "
+                         "list their quoted blocks in data/paraphrased-prompts.tsv")
     values.update({k: v for k, v in dc.items() if k != "by_kind"})
     values["table_disc_counts"], values["table_disc_index"], values["table_paraphrased"] = disc_tables(disc, dc)
     hp = os.path.join(HERE, "text", "history.html")
@@ -1119,6 +1174,7 @@ def main():
                 "items": [{"kind": it["kind"], "id": it["id"], "source": it.get("source", "")}
                           for it in s["prompt_items"]],
                 "prompt": s["prompt_text"], "prompt_as_first_posted": s["prompt_first_text"],
+                **({"quoted_feedback_paraphrased": s["quotes_paraphrased"]} if s.get("quotes_paraphrased") else {}),
                 "outputs": [{"kind": o.get("kind"), "id": o.get("id")} for o in s["outputs"]],
                 "work_events": [e["id"] for e in ([s["_work"]] if s.get("_work") else [])
                                 + s.get("_child_work", [])],

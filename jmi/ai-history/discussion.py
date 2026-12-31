@@ -17,6 +17,13 @@ other entries, prompts included, are given word for word: the record's latest
 captured copy, after the same redactions as the prompts (sessions.Records
 applies them).
 
+A prompt among the paraphrased entries is also a prompt of Section 3 and Part 1.
+There, its author's own words are given word for word and each block it quotes
+from outside the team (a run of consecutive lines that start with ">") is
+replaced by the bracketed paraphrase listed for it in data/paraphrased-prompts.tsv
+(paraphrase_quotes). Only the records listed in that file are changed, and
+check_history.py allows no other.
+
 So that a thread reads as a conversation, each post by an AI tool in the thread
 gets a one-line placeholder in date order, pointing to its session in Part 1.
 The only bot records that belong to no session are empty review records of the
@@ -89,6 +96,61 @@ def write_paraphrased(rows, path=PARAPHRASED):
         w.writeheader()
         for r in rows:
             w.writerow(r)
+
+
+PARA_PROMPTS = os.path.join(HERE, "data", "paraphrased-prompts.tsv")
+PARA_PROMPT_FIELDS = ["record_id", "row", "block", "replacement"]
+
+
+def read_para_prompts(path=PARA_PROMPTS):
+    """{record id: [the replacement of quoted block 1, of block 2, ...]}"""
+    rows = defaultdict(dict)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            rows[int(row["record_id"])][int(row["block"])] = row["replacement"]
+    out = {}
+    for rid, by_block in rows.items():
+        if sorted(by_block) != list(range(1, len(by_block) + 1)):
+            raise ValueError(f"{PARA_PROMPTS}: record {rid} must list blocks 1 to {len(by_block)}")
+        out[rid] = [by_block[i] for i in sorted(by_block)]
+    return out
+
+
+def quoted_blocks(text):
+    """(first line, last line + 1) of each run of consecutive lines that start with '>'."""
+    lines = (text or "").split("\n")
+    blocks, start = [], None
+    for i in range(len(lines) + 1):
+        quoted = i < len(lines) and lines[i].startswith(">")
+        if quoted and start is None:
+            start = i
+        elif not quoted and start is not None:
+            blocks.append((start, i))
+            start = None
+    return blocks
+
+
+def paraphrase_quotes(text, replacements):
+    """The text with quoted block i replaced by replacements[i] (one line, which keeps the
+    line ending of the block's last line) and every other line kept as it is."""
+    lines = text.split("\n")
+    blocks = quoted_blocks(text)
+    if len(blocks) != len(replacements):
+        raise ValueError(f"{len(blocks)} quoted blocks, {len(replacements)} replacements")
+    out, pos = [], 0
+    for (a, b), rep in zip(blocks, replacements):
+        out += lines[pos:a] + [rep + ("\r" if lines[b - 1].endswith("\r") else "")]
+        pos = b
+    out += lines[pos:]
+    return "\n".join(out)
+
+
+def quoted_text(text):
+    """The quoted lines alone: what paraphrase_quotes takes out."""
+    lines = (text or "").split("\n")
+    return "\n".join(x for a, b in quoted_blocks(text) for x in lines[a:b])
 
 
 def status_of(r, para):
