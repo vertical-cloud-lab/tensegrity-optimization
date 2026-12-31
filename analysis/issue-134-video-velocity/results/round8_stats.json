@@ -1,0 +1,944 @@
+{
+ "integration": {
+  "signal": "CH4 (CH3 on r2d2c9), 50 kHz",
+  "acceleration": "9.81*CH4 - 9.81 m/s^2",
+  "moving_mean_samples": 156,
+  "moving_mean_ms": 3.12,
+  "search_ms": [
+   0.0,
+   50.0
+  ],
+  "prominence_m_s": 0.02,
+  "drops": [
+   3,
+   20
+  ],
+  "v0_mean_of_27_m_s": 4.6204,
+  "v0_carried_from_ms": -15.0
+ },
+ "specimens": {
+  "with_records": 63,
+  "front_figure_articles": 35,
+  "campaign_prints_with_mass": 53,
+  "v0_own_video": 27
+ },
+ "round6_reproduced": {
+  "n": 27,
+  "max_abs_diff_m_s": 7.8e-05
+ },
+ "drops_without_impact": [
+  [
+   "1sne22",
+   11
+  ]
+ ],
+ "drops_without_first_peak": [
+  [
+   "1sne22",
+   12
+  ],
+  [
+   "1sne22",
+   13
+  ],
+  [
+   "1sne22",
+   15
+  ],
+  [
+   "1sne22",
+   16
+  ],
+  [
+   "1sne22",
+   18
+  ],
+  [
+   "1sne22",
+   19
+  ],
+  [
+   "1sne22",
+   20
+  ],
+  [
+   "1sne23",
+   3
+  ],
+  [
+   "1sne23",
+   4
+  ],
+  [
+   "1sne23",
+   6
+  ],
+  [
+   "1sne23",
+   7
+  ],
+  [
+   "1sne23",
+   8
+  ],
+  [
+   "1sne23",
+   9
+  ],
+  [
+   "1sne23",
+   10
+  ],
+  [
+   "1sne23",
+   11
+  ],
+  [
+   "1sne23",
+   12
+  ],
+  [
+   "1sne23",
+   13
+  ],
+  [
+   "1sne23",
+   15
+  ],
+  [
+   "1sne71",
+   3
+  ],
+  [
+   "1sne71",
+   4
+  ],
+  [
+   "1sne71",
+   5
+  ],
+  [
+   "1sne71",
+   6
+  ],
+  [
+   "1sne71",
+   7
+  ],
+  [
+   "1sne71",
+   8
+  ],
+  [
+   "1sne71",
+   9
+  ],
+  [
+   "1sne71",
+   10
+  ],
+  [
+   "1sne71",
+   11
+  ],
+  [
+   "1sne71",
+   12
+  ],
+  [
+   "1sne71",
+   15
+  ],
+  [
+   "1sne71",
+   16
+  ],
+  [
+   "1sne71",
+   17
+  ],
+  [
+   "1sne71",
+   18
+  ],
+  [
+   "1sne71",
+   19
+  ],
+  [
+   "1sne71",
+   20
+  ],
+  [
+   "1sne72",
+   3
+  ],
+  [
+   "1sne72",
+   4
+  ],
+  [
+   "1sne72",
+   6
+  ],
+  [
+   "1sne72",
+   7
+  ],
+  [
+   "1sne72",
+   8
+  ],
+  [
+   "1sne72",
+   9
+  ],
+  [
+   "1sne72",
+   10
+  ],
+  [
+   "1sne72",
+   11
+  ],
+  [
+   "1sne72",
+   12
+  ],
+  [
+   "1sne72",
+   13
+  ],
+  [
+   "1sne72",
+   14
+  ],
+  [
+   "1sne72",
+   15
+  ],
+  [
+   "1sne72",
+   16
+  ],
+  [
+   "1sne72",
+   17
+  ],
+  [
+   "1sne72",
+   18
+  ],
+  [
+   "1sne72",
+   19
+  ],
+  [
+   "1sne72",
+   20
+  ],
+  [
+   "1sne83",
+   7
+  ],
+  [
+   "1sne83",
+   16
+  ]
+ ],
+ "axis_check": {
+  "vertical_over_ch5_min": 0.042,
+  "vertical_over_ch5_max": 1.192,
+  "r2d2c9": {
+   "gain15_ch2": -0.56,
+   "gain15_ch3": 6.14,
+   "gain15_ch4": 0.46,
+   "gain15_ch5": 5.22
+  }
+ },
+ "e_int_range": {
+  "front_figure_35": [
+   0.186,
+   0.423
+  ],
+  "soft_80deg_corny6_9": [
+   0.389,
+   0.423
+  ],
+  "others_31": [
+   0.186,
+   0.359
+  ]
+ },
+ "e_ball_range_35": [
+  0.014,
+  0.0627
+ ],
+ "e_int_over_e_ball_median_35": 11.7,
+ "I_reb_int_range_mg_35": [
+  697.0,
+  3475.0
+ ],
+ "I_reb_ball_range_mg_35": [
+  3.87,
+  75.89
+ ],
+ "mass_range_g_35": [
+  17.91,
+  23.47
+ ],
+ "hv_reference": {
+  "ballistic": [
+   1.35,
+   50.0
+  ],
+  "integral": [
+   1.35,
+   3500.0
+  ],
+  "integral_one_v0": [
+   1.35,
+   3500.0
+  ]
+ },
+ "rank_agreement": {
+  "e_all_prints": {
+   "n": 54,
+   "spearman": 0.42,
+   "p": 0.0015
+  },
+  "e_35": {
+   "n": 35,
+   "spearman": 0.398,
+   "p": 0.018
+  },
+  "I_reb_35": {
+   "n": 35,
+   "spearman": 0.381,
+   "p": 0.024
+  },
+  "I_reb_35_without_80deg": {
+   "n": 31,
+   "spearman": 0.315,
+   "p": 0.084
+  },
+  "e_int_vs_T180_35": {
+   "n": 35,
+   "spearman": -0.658,
+   "p": 1.7e-05
+  },
+  "e_ball_vs_T180_35": {
+   "n": 35,
+   "spearman": -0.38,
+   "p": 0.024
+  },
+  "I_reb_int_vs_T180_35": {
+   "n": 35,
+   "spearman": -0.589,
+   "p": 0.0002
+  },
+  "I_reb_ball_vs_T180_35": {
+   "n": 35,
+   "spearman": -0.389,
+   "p": 0.021
+  },
+  "e_int_vs_e_int_v0all_35": {
+   "n": 35,
+   "spearman": 0.942,
+   "p": 3e-17
+  },
+  "e_int_vs_drops1_20_35": {
+   "n": 35,
+   "spearman": 0.998,
+   "p": 2.4e-40
+  },
+  "e_int_vs_nog_35": {
+   "n": 35,
+   "spearman": 0.981,
+   "p": 5.8e-25
+  }
+ },
+ "fronts_final": {
+  "ballistic": [
+   "corny7",
+   "corny6",
+   "drran5",
+   "drran3",
+   "r2d2c6"
+  ],
+  "integral": [
+   "corny7",
+   "corny9",
+   "6lhxfy",
+   "ajhby6",
+   "drran2",
+   "drran5",
+   "corny2"
+  ],
+  "integral_one_v0": [
+   "corny7",
+   "6lhxfy",
+   "ajhby6",
+   "drran1",
+   "drran2",
+   "drran5"
+  ],
+  "integral_drops1_20": [
+   "corny7",
+   "corny9",
+   "6lhxfy",
+   "ajhby6",
+   "drran2",
+   "drran5",
+   "bag26v",
+   "corny2"
+  ],
+  "integral_no_g_subtraction": [
+   "corny7",
+   "corny9",
+   "6lhxfy",
+   "r2d2c7",
+   "drran8",
+   "r2d2c1",
+   "ajhby6",
+   "drran2",
+   "drran5",
+   "corny2"
+  ],
+  "integral_all_53_campaign_prints": [
+   "corny7",
+   "corny9",
+   "6lhxfy",
+   "ajhby6",
+   "drran2",
+   "drran5",
+   "2dran3",
+   "corny2"
+  ]
+ },
+ "front_evolution_integral": [
+  {
+   "after_batch": "1 (Sobol)",
+   "articles_cumulative": 8,
+   "hv": 1032.92,
+   "hv_gain_pct": null,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 976.91,
+   "front": "6lhxfy ajhby6 bag26v",
+   "entered": "6lhxfy ajhby6 bag26v",
+   "left": ""
+  },
+  {
+   "after_batch": "2 (r2d2c)",
+   "articles_cumulative": 17,
+   "hv": 1042.824,
+   "hv_gain_pct": 1.0,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 968.83,
+   "front": "6lhxfy ajhby6 r2d2c2 r2d2c6",
+   "entered": "r2d2c2 r2d2c6",
+   "left": "bag26v"
+  },
+  {
+   "after_batch": "3 (drran)",
+   "articles_cumulative": 26,
+   "hv": 1060.994,
+   "hv_gain_pct": 1.7,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 932.98,
+   "front": "6lhxfy ajhby6 drran2 drran5",
+   "entered": "drran2 drran5",
+   "left": "r2d2c2 r2d2c6"
+  },
+  {
+   "after_batch": "4 (corny)",
+   "articles_cumulative": 35,
+   "hv": 1171.191,
+   "hv_gain_pct": 10.4,
+   "best_t180": 0.803,
+   "min_I_reb_mg": 696.96,
+   "front": "corny7 corny9 6lhxfy ajhby6 drran2 drran5 corny2",
+   "entered": "corny2 corny7 corny9",
+   "left": ""
+  }
+ ],
+ "front_evolution_integral_one_v0": [
+  {
+   "after_batch": "1 (Sobol)",
+   "articles_cumulative": 8,
+   "hv": 1032.92,
+   "hv_gain_pct": null,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 976.91,
+   "front": "6lhxfy ajhby6 bag26v",
+   "entered": "6lhxfy ajhby6 bag26v",
+   "left": ""
+  },
+  {
+   "after_batch": "2 (r2d2c)",
+   "articles_cumulative": 17,
+   "hv": 1042.824,
+   "hv_gain_pct": 1.0,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 968.83,
+   "front": "6lhxfy ajhby6 r2d2c2 r2d2c6",
+   "entered": "r2d2c2 r2d2c6",
+   "left": "bag26v"
+  },
+  {
+   "after_batch": "3 (drran)",
+   "articles_cumulative": 26,
+   "hv": 1080.248,
+   "hv_gain_pct": 3.6,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 875.49,
+   "front": "6lhxfy ajhby6 drran1 drran2 drran5",
+   "entered": "drran1 drran2 drran5",
+   "left": "r2d2c2 r2d2c6"
+  },
+  {
+   "after_batch": "4 (corny)",
+   "articles_cumulative": 35,
+   "hv": 1169.101,
+   "hv_gain_pct": 8.2,
+   "best_t180": 0.803,
+   "min_I_reb_mg": 875.49,
+   "front": "corny7 6lhxfy ajhby6 drran1 drran2 drran5",
+   "entered": "corny7",
+   "left": ""
+  }
+ ],
+ "three_print_reproducibility": {
+  "e_int": {
+   "within_design_sd": 0.0226,
+   "between_design_sd_of_means": 0.0333,
+   "icc_single_print": 0.65,
+   "spearman_drran_vs_2dran": 0.7,
+   "spearman_drran_vs_dran3": 0.72
+  },
+  "e_int_v0all": {
+   "within_design_sd": 0.0242,
+   "between_design_sd_of_means": 0.0298,
+   "icc_single_print": 0.54,
+   "spearman_drran_vs_2dran": 0.68,
+   "spearman_drran_vs_dran3": 0.57
+  },
+  "e_ball": {
+   "within_design_sd": 0.0117,
+   "between_design_sd_of_means": 0.0078,
+   "icc_single_print": 0.1,
+   "spearman_drran_vs_2dran": -0.18,
+   "spearman_drran_vs_dran3": 0.27
+  },
+  "T180": {
+   "within_design_sd": 0.0509,
+   "between_design_sd_of_means": 0.0322,
+   "icc_single_print": 0.06,
+   "spearman_drran_vs_2dran": 0.08,
+   "spearman_drran_vs_dran3": 0.67
+  }
+ },
+ "video_check_18": {
+  "n": 18,
+  "front_video": [
+   "corny7",
+   "corny9",
+   "corny6",
+   "corny8",
+   "drran8",
+   "drran1",
+   "drran2",
+   "corny3"
+  ],
+  "front_integral": [
+   "corny7",
+   "corny9",
+   "drran8",
+   "drran1",
+   "drran2",
+   "drran5",
+   "corny2"
+  ],
+  "front_integral_one_v0": [
+   "corny7",
+   "drran8",
+   "drran1",
+   "drran2",
+   "drran5"
+  ],
+  "front_ballistic": [
+   "corny7",
+   "corny6",
+   "drran5",
+   "drran3"
+  ],
+  "spearman_I_reb_integral_vs_video": {
+   "n": 18,
+   "spearman": 0.837,
+   "p": 1.5e-05
+  },
+  "spearman_I_reb_integral_one_v0_vs_video": {
+   "n": 18,
+   "spearman": 0.86,
+   "p": 4.8e-06
+  },
+  "spearman_I_reb_ballistic_vs_video": {
+   "n": 18,
+   "spearman": 0.391,
+   "p": 0.11
+  },
+  "e_integral_minus_video_mean": 0.062,
+  "e_integral_minus_video_sd": 0.026
+ },
+ "layer_changes_35": 27,
+ "rank_moves_35": {
+  "6lhxfy": [
+   32,
+   20
+  ],
+  "6nheas": [
+   30,
+   31
+  ],
+  "9hhbkp": [
+   16,
+   26
+  ],
+  "ajhby6": [
+   10,
+   16
+  ],
+  "autv5r": [
+   22,
+   29
+  ],
+  "bag26v": [
+   17,
+   6
+  ],
+  "bpx68c": [
+   12,
+   27
+  ],
+  "nvxsrv": [
+   19,
+   19
+  ],
+  "r2d2c1": [
+   11,
+   23
+  ],
+  "r2d2c2": [
+   9,
+   11
+  ],
+  "r2d2c3": [
+   7,
+   12
+  ],
+  "r2d2c4": [
+   15,
+   15
+  ],
+  "r2d2c5": [
+   14,
+   21
+  ],
+  "r2d2c6": [
+   1,
+   5
+  ],
+  "r2d2c7": [
+   31,
+   22
+  ],
+  "r2d2c8": [
+   18,
+   25
+  ],
+  "r2d2c9": [
+   13,
+   30
+  ],
+  "drran1": [
+   35,
+   17
+  ],
+  "drran2": [
+   29,
+   10
+  ],
+  "drran3": [
+   2,
+   7
+  ],
+  "drran4": [
+   25,
+   18
+  ],
+  "drran5": [
+   5,
+   2
+  ],
+  "drran6": [
+   4,
+   8
+  ],
+  "drran7": [
+   20,
+   24
+  ],
+  "drran8": [
+   28,
+   28
+  ],
+  "drran9": [
+   6,
+   13
+  ],
+  "corny1": [
+   23,
+   14
+  ],
+  "corny2": [
+   26,
+   1
+  ],
+  "corny3": [
+   24,
+   4
+  ],
+  "corny4": [
+   3,
+   9
+  ],
+  "corny5": [
+   21,
+   3
+  ],
+  "corny6": [
+   8,
+   35
+  ],
+  "corny7": [
+   27,
+   33
+  ],
+  "corny8": [
+   33,
+   34
+  ],
+  "corny9": [
+   34,
+   32
+  ]
+ },
+ "best_I_reb_after_batch": {
+  "ballistic": [
+   8.11,
+   3.87,
+   3.87,
+   3.87
+  ],
+  "integral": [
+   976.91,
+   968.83,
+   932.98,
+   696.96
+  ],
+  "integral_one_v0": [
+   976.91,
+   968.83,
+   875.49,
+   875.49
+  ]
+ },
+ "front_evolution_ballistic": [
+  {
+   "after_batch": "1 (Sobol)",
+   "articles_cumulative": 8,
+   "hv": 14.721,
+   "hv_gain_pct": null,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 8.11,
+   "front": "6lhxfy 6nheas bpx68c ajhby6",
+   "entered": "6lhxfy 6nheas ajhby6 bpx68c",
+   "left": ""
+  },
+  {
+   "after_batch": "2 (r2d2c)",
+   "articles_cumulative": 17,
+   "hv": 16.976,
+   "hv_gain_pct": 15.3,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 3.87,
+   "front": "6lhxfy r2d2c7 r2d2c1 ajhby6 r2d2c2 r2d2c6",
+   "entered": "r2d2c1 r2d2c2 r2d2c6 r2d2c7",
+   "left": "6nheas bpx68c"
+  },
+  {
+   "after_batch": "3 (drran)",
+   "articles_cumulative": 26,
+   "hv": 17.133,
+   "hv_gain_pct": 0.9,
+   "best_t180": 0.893,
+   "min_I_reb_mg": 3.87,
+   "front": "6lhxfy r2d2c7 drran8 r2d2c1 ajhby6 drran5 drran3 r2d2c6",
+   "entered": "drran3 drran5 drran8",
+   "left": "r2d2c2"
+  },
+  {
+   "after_batch": "4 (corny)",
+   "articles_cumulative": 35,
+   "hv": 23.02,
+   "hv_gain_pct": 34.4,
+   "best_t180": 0.803,
+   "min_I_reb_mg": 3.87,
+   "front": "corny7 corny6 drran5 drran3 r2d2c6",
+   "entered": "corny6 corny7",
+   "left": "6lhxfy ajhby6 drran8 r2d2c1 r2d2c7"
+  }
+ ],
+ "pareto_layers_35": {
+  "6lhxfy": [
+   2,
+   1
+  ],
+  "6nheas": [
+   3,
+   4
+  ],
+  "9hhbkp": [
+   4,
+   4
+  ],
+  "ajhby6": [
+   2,
+   1
+  ],
+  "autv5r": [
+   6,
+   5
+  ],
+  "bag26v": [
+   5,
+   3
+  ],
+  "bpx68c": [
+   3,
+   4
+  ],
+  "nvxsrv": [
+   5,
+   2
+  ],
+  "r2d2c1": [
+   2,
+   3
+  ],
+  "r2d2c2": [
+   2,
+   3
+  ],
+  "r2d2c3": [
+   3,
+   5
+  ],
+  "r2d2c4": [
+   6,
+   6
+  ],
+  "r2d2c5": [
+   5,
+   6
+  ],
+  "r2d2c6": [
+   1,
+   2
+  ],
+  "r2d2c7": [
+   2,
+   2
+  ],
+  "r2d2c8": [
+   6,
+   6
+  ],
+  "r2d2c9": [
+   4,
+   6
+  ],
+  "drran1": [
+   6,
+   2
+  ],
+  "drran2": [
+   7,
+   1
+  ],
+  "drran3": [
+   1,
+   2
+  ],
+  "drran4": [
+   6,
+   3
+  ],
+  "drran5": [
+   1,
+   1
+  ],
+  "drran6": [
+   2,
+   3
+  ],
+  "drran7": [
+   7,
+   7
+  ],
+  "drran8": [
+   2,
+   3
+  ],
+  "drran9": [
+   2,
+   4
+  ],
+  "corny1": [
+   7,
+   5
+  ],
+  "corny2": [
+   9,
+   1
+  ],
+  "corny3": [
+   8,
+   2
+  ],
+  "corny4": [
+   2,
+   4
+  ],
+  "corny5": [
+   7,
+   2
+  ],
+  "corny6": [
+   1,
+   2
+  ],
+  "corny7": [
+   1,
+   1
+  ],
+  "corny8": [
+   3,
+   3
+  ],
+  "corny9": [
+   2,
+   1
+  ]
+ }
+}

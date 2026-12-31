@@ -4,7 +4,7 @@ Justin asked on [issue #134](https://github.com/vertical-cloud-lab/tensegrity-op
 for the velocity of the top tip that houses the accelerometer, measured from
 the slow-motion drop videos. The video velocities are then used to check the
 accelerometer integration and the ballistic method of issue #94. There have
-been seven requests:
+been eight requests:
 
 - **Round 1 (2026-11-16):** track the tip, compute its velocity before and
   after impact, compare the final/initial ratio with T180, and compare the
@@ -29,6 +29,11 @@ been seven requests:
   whether the integrated accelerometer can serve the optimizer. Written up in
   [`README_round7_center_of_mass.md`](README_round7_center_of_mass.md)
   (figures 26 to 28). It adds to round 6 and changes none of its numbers.
+- **Round 8 (2026-12-31, Marcus):** e from the integrated accelerometer, read
+  Justin's way (round 6 reading c), for every drop-tested specimen, and the
+  campaign's T180 vs I_reb front redrawn with it. Written up in
+  [`README_round8_integral_e_all_specimens.md`](README_round8_integral_e_all_specimens.md)
+  (figures 29 to 32). It adds to round 6 and changes none of its numbers.
 
 **Everything in this README is round 6.** The round 5 write-up is kept in
 [`README_round5_restored_window.md`](README_round5_restored_window.md), and
