@@ -31,7 +31,7 @@ in the files that go to the journal (`grep -n 'confirm{' ../manuscript.tex
 | 10 | Supplementary Table 2, TPU temperature | Audrey | "240" | Print 240 in black: its footnote b already says it is as recorded in the archived slicer projects of the seed and batch-2 plates. |
 | 11 | Supplementary Table 2, footnote a | Audrey | "standard nozzle (0.6 mm; Audrey to confirm) until the clog" | "standard nozzle until the clog" |
 | 12 | Supplementary Table 3 caption | Audrey | "standard TPU nozzle (0.6 mm), before the change" | "standard TPU nozzle, before the change" |
-| 13 | Supplementary Note 7, sensor mounting | Marcus | ", as it was in the campaign [Marcus: confirm]", after "Run notes from drop tests before the campaign also describe the top sensor's cable as tied off to a rod of the fixture" | Delete the violet clause, so the sentence ends "...tied off to a rod of the fixture." That sentence is true as it stands: the run notes before the campaign say so (`data/drop-tests/drift-calibration2/README.md`). |
+| 13 | Supplementary Note 7, sensor mounting | Marcus | ", as it was in the campaign [Marcus: confirm]", after "Run notes from drop tests before the campaign also describe the top sensor's cable as tied off to a rod of the fixture" | Delete the violet clause, so the sentence ends "...tied off to a rod of the fixture." That sentence is true as it stands: the run notes before the campaign say so (`data/drop-tests/drift-calibration2/README.md` at commit f6471ad). |
 
 ## Cover letter (`cover-letter.md`)
 
