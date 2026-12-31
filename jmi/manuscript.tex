@@ -283,8 +283,10 @@ application scale.
     objectives, the transmissibility after nominal channel-frequency-class
     (CFC) 180 filtering~\citep{saej211} and the mass-weighted rebound
     index, each estimated from repeated drops and characterized for
-    repeatability (Section~\ref{sec:methods:testing}). The optimizer that
-    chose batches 2 to 4 used the rebound index's first-power form.
+    repeatability (Section~\ref{sec:methods:testing}). We report the
+    index with the rebound fraction squared, which weights rebound the
+    way an energy-based score would. The optimizer that chose batches 2
+    to 4 used its first-power form.
   \item A human-in-the-loop BO workflow (Ax and BoTorch with a fully
     Bayesian sparse axis-aligned subspace surrogate, SAASBO) that ingests
     the drop measurements, carries each specimen's printed mass, and
@@ -752,7 +754,12 @@ on the rebound fraction $e_{\mathrm{reb}}$, the
 hop speed of the top vertex estimated from the time to its second
 contact, $t_{\mathrm{second}}$, under a ballistic
 assumption~\citep{bernstein1977listening}, divided by the measured base
-velocity change $\Delta v$. Weighting by the specimen's weighed mass $m$
+velocity change $\Delta v$. We chose this timing reading over
+integrating the top accelerometer because the time of a contact does not
+depend on the sensor's scale or baseline, whereas an integral through an
+impact of several hundred G accumulates both errors
+(Section~\ref{sec:discussion:forward} discusses an integrated measure
+for later campaigns). Weighting by the specimen's weighed mass $m$
 keeps grams in the objective, because equal rebound fractions on
 specimens of different mass are not equivalent outcomes for a payload.
 We intended the index to penalize motion sent back to the payload. On
@@ -761,10 +768,14 @@ suggests that a low value mostly marks a stiff specimen, not one that
 absorbs more energy (below). We therefore report the rebound index as
 the campaign ran it and do not read a low value as better energy
 absorption.
-We adopted $I_{\mathrm{reb}}$ after the final batch. The optimizer that
-recommended batches 2 to 4 minimized the first-power form
+We adopted $I_{\mathrm{reb}}$ after the final batch because returned
+kinetic energy scales with the square of a velocity ratio, so squaring
+the rebound fraction weights rebound the way an energy-based score
+would (Supplementary Note~\siref{si:rebound}). No printed batch was
+chosen with it. All three model-recommended batches (2 to 4) were
+chosen by minimizing the first-power form
 $E_{\mathrm{reb}} = e_{\mathrm{reb}}\, m\, g\, h$ (in mJ, with $h$ the
-drop height) instead, so the predictions it archived are in
+drop height), so the predictions the optimizer archived are in
 $E_{\mathrm{reb}}$. Because $g h$ is the same for every drop,
 $E_{\mathrm{reb}}$ ranks designs exactly as $m\,e_{\mathrm{reb}}$ does,
 and squaring the rebound fraction reverses the order of only 21 of the
@@ -1696,15 +1707,21 @@ specimens, but those sessions were
 not designed as fatigue tests, so interface durability remains open, and
 pull-out and fatigue characterization of the internal-anchor joint is
 planned. The replicate study has two untested plates of corny7, corny8,
-and corny2 copies (Section~\ref{sec:results:copies}). Once the base
-accelerometer's cable is replaced and strain-relieved, the most direct test of corny7
-is to drop its first print again, on a healthy seat and in the same
-session as its copies. The objective needs the same attention as the
-hardware. A rebound measure that separates the specimen's own energy
-loss from the carriage's motion, for example from video of the
-specimen's center of mass or from a force and displacement record, and
-that is checked on more filmed specimens than the 27 here, should
-replace the timing-based index before the next batch. The next
+and corny2 copies (Section~\ref{sec:results:copies}), which we will
+test as soon as the drop tower is approved for use again. The most
+direct test of corny7 is to drop its first print again in that session,
+on a healthy seat and beside its copies. The objective needs the same
+attention as the hardware. A rebound measure that separates the
+specimen's own energy loss from the carriage's motion, for example from
+video of the specimen's center of mass or from a force and displacement
+record, and that is checked on more filmed specimens than the 27 here,
+should replace the timing-based index before the next batch.
+Integrating the top accelerometer, as in the re-analysis of
+Supplementary Note~\siref{si:integral}, is the nearest candidate,
+because it follows the video more closely than the timing index. Before
+it replaces that index it needs the arrival speed measured on every drop
+rather than assumed, a bound on the drift of the integral, and a check
+against video of whether a correction factor is needed. The next
 step toward a metamaterial is to tile the best cells into small
 lattices, as has been done with simplex-based
 cells~\citep{sabounizawadzka2024experimental}, and test whether the
