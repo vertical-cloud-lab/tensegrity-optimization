@@ -125,8 +125,8 @@ treats the video as suggestive. What the paper says:
   snapping taut 40 to 55 ms after impact (replicate video, PR #97), not a landing.
 - **The comparison depends on the rebound-speed measure.** The interim analysis of 2026-12-05
   (`d86dd4e`, issue 134 comment 7432543403) took the mean velocity over 5 to 25 ms after impact:
-  $e$ against the video ratio of vertical velocities gives $ho = 0.12$ ($p = 0.55$), and the
-  video ratio against $t_{180}$ gives $ho = -0.48$ ($p = 0.011$) as that analysis computed it,
+  $e$ against the video ratio of vertical velocities gives $\rho = 0.12$ ($p = 0.55$), and the
+  video ratio against $t_{180}$ gives $\rho = -0.48$ ($p = 0.011$) as that analysis computed it,
   from the ratio of speeds (sideways motion included), or $-0.37$ ($p = 0.057$) from the ratio of
   vertical velocities that the peak measure uses. The peak gives 0.37 ($p = 0.055$) and $-0.65$
   ($p = 0.0002$). Justin asked for the peak because many specimens were still compressed during
