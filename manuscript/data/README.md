@@ -57,9 +57,9 @@ that commit; the corresponding LOGO figure snapshot is
   and bpx68c, the two articles printed before the TPU High Flow kit went
   in on 2026-08-17 (issue #96), is the script's assumption, not a record.
   Every archived slicer project sets 0.6 mm nozzles on both extruders, and
-  Marcus Madsen recalls a 0.6 mm standard nozzle before the kit (PR #76,
-  2026-12-31; Audrey Christiansen to confirm). Read the column as before
-  or after the kit, not as a diameter.
+  Marcus Madsen confirmed a 0.6 mm standard nozzle before the kit (PR #76
+  and PR #151, 2026-12-31). Read the column as before or after the kit,
+  not as a diameter.
 
 ## Third print of the batch-3 designs (added 2026-10-11)
 

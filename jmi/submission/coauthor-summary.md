@@ -51,8 +51,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
    the re-seats asked for on 2026-09-15 were planned, but the tower was
    halted first. Methods now give the three elastic cords that tied each
    specimen down, and the TPU nozzle as 0.6 mm (not 0.4 mm), with Bambu's
-   TPU High Flow kit from 2026-08-17 (the nozzle before the kit stays
-   violet). Jinkwan's e-mail and ORCID iD are in.
+   TPU High Flow kit from 2026-08-17 (the nozzle before the kit was also
+   0.6 mm; item 15). Jinkwan's e-mail and ORCID iD are in.
 9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper
    (his ORCID iD is in). Licenses: MIT for code, CC BY 4.0 for data and
    figures. Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
@@ -72,7 +72,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
    batch was chosen with the squared form (the rest of the paper and the
    Supplementary Materials now say the same), why timing was used rather than
    integration, and Path Forward names integration as the next step.
-   A violet draft says why the materials are not a design variable.
+   Methods says why the materials were chosen (item 15).
    Section 3.2 adds that weighing amdjwm would lower the hypervolume gain
    from 56% to about 49% (28 to 29% without corny7) with the final front
    unchanged; Supplementary Note 12 gives the details. The abstract now
@@ -106,6 +106,15 @@ Materials Informatics* special topic on metamaterials on **Thursday
    the Brigham Young University Mentored Research Grant awarded to Jeff
    and Sterling (the award notice gives no number), and both are listed
    under Funding acquisition.
+15. *Marcus's answers (PR #151, 2026-12-31 evening).* The top sensor's
+   cable was draped over a lever box on the wall for consistent slack, not
+   tied off. PLA and TPU were chosen because they adhere well to each
+   other, TPU 85A over the harder 90A and 95A for its material properties,
+   and PLA because it is light and inexpensive. The TPU nozzle was 0.6 mm
+   before and after the High Flow kit. All three are plain text now. The
+   cover letter gives the IDETC talk (IDETC2026-196415, Houston, on
+   25 August 2026) and says it is not in the proceedings, which a check
+   confirmed.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts;
 if no answer comes by 4 pm Mountain Standard Time on 2026-12-31, Sterling
@@ -120,17 +129,12 @@ uses the true fallback text in `submission/fallbacks.md`)
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
   five, Audrey two, Sterling one, and the review quoted in Sterling's
   prompt S823).
-- **Marcus:** whether the IDETC 2026 extended abstract was presented and
-  is in the ASME proceedings (its paper number or DOI if so); two violet
-  drafts: whether the top sensor's cable was tied off to the fixture in
-  the campaign, as the run notes before it say, and the reason the
-  materials are not a design variable; ask Jinkwan to weigh amdjwm
-  when he is next on campus. If the IDETC sentence stays in the cover
-  letter, JMI also asks for the conference's city and dates.
-- **Audrey:** two violet drafts: the TPU nozzle before the High Flow kit
-  of 2026-08-17 (0.6 mm in every slicer project and in Marcus's memory)
-  and the 240 °C TPU temperature; your ORCID iD and BYU e-mail; the
-  Validation role.
+- **Marcus:** your answers are all in (item 15), so only the approval
+  under "Everyone" is open. Not blocking: ask Jinkwan to weigh amdjwm
+  when he is next on campus.
+- **Audrey:** the violet 240 °C TPU temperature (Supplementary Table 2;
+  from the slicer projects); your ORCID iD and BYU e-mail; the Validation
+  role. (Marcus confirmed the 0.6 mm TPU nozzle.)
 - **Jinkwan:** the Validation role and the account of plate 1 in the
   Supplementary replicate record.
 - **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
@@ -145,4 +149,7 @@ uses the true fallback text in `submission/fallbacks.md`)
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; Justin's advice not to use the video ratio; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form; the
-  funder's role, if Jeff does not answer (violet sentence).
+  funder's role, if Jeff does not answer (violet sentence); whether to
+  thank the graduate student Marcus describes (BO explained to the students,
+  brief advice on data analysis), with his consent, in an Acknowledgments
+  section (text in `submission/fallbacks.md`, item 22).

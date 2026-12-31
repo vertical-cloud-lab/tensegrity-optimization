@@ -81,9 +81,20 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 - *Not to paste:* the arXiv submission of 2026-11-28 (`submit/8442248`) was
   never announced. Sterling asked arXiv to withdraw it on 2026-12-30; arXiv
   has not confirmed yet.
-- **Conference:** an extended abstract of early campaign results was
-  presented at ASME IDETC-CIE 2026 (Track DAC-10) **[Marcus: confirm, and whether
-  it is in the proceedings]**.
+- **Conference:** an extended abstract of early campaign results
+  (IDETC2026-196415, Track DAC-10) was presented by Marcus Madsen on
+  25 August 2026 at ASME IDETC-CIE 2026 (Houston, Texas, USA, 23 to 26
+  August 2026). It was a presentation-only submission and is not in the
+  conference proceedings. If the form asks for prior presentation, give
+  the conference name, place and dates, as the cover letter does.
+- *Not to paste:* Marcus gave the date and paper number on PR #151
+  (2026-12-31). The proceedings are published in the ASME Digital
+  Collection (the Design Automation Conference is Volumes 3A and 3B), but
+  Crossref has no record with this number or the abstract's title, and
+  doi:10.1115/DETC2026-196415 does not resolve (checked 2026-12-31).
+  ASME's 2026 call for its Vibration and Noise track says that two-page
+  presentation-only extended abstracts "are not published", and the
+  abstract's pull request (#12) calls it a presentation-only abstract.
 - **Elsewhere:** not under consideration by another journal.
 
 ## Declarations (as in the manuscript)

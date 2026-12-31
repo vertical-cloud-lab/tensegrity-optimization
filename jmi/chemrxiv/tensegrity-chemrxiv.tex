@@ -377,9 +377,10 @@ unit-cell tiling (the number of cells $N_x \times N_y \times N_z$ and
 their orientation relative to the impact). This paper holds the last
 two groups fixed at a single three-strut $T_3$ prism, so every variable
 of the present search space is continuous. We also hold the
-material pair fixed, PLA struts and TPU 85A tendons\confirm{, so that the
-strut-end joint (Section~\ref{sec:methods:fabrication}) and the print
-process are the same for every specimen [Marcus: confirm the reason]}.
+material pair fixed, PLA struts and TPU 85A tendons. We chose PLA and
+TPU because the two adhere well to each other, TPU 85A rather than the
+harder 90A and 95A grades for its material properties, and PLA because
+it is light and inexpensive to use and to prototype with.
 From batch 3 the search varies how the two materials print,
 through the infill densities and filament settings below, but not the
 materials themselves.
@@ -522,9 +523,8 @@ through Bambu's external TPU assist module. The PLA nozzle was
 clogged. A cold pull and the removal of a PLA fragment found inside the
 extruder cleared it, we fitted Bambu's TPU High Flow hotend with a
 \SI{0.6}{mm} nozzle at the same time, and TPU printed with far fewer
-problems afterwards. \confirm{The standard TPU nozzle it replaced was
-also \SI{0.6}{mm}. [Audrey: confirm; the archived slicer projects set
-\SI{0.6}{mm}.]} The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
+problems afterwards. The standard TPU nozzle it replaced was
+also \SI{0.6}{mm}. The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
 lists the print parameters transcribed from the archived slicer
 projects (Supplementary Note~\siref{si:process}).
 
@@ -564,8 +564,9 @@ pockets are included in the weighed mass. We secured the top sensor
 (about \SI{1}{g}) by placing wax inside one pocket, pressing the sensor
 in against the wax, and wrapping tape around the outside of the pocket
 in the same way each time. We attached the base sensor to the base
-plate with wax and taped over it. \confirm{We tied the top sensor's
-cable off to the fixture. [Marcus: confirm.]} We cross-calibrated the two
+plate with wax and taped over it. The top sensor's cable was not tied
+off: it ran up from the specimen and over a lever box on the wall, which
+kept its slack consistent, to the recorder. We cross-calibrated the two
 base-capable channels in place over 15 co-located drops (ratio
 $0.953 \pm 0.001$ at matched filtering). We sampled at \SI{1.25}{MHz}
 over a \SI{100}{ms} record with a \SI{2}{ms} pre-trigger and low-pass

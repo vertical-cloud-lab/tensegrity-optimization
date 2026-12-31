@@ -44,7 +44,7 @@ have; listed again at the end).
 | S15 | Table 4 cited before Table 3. | fixed: tables now numbered in order of first citation |
 | S16 | SI items cited out of order; several never cited. | partly: the closing note no longer says every SI item is cited; reordering the SI is left for the next pass |
 | S17 | SI Fig. 1 labels (bore, captive head, ...) do not match its caption; Design F not shown. | partly: Madsen confirmed (PR #76, 2026-12-29) that every specimen used the captive-core joint, a TPU ball held in the PLA strut end, and the paper and SI now say so; the labels and whether to show Design F are left for the authors |
-| S18 | Specimen and sensor mounting, and sensor mass, are not described. | partly: Methods and SI now name both sensors with rated range and mass (base PCB 350C04, 5.4 g; top Dytran 3133A4, about 1 g) and give the pocket, the wax and the tape around it (Madsen, PR #76, 2026-12-31) and the base sensor held with wax and taped over (Madsen, PR #151, 2026-12-31); only the top sensor's cable, tied off to the fixture in the run notes before the campaign, is still violet (Madsen to confirm). Specimen hold-down answered by Madsen (PR #76, 2026-12-31): three elastic cords from the bottom vertices to the bolts of the acrylic base plate, now in Methods and the SI; Limitations add that the cords, which wrap the bottom vertices and the lower tendons, may add scatter, and Methods and the SI say that the cord tension was not measured (Madsen, PR #151, 2026-12-31) |
+| S18 | Specimen and sensor mounting, and sensor mass, are not described. | partly: Methods and SI now name both sensors with rated range and mass (base PCB 350C04, 5.4 g; top Dytran 3133A4, about 1 g) and give the pocket, the wax and the tape around it (Madsen, PR #76, 2026-12-31) and the base sensor held with wax and taped over (Madsen, PR #151, 2026-12-31); the top sensor's cable was draped over a lever box on the wall for consistent slack, not tied off (Madsen, PR #151, 2026-12-31; the run notes before the campaign tied it to an iron rod). Specimen hold-down answered by Madsen (PR #76, 2026-12-31): three elastic cords from the bottom vertices to the bolts of the acrylic base plate, now in Methods and the SI; Limitations add that the cords, which wrap the bottom vertices and the lower tendons, may add scatter, and Methods and the SI say that the cord tension was not measured (Madsen, PR #151, 2026-12-31) |
 | S19 | Energy-absorption framing (Introduction sentence, Section 1.1 title, keyword). | fixed: "shock attenuation" keyword, retitled section, reworded sentence |
 | S20 | "Pre-registered" for an agent task with no registry. | fixed: "prespecified" in the paper, SI and `data-and-code/coverage.md` |
 | S21 | Gauge timeline (defined 2026-09-12; batch 4 printed 2026-09-11) and why corny1 (1.24) and corny3 (1.17) were not re-seated. | partly: the paper now gives the batch-4 test dates (2026-09-12 and 2026-09-14, from the recorder headers) and the gauge timeline (introduced 2026-09-12; the 2026-09-15 check-in flagged corny1 and corny3 and asked for six re-seats, none run). Why: Madsen (PR #76, 2026-12-31) says the re-seats were planned but tower use was halted before they could be run; the paper now says so |
@@ -86,8 +86,10 @@ Each answerable in a line or two; the reviewer would likely ask most of them.
    2026-12-31), and the run notes and data sheets give the sensor mounting
    (about 1 g, waxed in a printed pocket with the entrance taped, cable tied
    off). Madsen confirmed the top sensor's wax and tape and gave the base
-   sensor's mounting, wax with tape over it (PR #151, 2026-12-31). Still
-   needed: whether the cable was tied off in the campaign.*
+   sensor's mounting, wax with tape over it (PR #151, 2026-12-31). Answered:
+   in the campaign the cable was draped over a lever box on the wall, which
+   kept its slack consistent, and was not tied off (Madsen, PR #151,
+   2026-12-31, comment 8265194247).*
 2. Is the 0.953 cross-calibration applied to $t_{180}$, and in which direction?
    Five of the ten attenuators lie between 0.953 and 1.0.
 3. Why were corny7 and the gauge-failing batch-4 sessions (corny1 1.24, corny3
