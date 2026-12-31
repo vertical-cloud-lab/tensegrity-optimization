@@ -1,0 +1,147 @@
+{
+ "energy": {
+  "spearman": -0.6428571428571428,
+  "spearman_p": 0.0002988666786753633,
+  "pearson": -0.722563336923419,
+  "pearson_p": 2.0786129336837956e-05,
+  "n": 27
+ },
+ "old_vs_new": {
+  "ratio_mean": {
+   "mean_diff_40": -0.0033869565217391315,
+   "min_diff_40": -0.02679999999999999,
+   "max_diff_40": 0.024899999999999978,
+   "mean_diff_80": -0.016549999999999995,
+   "min_diff_80": -0.062200000000000005,
+   "max_diff_80": 0.02159999999999998,
+   "rel_mean_diff_40": -0.023406610075951496,
+   "rel_mean_diff_80": -0.09731869339577998
+  },
+  "v_initial_mean": {
+   "mean_diff_40": -0.02344347826086965,
+   "min_diff_40": -0.13620000000000054,
+   "max_diff_40": 0.049399999999999444,
+   "mean_diff_80": 0.02212499999999995,
+   "min_diff_80": 0.00849999999999973,
+   "max_diff_80": 0.0354000000000001,
+   "rel_mean_diff_40": -0.00487014160889794,
+   "rel_mean_diff_80": 0.004915529201960017
+  },
+  "v_final_z_mean": {
+   "mean_diff_40": -0.020704347826086943,
+   "min_diff_40": -0.11570000000000003,
+   "max_diff_40": 0.11430000000000007,
+   "mean_diff_80": -0.10872500000000002,
+   "min_diff_80": -0.30700000000000005,
+   "max_diff_80": 0.0665,
+   "rel_mean_diff_40": -0.03608348408185135,
+   "rel_mean_diff_80": -0.15717591372737588
+  }
+ },
+ "ratio_integral": {
+  "int_full_ratio": {
+   "mean": 0.12233262152194949,
+   "sd": 0.03492716926547878,
+   "min": 0.058535769950445196,
+   "max": 0.20703159587445935,
+   "rms": 0.1270432827619322,
+   "pearson": 0.7539053497344682,
+   "pearson_p": 5.606054308649407e-06,
+   "median_ratio_of_ratios": 2.076759600628948
+  },
+  "int_pulse_ratio": {
+   "mean": 0.04328597264935903,
+   "sd": 0.121401617425831,
+   "min": -0.252784229390681,
+   "max": 0.18439233755573797,
+   "rms": 0.126752369707592,
+   "pearson": -0.6586360510238939,
+   "pearson_p": 0.0001875207780829591,
+   "median_ratio_of_ratios": 1.5129001435475253
+  }
+ },
+ "passes": {
+  "join_ms": [
+   6.43,
+   6.29,
+   5.84,
+   8.28,
+   8.49,
+   7.52,
+   6.17,
+   6.79,
+   6.02,
+   7.88,
+   7.92,
+   7.21
+  ]
+ },
+ "subsets": {
+  "all_27": {
+   "n": 27,
+   "ratio_min": 0.0878,
+   "ratio_max": 0.2988,
+   "ratio_vs_T180_spearman": -0.6484506257811772,
+   "ratio_vs_T180_spearman_p": 0.0002541082909452961,
+   "ratio_vs_T180_pearson": -0.7496730351176139,
+   "ratio_vs_T180_pearson_p": 6.765034550834658e-06,
+   "m_ratio2_vs_T180_spearman": -0.6428571428571428,
+   "m_ratio2_vs_T180_spearman_p": 0.0002988666786753633,
+   "int_full_ratio_err_mean": 0.12233262152194949,
+   "int_full_ratio_err_sd": 0.03492716926547878,
+   "int_pulse_ratio_err_mean": 0.04328597264935903,
+   "int_pulse_ratio_err_sd": 0.121401617425831,
+   "int_full_vf_err_mean": 0.563737037037037,
+   "int_full_vf_err_sd": 0.15588612991082784,
+   "int_full_vf_err_min": 0.2846,
+   "int_full_vf_err_max": 0.9332,
+   "int_full_vf_rms": 0.584123201426244,
+   "int_pulse_vf_err_mean": 0.20146296296296295,
+   "int_pulse_vf_err_sd": 0.5528647283072667,
+   "int_pulse_vf_err_min": -1.1496,
+   "int_pulse_vf_err_max": 0.8313,
+   "int_pulse_vf_rms": 0.5787279278248498,
+   "int_full_median_ratio": 2.0771041789287814,
+   "vi_mean": 4.621222222222222,
+   "vi_min": 4.4891,
+   "vi_max": 4.865,
+   "vi_sd": 0.1000122159205231,
+   "vf_min": 0.4187,
+   "vf_max": 1.3535,
+   "max_within_specimen_ratio_sd": 0.0245
+  },
+  "40deg_23": {
+   "n": 23,
+   "ratio_min": 0.0878,
+   "ratio_max": 0.1513,
+   "ratio_vs_T180_spearman": -0.43587844177218793,
+   "ratio_vs_T180_spearman_p": 0.03760813850316533,
+   "ratio_vs_T180_pearson": -0.24575686208735692,
+   "ratio_vs_T180_pearson_p": 0.25833939398679046,
+   "m_ratio2_vs_T180_spearman": -0.42687747035573126,
+   "m_ratio2_vs_T180_spearman_p": 0.04220816999608917,
+   "int_full_ratio_err_mean": 0.1257952230718317,
+   "int_full_ratio_err_sd": 0.03370593845126402,
+   "int_pulse_ratio_err_mean": 0.08646466176588125,
+   "int_pulse_ratio_err_sd": 0.059402022756081856,
+   "int_full_vf_err_mean": 0.5811652173913043,
+   "int_full_vf_err_sd": 0.14867478421861116,
+   "int_full_vf_err_min": 0.2846,
+   "int_full_vf_err_max": 0.9332,
+   "int_full_vf_rms": 0.5990794184122982,
+   "int_pulse_vf_err_mean": 0.39797391304347834,
+   "int_pulse_vf_err_sd": 0.2712904267610155,
+   "int_pulse_vf_err_min": -0.09150000000000003,
+   "int_pulse_vf_err_max": 0.8313,
+   "int_pulse_vf_rms": 0.4783114012040055,
+   "int_full_median_ratio": 2.135967707669429,
+   "vi_mean": 4.637478260869564,
+   "vi_min": 4.4891,
+   "vi_max": 4.865,
+   "vi_sd": 0.09963134755196161,
+   "vf_min": 0.4187,
+   "vf_max": 0.7013,
+   "max_within_specimen_ratio_sd": 0.0167
+  }
+ }
+}

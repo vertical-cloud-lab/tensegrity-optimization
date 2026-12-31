@@ -1,0 +1,61 @@
+{
+ "clip": "corny7-10th.MP4",
+ "patch": "plate_label",
+ "template_box": [
+  1391,
+  275,
+  1591,
+  475
+ ],
+ "carriage_rest_px": [
+  1491.0,
+  375.0
+ ],
+ "tip_rest_px": [
+  1084.0,
+  425.0
+ ],
+ "n_tracked": 195,
+ "ncc_median_impact": 0.952,
+ "candidates": {
+  "plate_label": {
+   "box": [
+    1391,
+    275,
+    1591,
+    475
+   ],
+   "ncc_median_impact": 0.952,
+   "rest_px": [
+    1491.0,
+    375.0
+   ]
+  },
+  "plate_below": {
+   "box": [
+    1346,
+    555,
+    1486,
+    755
+   ],
+   "ncc_median_impact": 0.906,
+   "rest_px": [
+    1416.0,
+    655.0
+   ]
+  },
+  "plate_above": {
+   "box": [
+    1346,
+    95,
+    1486,
+    295
+   ],
+   "ncc_median_impact": 0.83,
+   "rest_px": [
+    1416.0,
+    195.0
+   ]
+  }
+ }
+}
