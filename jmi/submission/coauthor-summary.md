@@ -47,7 +47,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
 8. *Marcus's and Jinkwan's answers (PR #76, 2026-12-29 to 12-31).* Every
    specimen used the captive-core joint; on 2026-10-19 the base
    accelerometer's cable broke at its connector; Audrey printed the
-   replicate plates and Jinkwan tested plate 1 (a draft Validation role);
+   replicate plates and Jinkwan tested plate 1 (the Validation role; item 16);
    the re-seats asked for on 2026-09-15 were planned, but the tower was
    halted first. Methods now give the three elastic cords that tied each
    specimen down, and the TPU nozzle as 0.6 mm (not 0.4 mm), with Bambu's
@@ -115,6 +115,12 @@ Materials Informatics* special topic on metamaterials on **Thursday
    cover letter gives the IDETC talk (IDETC2026-196415, Houston, on
    25 August 2026) and says it is not in the proceedings, which a check
    confirmed.
+16. *Jinkwan's answers (PR #151, 2026-12-31 evening).* Jinkwan confirmed
+   his roles, Validation included, and the account of plate 1 in
+   Supplementary Note 11. He agrees with Marcus that the plate-1 data
+   recorded while the base accelerometer's cable was failing can't be
+   trusted, which the paper already says, so that text is unchanged. His
+   Validation role is plain text now, and he approved the submission.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts;
 if no answer comes by 4 pm Mountain Standard Time on 2026-12-31, Sterling
@@ -123,7 +129,8 @@ uses the true fallback text in `submission/fallbacks.md`)
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
   your roles; answer what you can of the reviewer questions at the end of
-  `submission/reviewer-read.md`.
+  `submission/reviewer-read.md`. Sterling and Jinkwan have approved the
+  submission in writing (PR #151).
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
   in your "not recorded" rows listed in `ai-history/README.md`, and check the
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
@@ -135,8 +142,9 @@ uses the true fallback text in `submission/fallbacks.md`)
 - **Audrey:** the violet 240 °C TPU temperature (Supplementary Table 2;
   from the slicer projects); your ORCID iD and BYU e-mail; the Validation
   role. (Marcus confirmed the 0.6 mm TPU nozzle.)
-- **Jinkwan:** the Validation role and the account of plate 1 in the
-  Supplementary replicate record.
+- **Jinkwan:** your answers are all in (item 16), and you approved the
+  submission. Not blocking: say whether you also approve the ChemRxiv
+  preprint, and weigh amdjwm when you are next on campus.
 - **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
   send your ORCID iD and e-mail; say whether you met F. A. Santos or J. E.
   Florez-Coronel; check the video passages (Sections 2.3, 3.6 and 3.9 and

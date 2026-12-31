@@ -70,6 +70,14 @@ e-mail address and ORCID iD are still to add.
 Correspondence: Jeffrey R. Hill and Sterling G. Baird, Department of
 Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 
+*Not to paste:* the cover letter says that all authors have approved this
+submission. In this repository, Sterling Baird (PR #151, comment
+8259298080) and Jinkwan Han (PR #151, comment 8266441126) have approved it
+in writing, both on 2026-12-31; Jinkwan's approval names the JMI
+submission, not the ChemRxiv preprint. Marcus Madsen, Audrey Christiansen,
+Justin Bal and Jeff Hill have not approved it here yet, and approvals given
+elsewhere, for example by e-mail, are not recorded here.
+
 ## Preprint and prior dissemination
 
 - **Preprint:** none posted. The authors plan to post one on ChemRxiv
@@ -105,7 +113,7 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 Conceptualization: Baird SG, Hill JR. Methodology: Madsen ME,
 Christiansen AK, Han J, Bal J **[confirm]**, Baird SG. Investigation
 (printing and drop testing): Madsen ME, Christiansen AK, Han J.
-Validation: Christiansen AK, Han J **[confirm]** (replicate study), Bal J
+Validation: Christiansen AK **[confirm]**, Han J (replicate study), Bal J
 **[confirm]** (video check of the rebound measurement). Data curation:
 Madsen ME, Han J. Formal analysis: Baird SG, with the AI tools named
 below; Bal J **[confirm]** (high-speed video). Software and
