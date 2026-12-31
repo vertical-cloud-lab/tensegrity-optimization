@@ -152,8 +152,8 @@ treats the video as suggestive. What the paper says:
   first-peak rule decides which maximum counts (515 of 630 drops have a larger one within
   50 ms); the channels are AC-coupled, so the 1 G subtraction is uncertain (without it: ten
   members, 21.6%); corny9 ties corny7 (2970 ± 38 against 2972 ± 36 mg). The paper keeps the
-  campaign on the index it optimized and adds one sentence each to the hypervolume paragraph
-  and the limitations.
+  campaign on the index it optimized and adds two sentences to the hypervolume paragraph
+  and one to the limitations.
 - **Marcus's open questions** (center of mass, $e > 1$, the integrated velocity at $r = 0.88$)
   are answered on issue 134; none of them rescues $I_\mathrm{reb}$ as an energy measure. The
   discussion there is still open, so the paper reports the index as run and keeps the limitation
