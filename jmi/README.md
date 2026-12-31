@@ -78,8 +78,8 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   corny7 and drran5 of the final front and gives a hypervolume gain of
   about 13% instead of 56%. Supplementary Note 17 gives the method, the
   fronts, the rank agreement, the gains and the weak points (checked by
-  `results-check/integral.py`); the main text adds a sentence to the
-  hypervolume paragraph and to the limitations and keeps the campaign on
+  `results-check/integral.py`); the main text adds two sentences to the
+  hypervolume paragraph and one to the limitations and keeps the campaign on
   the index it optimized.
 - The re-processing with the SAE J211 filter corner and a wider rebound
   window was not possible: the raw captures are on Box rather than in the
