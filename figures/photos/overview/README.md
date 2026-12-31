@@ -13,7 +13,7 @@ from the downscaled sources in `../overview-src/` (longest side at most
 | `make-painted-supports.jpg` | `painted-supports-slice.png` | PR #35 comment 5110159623 (me-madsen, 2026-07-28), "The applied supports": the slicer shows the TPU tendon in orange and the hand-painted PLA support wall in black |
 | `make-h2d-midprint.jpg` | `h2d-midprint-replicate-plate1.jpg` | frame at 7.0 s of YouTube `EmCLms7-Bd8`, the H2D timelapse of replicate plate 1 (frame extracted on `claude/request-d-replicate-figures-20261027` at 532461f) |
 | `test-taped-batch.jpg` | `taped-batch2.jpg` | PR #102 comment 5401263050 (sgbaird, 2026-08-24), IMG_0431: batch 2 (r2d2c1 to r2d2c9) on a taped 3 x 3 grid |
-| `test-carriage.jpg` | `carriage-specimen-mdt6ja.jpg` | slide 23 of the group IDETC 2026 deck (`ppt/media/image34.jpeg`, photo dated 2026-08-06); the strut label reads mDT6Ja, i.e. specimen mdt6ja of the July print-defects study, not a campaign specimen. The JMI Fig. 1 caption says so. Its cords match the specimen hold-down Marcus Madsen described on PR #76 (2026-12-31). |
+| `test-carriage.jpg` | `carriage-specimen-mdt6ja.jpg` | slide 23 of the group IDETC 2026 deck (`ppt/media/image34.jpeg`, photo dated 2026-08-06); the strut label reads mDT6Ja, i.e. specimen mdt6ja of the July print-defects study, not a campaign specimen. The JMI Fig. 1 caption says so. It shows elastic cords from the bottom vertices to the plate bolts, the hold-down Marcus Madsen described on PR #76 (2026-12-31); in this photo one vertex is tied to two bolts. |
 
 `../corny7-asprinted.jpg` (panel (c) of `fig:design-space`) is cropped by the
 same script from `overview-src/corny7-asprinted.jpg`, the corny7 photo in

@@ -68,6 +68,10 @@
 % any stand-in value is typeset in violet. None remain as of 2026-09-15.
 \definecolor{dummydata}{RGB}{142,68,173}
 \newcommand{\dummy}[1]{\textcolor{dummydata}{#1}}
+% Drafts that an author still has to confirm, in the same violet as the
+% main text's \confirm (added 2026-12-31).
+\definecolor{toconfirm}{RGB}{142,68,173}
+\newcommand{\confirm}[1]{\textcolor{toconfirm}{#1}}
 
 % JMI numbering: Supplementary Note 1, Supplementary Figure 1,
 % Supplementary Table 1. Equations keep an S prefix.
@@ -323,10 +327,13 @@ extruder). On 2026-08-17 we performed a cold pull, removed the
 fragment, and installed Bambu's TPU High Flow hotend kit with a
 \SI{0.6}{mm} nozzle (the kit's \SI{0.4}{mm} nozzle is rated only for
 TPU 90A and 95A, not the TPU 85A used here), after which TPU printed
-with far fewer problems. Before the change the TPU printed through a
-standard nozzle, which the operators recall as also \SI{0.6}{mm}. The
-``0.4 nozzle'' in the name of the TPU filament preset (Bambu TPU 85A
-@BBL H2D 0.4 nozzle) is Bambu's preset label, not the installed nozzle.
+with far fewer problems. \confirm{Before the change the TPU printed
+through a standard \SI{0.6}{mm} nozzle. [Authors: confirm; the slicer
+projects set \SI{0.6}{mm}, and M.\,E. Madsen recalls \SI{0.6}{mm}.]}
+The ``0.4 nozzle'' in the name of the TPU filament preset of the seed
+and batch-2 projects (Bambu TPU 85A @BBL H2D 0.4 nozzle) is the name of
+Bambu's preset; the printer profile of the same projects is for a
+\SI{0.6}{mm} nozzle.
 % TODO (lab): Audrey Christiansen to confirm the diameter and material of
 % the standard TPU nozzle used before 2026-08-17. Marcus Madsen recalls
 % 0.6 mm, possibly stainless steel (PR #76, 2026-12-31); the archived
@@ -350,8 +357,8 @@ the measured objectives.
     \toprule
     Parameter & PLA (struts) & TPU 85A (tendons) \\
     \midrule
-    Nozzle                             & \SI{0.6}{mm} & \SI{0.6}{mm}, standard then HF\textsuperscript{a} \\
-    Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & 240\textsuperscript{b} \\
+    Nozzle                             & \SI{0.6}{mm} & \confirm{\SI{0.6}{mm}} standard, then \SI{0.6}{mm} HF\textsuperscript{a} \\
+    Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & \confirm{240}\textsuperscript{b} \\
     Max volumetric speed (mm\textsuperscript{3}/s) & 30\textsuperscript{b} & 2.5\textsuperscript{b} \\
     Bed temperature, profile (\textdegree C) & 55 & 35 \\
     Layer height / line width (mm)     & \multicolumn{2}{c}{0.30 / 0.62} \\
@@ -365,7 +372,7 @@ the measured objectives.
   \end{tabular}\par\vspace{2pt}
   {\footnotesize\raggedright \textsuperscript{a}Every archived slicer
   project sets \SI{0.6}{mm} nozzles on both extruders. The TPU side ran a
-  standard nozzle (\SI{0.6}{mm} by the operators' recollection) until the
+  standard nozzle \confirm{(\SI{0.6}{mm}; authors to confirm)} until the
   clog midway through the seed batch, then Bambu's TPU High Flow (HF)
   hotend with a \SI{0.6}{mm} nozzle from 2026-08-17. Specimens printed
   before the change are flagged in the print key.
@@ -426,10 +433,10 @@ surrogate fit until identified.
   \caption{Print key for the seed campaign (nine Sobol designs plus the S0
     reference). Masses weighed on a \SI{0.01}{g} scale. TPU fed from the
     heated AMS~HT unit at 8\% relative humidity where logged. The first
-    five specimens were printed on the standard TPU nozzle, before the
-    change to the TPU High Flow hotend on 2026-08-17 (Supplementary
-    Note~\ref{si:process}), and the rest on the TPU High Flow nozzle,
-    both \SI{0.6}{mm}. Of the drop-tested specimens, bag26v and the
+    five specimens were printed on the standard TPU nozzle
+    (\confirm{\SI{0.6}{mm}}), before the change to the TPU High Flow
+    hotend on 2026-08-17 (Supplementary Note~\ref{si:process}), and the
+    rest on its \SI{0.6}{mm} nozzle. Of the drop-tested specimens, bag26v and the
     reference bpx68c were printed before the change.}
   \label{tab:si-printkey}
   \small
@@ -609,20 +616,22 @@ printed pocket at the top vertex, mounted per ISO~5348. The specimen CAD
 prints a PLA pocket, sized to the sensor, on each of the three top
 vertices, so the pockets are part of each weighed mass. The run notes
 of the drop-test record describe the top sensor as held in its pocket
-with wax, with the pocket's entrance taped and its cable tied off to a
-rod of the fixture, and the base sensor as taped to the acrylic base
-plate (it was held with wax in the earliest runs). Three elastic cords
+\confirm{with wax, with the pocket's entrance taped and its cable tied
+off to a rod of the fixture, and the base sensor as taped to the acrylic
+base plate (it was held with wax in the earliest runs). [Authors:
+confirm that the campaign used this mounting.]} Three elastic cords
 held each specimen on the base plate, one at each bottom vertex. Each
 cord wrapped around the PLA strut end and the lower end of the TPU
 tendon rising diagonally from it, and looped onto one of the bolts that
 fasten the base plate to the carriage (main text, Fig.~\ref{ms-fig:overview},
-Test panel, which shows the arrangement on the pre-campaign specimen
-mdt6ja). The cord tension was not measured.
+Test panel, which shows the cords on the pre-campaign specimen mdt6ja).
+\confirm{The cord tension was not measured. [Authors: confirm.]}
 % TODO (lab): confirm the sensor mounting (wax and tape at the top pocket,
 % cable tied off, base sensor taped) and the top sensor's mass (listed at
 % about 0.03 oz, roughly 1 g). The cord tie-down is Marcus Madsen's account
-% on PR #76 (2026-12-31); the drop-tower SOP (Figure 3) shows the same
-% arrangement. Confirm also that the cord tension was not measured.
+% on PR #76 (2026-12-31); the carriage photo of 2026-08-06 shows cords at
+% each bottom vertex (one vertex tied to two bolts). Confirm also that the
+% cord tension was not measured.
 We retired an earlier single-axis channel
 after range clipping. We cross-calibrated the two base-capable channels in
 place over 15 co-located drops. The ratio was $0.953 \pm 0.001$ at
@@ -892,9 +901,10 @@ values are kept, unchanged, in
 them.
 
 \paragraph{What the rebound index may rank.} The same tracks, compared
-with the carriage's, suggest why. The specimen's base rides the
-carriage, so the motion the top vertex returns is the sum of the
-carriage's bounce off the mat and the specimen's own spring-back. On the
+with the carriage's, suggest why. The cords hold the specimen's feet on
+the base plate, so its base rides the carriage, and the motion the top
+vertex returns is the sum of the carriage's bounce off the mat and the
+specimen's own spring-back. On the
 $40^\circ$ designs the vertex peaks together with the carriage and only
 \SI{0.13}{m/s} faster on average, and at the peak of the specimen's
 center of mass (taken as the mean of the vertex and carriage
@@ -913,8 +923,8 @@ $p = 0.004$). No filmed drop returns more than 0.39 of its arrival
 speed, so nothing in the video implies a rebound faster than the
 arrival. Replicate copies of two wide designs (corny7 and corny8),
 filmed for the replicate study, fold on impact and snap upright 40 to
-\SI{55}{ms} later with their feet on the plate
-(\href{\repo/pull/97}{PR~\#97}), which may be the second contact that
+\SI{55}{ms} later with their feet still on the plate, where the cords
+hold them (\href{\repo/pull/97}{PR~\#97}), which may be the second contact that
 sets $t_{\mathrm{second}}$. These observations rest on 27 specimens
 filmed three times each, only four of which visibly deform, and the
 issue~\#134 analysis notes that too few specimens were filmed to

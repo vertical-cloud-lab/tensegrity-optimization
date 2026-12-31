@@ -43,13 +43,15 @@ Materials Informatics* special topic on metamaterials on **Thursday
    optimization panel was redrawn from plotting code.
 7. *A correction found while checking.* Methods now says Ax 0.5.0 ran every
    fit, as the record shows (not Ax 0.4).
-8. *Marcus's answers (PR #76, 2026-12-29 and 12-31).* Every specimen used the
-   captive-core joint; on 2026-10-19 the base accelerometer's cable broke at
-   its connector; Audrey printed the replicate plates and Jinkwan tested
-   plate 1 (a draft Validation role); the re-seats asked for on 2026-09-15
-   were planned, but the tower was halted first. Methods now give the three
-   elastic cords that tied each specimen down, and the TPU nozzle as 0.6 mm
-   throughout (not 0.4 mm), with Bambu's TPU High Flow kit from 2026-08-17.
+8. *Marcus's and Jinkwan's answers (PR #76, 2026-12-29 to 12-31).* Every
+   specimen used the captive-core joint; on 2026-10-19 the base
+   accelerometer's cable broke at its connector; Audrey printed the
+   replicate plates and Jinkwan tested plate 1 (a draft Validation role);
+   the re-seats asked for on 2026-09-15 were planned, but the tower was
+   halted first. Methods now give the three elastic cords that tied each
+   specimen down, and the TPU nozzle as 0.6 mm (not 0.4 mm), with Bambu's
+   TPU High Flow kit from 2026-08-17 (the nozzle before the kit stays
+   violet). Jinkwan's e-mail and ORCID iD are in.
 9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper
    (his ORCID iD is in). Licenses: MIT for code, CC BY 4.0 for data and
    figures. Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
@@ -64,34 +66,32 @@ Materials Informatics* special topic on metamaterials on **Thursday
 
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
-  your roles; send your ORCID iD and approve your BYU e-mail address
-  (Marcus's and Jinkwan's are in, and Sterling's ORCID iD); answer what you can of the
-  reviewer questions at the end of `submission/reviewer-read.md`.
+  your roles; answer what you can of the reviewer questions at the end of
+  `submission/reviewer-read.md`.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
   in your "not recorded" rows listed in `ai-history/README.md`, and check the
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
   five, Audrey two, Sterling one, and the review quoted in Sterling's
   prompt S823).
 - **Marcus:** whether the IDETC 2026 extended abstract is in the
-  proceedings; whether the sensor mounting in the violet Methods text is
-  right (top sensor waxed in its pocket with the entrance taped and the
-  cable tied off; base sensor taped to the acrylic plate, as the run notes
-  say).
-- **Audrey:** the TPU nozzle before the high-flow kit of 2026-08-17 (Marcus
-  recalls 0.6 mm, possibly stainless steel; every archived slicer project
-  says 0.6 mm), and the TPU temperature of 240 °C. Confirm the Validation
-  role.
-- **Jinkwan:** confirm the Validation role and the account of plate 1 in the
+  proceedings; two violet drafts: the sensor mounting (top sensor waxed in
+  its pocket, entrance taped, cable tied off; base sensor taped, as the
+  run notes say) and that the cord tension was not measured.
+- **Audrey:** two violet drafts: the TPU nozzle before the High Flow kit
+  of 2026-08-17 (0.6 mm in every slicer project and in Marcus's memory)
+  and the 240 °C TPU temperature; your ORCID iD and BYU e-mail; the
+  Validation role.
+- **Jinkwan:** the Validation role and the account of plate 1 in the
   Supplementary replicate record.
 - **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
   send your ORCID iD and e-mail; say whether you met F. A. Santos or J. E.
   Florez-Coronel; check Sections 2.3, 3.6 and 3.7 and Supplementary Note 8
   against your report, and its "even energy generation" (p. 5) against the
   largest filmed speed ratio, 0.39.
-- **Jeff:** your roles (conceptualization, resources, supervision, funding);
-  the Mentored Research Grant award number and any other funding; agreement
-  to JMI as co-corresponding author.
+- **Jeff:** your ORCID iD; your roles (conceptualization, resources,
+  supervision, funding); the Mentored Research Grant award number and any
+  other funding; agreement to JMI as co-corresponding author.
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; Justin's advice not to use the video ratio
-  (the paper keeps the index as run and calls the video suggestive);
-  ChemRxiv only after arXiv confirms the withdrawal.
+  (the paper calls the video suggestive); ChemRxiv only after arXiv
+  confirms the withdrawal.

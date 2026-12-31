@@ -350,9 +350,9 @@ prototype design space.
     (Section~\ref{sec:methods:testing}). \emph{Conclude:} report the
     final Pareto front. The plate render is batch 4, the mid-print frame
     is a later replicate plate, the labeled specimens are batch 2, and
-    the specimen on the carriage, tied down with cords as in
-    Section~\ref{sec:methods:testing}, is mdt6ja from a pre-campaign
-    print-defect study.}
+    the specimen on the carriage, tied to the plate bolts with elastic
+    cords (Section~\ref{sec:methods:testing}), is mdt6ja from a
+    pre-campaign print-defect study.}
   \label{fig:overview}
 \end{figure}
 
@@ -628,12 +628,14 @@ specimens lost tendon strands during support removal
 (Supplementary Note~\siref{si:printkey}). The TPU filament sat in a
 heated Bambu Lab AMS~HT unit that kept it dry (7 to \SI{11}{\percent}
 relative humidity, logged per print) and was fed to the extruder
-through Bambu's external TPU assist module. Both nozzles were
+through Bambu's external TPU assist module. The PLA nozzle was
 \SI{0.6}{mm}. Midway through the seed batch the TPU extruder partly
 clogged. A cold pull and the removal of a PLA fragment found inside the
 extruder cleared it on 2026-08-17, when we also fitted Bambu's TPU High
-Flow hotend (also \SI{0.6}{mm}), and TPU printed with far fewer problems
-afterwards. The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
+Flow hotend with a \SI{0.6}{mm} nozzle, and TPU printed with far fewer
+problems afterwards. \confirm{The standard TPU nozzle it replaced was
+also \SI{0.6}{mm}. [Authors: confirm; the archived slicer projects set
+\SI{0.6}{mm}.]} The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
 lists the print parameters transcribed from the archived slicer
 projects (Supplementary Note~\siref{si:process}).
 
@@ -651,9 +653,8 @@ we raised \SI{1.524}{m} (\SI{60}{in}) along guide rails and released.
 Three elastic cords held the specimen on the base plate, one at each
 bottom vertex. Each cord wrapped around the PLA strut end and the lower
 end of the TPU tendon rising diagonally from it, and looped onto one of
-the bolts that fasten the base plate to the carriage
-(Fig.~\ref{fig:overview}, Test panel, shows the arrangement on a
-pre-campaign specimen). \confirm{We did not measure the cord tension.
+the bolts that fasten the base plate to the carriage (the Test panel
+of Fig.~\ref{fig:overview} shows the cords on a pre-campaign specimen). \confirm{We did not measure the cord tension.
 [Authors: confirm.]} The plate landed on a single \SI{12.7}{mm} (\SI{0.5}{in}) Shore 60~OO polyurethane
 cushioning sheet, which shaped the landing into one sharp base pulse of
 roughly \SI{1.6}{ms}. We chose this surface in a blinded crossover
@@ -799,8 +800,8 @@ energy; we report both as the campaign ran them.
 
 The same video suggests what the index tracks instead
 (Supplementary Note~\siref{si:rebound}). The cords hold the specimen's
-base on the carriage. A stiff specimen barely deforms and rides the carriage back
-up while the polyurethane mat takes the impact, so its vertex returns
+feet on the base plate, so its base rides the carriage. A stiff specimen
+barely deforms and rides the carriage back up while the polyurethane mat takes the impact, so its vertex returns
 little more than the carriage's rebound. A compliant specimen deforms,
 isolates its top vertex (a lower $t_{180}$), and springs back. Across
 the 27 filmed specimens the video's ratio of rebound to arrival speed
@@ -1723,10 +1724,10 @@ of 27 specimens, three drops each, suggests that on this rig the index
 mainly tracks stiffness. The front's rebound axis is therefore not a
 measure of energy absorbed by the specimen, and the campaign did not
 optimize energy absorption. The video sample is too small to establish
-what the index does measure. The cords that held each specimen on the
-base plate were tied anew at each seating, and they load the bottom
-vertices and the lower ends of the diagonal tendons, so they may add to
-the seating-to-seating scatter and shift the timing of the second
+what the index does measure. The elastic cords that held each specimen
+on the base plate wrap around its bottom vertices and the lower ends of
+the diagonal tendons, so the way they were tied may add to the
+seating-to-seating scatter and shift the timing of the second
 contact. Ten first-print sessions that the seat
 gauge flags were never re-seated, and four rebound fractions, two of
 them on the final front (drran3 and r2d2c6), are bounded by the
