@@ -137,10 +137,10 @@ architecture with an experiment-driven optimization loop.
   \caption{Positioning of this work against selected prior efforts
     spanning the elements combined here. The present campaign uses
     physical drop measurements of the transmissibility ($t_{180}$)
-    and the mass-weighted rebound index
-    ($I_{\mathrm{reb}}$, Eq.~(1) of the main text, whose first-power
-    form $E_{\mathrm{reb}}$ recommended batches 2 to 4)
-    as its BO responses. It does not optimize specific energy
+    and of a mass-weighted rebound index as its BO responses; batches
+    2 to 4 were recommended under the index's first-power form
+    $E_{\mathrm{reb}}$, and the paper reports its squared form
+    $I_{\mathrm{reb}}$ (Eq.~(1) of the main text). It does not optimize specific energy
     absorption or crush energy.}
   \label{tab:si-novelty}
   \footnotesize
@@ -940,9 +940,9 @@ issue~\#134 analysis notes that too few specimens were filmed to
 establish significance. We therefore read them as suggesting, not
 establishing, that on this rig the index mainly tracks stiffness and
 that the anticorrelation of the two objectives is one property seen
-twice. The main text reports the campaign as it ran, on the index it
-optimized, and does not read a low $I_{\mathrm{reb}}$ as better energy
-absorption. The per-specimen and per-drop values are in
+twice. The main text reports the campaign as it ran, on the
+timing-based rebound fraction that its batches were chosen with, and
+does not read a low $I_{\mathrm{reb}}$ as better energy absorption. The per-specimen and per-drop values are in
 \texttt{results/\allowbreak round6\_*.csv} and
 \texttt{results/\allowbreak round7\_*.csv} under
 \texttt{analysis/\allowbreak issue-134-video-velocity/} at commit
@@ -1678,7 +1678,7 @@ first prints, $I_{\mathrm{int}}$ ranks the specimens like the video's
 $m\,(v_{\mathrm{peak}}/v_0)^2$ (Supplementary Note~\ref{si:rebound}) at
 $\rho = 0.84$, and at $\rho = 0.86$ with one $v_0$, which takes nothing
 from the video; without the four $80^\circ$ designs the values are 0.69
-and 0.74 ($n = 14$). The campaign's $I_{\mathrm{reb}}$ does not
+and 0.74 ($n = 14$). $I_{\mathrm{reb}}$ does not
 ($\rho = 0.39$, $p = 0.11$; 0.18 without them). On the three prints of
 batch~3, the design accounts for 65\% of the variance of
 $e_{\mathrm{int}}$ (54\% with one $v_0$) and for 10\% of that of
@@ -1709,7 +1709,7 @@ compare, and those depend on the reference
     \toprule
     Rebound measure & Reference & Front after batch 4 & Gains (\%) & Total (\%) \\
     \midrule
-    $I_{\mathrm{reb}}$, as run & (1.35, 50) & corny7, corny6, drran5, drran3, r2d2c6 & 15.3, 0.9, 34.4 & 56.4 \\
+    $I_{\mathrm{reb}}$, as reported & (1.35, 50) & corny7, corny6, drran5, drran3, r2d2c6 & 15.3, 0.9, 34.4 & 56.4 \\
     $I_{\mathrm{int}}$, own $v_0$ & (1.35, 3500) & corny7, corny9, 6lhxfy, ajhby6, drran2, drran5, corny2 & 1.0, 1.7, 10.4 & 13.4 \\
     $I_{\mathrm{int}}$, one $v_0$ & (1.35, 3500) & corny7, 6lhxfy, ajhby6, drran1, drran2, drran5 & 1.0, 3.6, 8.2 & 13.2 \\
     $I_{\mathrm{int}}$, own $v_0$, \SI{1}{G} not subtracted & (1.35, 3500) & the own-$v_0$ front with r2d2c7, drran8, and r2d2c1 & 11.5, 2.2, 6.8 & 21.6 \\
@@ -1798,8 +1798,9 @@ Figure~\ref{fig:si-integral} from them.
   \centering
   \includegraphics[width=\linewidth]{figures/si-integral-fronts.pdf}
   \caption{The 35 first-print specimens and the front after batch 4
-    under three rebound measures. (a) The campaign's index, as run
-    (main text, Fig.~\ref{ms-fig:front-evolution}). (b) The integrated
+    under three rebound measures. (a) $I_{\mathrm{reb}}$, the
+    timing-based index that the main text reports (main text,
+    Fig.~\ref{ms-fig:front-evolution}). (b) The integrated
     index with each filmed specimen's video arrival speed and
     \SI{4.62}{m/s} for the 17 unfilmed specimens. (c) The integrated
     index with \SI{4.62}{m/s} for every specimen. Light line: the seed

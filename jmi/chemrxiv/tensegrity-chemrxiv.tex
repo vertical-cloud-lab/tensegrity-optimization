@@ -735,9 +735,9 @@ specimens of different mass are not equivalent outcomes for a payload.
 We intended the index to penalize motion sent back to the payload. On
 this rig it may measure something narrower: video of 27 specimens
 suggests that a low value mostly marks a stiff specimen, not one that
-absorbs more energy (below). We therefore report the rebound index as
-the campaign ran it and do not read a low value as better energy
-absorption.
+absorbs more energy (below). We therefore report the index with the
+rebound fraction the campaign measured and do not read a low value as
+better energy absorption.
 We adopted $I_{\mathrm{reb}}$ after the final batch because returned
 kinetic energy scales with the square of a velocity ratio, so squaring
 the rebound fraction weights rebound the way an energy-based score
@@ -778,7 +778,7 @@ Note~\siref{si:rebound}). The measured
 $\Delta v$ also includes the carriage's rebound, which inflates it by a
 similar amount for every design. We therefore do not read
 $e_{\mathrm{reb}}$ as a rebound speed or $I_{\mathrm{reb}}$ as an
-energy; we report both as the campaign ran them.
+energy; we report $e_{\mathrm{reb}}$ as the campaign measured it.
 
 The same video suggests what the index tracks instead
 (Supplementary Note~\siref{si:rebound}). The cords hold the specimen's
@@ -853,14 +853,15 @@ the plate, remove the supports, weigh and label each specimen, seat it
 on the drop tower, run its session, check the session diagnostics, and
 enter the results before the next refit. We pose the campaign as a
 two-objective minimization of the transmissibility $t_{180}$, which
-bounds the peak shock the payload feels during impact, and the
-mass-weighted rebound index $I_{\mathrm{reb}}$, which was meant to
+bounds the peak shock the payload feels during impact, and a
+mass-weighted rebound index, which was meant to
 penalize the motion thrown back into it afterward
 (Eq.~\eqref{eq:objectives}; on this rig it appears mostly to track
 stiffness, Section~\ref{sec:methods:testing}). The optimizer recommended batches
-2 to 4 under the first-power form $E_{\mathrm{reb}}$, any later batch
-minimizes $I_{\mathrm{reb}}$, and every measured specimen has both
-values, so later results stay comparable with the existing front. We
+2 to 4 under the index's first-power form $E_{\mathrm{reb}}$, any later
+batch minimizes the squared form $I_{\mathrm{reb}}$ that we report, and
+every measured specimen has both values, so later results stay
+comparable with the existing front. We
 implement the loop in Ax~\citep{pmlr-v293-olson25a} over
 BoTorch~\citep{balandat2020botorch}, with noisy expected hypervolume
 improvement (qNEHVI)~\citep{daulton2021nehvi} as the acquisition. The
@@ -1127,10 +1128,11 @@ by integrating the top accelerometer kept only corny7 and drran5 of the
 five final members, and on that measure the hypervolume grew about 13\%
 over the seed front rather than 56\%
 (Supplementary Note~\siref{si:integral}). The integrated measure ranks
-the filmed specimens more like the video does than the campaign's index,
-but it rests on an assumed arrival speed for the 17 unfilmed specimens
-and on a peak read from a drifting integral, so we report the campaign
-on the index it optimized.
+the filmed specimens more like the video does than $I_{\mathrm{reb}}$
+does, but it rests on an assumed arrival speed for the 17 unfilmed
+specimens and on a peak read from a drifting integral, so we report the
+campaign on the timing-based rebound fraction that its batches were
+chosen with.
 
 \begin{table*}[!tbp]
   \centering
