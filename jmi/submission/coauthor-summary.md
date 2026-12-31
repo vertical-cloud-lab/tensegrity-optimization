@@ -129,8 +129,9 @@ uses the true fallback text in `submission/fallbacks.md`)
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
   your roles; answer what you can of the reviewer questions at the end of
-  `submission/reviewer-read.md`. Sterling, Jinkwan and Marcus have approved
-  the submission in writing (PR #151); Audrey, Justin and Jeff have not yet.
+  `submission/reviewer-read.md`. So far Sterling, Jinkwan and Marcus have
+  approved the submission in writing (PR #151), and Audrey, Justin and Jeff
+  have not.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
   in your "not recorded" rows listed in `ai-history/README.md`, and check the
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
