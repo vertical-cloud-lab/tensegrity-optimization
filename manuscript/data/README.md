@@ -53,7 +53,13 @@ that commit; the corresponding LOGO figure snapshot is
   TPU events are reconstructed from the GitHub record; see the script
   docstring for sources and caveats (seed windows are approximate, and no
   TPU spool swap is documented after 2026-07-13, so spool age assumes the
-  same spool stayed loaded).
+  same spool stayed loaded). Its `tpu_nozzle_mm` value of 0.4 for bag26v
+  and bpx68c, the two articles printed before the TPU High Flow kit went
+  in on 2026-08-17 (issue #96), is the script's assumption, not a record.
+  Every archived slicer project sets 0.6 mm nozzles on both extruders, and
+  the operators recall a 0.6 mm standard nozzle before the kit (Marcus
+  Madsen, PR #76, 2026-12-31). Read the column as before or after the kit,
+  not as a diameter.
 
 ## Third print of the batch-3 designs (added 2026-10-11)
 

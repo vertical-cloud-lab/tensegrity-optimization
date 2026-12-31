@@ -43,11 +43,13 @@ Materials Informatics* special topic on metamaterials on **Thursday
    optimization panel was redrawn from plotting code.
 7. *A correction found while checking.* Methods now says Ax 0.5.0 ran every
    fit, as the record shows (not Ax 0.4).
-8. *Marcus's answers (PR #76, 2026-12-29).* Every specimen used the
+8. *Marcus's answers (PR #76, 2026-12-29 and 12-31).* Every specimen used the
    captive-core joint; on 2026-10-19 the base accelerometer's cable broke at
-   the connector to its extension cable; Audrey printed the replicate plates
-   and Jinkwan tested plate 1 (now a draft Validation role). The paper also
-   gives the batch-4 test dates and when the seat gauge was introduced.
+   its connector; Audrey printed the replicate plates and Jinkwan tested
+   plate 1 (a draft Validation role); the re-seats asked for on 2026-09-15
+   were planned, but the tower was halted first. Methods now give the three
+   elastic cords that tied each specimen down, and the TPU nozzle as 0.6 mm
+   throughout (not 0.4 mm), with Bambu's TPU High Flow kit from 2026-08-17.
 9. *Sterling's decisions (PR #151, 2026-12-30).* Sterling submits the paper
    (his ORCID iD is in). Licenses: MIT for code, CC BY 4.0 for data and
    figures. Suggested reviewers: Filipe Amarante dos Santos and Juan E. Florez-Coronel,
@@ -70,13 +72,15 @@ Materials Informatics* special topic on metamaterials on **Thursday
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
   five, Audrey two, Sterling one, and the review quoted in Sterling's
   prompt S823).
-- **Marcus:** the TPU nozzle hardware and 240 °C; whether the IDETC 2026
-  extended abstract is in the proceedings; whether the sensor mounting in the
-  violet Methods text is right, and how the specimen was held on the plate;
-  why the re-seats asked for on 2026-09-15 (corny1 and corny3 among them)
-  were not run.
-- **Audrey:** is the specimen on the carriage in Fig. 1 a campaign specimen,
-  or mdt6ja from the July print-defects study? Confirm the Validation role.
+- **Marcus:** whether the IDETC 2026 extended abstract is in the
+  proceedings; whether the sensor mounting in the violet Methods text is
+  right (top sensor waxed in its pocket with the entrance taped and the
+  cable tied off; base sensor taped to the acrylic plate, as the run notes
+  say).
+- **Audrey:** the TPU nozzle before the high-flow kit of 2026-08-17 (Marcus
+  recalls 0.6 mm, possibly stainless steel; every archived slicer project
+  says 0.6 mm), and the TPU temperature of 240 °C. Confirm the Validation
+  role.
 - **Jinkwan:** confirm the Validation role and the account of plate 1 in the
   Supplementary replicate record.
 - **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);

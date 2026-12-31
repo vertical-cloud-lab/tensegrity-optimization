@@ -311,15 +311,29 @@ geometry is described in Supplementary Note~\ref{si:joints} and the support stra
 Supplementary Note~\ref{si:supports}.
 
 \paragraph{Moisture and nozzle management.} TPU is hygroscopic, so we
-fed the soft filament from a heated dry box whose relative humidity we
-logged per print: \SI{8}{\percent} for the seed batch, \SI{11}{\percent} for batches 2 and 3, and \SI{7}{\percent} for batch 4. Midway through the seed batch the
-TPU extruder developed a progressive drop in flow (a partial clog,
-compounded by a stray PLA fragment found inside the extruder). We
-resolved it by performing a cold pull and moving the TPU to a dedicated
-high-flow \SI{0.6}{mm} nozzle, after which print quality was restored.
-We identify the affected and post-fix specimens in the print key so
-that any nozzle-related covariate can be checked against the measured
-objectives.
+kept the TPU spool in a heated Bambu Lab AMS~HT unit, which houses and
+dries the filament, and logged its relative humidity per print:
+\SI{8}{\percent} for the seed batch, \SI{11}{\percent} for batches 2 and 3, and \SI{7}{\percent} for batch 4.
+From the spool the TPU passed through Bambu's external TPU assist
+module, in use from 2026-07-08, to the extruder. Every archived slicer
+project sets \SI{0.6}{mm} nozzles on both extruders. Midway through the
+seed batch the TPU extruder developed a progressive drop in flow (a
+partial clog, compounded by a stray PLA fragment found inside the
+extruder). On 2026-08-17 we performed a cold pull, removed the
+fragment, and installed Bambu's TPU High Flow hotend kit with a
+\SI{0.6}{mm} nozzle (the kit's \SI{0.4}{mm} nozzle is rated only for
+TPU 90A and 95A, not the TPU 85A used here), after which TPU printed
+with far fewer problems. Before the change the TPU printed through a
+standard nozzle, which the operators recall as also \SI{0.6}{mm}. The
+``0.4 nozzle'' in the name of the TPU filament preset (Bambu TPU 85A
+@BBL H2D 0.4 nozzle) is Bambu's preset label, not the installed nozzle.
+% TODO (lab): Audrey Christiansen to confirm the diameter and material of
+% the standard TPU nozzle used before 2026-08-17. Marcus Madsen recalls
+% 0.6 mm, possibly stainless steel (PR #76, 2026-12-31); the archived
+% projects all record "hardened_steel" as the slicer's nozzle type.
+We identify the specimens printed before and after the change in the
+print key so that any nozzle-related covariate can be checked against
+the measured objectives.
 
 \begin{table}[ht]
   \centering
@@ -336,23 +350,25 @@ objectives.
     \toprule
     Parameter & PLA (struts) & TPU 85A (tendons) \\
     \midrule
-    Nozzle                             & \SI{0.6}{mm} & 0.4 then \SI{0.6}{mm} HF\textsuperscript{a} \\
+    Nozzle                             & \SI{0.6}{mm} & \SI{0.6}{mm}, standard then HF\textsuperscript{a} \\
     Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & 240\textsuperscript{b} \\
     Max volumetric speed (mm\textsuperscript{3}/s) & 30\textsuperscript{b} & 2.5\textsuperscript{b} \\
     Bed temperature, profile (\textdegree C) & 55 & 35 \\
     Layer height / line width (mm)     & \multicolumn{2}{c}{0.30 / 0.62} \\
     Infill                             & 15\% grid, 2 walls & near-solid \\
     Outer / inner wall speed (mm/s)    & \multicolumn{2}{c}{200 / 300 (profile)} \\
-    Filament drying                    & n/a & dry box, 7 to 11\% RH (logged per print) \\
+    Filament drying                    & n/a & AMS~HT, 7 to 11\% RH (logged per print) \\
     Build-plate type                   & \multicolumn{2}{c}{Textured PEI} \\
     Build orientation                  & \multicolumn{2}{c}{Upright (Supplementary Figure~\ref{fig:si-print-timelapse})} \\
     Supports                           & \multicolumn{2}{c}{Tree (manual), PLA, only where painted\textsuperscript{c}} \\
     \bottomrule
   \end{tabular}\par\vspace{2pt}
-  {\footnotesize\raggedright \textsuperscript{a}The TPU side ran a standard
-  \SI{0.4}{mm} nozzle until the mid-batch clog, then a dedicated
-  high-flow (HF) \SI{0.6}{mm} nozzle. Affected specimens are flagged in
-  the print key.
+  {\footnotesize\raggedright \textsuperscript{a}Every archived slicer
+  project sets \SI{0.6}{mm} nozzles on both extruders. The TPU side ran a
+  standard nozzle (\SI{0.6}{mm} by the operators' recollection) until the
+  clog midway through the seed batch, then Bambu's TPU High Flow (HF)
+  hotend with a \SI{0.6}{mm} nozzle from 2026-08-17. Specimens printed
+  before the change are flagged in the print key.
   \textsuperscript{b}Seed and batch-2 plates, as recorded in their
   archived slicer projects (first TPU layer at \SI{235}{\celsius}).
   Batch 3 printed PLA at \SI{217}{\celsius} and \SI{20.5}{mm^3/s} and
@@ -408,13 +424,13 @@ surrogate fit until identified.
 \begin{table}[ht]
   \centering
   \caption{Print key for the seed campaign (nine Sobol designs plus the S0
-    reference). Masses weighed on a \SI{0.01}{g} scale. TPU fed from a heated
-    dry box at 8\% relative humidity where logged. The first five specimens
-    (printed before the TPU nozzle fix) used the standard \SI{0.4}{mm} TPU
-    nozzle, and the rest used the high-flow \SI{0.6}{mm} nozzle. Of the
-    drop-tested specimens, bag26v and the reference bpx68c were printed
-    with the \SI{0.4}{mm} nozzle
-    (\texttt{t3-prism-article-print-covariates.csv}).}
+    reference). Masses weighed on a \SI{0.01}{g} scale. TPU fed from the
+    heated AMS~HT unit at 8\% relative humidity where logged. The first
+    five specimens were printed on the standard TPU nozzle, before the
+    change to the TPU High Flow hotend on 2026-08-17 (Supplementary
+    Note~\ref{si:process}), and the rest on the TPU High Flow nozzle,
+    both \SI{0.6}{mm}. Of the drop-tested specimens, bag26v and the
+    reference bpx68c were printed before the change.}
   \label{tab:si-printkey}
   \small
   \begin{tabular}{@{}llS[table-format=2.2]l@{}}
@@ -439,7 +455,7 @@ surrogate fit until identified.
 
 Supplementary Table~\ref{tab:si-printkey-r2} is the corresponding logged key for
 the three model-recommended batches. Every batch-2 and batch-3
-specimen printed at about 11\% dry-box relative humidity and every
+specimen printed at about 11\% AMS~HT relative humidity and every
 batch-4 specimen at about 7\%. The batch-3 plate was printed three
 times. The second-print specimens (2dran1 to 2dran9) weighed 19.48 to
 \SI{20.32}{g}, on average \SI{0.27}{g} heavier than the matching
@@ -516,7 +532,9 @@ Partner~4 data-acquisition console. This section gives the protocol and
 rig details behind Section~\ref{ms-sec:methods:testing} of the main text.
 
 \paragraph{Protocol.} The drop height is \SI{60}{in}, with the specimen
-upright on the carriage plate. We discard the first 2 drops of each
+upright on the acrylic base plate bolted to the carriage and tied down
+with three elastic cords (main text,
+Section~\ref{ms-sec:methods:testing}). We discard the first 2 drops of each
 session as seating warm-up. Session length differs by batch. Seed
 sessions recorded 101 drops per specimen (103 for autv5r), batch-2
 sessions 21 or 22, and batch-3 and batch-4 sessions 20. After the
@@ -580,7 +598,7 @@ stack, the selected mat does not measurably compact over 100-drop
 sessions.
 
 \paragraph{Sensors and calibration.} Base input: single-axis piezoelectric
-shock accelerometer on the carriage plate, a PCB 350C04 (\SI{1.059}{mV/G}
+shock accelerometer on the acrylic base plate, a PCB 350C04 (\SI{1.059}{mV/G}
 as calibrated; rated range \SI{5000}{G}, overload \SI{50000}{G}, mass
 \SI{5.4}{g}, per its data sheet). The laboratory calls it the
 \SI{10000}{G} accelerometer: the recorder's full scale for this channel,
@@ -591,14 +609,20 @@ printed pocket at the top vertex, mounted per ISO~5348. The specimen CAD
 prints a PLA pocket, sized to the sensor, on each of the three top
 vertices, so the pockets are part of each weighed mass. The run notes
 of the drop-test record describe the top sensor as held in its pocket
-with wax and its cable as tied off to a rod of the fixture, and the base
-sensor as held with wax; the record does not state how the campaign
-specimens were held on the plate.
-% TODO (lab): confirm the mounting (wax in the pocket, cable tied off,
-% base sensor waxed), the top sensor's mass (listed at about 0.03 oz,
-% roughly 1 g), and how specimens were held on the plate during the
-% campaign (free-standing, or tied to the plate bolts as the drop-tower
-% SOP of 2026-12-20 specifies). Asked on PR #76, 2026-12-29.
+with wax, with the pocket's entrance taped and its cable tied off to a
+rod of the fixture, and the base sensor as taped to the acrylic base
+plate (it was held with wax in the earliest runs). Three elastic cords
+held each specimen on the base plate, one at each bottom vertex. Each
+cord wrapped around the PLA strut end and the lower end of the TPU
+tendon rising diagonally from it, and looped onto one of the bolts that
+fasten the base plate to the carriage (main text, Fig.~\ref{ms-fig:overview},
+Test panel, which shows the arrangement on the pre-campaign specimen
+mdt6ja). The cord tension was not measured.
+% TODO (lab): confirm the sensor mounting (wax and tape at the top pocket,
+% cable tied off, base sensor taped) and the top sensor's mass (listed at
+% about 0.03 oz, roughly 1 g). The cord tie-down is Marcus Madsen's account
+% on PR #76 (2026-12-31); the drop-tower SOP (Figure 3) shows the same
+% arrangement. Confirm also that the cord tension was not measured.
 We retired an earlier single-axis channel
 after range clipping. We cross-calibrated the two base-capable channels in
 place over 15 co-located drops. The ratio was $0.953 \pm 0.001$ at

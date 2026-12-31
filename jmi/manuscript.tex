@@ -349,7 +349,10 @@ prototype design space.
     labeled specimens one at a time on the drop-tower carriage
     (Section~\ref{sec:methods:testing}). \emph{Conclude:} report the
     final Pareto front. The plate render is batch 4, the mid-print frame
-    is a later replicate plate, and the labeled specimens are batch 2.}
+    is a later replicate plate, the labeled specimens are batch 2, and
+    the specimen on the carriage, tied down with cords as in
+    Section~\ref{sec:methods:testing}, is mdt6ja from a pre-campaign
+    print-defect study.}
   \label{fig:overview}
 \end{figure}
 
@@ -622,11 +625,15 @@ painted PLA edge supports along each tendon in the slicer
 Supplementary Figure~\siref{fig:si-print-timelapse}). The most frequent logged defects
 are TPU stringing and small bubbles in diagonal tendons, and two seed
 specimens lost tendon strands during support removal
-(Supplementary Note~\siref{si:printkey}). The TPU was fed from a heated dry box held
-at 7 to \SI{11}{\percent} relative humidity, logged per print. Midway through the
-seed batch, a cold pull and a move to a dedicated high-flow
-\SI{0.6}{mm} nozzle cleared a partial clog of the TPU extruder, and the
-print key flags the affected specimens. Supplementary Table~\siref{tab:si-print-params}
+(Supplementary Note~\siref{si:printkey}). The TPU filament sat in a
+heated Bambu Lab AMS~HT unit that kept it dry (7 to \SI{11}{\percent}
+relative humidity, logged per print) and was fed to the extruder
+through Bambu's external TPU assist module. Both nozzles were
+\SI{0.6}{mm}. Midway through the seed batch the TPU extruder partly
+clogged. A cold pull and the removal of a PLA fragment found inside the
+extruder cleared it on 2026-08-17, when we also fitted Bambu's TPU High
+Flow hotend (also \SI{0.6}{mm}), and TPU printed with far fewer problems
+afterwards. The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
 lists the print parameters transcribed from the archived slicer
 projects (Supplementary Note~\siref{si:process}).
 
@@ -637,10 +644,17 @@ projects (Supplementary Note~\siref{si:process}).
 We drop-tested every specimen on one instrumented fixture under one
 protocol.
 
-\paragraph{Drop-tower fixture} The printed specimen rode upright on the
-free-fall carriage plate of a Lansmont Model~23 shock test system, which
+\paragraph{Drop-tower fixture} The printed specimen stood upright on an
+acrylic base plate bolted to the free-fall carriage of a Lansmont
+Model~23 shock test system, which
 we raised \SI{1.524}{m} (\SI{60}{in}) along guide rails and released.
-The plate landed on a single \SI{12.7}{mm} (\SI{0.5}{in}) Shore 60~OO polyurethane
+Three elastic cords held the specimen on the base plate, one at each
+bottom vertex. Each cord wrapped around the PLA strut end and the lower
+end of the TPU tendon rising diagonally from it, and looped onto one of
+the bolts that fasten the base plate to the carriage
+(Fig.~\ref{fig:overview}, Test panel, shows the arrangement on a
+pre-campaign specimen). \confirm{We did not measure the cord tension.
+[Authors: confirm.]} The plate landed on a single \SI{12.7}{mm} (\SI{0.5}{in}) Shore 60~OO polyurethane
 cushioning sheet, which shaped the landing into one sharp base pulse of
 roughly \SI{1.6}{ms}. We chose this surface in a blinded crossover
 experiment over three candidate mat arrangements, and unlike a felt
@@ -653,14 +667,14 @@ campaign session against this baseline (Supplementary Note~\siref{si:drop}).
 
 \paragraph{Instrumentation and signal processing} A single-axis
 piezoelectric shock accelerometer (PCB 350C04, rated range
-\SI{5000}{G}) on the carriage plate recorded the base input and
+\SI{5000}{G}) on the base plate recorded the base input and
 triggered the acquisition, and a triaxial accelerometer (Dytran 3133A4)
 at the specimen's top vertex recorded the transmitted response.
-\confirm{The specimen CAD prints a PLA pocket on each top vertex, so the
-pockets are included in the weighed mass. We seated the top sensor
-(about \SI{1}{g}) in one pocket with wax and tied its cable off to the
-fixture, and the base sensor was also held with wax. [Authors: confirm,
-and state how the specimen was held on the plate.]} We cross-calibrated the two
+The specimen CAD prints a PLA pocket on each top vertex, so the
+pockets are included in the weighed mass. \confirm{We seated the top
+sensor (about \SI{1}{g}) in one pocket with wax, taped the pocket's
+entrance, and tied the sensor's cable off to the fixture, and we taped
+the base sensor to the base plate. [Authors: confirm.]} We cross-calibrated the two
 base-capable channels in place over 15 co-located drops (ratio
 $0.953 \pm 0.001$ at matched filtering). We sampled at \SI{1.25}{MHz}
 over a \SI{100}{ms} record with a \SI{2}{ms} pre-trigger and low-pass
@@ -784,8 +798,8 @@ $e_{\mathrm{reb}}$ as a rebound speed or $I_{\mathrm{reb}}$ as an
 energy; we report both as the campaign ran them.
 
 The same video suggests what the index tracks instead
-(Supplementary Note~\siref{si:rebound}). The specimen's base rides the
-carriage. A stiff specimen barely deforms and rides the carriage back
+(Supplementary Note~\siref{si:rebound}). The cords hold the specimen's
+base on the carriage. A stiff specimen barely deforms and rides the carriage back
 up while the polyurethane mat takes the impact, so its vertex returns
 little more than the carriage's rebound. A compliant specimen deforms,
 isolates its top vertex (a lower $t_{180}$), and springs back. Across
@@ -797,8 +811,8 @@ $p = 0.035$, among the other 23). The campaign's own rebound fraction
 points the same way on these specimens ($\rho = -0.52$, $p = 0.006$
 against $t_{180}$). In video of replicate copies of two of the wide,
 high-twist designs, the specimens fold at impact and snap upright 40 to
-\SI{55}{ms} later with their feet still on the plate, so on those
-designs the event the pipeline takes as the second contact may be the
+\SI{55}{ms} later with their feet still on the plate, where the
+cords hold them, so on those designs the event the pipeline takes as the second contact may be the
 tendons pulling taut rather than a landing. Together these observations
 suggest that on this rig $I_{\mathrm{reb}}$ mainly tracks stiffness and
 that the two objectives conflict through stiffness rather than through
@@ -1253,8 +1267,8 @@ record. We tested batch 4 on 2026-09-12 (corny1 to corny3) and
 2026-09-12, while checking the first two prints of batch 3, and the
 batch-4 check-in of 2026-09-15 flagged corny1 (gauge 1.24) and corny3
 (1.17). It asked for re-seats of corny7 first, then corny9, corny5,
-corny6, and those two, and none of them was run before testing stopped
-on 2026-10-19. Applied to every first print, the gauge flags 10 of the
+corny6, and those two. We planned them, but we had to stop using the
+tower on 2026-10-19 before any was run. Applied to every first print, the gauge flags 10 of the
 35 sessions (two seed, five of batch 2, one of batch 3, and two of
 batch 4), among them r2d2c3 (gauge 1.86), the highest transmissibility
 in the campaign. None of these was re-seated,
@@ -1709,7 +1723,11 @@ of 27 specimens, three drops each, suggests that on this rig the index
 mainly tracks stiffness. The front's rebound axis is therefore not a
 measure of energy absorbed by the specimen, and the campaign did not
 optimize energy absorption. The video sample is too small to establish
-what the index does measure. Ten first-print sessions that the seat
+what the index does measure. The cords that held each specimen on the
+base plate were tied anew at each seating, and they load the bottom
+vertices and the lower ends of the diagonal tendons, so they may add to
+the seating-to-seating scatter and shift the timing of the second
+contact. Ten first-print sessions that the seat
 gauge flags were never re-seated, and four rebound fractions, two of
 them on the final front (drran3 and r2d2c6), are bounded by the
 second-contact search window. We have not re-processed the raw
