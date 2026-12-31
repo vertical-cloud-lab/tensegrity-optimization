@@ -82,3 +82,5 @@ number	head	base	user	created_at	merged_at
 149	claude/standard-seats	main	sgbaird	2026-12-28T19:49:10Z	2026-12-28T20:03:08Z
 150	claude/jmi-submission-20261229	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-12-29T19:10:03Z	
 151	claude/jmi-ai-history-20261229	claude/jmi-submission-20261229	claude[bot]	2026-12-29T20:04:20Z	
+152	claude/jmi-madsen-review-20261231	claude/jmi-ai-history-20261229	claude[bot]	2026-12-31T04:41:54Z	2026-12-31T12:56:35Z
+153	claude/jmi-shorter-20261231	claude/jmi-ai-history-20261229	claude[bot]	2026-12-31T15:18:24Z	2026-12-31T16:15:33Z

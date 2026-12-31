@@ -77,6 +77,8 @@ ALLOWED_FLAGS = [
     r"^2465 N 111$",                           # part of "40.2465 N 111.6478 W", a weather-grid point
     r"^350H EB$",                              # J. R. Hill's office (work address), in the signature
                                                # of his own e-mail reply on PR #12 (Part 2)
+    r"^2\.3\.3\.5$",                           # section 2.3.3.5 of JMI's author instructions, quoted
+                                               # in the submission-package audit (S879), not an address
 ]
 # The only prompt allowed to differ from its record (check 2): S823, S. G. Baird's
 # comment on PR #121 that quotes J. E. Florez-Coronel's review point by point. Its

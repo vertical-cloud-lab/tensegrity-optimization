@@ -1027,10 +1027,20 @@ def main():
     c = counts(sessions, rec)
 
     pending_items = [r for r in rec.pending_recs if r["kind"] in S.ITEM_KINDS]
-    build_date = max((r["captured"] for r in rec.pending_recs), default="")[:10]
+    fetched = max((r["captured"] for r in rec.pending_recs), default="")
+    build_date = fetched[:10]
+    # the cutoff: the time of the GitHub fetch, in UTC and in Mountain Standard Time (UTC-7 in December)
+    if fetched:
+        from datetime import datetime, timedelta
+        t = datetime.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ")
+        mt = t - timedelta(hours=7)
+        fetch_time = (f"{t:%H:%M} UTC on {t:%Y-%m-%d} ({mt:%-I:%M} "
+                      f"{'am' if mt.hour < 12 else 'pm'} Mountain Standard Time)")
+    else:
+        fetch_time = ""
     values = {
         "archive_doi": S.ARCHIVE_DOI, "archive_concept_doi": S.ARCHIVE_CONCEPT_DOI,
-        "archive_file": S.ARCHIVE_FILE, "build_date": build_date,
+        "archive_file": S.ARCHIVE_FILE, "build_date": build_date, "fetch_time": fetch_time,
         "n_sessions": c["n_sessions"], "output_mchars": f"{c['output_chars'] / 1e6:.1f}",
         "prompt_kchars": f"{c['prompt_chars'] / 1e3:.0f}", "n_pending": c["pending"],
         "n_pending_items": len(pending_items),

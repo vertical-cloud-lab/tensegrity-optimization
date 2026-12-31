@@ -23,8 +23,8 @@ their commits.
 
 | File | What it is |
 |---|---|
-| [`ai-history.pdf`](ai-history.pdf) | Supplementary Materials 2 (400 pages): summary and history, session table, every prompt word for word (except the outside review quoted in S823, which is paraphrased), a guide to the technical discussion with an index of its threads (Section 4), what is missing |
-| [`ai-history-outputs.html`](ai-history-outputs.html) | Companion file (10.3 MB), searchable in a browser. Part 1: every posted output in full, one section per row (`#S001` ...). Part 2: the technical discussion, every post by a person thread by thread in date order (`#T134` for a thread, `#D` and the record id for a post) |
+| [`ai-history.pdf`](ai-history.pdf) | Supplementary Materials 2 (410 pages): summary and history, session table, every prompt word for word (except the outside review quoted in S823, which is paraphrased), a guide to the technical discussion with an index of its threads (Section 4), what is missing |
+| [`ai-history-outputs.html`](ai-history-outputs.html) | Companion file (10.7 MB), searchable in a browser. Part 1: every posted output in full, one section per row (`#S001` ...). Part 2: the technical discussion, every post by a person thread by thread in date order (`#T134` for a thread, `#D` and the record id for a post) |
 | [`checks.md`](checks.md) | Result of `check_history.py`: coverage, exact text (with the one listed exception, S823), link form, live links, privacy, quotations, style, for Part 2 coverage, exact text, paraphrases and links, and that no passage of the outside review quoted in S823 is left in any file here |
 | [`changes-needed.md`](changes-needed.md) | The edits this file needs in the manuscript, SI, submission form, README and co-author summary, listed while another run was editing those files: items 1 to 13 were made once it had finished; items 14 to 19, for the new title of 2026-12-30, are still to be made |
 | `data/sessions.csv` | The session table, one row per session |
@@ -48,7 +48,10 @@ their commits.
   versions: [10.5281/zenodo.25422314](https://doi.org/10.5281/zenodo.25422314)),
   file `conversations-2026.jsonl.gz`, collected up to 2026-12-22.
 - Items posted on GitHub after that version, fetched from the GitHub API and
-  marked "pending" until a new archive version holds them.
+  marked "pending" until a new archive version holds them. The last fetch,
+  at 16:24 UTC on 2026-12-31 (9:24 am Mountain Standard Time), is the cutoff
+  of the current build: anything posted after it is not in the PDF or the
+  companion file, which both state the time.
 - The Edison Scientific task files on every branch of the repository (mostly
   in `edison-trajectories/`).
 - The Copilot CLI session export at the repository root, the inventory of
@@ -87,15 +90,15 @@ Computed by `build_history.py` (all in `data/counts.json`):
 
 | Tool | Sessions | Access routes |
 |---|--:|---|
-| Claude Code | 484 | GitHub Action 464; local command line, known only from commits, 20 person-days |
+| Claude Code | 501 | GitHub Action 481; local command line, known only from commits, 20 person-days |
 | GitHub Copilot | 283 | coding agent 264; code review 15; Autofix 2; command line 2 |
 | Edison Scientific | 98 | literature and data-analysis jobs |
-| **All** | **865** | 2026-02-26 to 2026-12-30 |
+| **All** | **882** | 2026-02-26 to 2026-12-31 |
 
-- By person: S. G. Baird 645, M. E. Madsen 115, J. Han 51, A. K. Christiansen 13, J. Bal 11, not recorded 30 (PDF Table 5).
-- By month: Feb 2, Mar 29, Apr 9, May 206, Jun 100, Jul 180, Aug 184, Sep 55, Oct 46, Nov 32, Dec 22 (PDF Table 4).
-- 810 sessions have a prompt in the record, given word for word, except that the outside review quoted in S823 is paraphrased; the posted outputs run to 6.9 million characters.
-- 553 sessions made commits, and 99 have a commit in the history of main, the manuscript branch or the JMI branch.
+- By person: S. G. Baird 655, M. E. Madsen 118, J. Han 55, A. K. Christiansen 13, J. Bal 11, not recorded 30 (PDF Table 5).
+- By month: Feb 2, Mar 29, Apr 9, May 206, Jun 100, Jul 180, Aug 184, Sep 55, Oct 46, Nov 32, Dec 39 (PDF Table 4).
+- 827 sessions have a prompt in the record, given word for word, except that the outside review quoted in S823 is paraphrased; the posted outputs run to 7.2 million characters.
+- 565 sessions made commits, and 99 have a commit in the history of main, the manuscript branch or the JMI branch.
 
 ## Technical discussion (Part 2 of the companion file)
 
@@ -122,14 +125,14 @@ in any file of this folder.
 |---|--:|--:|--:|--:|--:|--:|
 | Issue descriptions | 67 | 67 | 50 | 0 | 0 | 0 |
 | Pull request descriptions | 30 | 29 | 0 | 0 | 0 | 1 |
-| Comments | 1021 | 1021 | 658 | 8 | 0 | 0 |
+| Comments | 1039 | 1039 | 675 | 8 | 0 | 0 |
 | Review comments | 56 | 56 | 30 | 0 | 0 | 0 |
 | Reviews | 17 | 7 | 4 | 0 | 10 | 0 |
-| **All** | **1191** | **1180** | **742** | **8** | **10** | **1** |
+| **All** | **1209** | **1198** | **759** | **8** | **10** | **1** |
 
-- 1180 entries in 136 threads (67 issues, 69 pull requests), from 2026-03-09 to 2026-12-30, by 8 people: 742 prompts (also in Section 3 and Part 1) and 438 other posts.
+- 1198 entries in 137 threads (67 issues, 70 pull requests), from 2026-03-09 to 2026-12-31, by 8 people: 759 prompts (also in Section 3 and Part 1) and 439 other posts.
 - Left out: 10 empty reviews, whose text is all in their review comments (which are entries), and 1 automatic post, the description that the Claude Code GitHub app's installer wrote for its own pull request (#77).
-- 39 entries say in their own text that Claude Code wrote them (26 pull request descriptions, 12 comments, 1 issue); they are kept and marked, since a person posted them. 108 entries were edited after posting (the latest captured text is given); 14 were posted after the archive version.
+- 49 entries say in their own text that Claude Code wrote them (26 pull request descriptions, 22 comments, 1 issue); they are kept and marked, since a person posted them. 108 entries were edited after posting (the latest captured text is given); 32 were posted after the archive version.
 - 8 entries are paraphrased (PDF Table 8 and `data/paraphrased.tsv`), for the authors to check. The 18 empty review records of the Copilot coding agent, which belong to no session, are not shown.
 
 ## Gaps
@@ -137,12 +140,12 @@ in any file of this folder.
 PDF Section 6 states them in full. In short:
 
 - No full session logs: Claude Code transcripts are not public, Copilot coding-agent logs were not archived, and 20 person-days of local Claude Code work (and 1 of the Copilot command line) left only commits, as did 2 Copilot Autofix sessions.
-- No reasons are recorded in any structured form; "not recorded" marks every place for the authors to fill in. For 72 sessions the thread has no later comment by a person.
+- No reasons are recorded in any structured form; "not recorded" marks every place for the authors to fill in. For 75 sessions the thread has no later comment by a person.
 - 11 sessions whose request is not in the record (S016, S032, S038, S039, S040, S147, S150, S154, S158, S182, S201), mostly Copilot work periods started without a comment.
 - 8 Claude Code requests with no reply, 14 runs that ended in an error, 6 that stopped mid-run; 9 failed Copilot sessions and 8 Copilot requests with neither a work period nor a reply.
-- 336 sessions with no model in the record: 241 Claude Code sessions (no model trailer on their commits, or no commits), 92 Copilot sessions (Copilot's default model is not recorded) and 3 Edison tasks (no job name in their files).
+- 338 sessions with no model in the record: 243 Claude Code sessions (no model trailer on their commits, or no commits), 92 Copilot sessions (Copilot's default model is not recorded) and 3 Edison tasks (no job name in their files).
 - 6 Edison tasks with no query in their files, 4 with no answer, and 29 whose submitter the record does not show.
-- 9 sessions posted after the archive version (permalink "pending"), including the last one, S865, which added the technical discussion to this file and whose reply was still being written when the record was fetched.
+- 26 sessions posted after the archive version (permalink "pending"), including the last one, S882, the final round before submission, which built this version of the file and whose reply was still being written when the record was fetched.
 - Redactions added to the archive's own (`redactions.tsv`, applied to prompts, outputs and Part 2 alike): 11 Box links, 3 Slack message links, 1 meeting-transcript link and 2 links to a private repository (each "[REDACTED private link]"), 1 chatbot share link, 2 access tokens in the unsubscribe links of quoted notification e-mails, and 1 student's grade point average.
 - Attachments (images, videos) are in the archive's separate attachments file, not here.
 
@@ -167,7 +170,7 @@ human answer (PDF Section 1.6 gives the quotations and links):
 - S839 (2026-11-27): two nonexistent references replaced; the authors were asked to confirm the replacements.
 - S842 (2026-11-28): contacts and suggested reviewers; the JMI package includes a reviewer list.
 - S855 (2026-12-20): drop-tower operating limits set by the AI; J. R. Hill's agreement not recorded.
-- S860 (2026-12-29): the JMI abstract and conclusions rewritten around the results check; M. E. Madsen's answers softened the claim (S862) and S. G. Baird kept the softer wording (S863), but whether to wait for a new test of the best design is still open.
+- S860 (2026-12-29): the JMI abstract and conclusions rewritten around the results check; M. E. Madsen's answers softened the claim (S862) and S. G. Baird kept the softer wording (S863); on 2026-12-31 he set the submission for that day (S882), without a new test of the best design.
 - S865 (2026-12-30): the 8 paraphrases of feedback from outside the team in Part 2 (PDF Table 8), written by the AI in place of the full text, and the choice of posts left out; the authors should check that each paraphrase is fair and that no other post needs the same treatment. The same applies to the paraphrases that replace the review quoted in S823 (`data/paraphrased-prompts.tsv`, added on 2026-12-31 at S. G. Baird's request).
 
 Everywhere else, "not recorded" in the table marks what the authors may fill
