@@ -1,0 +1,18 @@
+batch 2 (t3-prism-bo-ax-client-plate-7a048ee.json, generated as trials 10 to 18, printed as 10 to 18)
+  user-set thresholds: []; pinned acquisition class: ['None']
+  inferred reference point: [{'e_reb_mJ': 14.6953, 't180': 1.0229}]
+  acquisition value of the nine candidates: -1.471 to 0.652 (7 of 9 negative)
+  geometry of generated and printed trials identical: True
+  PLA infill, generated -> printed: [(nan, None), (nan, None), (nan, None), (nan, None), (nan, None), (nan, None), (nan, None), (nan, None), (nan, None)]
+batch 3 (t3-prism-bo-ax-client-round3.json, generated as trials 19 to 27, printed as 28 to 36)
+  user-set thresholds: []; pinned acquisition class: ['None']
+  inferred reference point: [{'e_reb_mJ': 6.1871, 't180': 1.0111}]
+  acquisition value of the nine candidates: -1.574 to -0.924 (9 of 9 negative)
+  geometry of generated and printed trials identical: True
+  PLA infill, generated -> printed: [(35.0, 21.0), (35.0, 13.0), (12.0, 31.0), (35.0, 18.0), (35.0, 24.0), (12.0, 29.0), (35.0, 16.0), (12.0, 26.0), (35.0, 34.0)]
+batch 4 (t3-prism-bo-ax-client-round4.json, generated as trials 28 to 36, printed as 37 to 45)
+  user-set thresholds: []; pinned acquisition class: ['None']
+  inferred reference point: [{'e_reb_mJ': 6.1906, 't180': 1.0111}]
+  acquisition value of the nine candidates: -1.639 to -0.793 (9 of 9 negative)
+  geometry of generated and printed trials identical: True
+  PLA infill, generated -> printed: [(21.7, 22.0), (17.9, 18.0), (20.7, 21.0), (17.7, 18.0), (28.9, 29.0), (18.5, 19.0), (12.0, 12.0), (18.8, 19.0), (12.0, 12.0)]
