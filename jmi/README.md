@@ -83,7 +83,8 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   fronts, the rank agreement, the gains and the weak points (checked by
   `results-check/integral.py`); the main text adds two sentences to the
   hypervolume paragraph and one to the limitations and keeps the campaign on
-  the timing-based rebound fraction that its batches were chosen with.
+  the timing-based rebound fraction that its batches were chosen with. The
+  abstract and the conclusions give the 13% too (Sterling, 2026-12-31).
 - The re-processing with the SAE J211 filter corner and a wider rebound
   window was not possible: the raw captures are on Box rather than in the
   repository, batch 2 lacks manifests for seven of its nine sessions, and
@@ -105,7 +106,9 @@ Text and format:
 - JMI's section order (Introduction; Materials and Methods; Results and
   Discussion; Conclusions). The old Background is now Introduction 1.1 to
   1.3, and the Discussion is part of Results and Discussion.
-- A 243-word abstract and six keywords.
+- A 195-word abstract that leads with the results, as Marcus's review of
+  2026-12-31 asked (its comment 1; Sterling approved the text on
+  2026-12-31), and six keywords.
 - The prism is presented as a candidate unit cell, without lattice claims;
   the loop is called human-in-the-loop, not autonomous; the work is set
   against self-driving-lab studies, the Brown group's included. Every new
