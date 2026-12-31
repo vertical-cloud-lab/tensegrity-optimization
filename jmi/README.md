@@ -85,6 +85,14 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   hypervolume paragraph and one to the limitations and keeps the campaign on
   the timing-based rebound fraction that its batches were chosen with. The
   abstract and the conclusions give the 13% too (Sterling, 2026-12-31).
+- The acquisition and the ranking of every batch (final audits,
+  2026-12-31): Methods now says that the acquisition was the log form of
+  qNEHVI and gives the reference point Ax inferred for each batch,
+  (1.023, 14.7 mJ) for batch 2 and (1.011, 6.2 mJ) for batches 3 and 4, not
+  the references the hypervolumes are reported at
+  (`results-check/refpoint.py`). Section 3.2 gives the prospective ranking
+  of all three batches, Spearman 0.12, 0.20 and 0.82
+  (`results-check/batchrho.sh`).
 - The re-processing with the SAE J211 filter corner and a wider rebound
   window was not possible: the raw captures are on Box rather than in the
   repository, batch 2 lacks manifests for seven of its nine sessions, and

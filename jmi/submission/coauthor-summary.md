@@ -78,6 +78,19 @@ Materials Informatics* special topic on metamaterials on **Thursday
    leads with the results, as Marcus asked, and it and the Conclusions give
    the gain of about 13% with the integrated rebound fraction (Sterling
    approved both on 2026-12-31).
+12. *Final audits (PR #151, 2026-12-31).* Methods now says that the
+   acquisition was the log form of qNEHVI and gives the reference point Ax
+   inferred for each batch: (1.023, 14.7 mJ) for batch 2 and (1.011, 6.2 mJ)
+   for batches 3 and 4, not the (1.35, 15 mJ) the hypervolumes are reported
+   at. It also says that the batch-3 infill came from a Latin hypercube.
+   Section 3.2 gives the ranking of all three batches (Spearman 0.12, 0.20
+   and 0.82). The corny7 copies read 0.11 to 0.17 above the first print (the
+   Limitations said 0.09 to 0.14). For JMI's policy on AI (author
+   instructions, section 7.1), Section 2.6 names each tool, model and maker,
+   and the AI statement is also titled "Declaration of Generative AI Use"
+   and uses the journal's sentences. The Acknowledgments no longer thank the
+   undergraduate researchers, who are the first three authors. The Word copy
+   now starts with the title.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
@@ -95,7 +108,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
   drafts: the rest of the sensor mounting (cable tied off to the fixture,
   base sensor taped to the base plate, as the run notes say) and the reason
   the materials are not a design variable; ask Jinkwan to weigh amdjwm
-  when he is next on campus.
+  when he is next on campus. If the IDETC sentence stays in the cover
+  letter, JMI also asks for the conference's city and dates.
 - **Audrey:** two violet drafts: the TPU nozzle before the High Flow kit
   of 2026-08-17 (0.6 mm in every slicer project and in Marcus's memory)
   and the 240 °C TPU temperature; your ORCID iD and BYU e-mail; the
@@ -109,7 +123,12 @@ Materials Informatics* special topic on metamaterials on **Thursday
   largest filmed speed ratio, 0.39.
 - **Jeff:** confirm the ORCID iD 0000-0001-8427-0494; your roles
   (conceptualization, resources, supervision, funding); the Mentored Research Grant award number and any
-  other funding; agreement to JMI as co-corresponding author.
+  other funding; that the funder had no role in the study (violet sentence);
+  agreement to JMI as co-corresponding author.
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; Justin's advice not to use the video ratio; ChemRxiv only after arXiv
-  confirms the withdrawal.
+  confirms the withdrawal; how to raise the AI use with the journal (violet
+  paragraph in the cover letter, and the violet reason in the declaration);
+  the graduate co-mentor in the Acknowledgments (name them, with their
+  consent, or delete the section); J. E. Florez-Coronel's e-mail for the
+  form; whether to take the shorter version of the main text (draft PR).

@@ -8,7 +8,9 @@ claim. Every number below is recomputed from the committed snapshot in
 [`video.txt`](video.txt)), and the check of the integration re-analysis of 2026-12-31 by
 [`integral.py`](integral.py) from `bf42428` (output [`integral.txt`](integral.txt)), and what a
 mass for the unweighed seed specimen amdjwm would change by [`amdjwm.sh`](amdjwm.sh) (output
-[`amdjwm.txt`](amdjwm.txt)). The replicate records are on the drop-test branch,
+[`amdjwm.txt`](amdjwm.txt)). The ranking of each batch is recomputed by
+[`batchrho.sh`](batchrho.sh), and the acquisition's reference point is read from the archived
+optimizer states by [`refpoint.py`](refpoint.py). The replicate records are on the drop-test branch,
 `copilot/add-drop-test-protocol-again` at `f6471ad`, in `data/drop-tests/1sne-checkin/`
 (`README.md` and `ch5-fault-and-replicates.md`).
 
@@ -112,6 +114,35 @@ The archived batch-4 predictions rank the nine measured specimens at Spearman $\
 (exact two-sided $p = 0.011$). With corny7 at its copy readings, $\rho = 0.80$ ($p = 0.014$, for
 0.895 to 0.910) or 0.77 ($p = 0.021$, for 0.940). This is the campaign's most robust evidence
 that the model learned something: it ranked untested designs before they were printed.
+
+### The ranking of the other two batches, and the acquisition's reference point (2026-12-31)
+
+Added for the final audits on PR #151.
+
+- **All three prospective rankings** ([`batchrho.sh`](batchrho.sh), output
+  [`batchrho.txt`](batchrho.txt)): the archived posterior-mean $t_{180}$ ranks the nine first
+  prints with Spearman $\rho = 0.12$ ($p = 0.78$) for batch 2, 0.20 ($p = 0.61$) for batch 3 and
+  0.82 ($p = 0.011$) for batch 4. The MAPEs are the paper's (14.4, 3.8 and 6.0%). Section 3.2 now
+  gives all three.
+- **The acquisition's reference point** ([`refpoint.py`](refpoint.py), output
+  [`refpoint.txt`](refpoint.txt), read from the archived optimizer states at `65ff978` with no
+  refit): the campaign set no objective thresholds and pinned no acquisition class. Ax inferred
+  $(t_{180}, E_\mathrm{reb}) = (1.023, 14.70\ \mathrm{mJ})$ for the call that generated batch 2
+  (`t3-prism-bo-ax-client-plate-7a048ee.json`, the state that chose the printed plate) and
+  $(1.011, 6.19\ \mathrm{mJ})$ for the calls that generated batches 3 and 4 (`round3.json` and
+  `round4.json`). The paper reports hypervolume at $(1.35, 15\ \mathrm{mJ})$ and
+  $(1.35, 50\ \mathrm{mg})$, so Section 2.4 now says that the reported hypervolumes are not the
+  quantity the acquisition maximized.
+- **The log form.** Seven of the nine recorded acquisition values of the batch-2 call, and all
+  nine of the batch-3 and batch-4 calls, are negative. A hypervolume improvement cannot be
+  negative, so these are logarithms: the acquisition was qLogNEHVI, which is also what Ax 0.5.0
+  selects for two objectives when no class is pinned (`choose_botorch_acqf_class`).
+- **Two things to know about the trial numbers.** `round1.json` is a rerun of 2026-08-21 with
+  printed mass as an input; its candidates were not printed, so the (1.011, 6.20 mJ) it records
+  is not batch 2's. For batches 3 and 4 the generated trials (19 to 27, 28 to 36) were abandoned
+  and attached again as the printed trials (28 to 36, 37 to 45) with the batch-wide filament
+  point. The geometry is identical. The batch-3 infill was replaced by a Latin hypercube; the
+  batch-4 infill is the acquisition's, rounded to 1%. Section 2.1 now says so.
 
 ## 2. The rebound index $I_\mathrm{reb} = m e^2$ (issue 134)
 

@@ -180,6 +180,13 @@ refit; `data/inferred-thresholds.json`):
 | run 5 (batch 5, `me`) | 1.065 | 6.31 mJ |
 | run 6 (batch 5, `me2`) | 1.065 | 8.75 mg |
 
+Note added 2026-12-31 (`jmi/results-check/refpoint.py`): `round1.json` is a
+rerun of 2026-08-21 with printed mass as an input, and its candidates were
+not printed. The state that chose the printed batch 2 is
+`t3-prism-bo-ax-client-plate-7a048ee.json`, whose inferred bounds are 1.023
+and 14.70 mJ. The rows for batches 3 and 4 are the calls that generated the
+printed batches.
+
 The reported hypervolume uses (1.35, 15 mJ), or (1.35, 50 mg) under `me2`.
 Corny7 (0.803, 9.37 mJ; 20.0 mg) lies outside every inferred box, so the
 acquisition gave the campaign's best attenuator's corner no hypervolume

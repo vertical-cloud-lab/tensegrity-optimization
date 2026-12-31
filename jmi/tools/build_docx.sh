@@ -55,12 +55,17 @@ gawk -f "$J/tools/docx_tables.awk" "$W/ms.tex" > "$W/ms2.tex" && mv "$W/ms2.tex"
 
 # 4. Convert. LaTeX goes to pandoc's native AST first, where the placeholder
 # paragraph becomes the Div that citeproc fills, so the reference list sits
-# under its own heading, before the Supplementary Materials section.
+# under its own heading, before the Supplementary Materials section. The
+# native step drops the document metadata, so the title is read from \title
+# and passed back in; it becomes the first paragraph of the Word file.
+TITLE=$(gawk '/^\\title\{/ { f = 1 } f { printf "%s ", $0 } f && /\}[ \t]*$/ { exit }' "$J/manuscript.tex" \
+  | sed -e 's/^\\title{//' -e 's/}[[:space:]]*$//' -e 's/[[:space:]]\+/ /g')
+[ -n "$TITLE" ] || { echo "build_docx.sh: no \\title found in $J/manuscript.tex" >&2; exit 1; }
 (cd "$W" && pandoc ms.tex -f latex -t native -o ms.native \
    && gawk '{ sub(/Para \[ Str "REFSPLACEHOLDER" \]/, "Div ( \"refs\" , [] , [] ) []"); print }' \
         ms.native > ms2.native \
    && pandoc ms2.native -f native -t docx+native_numbering --number-sections --citeproc \
         --bibliography=references.bib --csl="$OLDPWD/$J/tools/jmi.csl" \
-        --metadata link-citations=true -o manuscript.docx)
+        --metadata link-citations=true --metadata title="$TITLE" -o manuscript.docx)
 cp "$W/manuscript.docx" "$J/manuscript.docx"
 echo "wrote $J/manuscript.docx"
