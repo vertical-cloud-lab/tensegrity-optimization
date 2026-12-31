@@ -60,7 +60,9 @@ the MIT license for code and **CC BY 4.0** for data and figures.
   ChemRxiv preprint and as JMI's published articles.
 - **In the repository:** `LICENSE` (main's MIT file, byte for byte),
   `LICENSE-data` (CC BY 4.0) and `LICENSES.md` (which files each covers,
-  and the third-party files that keep their own terms) were added at the
+  the third-party files that keep their own terms, and the posts and
+  quotations by people who are not authors, which the licenses do not
+  cover) were added at the
   root of the JMI AI-history branch (PR #151). They reach main when that
   branch is merged. Main's `CITATION.cff` still says `license: MIT`; list
   both licenses there when the files land on main.

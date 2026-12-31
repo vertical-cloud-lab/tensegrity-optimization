@@ -740,7 +740,9 @@ the carriage as the carriage rebounds off the mat at 0.62 to
 \SI{0.88}{m/s}. The vertex's peak upward speed, 0.68 to
 \SI{1.75}{m/s}, is a median 6.2 times the ballistic hop speed, and the
 campaign's rebound fraction does not rank the filmed specimens like the
-video does (Spearman $\rho = 0.37$, $p = 0.055$). The measured
+video does (Spearman $\rho = 0.37$, $p = 0.055$, or 0.12 with the rebound
+speed averaged over a \SI{20}{ms} window instead; Supplementary
+Note~\siref{si:rebound}). The measured
 $\Delta v$ also includes the carriage's rebound, which inflates it by a
 similar amount for every design. We therefore do not read
 $e_{\mathrm{reb}}$ as a rebound speed or $I_{\mathrm{reb}}$ as an
@@ -947,7 +949,8 @@ commits. Supplementary Materials~2 gives every request in that record
 word for word, with the next comment by a person, and a guide to the
 team's own technical discussion on GitHub, much of which never asked an
 AI tool anything; its companion file gives each agent's posted reply and
-every post by a person in full; the repository file
+every post by a person in full. Feedback from people outside the team that
+a request or post quotes is paraphrased in both. The repository file
 \texttt{manuscript/AI-USE.md} lists the tools (Data Availability
 Statement). We checked AI output by recomputing reported numbers from
 the archived data, verifying references against Crossref, regenerating
@@ -1808,19 +1811,20 @@ can be browsed at \texttt{\repo/tree/}\textit{commit}:
     (top row of Supplementary Figure~\siref{fig:si-logocv}): commit
     \href{\repo/tree/1e17c3e1c0a19b4ac692500e29301f473fe78e24}{\texttt{1e17c3e}};
   \item the video tracking behind the rebound check (the instrumented
-    top vertex as re-tracked on 2026-12-05, its peak rebound speed, and
-    the center-of-mass analysis): commit
+    top vertex as re-tracked on 2026-12-05, its rebound speed as the peak
+    and, for comparison, as a \SI{20}{ms} mean, and the center-of-mass
+    analysis): commit
     \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}},
     with the numbers quoted here recomputed from it by
     \texttt{jmi/\allowbreak results-check/\allowbreak video.sh} at commit
-    \href{\repo/tree/675d221c8ce7b71e3516e298518c2f157ce4639e}{\texttt{675d221}};
+    \href{\repo/tree/846eb6b2c4bf0945360062b5babcd8a2e3d75459}{\texttt{846eb6b}};
   \item the joint-design study: commit
     \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}};
   \item the history of the AI prompts, posted outputs and technical
     discussion (Supplementary Materials~2), built from the Zenodo archive of the
     repository's GitHub conversations~\citep{tensegrity2026conversations}
     by the scripts beside it: directory \texttt{jmi/ai-history/} at commit
-    \href{\repo/tree/699fc1dccb989d0af097d7b43be8a17c508f1eb3}{\texttt{699fc1d}}.
+    \href{\repo/tree/4523a3f5cbbe09604ef3212a26d97c65be90e377}{\texttt{4523a3f}}.
 \end{itemize}
 The raw drop-tower captures (about \SI{17}{GB}) and the high-speed videos
 (about \SI{56}{GB}) are not in the repository, which holds the per-drop
@@ -1852,7 +1856,8 @@ faster-whisper speech-to-text model transcribed the co-authors' recorded
 reviews of the draft. Supplementary
 Materials~2 lists every prompt in the public record, word for word, with
 a guide to the team's technical discussion on GitHub, and its companion
-file gives the tools' posted outputs and that discussion in full.
+file gives the tools' posted outputs and that discussion in full; feedback
+from people outside the team that a prompt or post quotes is paraphrased.
 Section~\ref{sec:methods:ai} describes how we checked this work, and the repository file
 \texttt{manuscript/AI-USE.md} lists each tool, model, access route, and
 date range. \confirm{The human authors have reviewed the manuscript in full and

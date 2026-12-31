@@ -117,7 +117,3 @@ the person who submits; it invites the others to link theirs.
   `make_chemrxiv.py` reports how many remain.
 - [ ] Sterling decides whether to post before or after the JMI submission. Either way, the
   cover letter tells JMI about the plan, and JMI needs the DOI and license once assigned.
-- [ ] Sterling decides whether Supplementary Materials 2 should say that the posts it gives
-  word for word from people who are not authors (the undergraduate lab members ronnie-guymon
-  and timothy-commins) remain their own and are not covered by the CC BY 4.0 license. The
-  powder-doser's SI Part 2 says this on its title page; ours does not yet.

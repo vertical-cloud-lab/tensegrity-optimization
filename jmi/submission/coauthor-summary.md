@@ -10,7 +10,7 @@ header-includes:
 
 # Tensegrity paper for JMI: what changed and what you need to confirm
 
-Prepared 2026-12-29, updated 2026-12-30, for submission to the *Journal of
+Prepared 2026-12-29, updated 2026-12-31, for submission to the *Journal of
 Materials Informatics* special topic on metamaterials on **Thursday
 2026-12-31**. Files: `jmi/` on the branch `claude/jmi-ai-history-20261229`
 (PR #151): `manuscript.pdf`, `supplementary.pdf`, `submission/cover-letter.pdf`.
@@ -68,7 +68,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
   in your "not recorded" rows listed in `ai-history/README.md`, and check the
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
-  five, Audrey two, Sterling one).
+  five, Audrey two, Sterling one, and the review quoted in Sterling's
+  prompt S823).
 - **Marcus:** the TPU nozzle hardware and 240 °C; whether the IDETC 2026
   extended abstract is in the proceedings; whether the sensor mounting in the
   violet Methods text is right, and how the specimen was held on the plate;
@@ -89,5 +90,4 @@ Materials Informatics* special topic on metamaterials on **Thursday
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; Justin's advice not to use the video ratio
   (the paper keeps the index as run and calls the video suggestive);
-  ChemRxiv only after arXiv confirms the withdrawal; a license note for
-  non-authors' posts in Supplementary Materials 2.
+  ChemRxiv only after arXiv confirms the withdrawal.
