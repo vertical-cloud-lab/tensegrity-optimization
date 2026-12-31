@@ -75,7 +75,7 @@ abstract below still match `manuscript.tex` and reports how many violet drafts r
 | Categories (up to three main categories and three subcategories; the first is shown on the preprint's page) | Suggested: Materials Science first; Polymer Science; Theoretical and Computational Chemistry, for a machine-learning subcategory if the form offers one. The pick-list could not be read here, so choose the closest. |
 | License | CC BY 4.0 |
 | Competing interests | None. The paper says: "All authors declared that there are no conflicts of interest." |
-| Funding | Brigham Young University Mentored Research Grant program, **[award number: Jeff]** |
+| Funding | Brigham Young University (Crossref Funder ID 10.13039/100006756), Mentored Research Grant awarded to J. R. Hill and S. G. Baird; the award notice gives no award number, so leave that field empty |
 | Ethics approvals | Not applicable: no human participants, human data or animals |
 | Supplementary weblinks | The repository, <https://github.com/vertical-cloud-lab/tensegrity-optimization>; the archive of its GitHub conversations, <https://doi.org/10.5281/zenodo.25544642>; the software archive, <https://doi.org/10.5281/zenodo.25076912> (v0.1.0, which holds only the main branch) |
 | Journal | Submitted to the *Journal of Materials Informatics* **[if it has been, give the date]** |

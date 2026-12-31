@@ -27,7 +27,7 @@ Initials", which is the form the manuscript uses.
 | Resources | Hill JR | The drop tower and laboratory (no repository record). | Hill. |
 | Supervision | Hill JR, Baird SG | Sterling's reviews and requests across the issues and PRs; Hill: no repository record. | Hill. |
 | Project administration | Baird SG | Issue and PR management throughout. | Baird. |
-| Funding acquisition | Hill JR, Baird SG | The manuscript names the BYU Mentored Research Grant program; the award number and holder are not recorded. | Hill or Baird: holder and award number. |
+| Funding acquisition | Hill JR, Baird SG | Sterling on PR #151 (2026-12-31): J. R. Hill and S. G. Baird were awarded the Brigham Young University Mentored Research Grant jointly in 2026, and the award notice gives no award number. The Financial support statement now names the grant and both holders. | Settled by Sterling (no longer violet). |
 | Writing: original draft | Baird SG | Drafted with AI tools at Sterling's direction (AI statement). | Baird. |
 | Writing: review and editing | all six | Bal: his comment on how far the paper can rest on the video data ([#134](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/134) comment 8212012595, 2026-12-30: too few samples to establish significance) and his report on the rebound measurements. Madsen: recorded reviews (PR #76 comments 5529992665, 2026-09-03, and 5894744398, 2026-09-29) and an annotated PDF (6371280517, 2026-10-23). Christiansen: annotated PDF (6372860104, 2026-10-23). Group review by Madsen, Christiansen and Han (6670196820, 2026-11-05). Hill: no repository record. | Each author, after reading this version (Bal's is violet in the manuscript). |
 

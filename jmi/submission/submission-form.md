@@ -100,10 +100,9 @@ Madsen ME, Han J. Formal analysis: Baird SG, with the AI tools named
 below; Bal J **[confirm]** (high-speed video). Software and
 visualization: Baird SG, with the AI tools named below. Resources (drop
 tower and laboratory): Hill JR. Supervision: Hill JR, Baird SG. Project
-administration: Baird SG. Funding acquisition: Hill JR, Baird SG
-**[confirm]**. Writing, original draft: Baird SG. Writing, review and
-editing: Madsen ME, Christiansen AK, Han J, Bal J **[confirm]**, Hill JR,
-Baird SG.
+administration: Baird SG. Funding acquisition: Hill JR, Baird SG.
+Writing, original draft: Baird SG. Writing, review and editing: Madsen ME,
+Christiansen AK, Han J, Bal J **[confirm]**, Hill JR, Baird SG.
 
 **Availability of data and materials**
 
@@ -116,12 +115,17 @@ During the preparation of this work, the authors used Claude Code, GitHub Copilo
 
 **Financial support and sponsorship**
 
-This work was supported by the Brigham Young University Mentored Research
-Grant program **[Jeff: award number; any other support, such as the Utah NASA
-Space Grant Consortium]**. The funder had no role in the design of the
-study, in the collection, analysis, or interpretation of data, or in the
-writing of the manuscript. **[Jeff or Sterling: confirm; JMI's author
-instructions, section 2.3.3.5, ask for the funder's role]**
+This work was supported by a Brigham Young University Mentored Research
+Grant awarded to J. R. Hill and S. G. Baird. The funder had no role in the
+design of the study, in the collection, analysis, or interpretation of
+data, or in the writing of the manuscript. **[Jeff or Sterling: confirm;
+JMI's author instructions, section 2.3.3.5, ask for the funder's role]**
+
+*Not to paste:* Sterling gave the first sentence on PR #151 (2026-12-31).
+Jeff Hill and Sterling Baird were awarded the grant jointly in 2026, and
+the award notice gives no award number, so leave any award-number field
+in the journal's system empty. If the system asks for the funder, it is
+Brigham Young University (Crossref Funder ID 10.13039/100006756).
 
 **Conflicts of interest**
 

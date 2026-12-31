@@ -102,7 +102,10 @@ Materials Informatics* special topic on metamaterials on **Thursday
 14. *Final round (Sterling, 2026-12-31).* The AI declaration and the cover
    letter's paragraph on AI use are final, with a plain reason in the
    journal's "due to" clause. The Acknowledgments section is removed: no
-   one outside the author list is named.
+   one outside the author list is named. The funding statement now cites
+   the Brigham Young University Mentored Research Grant awarded to Jeff
+   and Sterling (the award notice gives no number), and both are listed
+   under Funding acquisition.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts;
 if no answer comes by 4 pm Mountain Standard Time on 2026-12-31, Sterling
@@ -136,9 +139,10 @@ uses the true fallback text in `submission/fallbacks.md`)
   against your report, and its "even energy generation" (p. 5) against the
   largest filmed speed ratio, 0.39.
 - **Jeff:** confirm the ORCID iD 0000-0001-8427-0494; your roles
-  (conceptualization, resources, supervision, funding); the Mentored Research Grant award number and any
-  other funding; that the funder had no role in the study (violet sentence);
-  agreement to JMI as co-corresponding author.
+  (conceptualization, resources, supervision); that the funder had no role
+  in the study (violet sentence; you or Sterling); agreement to JMI as
+  co-corresponding author.
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; Justin's advice not to use the video ratio; ChemRxiv only after arXiv
-  confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form.
+  confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form; the
+  funder's role, if Jeff does not answer (violet sentence).
