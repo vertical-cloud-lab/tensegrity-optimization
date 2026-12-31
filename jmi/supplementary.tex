@@ -327,17 +327,19 @@ extruder). On 2026-08-17 we performed a cold pull, removed the
 fragment, and installed Bambu's TPU High Flow hotend kit with a
 \SI{0.6}{mm} nozzle (the kit's \SI{0.4}{mm} nozzle is rated only for
 TPU 90A and 95A, not the TPU 85A used here), after which TPU printed
-with far fewer problems. \confirm{Before the change the TPU printed
-through a standard \SI{0.6}{mm} nozzle. [Audrey: confirm; the slicer
-projects set \SI{0.6}{mm}, and M.\,E. Madsen recalls \SI{0.6}{mm}.]}
+with far fewer problems. Before the change the TPU printed through a
+standard \SI{0.6}{mm} nozzle.
 The ``0.4 nozzle'' in the name of the TPU filament preset of the seed
 and batch-2 projects (Bambu TPU 85A @BBL H2D 0.4 nozzle) is the name of
 Bambu's preset; the printer profile of the same projects is for a
 \SI{0.6}{mm} nozzle.
-% TODO (lab): Audrey Christiansen to confirm the diameter and material of
-% the standard TPU nozzle used before 2026-08-17. Marcus Madsen recalls
-% 0.6 mm, possibly stainless steel (PR #76, 2026-12-31); the archived
-% projects all record "hardened_steel" as the slicer's nozzle type.
+% The 0.6 mm standard TPU nozzle before 2026-08-17 is in every archived
+% slicer project, and Marcus Madsen confirmed it on PR #151 (comment
+% 8265194247 of 2026-12-31:
+% 0.6 mm for TPU before and after the High Flow kit, since TPU 85A does
+% not generally print through 0.4 mm or smaller nozzles). The paper does
+% not state the nozzle's material: Marcus recalls possibly stainless
+% steel (PR #76, 2026-12-31), and the projects record "hardened_steel".
 We identify the specimens printed before and after the change in the
 print key so that any nozzle-related covariate can be checked against
 the measured objectives.
@@ -357,7 +359,7 @@ the measured objectives.
     \toprule
     Parameter & PLA (struts) & TPU 85A (tendons) \\
     \midrule
-    Nozzle                             & \SI{0.6}{mm} & \confirm{\SI{0.6}{mm}} standard, then \SI{0.6}{mm} HF\textsuperscript{a} \\
+    Nozzle                             & \SI{0.6}{mm} & \SI{0.6}{mm} standard, then \SI{0.6}{mm} HF\textsuperscript{a} \\
     Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & \confirm{240}\textsuperscript{b} \\
     Max volumetric speed (mm\textsuperscript{3}/s) & 30\textsuperscript{b} & 2.5\textsuperscript{b} \\
     Bed temperature, profile (\textdegree C) & 55 & 35 \\
@@ -372,7 +374,7 @@ the measured objectives.
   \end{tabular}\par\vspace{2pt}
   {\footnotesize\raggedright \textsuperscript{a}Every archived slicer
   project sets \SI{0.6}{mm} nozzles on both extruders. The TPU side ran a
-  standard nozzle \confirm{(\SI{0.6}{mm}; Audrey to confirm)} until the
+  standard \SI{0.6}{mm} nozzle until the
   clog midway through the seed batch, then Bambu's TPU High Flow (HF)
   hotend with a \SI{0.6}{mm} nozzle from 2026-08-17. Specimens printed
   before the change are flagged in the print key.
@@ -433,8 +435,8 @@ surrogate fit until identified.
   \caption{Print key for the seed campaign (nine Sobol designs plus the S0
     reference). Masses weighed on a \SI{0.01}{g} scale. TPU fed from the
     heated AMS~HT unit at 8\% relative humidity where logged. The first
-    five specimens were printed on the standard TPU nozzle
-    (\confirm{\SI{0.6}{mm}}), before the change to the TPU High Flow
+    five specimens were printed on the standard \SI{0.6}{mm} TPU nozzle,
+    before the change to the TPU High Flow
     hotend on 2026-08-17 (Supplementary Note~\ref{si:process}), and the
     rest on its \SI{0.6}{mm} nozzle. Of the drop-tested specimens, bag26v and the
     reference bpx68c were printed before the change.}
@@ -619,9 +621,11 @@ vertices, so the pockets are part of each weighed mass. We secured the
 top sensor by placing wax inside one pocket, pressing the sensor in
 against the wax, and wrapping tape around the outside of the pocket in
 the same way each time. We attached the base sensor to the acrylic base
-plate with wax and taped over it. Run notes from drop tests before the
-campaign also describe the top sensor's cable as tied off to a rod of
-the fixture\confirm{, as it was in the campaign [Marcus: confirm]}.
+plate with wax and taped over it. In the campaign the top sensor's
+cable was not tied off: it ran up from the specimen and over a lever box
+on the wall, which kept its slack consistent, to the recorder. Run notes
+from drop tests before the campaign describe it as tied off to an iron
+rod instead.
 Three elastic cords
 held each specimen on the base plate, one at each bottom vertex. Each
 cord wrapped around the PLA strut end and the lower end of the TPU
@@ -636,9 +640,12 @@ We did not measure the cord tension.
 % over it, and that the cord tension was never measured (both on PR #151,
 % comment 8263565346). The pre-campaign run notes are
 % data/drop-tests/drift-calibration2/README.md at commit f6471ad (cable tied off to the iron
-% rod) and the 100drops and 200drops READMEs (base sensor taped).
-% TODO (lab): still to confirm: the top sensor's cable tied off to the
-% fixture during the campaign, and the top sensor's mass (listed at about
+% rod) and the 100drops and 200drops READMEs (base sensor taped). For the
+% campaign, Marcus Madsen wrote on PR #151 (comment 8265194247 of
+% 2026-12-31) that the cable was
+% draped over a lever (a lever box on the wall, acting as a hook) to give
+% it consistent slack, was not tied off, and ran on to the recorder.
+% TODO (lab): still to confirm: the top sensor's mass (listed at about
 % 0.03 oz, roughly 1 g). The cord tie-down is Marcus Madsen's account on
 % PR #76 (2026-12-31); the carriage photo of 2026-08-06 shows cords at each
 % bottom vertex (one vertex tied to two bolts).
