@@ -54,7 +54,8 @@ and reproduce the committed outputs.
 The video check (Sections 2.3, 3.6 and 3.7 and Supplementary Note 8) has no
 figure or table. `jmi/results-check/video.sh` recomputes its numbers from
 `analysis/issue-134-video-velocity/results/round6_*.csv`,
-`tip_rise_after_impact_per_clip.csv` and `round7_com_per_clip.csv` @
+`tip_rise_after_impact_per_clip.csv`, `round7_com_per_clip.csv` and, for the
+interim 20 ms-window measure, `round4_window_5_25ms/specimen_summary.csv` @
 `dff8299`; the output is `jmi/results-check/video.txt`.
 
 ## Graphical abstract and the Word copy

@@ -7,7 +7,9 @@
 #   2 round6_peak_per_clip.csv     (one row per filmed drop)
 #   3 tip_rise_after_impact_per_clip.csv (round 4, same tracks)
 #   4 round7_com_per_clip.csv      (center of mass, per filmed drop)
-#   5 the campaign's drop-results tables of batch 3, its second print and
+#   5 round4_window_5_25ms/specimen_summary.csv (round 4, the interim
+#     measure: mean velocity over 5 to 25 ms after impact, same tracks)
+#   6 the campaign's drop-results tables of batch 3, its second print and
 #     batch 4 (t180 and e_rebound as the paper reports them)
 # Needs gawk (asort). Spearman p-values are two-sided, from the t
 # distribution with n - 2 degrees of freedom (as scipy.stats.spearmanr).
@@ -96,7 +98,9 @@ file == 3 {   # rise after impact, round 4 (same tracks)
 file == 4 {   # center of mass, round 7
   nc++; ecom_s[$col["specimen"]] += $col["e_com"]; ecom_n[$col["specimen"]]++
   share_s[$col["specimen"]] += $col["carriage_share_of_com_peak"]; next }
-file >= 5 {   # campaign drop-results tables
+file == 5 {   # round 4: the 20 ms window (vertical ratio and ratio of speeds)
+  w_z[$col["specimen"]] = $col["ratio_z_mean"]; w_s[$col["specimen"]] = $col["ratio_mean"]; next }
+file >= 6 {   # campaign drop-results tables
   camp_t180[$col["specimen"]] = $col["t180_mean"]; camp_e[$col["specimen"]] = $col["e_rebound_mean"]
   next }
 
@@ -151,6 +155,22 @@ END {
   printf "t180 of the 80 deg designs: "; j = 0
   for (k = 1; k <= ns; k++) if (deg80[k]) printf "%s%s %.3f", (j++ ? ", " : ""), S[k], ct[k]
   printf "\n"
+
+  printf "\n## The interim measure (round 4): mean velocity over 5 to 25 ms after impact\n"
+  miss = 0
+  for (k = 1; k <= ns; k++) { s = S[k]
+    if (!(s in w_z)) { miss++; continue }
+    wz[k] = w_z[s]; ws[k] = w_s[s] }
+  if (miss) printf "WARNING: %d specimens lack the interim measure\n", miss
+  printf "interim video ratio, vertical velocities: %.3f to %.3f; ratio of speeds: %.3f to %.3f\n", \
+    mn(ns, wz), mx(ns, wz), mn(ns, ws), mx(ns, ws)
+  rho_line("campaign e_reb vs interim video ratio (vertical, as reported on issue #134)", ns, ce, wz)
+  rho_line("campaign e_reb vs interim video ratio of speeds", ns, ce, ws)
+  rho_line("interim video ratio of speeds vs t180 (as reported on issue #134)", ns, ws, ct)
+  rho_line("interim video ratio (vertical) vs t180", ns, wz, ct)
+  j = 0; for (k = 1; k <= ns; k++) if (!deg80[k]) { j++; xw40[j] = ws[k]; yw40[j] = ct[k]; zw40[j] = wz[k] }
+  rho_line("interim video ratio of speeds vs t180, 40 deg only", j, xw40, yw40)
+  rho_line("interim video ratio (vertical) vs t180, 40 deg only", j, zw40, yw40)
 
   printf "\n## Motion after impact\n"
   for (k = 1; k <= nr; k++) { if (deg80[idx[risespec[k]]]) ri80[++q80] = rise[k]; else ri40[++q40] = rise[k] }

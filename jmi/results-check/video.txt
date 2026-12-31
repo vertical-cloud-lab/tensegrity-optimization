@@ -21,6 +21,15 @@ video ratio vs t180, 40 deg only: Spearman rho = -0.441, two-sided p = 0.035, n 
 campaign e_reb vs t180, the same specimens: Spearman rho = -0.519, two-sided p = 0.0055, n = 27
 t180 of the 80 deg designs: corny6 0.911, corny7 0.803, corny8 0.954, corny9 0.877
 
+## The interim measure (round 4): mean velocity over 5 to 25 ms after impact
+interim video ratio, vertical velocities: 0.080 to 0.168; ratio of speeds: 0.088 to 0.178
+campaign e_reb vs interim video ratio (vertical, as reported on issue #134): Spearman rho = 0.120, two-sided p = 0.55, n = 27
+campaign e_reb vs interim video ratio of speeds: Spearman rho = 0.366, two-sided p = 0.06, n = 27
+interim video ratio of speeds vs t180 (as reported on issue #134): Spearman rho = -0.479, two-sided p = 0.011, n = 27
+interim video ratio (vertical) vs t180: Spearman rho = -0.370, two-sided p = 0.057, n = 27
+interim video ratio of speeds vs t180, 40 deg only: Spearman rho = -0.436, two-sided p = 0.038, n = 23
+interim video ratio (vertical) vs t180, 40 deg only: Spearman rho = -0.497, two-sided p = 0.016, n = 23
+
 ## Motion after impact
 rise of the vertex within 75 ms of impact, per filmed drop: 13.3 to 28.5 mm (40 deg), 17.1 to 24.0 mm (80 deg); median 18.5 mm (all)
 rise after the velocity peak, per filmed drop: 13.0 to 27.2 mm (40 deg), 7.6 to 11.5 mm (80 deg); free flight from the peak would give 23 to 87 mm and 93 to 162 mm

@@ -104,7 +104,9 @@ Read through Marcus's 2026-12-28 comment, the round-7 reply (`dff8299` on
 `claude/issue-134-20261228-2039`), and Justin's corrected report and comment of 2026-12-30
 (issue 134, comment 8212012595). [`video.sh`](video.sh) (gawk, with [`video.awk`](video.awk))
 recomputes every video number in the paper (Sections 2.3 and 3.7, Supplementary Note 8) from the
-round-6 and round-7 results at `dff8299`; its output is [`video.txt`](video.txt). The first
+round-6 and round-7 results at `dff8299`, and the interim measure of round 4 from the copy of its
+results kept there in `results/round4_window_5_25ms/` (byte for byte the files committed at
+`d86dd4e`); its output is [`video.txt`](video.txt). The first
 tracking (2026-11-16, `4e4c0c2`) followed a neighboring vertex, so the paper no longer uses it.
 Justin's comment says too few specimens were filmed to establish significance, so the paper
 treats the video as suggestive. What the paper says:
@@ -121,6 +123,15 @@ treats the video as suggestive. What the paper says:
   video's arrival speed. The vertex makes no ballistic hop: its peak speed is a median 6.2 times
   the hop speed the timing implies. On the wide family the second event may be the cables
   snapping taut 40 to 55 ms after impact (replicate video, PR #97), not a landing.
+- **The comparison depends on the rebound-speed measure.** The interim analysis of 2026-12-05
+  (`d86dd4e`, issue 134 comment 7432543403) took the mean velocity over 5 to 25 ms after impact:
+  $e$ against the video ratio of vertical velocities gives $ho = 0.12$ ($p = 0.55$), and the
+  video ratio against $t_{180}$ gives $ho = -0.48$ ($p = 0.011$) as that analysis computed it,
+  from the ratio of speeds (sideways motion included), or $-0.37$ ($p = 0.057$) from the ratio of
+  vertical velocities that the peak measure uses. The peak gives 0.37 ($p = 0.055$) and $-0.65$
+  ($p = 0.0002$). Justin asked for the peak because many specimens were still compressed during
+  the window (2026-12-07) and because the peak is the closest the video gets to the ballistic
+  model behind $e$ (2026-12-15). Neither measure clearly matches $e$ (Supplementary Note 8).
 - **So the two objectives may pull against each other through stiffness,** and part of the
   front's growth (batch 2 almost entirely, on the $I_\mathrm{reb}$ axis) may have rewarded stiff,
   shock-amplifying specimens. Five of the nine batch-4 prints went to the tall corner the model

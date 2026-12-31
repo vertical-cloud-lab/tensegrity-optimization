@@ -840,6 +840,33 @@ $n = 27$), but the four $80^\circ$ designs, which have the lowest
 $t_{180}$ and the highest ratios, carry most of this trend (among the
 other 23, $\rho = -0.44$, $p = 0.035$).
 
+\paragraph{How the comparison depends on the rebound-speed measure.} An
+interim analysis of the same re-tracked vertex (issue~\#134, 2026-12-05,
+commit
+\href{\repo/tree/d86dd4ece4da5a4fc93a235819a04bc21473cd43}{d86dd4e})
+took the rebound speed as the mean velocity over the \SI{20}{ms} from 5
+to \SI{25}{ms} after impact. With that measure the campaign's rebound
+fraction ranked the specimens like the video's ratio of vertical
+velocities at only $\rho = 0.12$ ($p = 0.55$, $n = 27$), and the video
+ratio fell as $t_{180}$ rose with $\rho = -0.48$ ($p = 0.011$), a value
+that analysis computed from the ratio of speeds, sideways motion
+included; the ratio of vertical velocities used throughout this note
+gives $\rho = -0.37$ ($p = 0.057$). The peak measure used here gives
+$\rho = 0.37$ ($p = 0.055$) and $\rho = -0.65$ ($p = 0.0002$). The
+analysis moved to the peak for two reasons recorded in the issue~\#134
+thread (2026-12-07 and 2026-12-15): many specimens were still
+compressed, and so still rebounding, during the window, and the largest
+upward velocity is the closest the video comes to the model behind the
+rebound fraction, in which the vertex travels upward ballistically after
+impact and the structure does no further work on it. Neither measure
+shows a clear match with the campaign's rebound fraction, and the
+strength of the trend with $t_{180}$ depends on the measure. The interim
+values are kept, unchanged, in
+\texttt{results/\allowbreak round4\_window\_5\_25ms/} at commit
+\href{\repo/tree/dff8299}{dff8299}, from which
+\texttt{jmi/\allowbreak results-check/\allowbreak video.sh} recomputes
+them.
+
 \paragraph{What the rebound index may rank.} The same tracks, compared
 with the carriage's, suggest why. The specimen's base rides the
 carriage, so the motion the top vertex returns is the sum of the
