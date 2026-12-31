@@ -155,7 +155,17 @@ results kept there in `results/round4_window_5_25ms/` (byte for byte the files c
 `d86dd4e`); its output is [`video.txt`](video.txt). The first
 tracking (2026-11-16, `4e4c0c2`) followed a neighboring vertex, so the paper no longer uses it.
 Justin's comment says too few specimens were filmed to establish significance, so the paper
-treats the video as suggestive. What the paper says:
+treats the video as suggestive.
+
+**Since 2026-12-31 (Sterling's decision, PR #151, comment 8268308552) the paper draws no
+reading about stiffness or compliance from the video.** It keeps one finding, that the top
+vertex made no free-flight hop in any of the 81 filmed drops, so the rebound index is not a
+validated measure of absorbed energy (Section 2.3, the limitations and the conclusions), and
+reports the correlations below in Supplementary Note 8 only, as observations, with the
+design-level numbers of [`video_design.py`](video_design.py) ([`video_design.txt`](video_design.txt)):
+the 27 specimens are 18 designs, and five designs (one at 61.5° and four at 80°) carry the
+trend with t180. The abstract, cover letter and graphical abstract no longer mention the video.
+The bullets below record the earlier reading and are not what the paper says now:
 
 - **Video of 27 specimens, three drops each, suggests that on this rig a low value mostly means
   a stiff specimen, not one that absorbs energy.** The bottom joints ride the carriage. A stiff
