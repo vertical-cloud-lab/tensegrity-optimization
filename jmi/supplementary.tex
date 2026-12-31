@@ -137,10 +137,10 @@ architecture with an experiment-driven optimization loop.
   \caption{Positioning of this work against selected prior efforts
     spanning the elements combined here. The present campaign uses
     physical drop measurements of the transmissibility ($t_{180}$)
-    and the mass-weighted rebound index
-    ($I_{\mathrm{reb}}$, Eq.~(1) of the main text, whose first-power
-    form $E_{\mathrm{reb}}$ recommended batches 2 to 4)
-    as its BO responses. It does not optimize specific energy
+    and of a mass-weighted rebound index as its BO responses; batches
+    2 to 4 were recommended under the index's first-power form
+    $E_{\mathrm{reb}}$, and the paper reports its squared form
+    $I_{\mathrm{reb}}$ (Eq.~(1) of the main text). It does not optimize specific energy
     absorption or crush energy.}
   \label{tab:si-novelty}
   \footnotesize
@@ -615,24 +615,28 @@ not the sensor's rating. Top response: Dytran 3133A4 triaxial accelerometer
 (X/Y/Z 0.690/0.667/\SI{0.734}{mV/G}; rated range \SI{5000}{G}) seated in a
 printed pocket at the top vertex, mounted per ISO~5348. The specimen CAD
 prints a PLA pocket, sized to the sensor, on each of the three top
-vertices, so the pockets are part of each weighed mass. The run notes
-of the drop-test record describe the top sensor as held in its pocket
-\confirm{with wax, with the pocket's entrance taped and its cable tied
-off to a rod of the fixture, and the base sensor as taped to the acrylic
-base plate (it was held with wax in the earliest runs). [Authors:
-confirm that the campaign used this mounting.]} Three elastic cords
+vertices, so the pockets are part of each weighed mass. We secured the
+top sensor by placing wax inside one pocket, pressing the sensor in
+against the wax, and wrapping tape around the outside of the pocket in
+the same way each time. The run notes of the drop-test record also
+describe \confirm{the sensor's cable as tied off to a rod of the
+fixture, and the base sensor as taped to the acrylic base plate (it was
+held with wax in the earliest runs). [Authors: confirm that the
+campaign used this mounting.]} Three elastic cords
 held each specimen on the base plate, one at each bottom vertex. Each
 cord wrapped around the PLA strut end and the lower end of the TPU
 tendon rising diagonally from it, and looped onto one of the bolts that
 fasten the base plate to the carriage (main text, Fig.~\ref{ms-fig:overview},
 Test panel, which shows the cords on the pre-campaign specimen mdt6ja).
-\confirm{The cord tension was not measured. [Authors: confirm.]}
-% TODO (lab): confirm the sensor mounting (wax and tape at the top pocket,
-% cable tied off, base sensor taped) and the top sensor's mass (listed at
-% about 0.03 oz, roughly 1 g). The cord tie-down is Marcus Madsen's account
-% on PR #76 (2026-12-31); the carriage photo of 2026-08-06 shows cords at
-% each bottom vertex (one vertex tied to two bolts). Confirm also that the
-% cord tension was not measured.
+We did not record the cord tension.
+% Marcus Madsen (PR #76, 2026-12-31 review comment) confirmed the top-sensor
+% mounting (wax inside the pocket, sensor pressed against it, tape around the
+% outside applied consistently) and that the cord tension was not recorded.
+% TODO (lab): still to confirm: the top sensor's cable tied off to the
+% fixture, the base sensor taped to the plate, and the top sensor's mass
+% (listed at about 0.03 oz, roughly 1 g). The cord tie-down is Marcus
+% Madsen's account on PR #76 (2026-12-31); the carriage photo of 2026-08-06
+% shows cords at each bottom vertex (one vertex tied to two bolts).
 We retired an earlier single-axis channel
 after range clipping. We cross-calibrated the two base-capable channels in
 place over 15 co-located drops. The ratio was $0.953 \pm 0.001$ at
@@ -774,7 +778,11 @@ transmissibility. It reads 1.00 to 1.07 on most sessions, and we
 treat a session whose gauge reaches 1.145 (1.15 to two decimals; the
 analysis code's cut) as a re-seat candidate. The
 third print is the first replicate data collected after the gauge was
-defined (\mbox{2026-09-12}). Its one gross outlier (dran35, 10.1\% above its design's
+defined (\mbox{2026-09-12}). Batch 4 was tested on \mbox{2026-09-12}
+(corny1 to corny3) and \mbox{2026-09-14} (corny4 to corny9), the dates
+in the recorder's file headers, and its check-in of \mbox{2026-09-15}
+asked for six re-seats, none of which was run before drop testing
+stopped on \mbox{2026-10-19}. The third print's one gross outlier (dran35, 10.1\% above its design's
 median over the three prints) read 2.43, and its other eight sessions
 read 1.01 to 1.06. Over all 27 batch-3 sessions, the four at or above
 the threshold were each their design's highest value, and the gauge
@@ -932,9 +940,9 @@ issue~\#134 analysis notes that too few specimens were filmed to
 establish significance. We therefore read them as suggesting, not
 establishing, that on this rig the index mainly tracks stiffness and
 that the anticorrelation of the two objectives is one property seen
-twice. The main text reports the campaign as it ran, on the index it
-optimized, and does not read a low $I_{\mathrm{reb}}$ as better energy
-absorption. The per-specimen and per-drop values are in
+twice. The main text reports the campaign as it ran, on the
+timing-based rebound fraction that its batches were chosen with, and
+does not read a low $I_{\mathrm{reb}}$ as better energy absorption. The per-specimen and per-drop values are in
 \texttt{results/\allowbreak round6\_*.csv} and
 \texttt{results/\allowbreak round7\_*.csv} under
 \texttt{analysis/\allowbreak issue-134-video-velocity/} at commit
@@ -1252,6 +1260,34 @@ committed data snapshot and with gawk only, are in
     \bottomrule
   \end{tabular}
 \end{table}
+
+\paragraph{The unweighed seed specimen.} Specimen amdjwm completed a
+seed session ($t_{180} = 0.9805$, $e_{\mathrm{reb}} = 0.0296$;
+Table~\ref{ms-tab:seed-results} of the main text) but was never weighed,
+so it is in no front or hypervolume of the paper. Its $I_{\mathrm{reb}}$
+would be \SI{0.877}{mg} per gram of its mass, 16.2 to \SI{19.3}{mg} over
+the masses of the weighed seed specimens (\SIrange{18.50}{22.04}{g}). At
+any of these masses it dominates 6nheas ($t_{180} = 0.997$,
+$I_{\mathrm{reb}} = \SI{35.2}{mg}$) and takes its place on the seed
+front, while corny6 (0.911, \SI{7.5}{mg}) dominates it, so the front
+after batch 4 does not change. The hypervolume after batch 4 stays 23.02
+(19.85 without corny7), but the seed hypervolume is 15.40 to 15.50
+instead of 14.72 (15.45 at \SI{20.23}{g}), so every gain falls. At the
+main text's reference, $(1.35, \SI{50}{mg})$, the total gain is 48.6 to
+49.5\% instead of 56.4\%, 28.1 to 28.9\% instead of 34.9\% without
+corny7, 28 to 32\% instead of 35 to 38\% with corny7 at its copy
+readings, and 11.7 to 12.1\% instead of 16.4\% without corny7 and
+corny6. On the $E_{\mathrm{reb}}$ axis, at $(1.35, \SI{15}{mJ})$, it is
+56.6 to 58.9\% instead of 64.7\%. Because amdjwm attenuates, the change
+grows as the reference moves toward $t_{180} = 1$
+(Supplementary Table~\ref{tab:si-hv-reference}): the gain as measured is
+75 to 77\% instead of 91\% at 1.20, 129 to 133\% instead of 170\% at
+1.10, and 658 to 712\% instead of 1842\% at 1.00. A mass alone would not
+let amdjwm into the surrogate fit; its design must also be identified
+(Supplementary Note~\ref{si:printkey}).
+\texttt{jmi/\allowbreak results-check/\allowbreak amdjwm.sh} recomputes
+these values with the gawk code of the other hypervolumes, with amdjwm
+added to the seed batch at each mass.
 
 % -----------------------------------------------------------------------------
 \section{Planned Metal-Analog Comparison}
@@ -1670,7 +1706,7 @@ first prints, $I_{\mathrm{int}}$ ranks the specimens like the video's
 $m\,(v_{\mathrm{peak}}/v_0)^2$ (Supplementary Note~\ref{si:rebound}) at
 $\rho = 0.84$, and at $\rho = 0.86$ with one $v_0$, which takes nothing
 from the video; without the four $80^\circ$ designs the values are 0.69
-and 0.74 ($n = 14$). The campaign's $I_{\mathrm{reb}}$ does not
+and 0.74 ($n = 14$). $I_{\mathrm{reb}}$ does not
 ($\rho = 0.39$, $p = 0.11$; 0.18 without them). On the three prints of
 batch~3, the design accounts for 65\% of the variance of
 $e_{\mathrm{int}}$ (54\% with one $v_0$) and for 10\% of that of
@@ -1701,7 +1737,7 @@ compare, and those depend on the reference
     \toprule
     Rebound measure & Reference & Front after batch 4 & Gains (\%) & Total (\%) \\
     \midrule
-    $I_{\mathrm{reb}}$, as run & (1.35, 50) & corny7, corny6, drran5, drran3, r2d2c6 & 15.3, 0.9, 34.4 & 56.4 \\
+    $I_{\mathrm{reb}}$, as reported & (1.35, 50) & corny7, corny6, drran5, drran3, r2d2c6 & 15.3, 0.9, 34.4 & 56.4 \\
     $I_{\mathrm{int}}$, own $v_0$ & (1.35, 3500) & corny7, corny9, 6lhxfy, ajhby6, drran2, drran5, corny2 & 1.0, 1.7, 10.4 & 13.4 \\
     $I_{\mathrm{int}}$, one $v_0$ & (1.35, 3500) & corny7, 6lhxfy, ajhby6, drran1, drran2, drran5 & 1.0, 3.6, 8.2 & 13.2 \\
     $I_{\mathrm{int}}$, own $v_0$, \SI{1}{G} not subtracted & (1.35, 3500) & the own-$v_0$ front with r2d2c7, drran8, and r2d2c1 & 11.5, 2.2, 6.8 & 21.6 \\
@@ -1790,8 +1826,9 @@ Figure~\ref{fig:si-integral} from them.
   \centering
   \includegraphics[width=\linewidth]{figures/si-integral-fronts.pdf}
   \caption{The 35 first-print specimens and the front after batch 4
-    under three rebound measures. (a) The campaign's index, as run
-    (main text, Fig.~\ref{ms-fig:front-evolution}). (b) The integrated
+    under three rebound measures. (a) $I_{\mathrm{reb}}$, the
+    timing-based index that the main text reports (main text,
+    Fig.~\ref{ms-fig:front-evolution}). (b) The integrated
     index with each filmed specimen's video arrival speed and
     \SI{4.62}{m/s} for the 17 unfilmed specimens. (c) The integrated
     index with \SI{4.62}{m/s} for every specimen. Light line: the seed

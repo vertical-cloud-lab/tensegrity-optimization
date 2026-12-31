@@ -63,12 +63,15 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   every session.
 - Hypervolume: 56% as reported, 35 to 38% with corny7 at its copy readings,
   35% without corny7 (Table 4), and strongly dependent on the reference
-  point (Supplementary Table 7).
+  point (Supplementary Table 7). Weighing amdjwm, the seed specimen with no
+  mass, would lower the 56% to about 49% (Section 3.2 and Supplementary
+  Note 12; `results-check/amdjwm.sh`).
 - The rebound index: high-speed video of 27 specimens, three drops each,
   suggests that on this rig it mostly tracks stiffness (issue 134). The
   paper says so, as a suggestion, where the index is defined, in the
-  results and in the limitations; the campaign optimized it, and the paper
-  reports it as run. The video numbers come from the corrected tracking
+  results and in the limitations. The optimizer chose batches 2 to 4 on
+  its first-power form, E_reb, and the paper reports the squared form,
+  I_reb, on the same rebound fraction. The video numbers come from the corrected tracking
   (commit `dff8299`) and are recomputed by `results-check/video.sh`; the
   first tracking (`4e4c0c2`) followed the wrong vertex and is no longer
   cited.
@@ -80,7 +83,7 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   fronts, the rank agreement, the gains and the weak points (checked by
   `results-check/integral.py`); the main text adds two sentences to the
   hypervolume paragraph and one to the limitations and keeps the campaign on
-  the index it optimized.
+  the timing-based rebound fraction that its batches were chosen with.
 - The re-processing with the SAE J211 filter corner and a wider rebound
   window was not possible: the raw captures are on Box rather than in the
   repository, batch 2 lacks manifests for seven of its nine sessions, and

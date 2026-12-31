@@ -257,7 +257,7 @@ if "--no-figure" not in sys.argv:
                          "ytick.labelsize": 7.5, "legend.fontsize": 7, "axes.linewidth": 0.6,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.55), constrained_layout=True)
-    panels = [("a", "Campaign index (as run)", "I_reb_ball", (1.35, 50.0)),
+    panels = [("a", "Timing-based, as reported", "I_reb_ball", (1.35, 50.0)),
               ("b", "Integrated, own video $v_0$", "I_reb_int", (1.35, 3500.0)),
               ("c", "Integrated, one $v_0$ (4.62 m/s)", "I_reb_int_v0all", (1.35, 3500.0))]
     OFFSETS = {("a", "corny6"): (2, 4),

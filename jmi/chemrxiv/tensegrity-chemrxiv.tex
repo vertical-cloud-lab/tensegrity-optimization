@@ -195,9 +195,9 @@ energy-absorbing efficiency of 75.2\%~\citep{snapp2024superlative,
 snapp2023drivingschool}. Our loop is human-in-the-loop rather than
 autonomous. The model recommends each batch, and
 people print it, remove the supports, weigh, seat, and drop-test each
-specimen, and judge whether each session is valid. That makes each
-cycle slow, one nine-specimen plate at a time, but it lets the campaign
-use a dual-material printer and a drop tower that are not automated.
+specimen, and judge whether each session is valid. That slows each
+cycle, one nine-specimen plate at a time, but a dual-material printer
+and a drop tower help to speed the testing process.
 The gap this paper addresses is the combination of these two ideas:
 multi-material printing of tensegrity-inspired structures, and BO
 driven by physical experiments.
@@ -250,8 +250,10 @@ application scale.
     objectives, the transmissibility after nominal channel-frequency-class
     (CFC) 180 filtering~\citep{saej211} and the mass-weighted rebound
     index, each estimated from repeated drops and characterized for
-    repeatability (Section~\ref{sec:methods:testing}). The optimizer that
-    chose batches 2 to 4 used the rebound index's first-power form.
+    repeatability (Section~\ref{sec:methods:testing}). We report the
+    index with the rebound fraction squared, which weights rebound the
+    way an energy-based score would. The optimizer that chose batches 2
+    to 4 used its first-power form.
   \item A human-in-the-loop BO workflow (Ax and BoTorch with a fully
     Bayesian sparse axis-aligned subspace surrogate, SAASBO) that ingests
     the drop measurements, carries each specimen's printed mass, and
@@ -457,7 +459,12 @@ truncated-tetrahedral, prism-based, and octahedral variants), and the
 unit-cell tiling (the number of cells $N_x \times N_y \times N_z$ and
 their orientation relative to the impact). This paper holds the last
 two groups fixed at a single three-strut $T_3$ prism, so every variable
-of the present search space is continuous.
+of the present search space is continuous. \confirm{We also hold the
+material pair fixed, PLA struts and TPU 85A tendons, so that the
+strut-end joint (Section~\ref{sec:methods:fabrication}) and the print
+process are the same for every specimen. From batch 3 the search varies how the two materials print,
+through the infill densities and filament settings below, but not the
+materials themselves. [Authors: confirm the reason.]}
 
 \paragraph{Design family and search-space evolution} The reference
 instance of this family is a three-strut $T_3$-prism-inspired cell with
@@ -495,7 +502,7 @@ the \emph{solid} CAD mass at $m^{\star} = \SI{30.95}{g}$, the solid mass
 of the reference prism. Because PLA struts print at partial infill while
 thin TPU cables print near solid, this did not hold printed grams
 constant. The tested seed specimens weighed \SIrange{18.50}{22.04}{g}
-(coefficient of variation, CV, 5.5\%) and batch~2
+(coefficient of variation, CV, 5.5\%) and the batch-2 specimens weighed
 \SIrange{17.91}{23.47}{g} (CV 8.7\%), so the surrogate carries each
 specimen's weighed mass (Section~\ref{sec:methods:bo}). From batch 3 a
 calibrated printed-mass model (Supplementary Note~\siref{si:mass}) let the
@@ -596,8 +603,8 @@ relative humidity, logged per print) and was fed to the extruder
 through Bambu's external TPU assist module. The PLA nozzle was
 \SI{0.6}{mm}. Midway through the seed batch the TPU extruder partly
 clogged. A cold pull and the removal of a PLA fragment found inside the
-extruder cleared it on 2026-08-17, when we also fitted Bambu's TPU High
-Flow hotend with a \SI{0.6}{mm} nozzle, and TPU printed with far fewer
+extruder cleared it, we fitted Bambu's TPU High Flow hotend with a
+\SI{0.6}{mm} nozzle at the same time, and TPU printed with far fewer
 problems afterwards. \confirm{The standard TPU nozzle it replaced was
 also \SI{0.6}{mm}. [Authors: confirm; the archived slicer projects set
 \SI{0.6}{mm}.]} The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
@@ -619,12 +626,11 @@ Three elastic cords held the specimen on the base plate, one at each
 bottom vertex. Each cord wrapped around the PLA strut end and the lower
 end of the TPU tendon rising diagonally from it, and looped onto one of
 the bolts that fasten the base plate to the carriage (the Test panel
-of Fig.~\ref{fig:overview} shows the cords on a pre-campaign specimen). \confirm{We did not measure the cord tension.
-[Authors: confirm.]} The carriage landed on a single \SI{12.7}{mm} (\SI{0.5}{in}) Shore 60~OO polyurethane
+of Fig.~\ref{fig:overview} shows the cords on a pre-campaign specimen). We did not record the cord tension. The carriage landed on a single \SI{12.7}{mm} (\SI{0.5}{in}) Shore 60~OO polyurethane
 cushioning sheet, which shaped the landing into one sharp base pulse of
 roughly \SI{1.6}{ms}. We chose this surface in a blinded crossover
-experiment over three candidate mat arrangements, and unlike a felt
-stack it did not measurably compact over 100-drop sessions. We monitored
+experiment over three candidate mat arrangements, and it did not
+measurably compact over 100-drop sessions. We monitored
 rig health through the impact velocity change $\Delta v$ recovered from
 the base accelerometer. Over an uninterrupted 100-drop session (one
 specimen's consecutive drops in a single seating) its
@@ -637,10 +643,12 @@ piezoelectric shock accelerometer (PCB 350C04, rated range
 triggered the acquisition, and a triaxial accelerometer (Dytran 3133A4)
 at the specimen's top vertex recorded the transmitted response.
 The specimen CAD prints a PLA pocket on each top vertex, so the
-pockets are included in the weighed mass. \confirm{We seated the top
-sensor (about \SI{1}{g}) in one pocket with wax, taped the pocket's
-entrance, and tied the sensor's cable off to the fixture, and we taped
-the base sensor to the base plate. [Authors: confirm.]} We cross-calibrated the two
+pockets are included in the weighed mass. We secured the top sensor
+(about \SI{1}{g}) by placing wax inside one pocket, pressing the sensor
+in against the wax, and wrapping tape around the outside of the pocket
+in the same way each time. \confirm{We tied the sensor's cable off to
+the fixture and taped the base sensor to the base plate. [Authors:
+confirm.]} We cross-calibrated the two
 base-capable channels in place over 15 co-located drops (ratio
 $0.953 \pm 0.001$ at matched filtering). We sampled at \SI{1.25}{MHz}
 over a \SI{100}{ms} record with a \SI{2}{ms} pre-trigger and low-pass
@@ -662,7 +670,7 @@ at both filter classes.
   \caption{Base-plate input and top-vertex response for one
     commissioning drop, shown to illustrate the transmissibility
     definition. The specimen is 57vqhx from the pre-campaign
-    print-defect study (2026-07-28, event 50 of its session), dropped
+    print-defect study (event 50 of its session), dropped
     from \SI{1.524}{m} (\SI{60}{in}) onto the earlier stack of four felt pads and one
     cardboard sheet. Campaign drops land on the polyurethane surface
     instead. Both channels are low-pass filtered as SAE~J211/1
@@ -716,19 +724,28 @@ on the rebound fraction $e_{\mathrm{reb}}$, the
 hop speed of the top vertex estimated from the time to its second
 contact, $t_{\mathrm{second}}$, under a ballistic
 assumption~\citep{bernstein1977listening}, divided by the measured base
-velocity change $\Delta v$. Weighting by the specimen's weighed mass $m$
+velocity change $\Delta v$. We chose this timing reading over
+integrating the top accelerometer because the time of a contact does not
+depend on the sensor's scale or baseline, whereas an integral through an
+impact of several hundred G accumulates both errors
+(Section~\ref{sec:discussion:forward} discusses an integrated measure
+for later campaigns). Weighting by the specimen's weighed mass $m$
 keeps grams in the objective, because equal rebound fractions on
 specimens of different mass are not equivalent outcomes for a payload.
 We intended the index to penalize motion sent back to the payload. On
 this rig it may measure something narrower: video of 27 specimens
 suggests that a low value mostly marks a stiff specimen, not one that
-absorbs more energy (below). We therefore report the rebound index as
-the campaign ran it and do not read a low value as better energy
-absorption.
-We adopted $I_{\mathrm{reb}}$ after the final batch. The optimizer that
-recommended batches 2 to 4 minimized the first-power form
+absorbs more energy (below). We therefore report the index with the
+rebound fraction the campaign measured and do not read a low value as
+better energy absorption.
+We adopted $I_{\mathrm{reb}}$ after the final batch because returned
+kinetic energy scales with the square of a velocity ratio, so squaring
+the rebound fraction weights rebound the way an energy-based score
+would (Supplementary Note~\siref{si:rebound}). No printed batch was
+chosen with it. All three model-recommended batches (2 to 4) were
+chosen by minimizing the first-power form
 $E_{\mathrm{reb}} = e_{\mathrm{reb}}\, m\, g\, h$ (in mJ, with $h$ the
-drop height) instead, so the predictions it archived are in
+drop height), so the predictions the optimizer archived are in
 $E_{\mathrm{reb}}$. Because $g h$ is the same for every drop,
 $E_{\mathrm{reb}}$ ranks designs exactly as $m\,e_{\mathrm{reb}}$ does,
 and squaring the rebound fraction reverses the order of only 21 of the
@@ -761,7 +778,7 @@ Note~\siref{si:rebound}). The measured
 $\Delta v$ also includes the carriage's rebound, which inflates it by a
 similar amount for every design. We therefore do not read
 $e_{\mathrm{reb}}$ as a rebound speed or $I_{\mathrm{reb}}$ as an
-energy; we report both as the campaign ran them.
+energy; we report $e_{\mathrm{reb}}$ as the campaign measured it.
 
 The same video suggests what the index tracks instead
 (Supplementary Note~\siref{si:rebound}). The cords hold the specimen's
@@ -836,14 +853,15 @@ the plate, remove the supports, weigh and label each specimen, seat it
 on the drop tower, run its session, check the session diagnostics, and
 enter the results before the next refit. We pose the campaign as a
 two-objective minimization of the transmissibility $t_{180}$, which
-bounds the peak shock the payload feels during impact, and the
-mass-weighted rebound index $I_{\mathrm{reb}}$, which was meant to
+bounds the peak shock the payload feels during impact, and a
+mass-weighted rebound index, which was meant to
 penalize the motion thrown back into it afterward
 (Eq.~\eqref{eq:objectives}; on this rig it appears mostly to track
 stiffness, Section~\ref{sec:methods:testing}). The optimizer recommended batches
-2 to 4 under the first-power form $E_{\mathrm{reb}}$, any later batch
-minimizes $I_{\mathrm{reb}}$, and every measured specimen has both
-values, so later results stay comparable with the existing front. We
+2 to 4 under the index's first-power form $E_{\mathrm{reb}}$, any later
+batch minimizes the squared form $I_{\mathrm{reb}}$ that we report, and
+every measured specimen has both values, so later results stay
+comparable with the existing front. We
 implement the loop in Ax~\citep{pmlr-v293-olson25a} over
 BoTorch~\citep{balandat2020botorch}, with noisy expected hypervolume
 improvement (qNEHVI)~\citep{daulton2021nehvi} as the acquisition. The
@@ -1086,6 +1104,11 @@ worst specimen on each axis through batch 2, grew from 14.72 after the
 seed batch to 16.98 after batch 2 ($+15.3\%$), 17.13 after batch 3
 ($+0.9\%$), and 23.02 after batch 4 ($+34.4\%$), a 56\% total gain (65\%
 for $E_{\mathrm{reb}}$ at its analogous reference, $(1.35, \SI{15}{mJ})$).
+Once weighed, amdjwm would lower that gain: at any mass in the seed
+batch's range (\SIrange{18.50}{22.04}{g}) it would replace 6nheas on the
+seed front, and the gain would be about 49\% (28 to 29\% without
+corny7), with the final front unchanged
+(Supplementary Note~\siref{si:hv}).
 Three qualifications bound what this shows. First, hypervolume can only
 grow as specimens are added, and we ran no budget-matched physical
 baseline, so the comparison the data support is against the campaign's
@@ -1110,10 +1133,11 @@ by integrating the top accelerometer kept only corny7 and drran5 of the
 five final members, and on that measure the hypervolume grew about 13\%
 over the seed front rather than 56\%
 (Supplementary Note~\siref{si:integral}). The integrated measure ranks
-the filmed specimens more like the video does than the campaign's index,
-but it rests on an assumed arrival speed for the 17 unfilmed specimens
-and on a peak read from a drifting integral, so we report the campaign
-on the index it optimized.
+the filmed specimens more like the video does than $I_{\mathrm{reb}}$
+does, but it rests on an assumed arrival speed for the 17 unfilmed
+specimens and on a peak read from a drifting integral, so we report the
+campaign on the timing-based rebound fraction that its batches were
+chosen with.
 
 \begin{table*}[!tbp]
   \centering
@@ -1234,13 +1258,13 @@ four attenuators pass the seat gauge (0.98 to 1.06), but under the
 between-seat rule their values are single-seating measurements. One
 session (corny5) carries a drift flag, and corny6 was
 erratic (per-drop CV 2.0\%) but attenuates under any reading of its
-record. We tested batch 4 on 2026-09-12 (corny1 to corny3) and
-2026-09-14 (corny4 to corny9). We had introduced the seat gauge on
-2026-09-12, while checking the first two prints of batch 3, and the
-batch-4 check-in of 2026-09-15 flagged corny1 (gauge 1.24) and corny3
-(1.17). It asked for re-seats of corny7 first, then corny9, corny5,
-corny6, and those two. We planned them, but we had to stop using the
-tower on 2026-10-19 before any was run. Applied to every first print, the gauge flags 10 of the
+record. We introduced the seat gauge, while checking the first two
+prints of batch 3, on the first day of batch-4 testing. The batch-4
+check-in, the day after testing ended, flagged corny1 (gauge 1.24) and
+corny3 (1.17) and asked for re-seats of corny7 first, then corny9,
+corny5, corny6, and those two. We planned them, but we had to stop
+using the drop tower before any was run (Supplementary
+Note~\siref{si:drop} gives the dates). Applied to every first print, the gauge flags 10 of the
 35 sessions (two seed, five of batch 2, one of batch 3, and two of
 batch 4), among them r2d2c3 (gauge 1.86), the highest transmissibility
 in the campaign. None of these was re-seated,
@@ -1289,7 +1313,7 @@ design means (\SI{10.2}{mg}). The 1.2513 session had passed every
 within-session stability check (per-drop CV 0.77\%, no drift), which is
 why we adopted the between-seat replication rule. The nine second-print
 specimens joined the surrogate's training set, while the third print
-(sessions of 2026-09-28 to 2026-10-02) postdates the most recent refit
+postdates the most recent refit
 and enters none of the fits, the cross-validation, or
 Fig.~\ref{fig:front-evolution}.
 
@@ -1328,7 +1352,7 @@ Fig.~\ref{fig:front-evolution}.
 \subsection{Copies of the Best Single Print}
 \label{sec:results:copies}
 
-On 2026-09-28, before any copy was printed, we chose three batch-4
+Before any copy was printed, we chose three batch-4
 designs for a replicate study: corny7 (trial 37), its near twin corny8
 (trial 39, which differs mainly in TPU infill, 34 against 21\%), and
 corny2 (trial 38) from the tall corner. Each of three plates holds three
@@ -1336,25 +1360,22 @@ copies of each design, printed from one file with the batch-4 filament
 settings. The copies differ from the first prints in ways we did not
 intend: black rather than white PLA, 0.5 to \SI{0.9}{g} more mass (the
 corny7 copies weigh 20.23 to \SI{20.27}{g} against \SI{19.62}{g}), and
-a test day five weeks later. We tested the nine plate-1 copies on
-2026-10-17 (Table~\ref{tab:copies}), and two faults affected that
-evening. For one hour the cable of the base accelerometer, whose channel
-also triggers the acquisition, kept losing and regaining contact, which
-mistimed 56 of 70 captures and left two valid drops each for two of the
-corny7 copies. Separately,
-every session on the six corny7 and corny8 copies showed a knocking
-top-vertex sensor, a spike of about \SI{0.1}{ms} at impact onset that
-reads the transmissibility high and fails the seat gauge. Within those
-sessions $t_{180}$ rises with the per-drop gauge, by 0.092 per unit of
-gauge. Two days later the same cable broke at the connector that joins
-it to the extension cable running to the recorder, and testing stopped
-with plates 2 and 3 untested (Supplementary Note~\siref{si:rankstability}).
-The operators doubt that any of the plate-1 record is usable, because
-the cable was probably losing contact before it broke. In the recording
-its faults are confined to that hour: before and after it, the base
-channel's peaks agree with the recorder's own peak detection (median
-difference about 0.1\%). We therefore report the copies, and we read
-them below as indications rather than as measurements of the designs.
+a test day five weeks later. We tested the nine plate-1 copies in one
+evening (Table~\ref{tab:copies}), and two instrument faults affected
+it. For one hour an intermittent connection in the base accelerometer's
+cable mistimed most captures, which left two valid drops each for two
+of the corny7 copies. Separately, every session on the six corny7 and
+corny8 copies showed a knocking top-vertex sensor, which reads the
+transmissibility high and fails the seat gauge. Within those sessions
+$t_{180}$ rises with the per-drop gauge, by 0.092 per unit of gauge.
+The cable then failed, and drop testing stopped with plates 2 and 3
+untested. We will test them as soon as the drop tower is approved for
+use again (Section~\ref{sec:discussion:forward}). The operators doubt
+the whole plate-1 record, although outside the fault hour the base
+channel agrees with the recorder's own peak detection, so we report the
+copies and read them below as indications rather than as measurements
+of the designs (Supplementary Note~\siref{si:rankstability} gives the
+full record).
 
 \begin{table*}[!tbp]
   \centering
@@ -1373,7 +1394,7 @@ them below as indications rather than as measurements of the designs.
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lccccccc@{}}
     \toprule
-    & & \multicolumn{3}{c}{Plate-1 copies (2026-10-17)} &
+    & & \multicolumn{3}{c}{Plate-1 copies} &
     \multicolumn{3}{c}{Plate-1 design mean} \\
     \cmidrule(lr){3-5}\cmidrule(l){6-8}
     Design & First print & Copy 1 & Copy 2 & Copy 3 & All valid &
@@ -1654,15 +1675,21 @@ specimens, but those sessions were
 not designed as fatigue tests, so interface durability remains open, and
 pull-out and fatigue characterization of the internal-anchor joint is
 planned. The replicate study has two untested plates of corny7, corny8,
-and corny2 copies (Section~\ref{sec:results:copies}). Once the base
-accelerometer's cable is replaced and strain-relieved, the most direct test of corny7
-is to drop its first print again, on a healthy seat and in the same
-session as its copies. The objective needs the same attention as the
-hardware. A rebound measure that separates the specimen's own energy
-loss from the carriage's motion, for example from video of the
-specimen's center of mass or from a force and displacement record, and
-that is checked on more filmed specimens than the 27 here, should
-replace the timing-based index before the next batch. The next
+and corny2 copies (Section~\ref{sec:results:copies}). When the drop
+tower is approved for use again, the most direct test of corny7 is to
+drop its first print again in the same session as those plates, on a
+healthy seat and beside its copies. The objective needs the same
+attention as the hardware. A rebound measure that separates the
+specimen's own energy loss from the carriage's motion, for example from
+video of the specimen's center of mass or from a force and displacement
+record, and that is checked on more filmed specimens than the 27 here,
+should replace the timing-based index before the next batch.
+Integrating the top accelerometer, as in the re-analysis of
+Supplementary Note~\siref{si:integral}, is the nearest candidate,
+because it follows the video more closely than the timing index. Before
+it replaces that index it needs the arrival speed measured on every drop
+rather than assumed, a bound on the drift of the integral, and a check
+against video of whether a correction factor is needed. The next
 step toward a metamaterial is to tile the best cells into small
 lattices, as has been done with simplex-based
 cells~\citep{sabounizawadzka2024experimental}, and test whether the
