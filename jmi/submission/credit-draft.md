@@ -17,6 +17,11 @@ Data curation, and Writing, review and editing) and the account of plate 1
 in Supplementary Note 11, he wrote: "I confirm all the descriptions you
 asked me for". All of his roles are now plain text in the manuscript.
 
+Audrey Christiansen answered other questions on PR #151 (comment
+8268174079, 2026-12-31: the TPU temperature and nozzle, her e-mail and
+ORCID iD) but not yet the Validation role, so Christiansen AK stays violet
+under Validation; her other roles were already plain text.
+
 Roles follow the 14 CRediT roles. JMI prints them as "Role: Surname
 Initials", which is the form the manuscript uses.
 

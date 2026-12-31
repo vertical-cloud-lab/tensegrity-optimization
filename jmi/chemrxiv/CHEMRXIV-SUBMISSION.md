@@ -103,7 +103,7 @@ the person who submits; it invites the others to link theirs.
 | # | Name | E-mail | ORCID |
 |---|---|---|---|
 | 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 |
-| 2 | Audrey K. Christiansen | **[BYU e-mail, pending approval]** | **[Audrey]** |
+| 2 | Audrey K. Christiansen | yerdua95@byu.edu | 0009-0000-3334-5441 |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 |
 | 4 | Justin Bal | **[Justin]** | **[Justin]** |
 | 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 |

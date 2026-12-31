@@ -337,13 +337,23 @@ Bambu's preset; the printer profile of the same projects is for a
 % slicer project, and Marcus Madsen confirmed it on PR #151 (comment
 % 8265194247 of 2026-12-31:
 % 0.6 mm for TPU before and after the High Flow kit, since TPU 85A does
-% not generally print through 0.4 mm or smaller nozzles). The paper does
+% not generally print through 0.4 mm or smaller nozzles). Audrey
+% Christiansen confirmed it too (PR #151, comment 8268174079 of
+% 2026-12-31: "just a regular 0.6mm nozzle"). The paper does
 % not state the nozzle's material: Marcus recalls possibly stainless
 % steel (PR #76, 2026-12-31), and the projects record "hardened_steel".
 We identify the specimens printed before and after the change in the
 print key so that any nozzle-related covariate can be checked against
 the measured objectives.
 
+% TPU nozzle temperature (seed and batch-2 plates): Audrey Christiansen
+% confirmed it on PR #151 (comment 8268174079 of 2026-12-31): while
+% printing she narrowed the TPU temperature range from its wider default
+% and printed at 235 to 240 C. The seed and batch-2 slicer
+% projects (bo/slices/ at 65ff978) record exactly that: recommended range
+% 235 to 240 C (the stock TPU 85A preset of the later projects has 200 to
+% 250 C), 240 C, and 235 C on the first layer. Batches 3 and 4 used the
+% optimizer's values (footnote b).
 \begin{table}[ht]
   \centering
   \caption{Multi-material print parameters on the Bambu Lab~H2D,
@@ -360,7 +370,7 @@ the measured objectives.
     Parameter & PLA (struts) & TPU 85A (tendons) \\
     \midrule
     Nozzle                             & \SI{0.6}{mm} & \SI{0.6}{mm} standard, then \SI{0.6}{mm} HF\textsuperscript{a} \\
-    Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & \confirm{240}\textsuperscript{b} \\
+    Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & 240\textsuperscript{b} \\
     Max volumetric speed (mm\textsuperscript{3}/s) & 30\textsuperscript{b} & 2.5\textsuperscript{b} \\
     Bed temperature, profile (\textdegree C) & 55 & 35 \\
     Layer height / line width (mm)     & \multicolumn{2}{c}{0.30 / 0.62} \\

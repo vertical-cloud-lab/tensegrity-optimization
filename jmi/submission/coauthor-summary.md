@@ -121,6 +121,13 @@ Materials Informatics* special topic on metamaterials on **Thursday
    recorded while the base accelerometer's cable was failing can't be
    trusted, which the paper already says, so that text is unchanged. His
    Validation role is plain text now, and he approved the submission.
+17. *Audrey's answers (PR #151, 2026-12-31 evening).* While printing, Audrey
+   narrowed the TPU temperature range and printed at 235 to 240 °C, which
+   is what the seed and batch-2 slicer projects record (240 °C, 235 °C on
+   the first layer), so Supplementary Table 2's 240 °C is plain text now.
+   She confirmed that the TPU nozzle before the High Flow kit was a regular
+   0.6 mm nozzle. Her e-mail and ORCID iD are in. She is still working on
+   edits and has not yet approved the submission.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts;
 if no answer comes by 4 pm Mountain Standard Time on 2026-12-31, Sterling
@@ -130,8 +137,8 @@ uses the true fallback text in `submission/fallbacks.md`)
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
   your roles; answer what you can of the reviewer questions at the end of
   `submission/reviewer-read.md`. So far Sterling, Jinkwan and Marcus have
-  approved the submission in writing (PR #151), and Audrey, Justin and Jeff
-  have not.
+  approved the submission in writing (PR #151); Audrey is still editing,
+  and Justin and Jeff have not approved it.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
   in your "not recorded" rows listed in `ai-history/README.md`, and check the
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
@@ -140,9 +147,9 @@ uses the true fallback text in `submission/fallbacks.md`)
 - **Marcus:** your answers are all in (item 15), and you approved the
   submission. Not blocking: say whether you also approve the ChemRxiv
   preprint, and ask Jinkwan to weigh amdjwm when he is next on campus.
-- **Audrey:** the violet 240 °C TPU temperature (Supplementary Table 2;
-  from the slicer projects); your ORCID iD and BYU e-mail; the Validation
-  role. (Marcus confirmed the 0.6 mm TPU nozzle.)
+- **Audrey:** your temperature, nozzle, e-mail and ORCID answers are in
+  (item 17). Still open: send your edits and approve the submission; confirm
+  the Validation role (violet; you printed the replicate plates).
 - **Jinkwan:** your answers are all in (item 16), and you approved the
   submission. Not blocking: say whether you also approve the ChemRxiv
   preprint, and weigh amdjwm when you are next on campus.
@@ -155,7 +162,8 @@ uses the true fallback text in `submission/fallbacks.md`)
   (conceptualization, resources, supervision); that the funder had no role
   in the study (violet sentence; you or Sterling); agreement to JMI as
   co-corresponding author.
-- **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
+- **Sterling:** whether to wait for Audrey's edits and approval (the cover
+  letter says all authors approved); submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; Justin's advice not to use the video ratio; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form; the
   funder's role, if Jeff does not answer (violet sentence); whether to

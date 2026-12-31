@@ -46,7 +46,7 @@ Provo, UT 84602, USA.
 | # | Author | E-mail | ORCID | Notes |
 |---|---|---|---|---|
 | 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 | equal contribution (1 to 3) |
-| 2 | Audrey K. Christiansen | **[BYU e-mail, pending approval]** | **[to add]** | equal contribution (1 to 3) |
+| 2 | Audrey K. Christiansen | yerdua95@byu.edu | 0009-0000-3334-5441 | equal contribution (1 to 3) |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 | equal contribution (1 to 3) |
 | 4 | Justin Bal | **[to add]** | **[to add]** | not in either equal-contribution group |
 | 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 | equal contribution (5 and 6); corresponding author |
@@ -61,9 +61,9 @@ his name. The ORCID in row 5 comes from Jeff Hill's public ORCID record,
 which lists BYU Mechanical Engineering and Sandia National Laboratories,
 and Crossref gives the same iD for him on his 2026 tensegrity paper
 (doi:10.3390/machines14020212); its check digit is valid, and Jeff still
-has to confirm it. Row 2 assumes a BYU e-mail address, as decided
-for the five original authors on 2026-09-15, but Audrey still has to
-approve the address and give an ORCID iD. Justin Bal became an author
+has to confirm it. Audrey Christiansen gave the e-mail and ORCID in row 2
+on PR #151 (comment 8268174079, 2026-12-31); the ORCID’s check digit is
+valid. Justin Bal became an author
 on PR #151 (2026-12-30), fourth and outside the co-first group; his
 e-mail address and ORCID iD are still to add.
 
@@ -77,7 +77,9 @@ submission. In this repository, Sterling Baird (PR #151, comment
 2026-12-31; Jinkwan's and Marcus's approvals name the JMI submission, not
 the ChemRxiv preprint. Audrey Christiansen, Justin Bal and Jeff Hill have
 not approved it here yet, and approvals given elsewhere, for example by
-e-mail, are not recorded here.
+e-mail, are not recorded here. Audrey wrote on PR #151 (comment
+8268174079, 2026-12-31, 23:38 UTC) that she is still working on edits
+that day, so her approval is still to come.
 
 ## Preprint and prior dissemination
 

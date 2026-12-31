@@ -104,8 +104,8 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   TPU printed through a 0.4 mm nozzle before the TPU High Flow kit of
   2026-08-17. Every archived slicer project sets 0.6 mm on both extruders,
   and the 0.4 came from a filament preset's name, so the SI now gives
-  0.6 mm, before the kit as well as after it (Madsen confirmed this on
-  PR #151, 2026-12-31). Methods and the SI now describe the three elastic cords that held
+  0.6 mm, before the kit as well as after it (Madsen and Christiansen
+  confirmed this on PR #151, 2026-12-31). Methods and the SI now describe the three elastic cords that held
   each specimen on the base plate, and the AMS HT unit and TPU assist
   module that fed the TPU.
 
