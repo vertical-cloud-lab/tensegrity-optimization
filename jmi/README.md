@@ -63,7 +63,9 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   every session.
 - Hypervolume: 56% as reported, 35 to 38% with corny7 at its copy readings,
   35% without corny7 (Table 4), and strongly dependent on the reference
-  point (Supplementary Table 7).
+  point (Supplementary Table 7). Weighing amdjwm, the seed specimen with no
+  mass, would lower the 56% to about 49% (Section 3.2 and Supplementary
+  Note 12; `results-check/amdjwm.sh`).
 - The rebound index: high-speed video of 27 specimens, three drops each,
   suggests that on this rig it mostly tracks stiffness (issue 134). The
   paper says so, as a suggestion, where the index is defined, in the

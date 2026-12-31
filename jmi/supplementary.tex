@@ -1261,6 +1261,34 @@ committed data snapshot and with gawk only, are in
   \end{tabular}
 \end{table}
 
+\paragraph{The unweighed seed specimen.} Specimen amdjwm completed a
+seed session ($t_{180} = 0.9805$, $e_{\mathrm{reb}} = 0.0296$;
+Table~\ref{ms-tab:seed-results} of the main text) but was never weighed,
+so it is in no front or hypervolume of the paper. Its $I_{\mathrm{reb}}$
+would be \SI{0.877}{mg} per gram of its mass, 16.2 to \SI{19.3}{mg} over
+the masses of the weighed seed specimens (\SIrange{18.50}{22.04}{g}). At
+any of these masses it dominates 6nheas ($t_{180} = 0.997$,
+$I_{\mathrm{reb}} = \SI{35.2}{mg}$) and takes its place on the seed
+front, while corny6 (0.911, \SI{7.5}{mg}) dominates it, so the front
+after batch 4 does not change. The hypervolume after batch 4 stays 23.02
+(19.85 without corny7), but the seed hypervolume is 15.40 to 15.50
+instead of 14.72 (15.45 at \SI{20.23}{g}), so every gain falls. At the
+main text's reference, $(1.35, \SI{50}{mg})$, the total gain is 48.6 to
+49.5\% instead of 56.4\%, 28.1 to 28.9\% instead of 34.9\% without
+corny7, 28 to 32\% instead of 35 to 38\% with corny7 at its copy
+readings, and 11.7 to 12.1\% instead of 16.4\% without corny7 and
+corny6. On the $E_{\mathrm{reb}}$ axis, at $(1.35, \SI{15}{mJ})$, it is
+56.6 to 58.9\% instead of 64.7\%. Because amdjwm attenuates, the change
+grows as the reference moves toward $t_{180} = 1$
+(Supplementary Table~\ref{tab:si-hv-reference}): the gain as measured is
+75 to 77\% instead of 91\% at 1.20, 129 to 133\% instead of 170\% at
+1.10, and 658 to 712\% instead of 1842\% at 1.00. A mass alone would not
+let amdjwm into the surrogate fit; its design must also be identified
+(Supplementary Note~\ref{si:printkey}).
+\texttt{jmi/\allowbreak results-check/\allowbreak amdjwm.sh} recomputes
+these values with the gawk code of the other hypervolumes, with amdjwm
+added to the seed batch at each mass.
+
 % -----------------------------------------------------------------------------
 \section{Planned Metal-Analog Comparison}
 \label{si:metal-validation}

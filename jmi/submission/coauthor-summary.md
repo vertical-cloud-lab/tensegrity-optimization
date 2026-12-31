@@ -68,9 +68,13 @@ Materials Informatics* special topic on metamaterials on **Thursday
    text has fewer dates and less detail on the plate-1 faults (the full
    record stays in Supplementary Note 11), and no longer mentions felt.
    Methods says why the rebound fraction is squared and that no printed
-   batch was chosen with the squared form, why timing was used rather than
+   batch was chosen with the squared form (the rest of the paper and the
+   Supplementary Materials now say the same), why timing was used rather than
    integration, and Path Forward names integration as the next step.
    A violet draft says why the materials are not a design variable.
+   Section 3.2 adds that weighing amdjwm would lower the hypervolume gain
+   from 56% to about 49% (28 to 29% without corny7) with the final front
+   unchanged; Supplementary Note 12 gives the details.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 

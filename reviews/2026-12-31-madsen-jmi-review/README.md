@@ -74,7 +74,7 @@ Numbers are the comment ids in the Word file.
 | 32 | "We adopted Ireb after the final batch ..." | Weak point: was the goal changed partway, and was the new method carried far enough? | Answered in section 3.4. Methods now says plainly that no printed batch was chosen with I_reb. |
 | 37 | "Surrogate and noise model" | Least confident here; would like to review it. | Plain-language primer in section 3.2. |
 | 41 | "2.5 Simulation-Only Campaign" | Pull up the data and context. | Section 3.1. |
-| 50 | "amdjwm has no weighed mass" | Let's get it in; perhaps Jinkwan can weigh it. | Section 3.3 gives what a mass would change. Added to the co-author summary as a request for Jinkwan. |
+| 50 | "amdjwm has no weighed mass" | Let's get it in; perhaps Jinkwan can weigh it. | Section 3.3 gives what a mass would change, and the paper now says it in one sentence in its Section 3.2, with the details in Supplementary Note 12. Added to the co-author summary as a request for Jinkwan. |
 | 62 | "On 2026-09-28," | Reads like a lab log; the date is not relevant. | Done. Dates are gone from the main text except the two in Data Availability, which identify archived files. The dates the timeline needs (batch-4 testing, the 2026-09-15 check-in, the halt on 2026-10-19) moved to Supplementary Note 7. |
 | 63 | Fault paragraph in the replicate study | Too much detail on breakage and halting; enough to say validation stopped because the equipment broke and will resume when the tower is approved. | Condensed to one paragraph that ends "We will test them as soon as the drop tower is approved for use again." It still reports the plate-1 copies and why they are read as indications, because Sterling asked on 2026-12-29 for the copies to be reported. The full record stays in Supplementary Note 11. |
 
@@ -144,15 +144,15 @@ Where to look:
 
 amdjwm's t180 is 0.9805 and its rebound fraction is 0.0296, so its I_reb would
 be 0.877 mg per gram of mass. Across the seed batch's mass range (18.5 to
-22.04 g) that is 16.2 to 19.3 mg, which would put it on the seed front ahead
-of 6nheas. Recomputed at the paper's reference (1.35, 50 mg):
+22.04 g) that is 16.2 to 19.3 mg, which would put it on the seed front in place
+of 6nheas, which it dominates. Recomputed at the paper's reference (1.35, 50 mg):
 
 | amdjwm mass | Seed HV | HV after batch 4 | Total gain | Without corny7 | Without corny7 and corny6 |
 |---|---|---|---|---|---|
-| none (as now) | 14.72 | 23.02 | 56% | 35% | 16% |
-| 18.5 g | 15.50 | 23.02 | 49% | 28% | 12% |
-| 20.23 g | 15.45 | 23.02 | 49% | 28% | 12% |
-| 22.04 g | 15.40 | 23.02 | 50% | 29% | 12% |
+| none (as now) | 14.72 | 23.02 | 56.4% | 34.9% | 16.4% |
+| 18.5 g | 15.50 | 23.02 | 48.6% | 28.1% | 11.7% |
+| 20.23 g | 15.45 | 23.02 | 49.0% | 28.5% | 11.9% |
+| 22.04 g | 15.40 | 23.02 | 49.5% | 28.9% | 12.1% |
 
 The final front does not change, because corny6 (0.911, 7.5 mg) dominates
 amdjwm at any plausible mass, but the seed front improves, so every reported
@@ -165,6 +165,12 @@ weighed could settle that as well. Computed with awk from
 `manuscript/data/t3-prism-bo-batch-drop-results.csv` and
 `manuscript/tables/batch-results.tex`; the same calculation reproduces the
 paper's 14.72, 23.02 and 19.85.
+
+Rechecked later on 2026-12-31 for Sterling, with
+`jmi/results-check/amdjwm.sh` (output `amdjwm.txt`), which adds amdjwm to the
+data the paper's hypervolume code reads: the numbers hold. The 50% given here
+earlier for 22.04 g was 49.5% rounded up, so the paper says "about 49%". On
+the E_reb axis the gain becomes 56.6 to 58.9% instead of 64.7%.
 
 ### 3.4 Was the objective changed partway? (comment 32)
 

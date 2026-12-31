@@ -6,7 +6,9 @@ claim. Every number below is recomputed from the committed snapshot in
 [`results.txt`](results.txt). The video numbers of section 2 are recomputed by
 [`video.sh`](video.sh) from the issue 134 tracking at `dff8299` (output
 [`video.txt`](video.txt)), and the check of the integration re-analysis of 2026-12-31 by
-[`integral.py`](integral.py) from `bf42428` (output [`integral.txt`](integral.txt)). The replicate records are on the drop-test branch,
+[`integral.py`](integral.py) from `bf42428` (output [`integral.txt`](integral.txt)), and what a
+mass for the unweighed seed specimen amdjwm would change by [`amdjwm.sh`](amdjwm.sh) (output
+[`amdjwm.txt`](amdjwm.txt)). The replicate records are on the drop-test branch,
 `copilot/add-drop-test-protocol-again` at `f6471ad`, in `data/drop-tests/1sne-checkin/`
 (`README.md` and `ch5-fault-and-replicates.md`).
 
@@ -91,6 +93,18 @@ objectives, as in the manuscript.
   $t_{180}$ reference at 1.20, 1.10 or 1.00, the reported gain becomes +91 %, +170 % or
   +1,842 %, because the seed front barely reaches below those values. The paper should report
   absolute hypervolumes and the reference sensitivity, not a single percentage as a headline.
+
+**Update, 2026-12-31: the unweighed seed specimen amdjwm** (Marcus's comment 50 on the
+2026-12-29 draft). amdjwm ($t_{180}$ 0.9805, $e$ 0.0296) has no weighed mass, so every front
+above leaves it out. [`amdjwm.sh`](amdjwm.sh) adds it to the seed batch at masses from 17.91
+to 23.47 g and reruns the same gawk code (output [`amdjwm.txt`](amdjwm.txt)). At any mass in
+the seed range (18.50 to 22.04 g, $I_\mathrm{reb}$ 16.2 to 19.3 mg) it replaces 6nheas on the
+seed front, corny6 still dominates it, and the front after batch 4 is unchanged. The seed
+hypervolume becomes 15.40 to 15.50, so the gain is **+48.6 to +49.5 %** (+56.4 % now),
+**+28.1 to +28.9 %** without corny7 (+34.9 %), +28.1 to +31.6 % with corny7 at its copy readings,
++11.7 to +12.1 % without corny7 and corny6 (+16.4 %), and +56.6 to +58.9 % for $E_\mathrm{reb}$
+(+64.7 %). Section 3.2 of the paper gives this in one sentence and Supplementary Note 12 in
+full.
 
 ### Batch-4 prospective ranking survives
 
