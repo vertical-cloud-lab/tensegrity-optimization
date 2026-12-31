@@ -30,16 +30,18 @@ Materials Informatics* special topic on metamaterials on **Thursday
    and 35% without it (new Table 4). The percentage also depends strongly on
    the reference point (Supplementary table) and on the rebound measure: integrating the top
    accelerometer (issue 134) gives about 13% (new Supplementary Note 17).
-4. *Rebound index.* From the corrected video tracking of issue 134, video of
-   27 specimens (three drops each) suggests that a low m·e² mostly marks a
-   stiff specimen, not one that absorbs more energy. The campaign's rebound
-   fraction does not clearly rank them like the video ($\rho = 0.37$, $p = 0.055$).
+4. *Rebound index.* In the corrected video tracking of issue 134 (27
+   specimens of 18 designs, 81 drops), the top vertex never makes the
+   free-flight hop that the rebound index assumes, so the paper does not
+   present the index as a measure of absorbed energy. The correlations are
+   in Supplementary Note 8 only, with no reading about stiffness, and the
+   abstract, cover letter and graphical abstract no longer mention the video.
 5. *Framing.* The loop is called human-in-the-loop, not autonomous. The
    introduction presents the prism as a candidate unit cell for metamaterials,
    without lattice claims, and compares the work with self-driving labs; 23
    new references, each checked against Crossref.
 6. *Format.* JMI's section order (Discussion is now part of Results and
-   Discussion), a 195-word abstract, a Declarations block with draft author
+   Discussion), a 179-word abstract, a Declarations block with draft author
    contributions, a graphical abstract, and a Word copy. Fig. 1's
    optimization panel was redrawn from plotting code.
 7. *A correction found while checking.* Methods now says Ax 0.5.0 ran every
@@ -128,10 +130,17 @@ Materials Informatics* special topic on metamaterials on **Thursday
    She confirmed that the TPU nozzle before the High Flow kit was a regular
    0.6 mm nozzle. Her e-mail and ORCID iD are in. She is still working on
    edits and has not yet approved the submission.
+18. *Sterling's decisions (PR #151, 2026-12-31, after the 4 pm cutoff).* The
+   video sentence is out of the abstract, the cover letter and the graphical
+   abstract. The funder sentence is final, and the Mentored Research Grant
+   is the only funding. The Acknowledgments thank Xavier Zaitzeff, in violet
+   until an author confirms the name. The other fallbacks are applied:
+   Justin's and Audrey's roles are plain text, the form gives Justin's BYU
+   e-mail and no ORCID iD, and Jeff's iD as his public record gives it.
 
-**What each of you needs to confirm** (violet text in the PDF marks drafts;
-if no answer comes by 4 pm Mountain Standard Time on 2026-12-31, Sterling
-uses the true fallback text in `submission/fallbacks.md`)
+**What each of you needs to confirm** (the 4 pm fallbacks in
+`submission/fallbacks.md` are applied; the only violet text left is the
+name in the Acknowledgments)
 
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
@@ -145,28 +154,30 @@ uses the true fallback text in `submission/fallbacks.md`)
   five, Audrey two, Sterling one, and the review quoted in Sterling's
   prompt S823).
 - **Marcus:** your answers are all in (item 15), and you approved the
-  submission. Not blocking: say whether you also approve the ChemRxiv
+  submission. Please confirm that the graduate student who explained
+  Bayesian optimization to you, Audrey and Jinkwan was Xavier Zaitzeff
+  (the Acknowledgments name him in violet). Not blocking: say whether you also approve the ChemRxiv
   preprint, and ask Jinkwan to weigh amdjwm when he is next on campus.
 - **Audrey:** your temperature, nozzle, e-mail and ORCID answers are in
-  (item 17). Still open: send your edits and approve the submission; confirm
-  the Validation role (violet; you printed the replicate plates).
+  (item 17). Still open: send your edits and approve the submission. Your
+  Validation role (you printed the replicate plates) is plain text under
+  the fallback; say if it is wrong.
 - **Jinkwan:** your answers are all in (item 16), and you approved the
   submission. Not blocking: say whether you also approve the ChemRxiv
   preprint, and weigh amdjwm when you are next on campus.
-- **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
-  send your ORCID iD and e-mail; say whether you met F. A. Santos or J. E.
-  Florez-Coronel; check the video passages (Sections 2.3, 3.6 and 3.9 and
-  Supplementary Note 8) against your report, and its "even energy generation" (p. 5) against the
-  largest filmed speed ratio, 0.39.
-- **Jeff:** confirm the ORCID iD 0000-0001-8427-0494; your roles
-  (conceptualization, resources, supervision); that the funder had no role
-  in the study (violet sentence; you or Sterling); agreement to JMI as
-  co-corresponding author.
+- **Justin:** approve the submission. Your roles are plain text under the
+  fallback (evidence in `submission/credit-draft.md`); say if any is wrong,
+  and send your ORCID iD. The video is now only in Section 2.3 (no
+  free-flight hop in 81 filmed drops) and Supplementary Note 8, with no
+  reading about stiffness, as your report advised.
+- **Jeff:** approve the submission; confirm the ORCID iD
+  0000-0001-8427-0494 (the form gives it as your public record does); your
+  roles (conceptualization, resources, supervision, funding acquisition);
+  agreement to JMI as co-corresponding author. Sterling confirmed the
+  funder sentence.
 - **Sterling:** whether to wait for Audrey's edits and approval (the cover
   letter says all authors approved); submit now, or wait for a corny7 re-test; a Zenodo version
-  holding every cited commit; Justin's advice not to use the video ratio; ChemRxiv only after arXiv
+  holding every cited commit; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form; the
-  funder's role, if Jeff does not answer (violet sentence); whether to
-  thank the graduate student Marcus describes (BO explained to the students,
-  brief advice on data analysis), with his consent, in an Acknowledgments
-  section (text in `submission/fallbacks.md`, item 22).
+  Acknowledgments: delete them if no author confirms Xavier Zaitzeff's name,
+  and check that he agrees to be named (`submission/fallbacks.md`, item 23).

@@ -86,11 +86,11 @@ abstract below still match `manuscript.tex` and reports how many violet drafts r
 Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures
 ```
 
-**Abstract** (195 words, under ChemRxiv's limit of 500; the same text as `manuscript.tex`,
+**Abstract** (179 words, under ChemRxiv's limit of 500; the same text as `manuscript.tex`,
 with TeX removed; `make_chemrxiv.py` checks that it still matches):
 
 ```
-In a human-in-the-loop Bayesian optimization of 3D-printed tensegrity-inspired prisms, candidate unit cells for impact-absorbing architected materials, a Gaussian-process model ranked its third and final batch of nine designs before testing with a Spearman correlation of 0.82. Each evaluation was a drop test of a prism printed in one piece from polylactic acid and thermoplastic polyurethane, scored by transmissibility (a ratio of filtered peak accelerations) and a mass-weighted, timing-based rebound index. Most specimens amplified the peak shock. The final batch’s best print reached a transmissibility of 0.803, but three later copies, tested in sessions with instrument faults, read 0.91 to 0.97, so that design’s value is unconfirmed. The dominated hypervolume grew 56% over the seed batch with that print and 35% without it. The gain depends strongly on the reference point and on how rebound is measured: it is about 13% with an integrated rebound fraction computed after the campaign. Three prints of one batch put print-to-print scatter in transmissibility near 1% once sessions failing a seating or drift check were set aside, and those sessions held every large deviation. High-speed video of 27 specimens suggests that the rebound index mainly tracks stiffness, not energy absorbed.
+In a human-in-the-loop Bayesian optimization of 3D-printed tensegrity-inspired prisms, candidate unit cells for impact-absorbing architected materials, a Gaussian-process model ranked its third and final batch of nine designs before testing with a Spearman correlation of 0.82. Each evaluation was a drop test of a prism printed in one piece from polylactic acid and thermoplastic polyurethane, scored by transmissibility (a ratio of filtered peak accelerations) and a mass-weighted, timing-based rebound index. Most specimens amplified the peak shock. The final batch’s best print reached a transmissibility of 0.803, but three later copies, tested in sessions with instrument faults, read 0.91 to 0.97, so that design’s value is unconfirmed. The dominated hypervolume grew 56% over the seed batch with that print and 35% without it. The gain depends strongly on the reference point and on how rebound is measured: it is about 13% with an integrated rebound fraction computed after the campaign. Three prints of one batch put print-to-print scatter in transmissibility near 1% once sessions failing a seating or drift check were set aside, and those sessions held every large deviation.
 ```
 
 ## Authors
@@ -105,7 +105,7 @@ the person who submits; it invites the others to link theirs.
 | 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 |
 | 2 | Audrey K. Christiansen | yerdua95@byu.edu | 0009-0000-3334-5441 |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 |
-| 4 | Justin Bal | **[Justin]** | **[Justin]** |
+| 4 | Justin Bal | his BYU e-mail (Sterling has it) | leave empty |
 | 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 |
 | 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 |
 

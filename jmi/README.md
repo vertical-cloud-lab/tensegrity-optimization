@@ -66,13 +66,19 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   point (Supplementary Table 7). Weighing amdjwm, the seed specimen with no
   mass, would lower the 56% to about 49% (Section 3.2 and Supplementary
   Note 12; `results-check/amdjwm.sh`).
-- The rebound index: high-speed video of 27 specimens, three drops each,
-  suggests that on this rig it mostly tracks stiffness (issue 134). The
-  paper says so, as a suggestion, where the index is defined, in the
-  results and in the limitations. The optimizer chose batches 2 to 4 on
+- The rebound index: in high-speed video of 27 specimens of 18 designs,
+  three drops each (issue 134), the top vertex never makes the free-flight
+  hop that the index assumes, so the paper does not present the index as a
+  measure of absorbed energy. Section 2.3, the limitations and the
+  conclusions say this in one sentence each; the correlations with t180
+  are in Supplementary Note 8 only, as observations, and the paper draws
+  no reading about stiffness from them. The abstract, the cover letter
+  and the graphical abstract do not mention the video (Sterling's
+  decision of 2026-12-31). The optimizer chose batches 2 to 4 on
   its first-power form, E_reb, and the paper reports the squared form,
   I_reb, on the same rebound fraction. The video numbers come from the corrected tracking
-  (commit `dff8299`) and are recomputed by `results-check/video.sh`; the
+  (commit `dff8299`) and are recomputed by `results-check/video.sh` and
+  `results-check/video_design.py` (commit `c6b023d`); the
   first tracking (`4e4c0c2`) followed the wrong vertex and is no longer
   cited.
 - The rebound measure (added 2026-12-31): an integration re-analysis on
@@ -114,9 +120,10 @@ Text and format:
 - JMI's section order (Introduction; Materials and Methods; Results and
   Discussion; Conclusions). The old Background is now Introduction 1.1 to
   1.3, and the Discussion is part of Results and Discussion.
-- A 195-word abstract that leads with the results, as Marcus's review of
+- A 179-word abstract that leads with the results, as Marcus's review of
   2026-12-31 asked (its comment 1; Sterling approved the text on
-  2026-12-31), and six keywords.
+  2026-12-31 and later that day removed its last sentence, on the video),
+  and six keywords.
 - The prism is presented as a candidate unit cell, without lattice claims;
   the loop is called human-in-the-loop, not autonomous; the work is set
   against self-driving-lab studies, the Brown group's included. Every new

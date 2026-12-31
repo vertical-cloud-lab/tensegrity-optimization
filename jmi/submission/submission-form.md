@@ -2,7 +2,7 @@
 
 Everything the *Journal of Materials Informatics* submission form asks for,
 in the order the form asks for it, prepared on 2026-12-29 for submission on
-Thursday 2026-12-31. Items marked **[to add]** or **[confirm]** need an
+Thursday 2026-12-31. Items marked **[confirm]** need an
 author; the one-line list is in [`coauthor-summary.md`](coauthor-summary.md).
 The text here matches [`../manuscript.tex`](../manuscript.tex); if you edit
 one, edit the other.
@@ -29,9 +29,9 @@ Multi-Material 3D-Printed Tensegrity-Inspired Structures
 Running title, if asked (6 words): Bayesian Optimization of Printed
 Tensegrity Cells
 
-## Abstract (195 words; limit 250)
+## Abstract (179 words; limit 250)
 
-In a human-in-the-loop Bayesian optimization of 3D-printed tensegrity-inspired prisms, candidate unit cells for impact-absorbing architected materials, a Gaussian-process model ranked its third and final batch of nine designs before testing with a Spearman correlation of 0.82. Each evaluation was a drop test of a prism printed in one piece from polylactic acid and thermoplastic polyurethane, scored by transmissibility (a ratio of filtered peak accelerations) and a mass-weighted, timing-based rebound index. Most specimens amplified the peak shock. The final batch’s best print reached a transmissibility of 0.803, but three later copies, tested in sessions with instrument faults, read 0.91 to 0.97, so that design’s value is unconfirmed. The dominated hypervolume grew 56% over the seed batch with that print and 35% without it. The gain depends strongly on the reference point and on how rebound is measured: it is about 13% with an integrated rebound fraction computed after the campaign. Three prints of one batch put print-to-print scatter in transmissibility near 1% once sessions failing a seating or drift check were set aside, and those sessions held every large deviation. High-speed video of 27 specimens suggests that the rebound index mainly tracks stiffness, not energy absorbed.
+In a human-in-the-loop Bayesian optimization of 3D-printed tensegrity-inspired prisms, candidate unit cells for impact-absorbing architected materials, a Gaussian-process model ranked its third and final batch of nine designs before testing with a Spearman correlation of 0.82. Each evaluation was a drop test of a prism printed in one piece from polylactic acid and thermoplastic polyurethane, scored by transmissibility (a ratio of filtered peak accelerations) and a mass-weighted, timing-based rebound index. Most specimens amplified the peak shock. The final batch’s best print reached a transmissibility of 0.803, but three later copies, tested in sessions with instrument faults, read 0.91 to 0.97, so that design’s value is unconfirmed. The dominated hypervolume grew 56% over the seed batch with that print and 35% without it. The gain depends strongly on the reference point and on how rebound is measured: it is about 13% with an integrated rebound fraction computed after the campaign. Three prints of one batch put print-to-print scatter in transmissibility near 1% once sessions failing a seating or drift check were set aside, and those sessions held every large deviation.
 
 ## Keywords (6; limit 3 to 6)
 
@@ -48,7 +48,7 @@ Provo, UT 84602, USA.
 | 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 | equal contribution (1 to 3) |
 | 2 | Audrey K. Christiansen | yerdua95@byu.edu | 0009-0000-3334-5441 | equal contribution (1 to 3) |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 | equal contribution (1 to 3) |
-| 4 | Justin Bal | **[to add]** | **[to add]** | not in either equal-contribution group |
+| 4 | Justin Bal | his BYU e-mail (Sterling has it) | leave empty | not in either equal-contribution group |
 | 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 | equal contribution (5 and 6); corresponding author |
 | 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 | equal contribution (5 and 6); corresponding author; submitting author |
 
@@ -60,12 +60,15 @@ account; the ORCID’s check digit is valid. Sterling Baird gave the ORCID in ro
 his name. The ORCID in row 5 comes from Jeff Hill's public ORCID record,
 which lists BYU Mechanical Engineering and Sandia National Laboratories,
 and Crossref gives the same iD for him on his 2026 tensegrity paper
-(doi:10.3390/machines14020212); its check digit is valid, and Jeff still
-has to confirm it. Audrey Christiansen gave the e-mail and ORCID in row 2
+(doi:10.3390/machines14020212); its check digit is valid. Jeff has not
+confirmed it in this repository; it is used as the public record gives it. Audrey Christiansen gave the e-mail and ORCID in row 2
 on PR #151 (comment 8268174079, 2026-12-31); the ORCID’s check digit is
 valid. Justin Bal became an author
-on PR #151 (2026-12-30), fourth and outside the co-first group; his
-e-mail address and ORCID iD are still to add.
+on PR #151 (2026-12-30), fourth and outside the co-first group. He has
+not given an ORCID iD, so leave that field empty if the system allows it;
+his e-mail is his BYU address, which Sterling has (fallback 16 of
+[`fallbacks.md`](fallbacks.md), applied after the 4 pm cutoff on
+2026-12-31).
 
 Correspondence: Jeffrey R. Hill and Sterling G. Baird, Department of
 Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
@@ -110,21 +113,26 @@ that day, so her approval is still to come.
 
 ## Declarations (as in the manuscript)
 
-**Authors' contributions** **[draft; each author confirms; evidence in
-[`credit-draft.md`](credit-draft.md)]**
+**Acknowledgments** **[confirm: Marcus or another author confirms the
+name on PR #151; if no one does, leave this section out]**
+
+The authors thank Xavier Zaitzeff for explaining Bayesian optimization to
+the student authors and for advice on data analysis.
+
+**Authors' contributions** (evidence in [`credit-draft.md`](credit-draft.md))
 
 Conceptualization: Baird SG, Hill JR. Methodology: Madsen ME,
-Christiansen AK, Han J, Bal J **[confirm]**, Baird SG. Investigation
+Christiansen AK, Han J, Bal J, Baird SG. Investigation
 (printing and drop testing): Madsen ME, Christiansen AK, Han J.
-Validation: Christiansen AK **[confirm]**, Han J (replicate study), Bal J
-**[confirm]** (video check of the rebound measurement). Data curation:
+Validation: Christiansen AK, Han J (replicate study), Bal J
+(video check of the rebound measurement). Data curation:
 Madsen ME, Han J. Formal analysis: Baird SG, with the AI tools named
-below; Bal J **[confirm]** (high-speed video). Software and
+below; Bal J (high-speed video). Software and
 visualization: Baird SG, with the AI tools named below. Resources (drop
 tower and laboratory): Hill JR. Supervision: Hill JR, Baird SG. Project
 administration: Baird SG. Funding acquisition: Hill JR, Baird SG.
 Writing, original draft: Baird SG. Writing, review and editing: Madsen ME,
-Christiansen AK, Han J, Bal J **[confirm]**, Hill JR, Baird SG.
+Christiansen AK, Han J, Bal J, Hill JR, Baird SG.
 
 **Availability of data and materials**
 
@@ -140,10 +148,11 @@ During the preparation of this work, the authors used Claude Code, GitHub Copilo
 This work was supported by a Brigham Young University Mentored Research
 Grant awarded to J. R. Hill and S. G. Baird. The funder had no role in the
 design of the study, in the collection, analysis, or interpretation of
-data, or in the writing of the manuscript. **[Jeff or Sterling: confirm;
-JMI's author instructions, section 2.3.3.5, ask for the funder's role]**
+data, or in the writing of the manuscript.
 
-*Not to paste:* Sterling gave the first sentence on PR #151 (2026-12-31).
+*Not to paste:* Sterling gave the first sentence on PR #151 (2026-12-31),
+and confirmed there (comment 8268308552) that the funder had no role and
+that the Mentored Research Grant is the only funding.
 Jeff Hill and Sterling Baird were awarded the grant jointly in 2026, and
 the award notice gives no award number, so leave any award-number field
 in the journal's system empty. If the system asks for the funder, it is
@@ -206,8 +215,7 @@ What the project's threads show, checked on 2026-12-30:
   His first post on the repository is on 2026-09-29 ([issue #114](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/114)),
   after the Santos meeting, and the threads do not say who attended the
   October meeting with Florez-Coronel. The notes above therefore say
-  "student authors of this work", not "the student authors". **[Justin:
-  say if you met either of them]**
+  "student authors of this work", not "the student authors".
 - **Both:** neither is an author or one of the project's collaborators
   (Dotov and Gu, [issue #135](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/135)); neither is on the JMI
   boards or a guest editor of the special topic; and their OpenAlex records

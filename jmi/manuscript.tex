@@ -128,8 +128,7 @@ on how rebound is measured: it is about 13\% with an integrated rebound
 fraction computed after the campaign. Three prints of one batch put
 print-to-print scatter in transmissibility near 1\% once sessions
 failing a seating or drift check were set aside, and those sessions
-held every large deviation. High-speed video of 27 specimens suggests
-that the rebound index mainly tracks stiffness, not energy absorbed.
+held every large deviation.
 
 \medskip
 \noindent\textbf{Keywords:} Bayesian optimization, mechanical metamaterials,
@@ -263,7 +262,7 @@ workflow recommended three batches of nine designs after a seed batch
 how much of a single-print result survives a re-print
 (Section~\ref{sec:results:batches}), copies of the best print were tested
 to check its value (Section~\ref{sec:results:copies}), and high-speed
-video checked what the rebound index measures
+video tested the hop that the rebound index assumes
 (Section~\ref{sec:methods:testing}). A simulation-only benchmark compares
 the optimizer with space-filling samplers and a compass search at the
 same budget (Section~\ref{sec:results:sim}).
@@ -682,7 +681,7 @@ for later campaigns). Weighting by the specimen's weighed mass $m$
 keeps grams in the objective, because equal rebound fractions on
 specimens of different mass are not equivalent outcomes for a payload.
 We intended the index to penalize motion sent back to the payload; we
-examine below what it measures on this rig.
+test below the hop it assumes.
 We adopted $I_{\mathrm{reb}}$ after the final batch because returned
 kinetic energy scales with the square of a velocity ratio, so squaring
 the rebound fraction weights rebound the way an energy-based score
@@ -699,50 +698,21 @@ $\rho = 0.990$ between the two orderings; Supplementary Note~\siref{si:rebound})
 
 
 \paragraph{What the rebound fraction measures} The rebound fraction is
-a timing index, not a coefficient of restitution. We compared it with
-high-speed video (\SI{959}{fps}) of 27 specimens, the nine of batch 4
-and the first two prints of batch 3, three filmed drops each
-(Supplementary Note~\siref{si:rebound}). We tracked the top vertex that
-carries the accelerometer and took its rebound speed as its largest
-upward velocity within \SI{50}{ms} of impact. Only four of the 27, the
-wide, high-twist designs of batch 4, visibly deform, so the video
-suggests what the index measures rather than establishing it, and we do
-not use it to accept or reject the index. The video shows no free-flight
-hop of the kind the timing reading assumes (0.3 to \SI{5.9}{mm} high,
-starting at impact): the vertex moves with the specimen, which rides
-the carriage as the carriage rebounds off the mat at 0.62 to
-\SI{0.88}{m/s}. The vertex's peak upward speed, 0.68 to
-\SI{1.75}{m/s}, is a median 6.2 times the ballistic hop speed, and the
-campaign's rebound fraction does not rank the filmed specimens like the
-video does (Spearman $\rho = 0.37$, $p = 0.055$, or 0.12 with the rebound
-speed averaged over a \SI{20}{ms} window instead; Supplementary
-Note~\siref{si:rebound}). The measured
-$\Delta v$ also includes the carriage's rebound, which inflates it by a
-similar amount for every design. We therefore do not read
-$e_{\mathrm{reb}}$ as a rebound speed or $I_{\mathrm{reb}}$ as an
-energy; we report $e_{\mathrm{reb}}$ as the campaign measured it.
-
-The same video suggests what the index tracks instead
-(Supplementary Note~\siref{si:rebound}). The cords hold the specimen's
-feet on the base plate, so its base rides the carriage. A stiff specimen
-barely deforms and rides the carriage back up while the polyurethane mat takes the impact, so its vertex returns
-little more than the carriage's rebound. A compliant specimen deforms,
-isolates its top vertex (a lower $t_{180}$), and springs back. Across
-the 27 filmed specimens the video's ratio of rebound to arrival speed
-falls as $t_{180}$ rises (Spearman $\rho = -0.65$, $p = 0.0002$, for
-the top vertex and $-0.72$ for the center of mass), but the four
-compliant designs carry most of this trend ($\rho = -0.44$,
-$p = 0.035$, among the other 23). The campaign's own rebound fraction
-points the same way on these specimens ($\rho = -0.52$, $p = 0.006$
-against $t_{180}$). In video of replicate copies of two of the wide,
-high-twist designs, the specimens fold at impact and snap upright 40 to
-\SI{55}{ms} later with their feet still on the plate, where the
-cords hold them, so on those designs the event the pipeline takes as the second contact may be the
-tendons pulling taut rather than a landing. Together these observations
-suggest that on this rig $I_{\mathrm{reb}}$ mainly tracks stiffness and
-that the two objectives conflict through stiffness rather than through
-two separate mechanisms; more filmed specimens would be needed to
-establish it. The pipeline searches for the second contact between 15 and
+a timing index, not a coefficient of restitution. We filmed 27
+specimens of 18 designs, the nine of batch 4 and the first two prints of
+batch 3, in high-speed video (\SI{959}{fps}), three drops each (81
+drops), and tracked the top vertex that carries the accelerometer
+(Supplementary Note~\siref{si:rebound}). In none of the 81 drops did the
+vertex make the free-flight hop that the timing reading assumes (0.3 to
+\SI{5.9}{mm} high, starting at impact): it moved with the specimen,
+which rode the carriage as the carriage rebounded off the mat. The
+measured $\Delta v$ also includes the carriage's rebound. The rebound
+index is therefore not a validated measure of the energy a specimen
+absorbs, and we do not read $e_{\mathrm{reb}}$ as a rebound speed or
+$I_{\mathrm{reb}}$ as an energy; we report both as the campaign measured
+them. Supplementary Note~\siref{si:rebound} gives the tracked speeds and
+compares them with the rebound fraction and with $t_{180}$.
+The pipeline searches for the second contact between 15 and
 \SI{70}{ms} after impact (Supplementary Table~\siref{tab:si-processing}). Three of the
 35 first-print sessions have a mean $t_{\mathrm{second}}$ within
 \SI{0.7}{ms} of the start of that window (r2d2c6, drran3, and corny4,
@@ -1525,8 +1495,7 @@ over the best seed specimen. The best single print, corny7 at 0.803, is
 unconfirmed (Section~\ref{sec:results:copies}), and the next-best batch-4
 print, corny9 at 0.877, is within print-to-print scatter of the best
 seed specimen (0.893). The attenuators also score high on the rebound
-index, which the video check tentatively traces to stiffness
-(Section~\ref{sec:methods:testing}). Supplementary Note~\siref{si:drop}
+index. Supplementary Note~\siref{si:drop}
 describes a review of the objective choices that we specified in
 advance, and how the campaign responded to it.
 
@@ -1615,11 +1584,9 @@ single-print specimens, and the value of one of them, corny7, is
 unconfirmed: its copies, tested in sessions with instrument faults, read
 0.11 to 0.17 higher (Section~\ref{sec:results:copies}). The second
 objective is not a validated measure of the energy a specimen absorbs.
-Its rebound fraction assumes a ballistic hop that the filmed vertex did
-not make, four of its values are bounded by the search window, and video
-of 27 specimens suggests that on this rig the index mainly tracks
-stiffness; the sample is too small to establish what the index does
-measure (Section~\ref{sec:methods:testing}). The front and its
+Its rebound fraction assumes a ballistic hop that the top vertex did not
+make in any of the 81 filmed drops (Section~\ref{sec:methods:testing}),
+and four of its values are bounded by the search window. The front and its
 hypervolume gain also depend on how rebound is measured: the gain is
 about 13\% instead of 56\% with a rebound fraction integrated from the
 top accelerometer after the campaign, a measure that rests on
@@ -1663,11 +1630,10 @@ hypervolume grew 56\% over the Sobol seed front as measured and 35\%
 without that print, and the percentage depends strongly on the
 reference point and on how rebound is measured: with a rebound fraction
 integrated from the top accelerometer after the campaign, it is about
-13\% (Supplementary Note~\siref{si:integral}). High-speed video of 27
-specimens suggests that the
-second objective, a rebound index, mainly tracked stiffness on this rig
-rather than the energy a specimen absorbs, in which case the front's
-apparent trade-off largely reflects one property.
+13\% (Supplementary Note~\siref{si:integral}). In high-speed video of 27
+specimens the top vertex never made the free-flight hop that the second
+objective, a rebound index, assumes, so that index is not a validated
+measure of the energy a specimen absorbs.
 
 Two findings apply to other closed loops on printed hardware. First, a
 single print is weak evidence. Printing one batch's nine designs three
@@ -1700,22 +1666,24 @@ untested.
 
 \section*{Declarations}
 
+\subsection*{Acknowledgments}
+\confirm{The authors thank Xavier Zaitzeff for explaining Bayesian
+optimization to the student authors and for advice on data analysis.
+[Marcus or another author: confirm the name.]}
+
 \subsection*{Authors' contributions}
-\confirm{[Draft from the project record; the roles in violet are for Bal J
-and Christiansen AK to confirm; the evidence for each role
-is in \texttt{jmi/submission/credit-draft.md}.]}
 Conceptualization: Baird SG, Hill JR. Methodology: Madsen ME,
-Christiansen AK, Han J, \confirm{Bal J}, Baird SG. Investigation
+Christiansen AK, Han J, Bal J, Baird SG. Investigation
 (printing and drop testing): Madsen ME, Christiansen AK, Han J.
-Validation: \confirm{Christiansen AK}, Han J (replicate study),
-\confirm{Bal J} (video check of the rebound measurement). Data
+Validation: Christiansen AK, Han J (replicate study),
+Bal J (video check of the rebound measurement). Data
 curation: Madsen ME, Han J. Formal analysis: Baird SG, with the AI tools
-named below; \confirm{Bal J} (high-speed video). Software and
+named below; Bal J (high-speed video). Software and
 visualization: Baird SG, with the AI tools named below. Resources (drop
 tower and laboratory): Hill JR. Supervision: Hill JR, Baird SG. Project
 administration: Baird SG. Funding acquisition: Hill JR, Baird
 SG. Writing, original draft: Baird SG. Writing, review and editing:
-Madsen ME, Christiansen AK, Han J, \confirm{Bal J}, Hill JR, Baird SG.
+Madsen ME, Christiansen AK, Han J, Bal J, Hill JR, Baird SG.
 
 \subsection*{Availability of data and materials}
 The code and data behind this paper are public in the GitHub repository
@@ -1774,10 +1742,9 @@ content and accept full responsibility for the published material.
 
 \subsection*{Financial support and sponsorship}
 This work was supported by a Brigham Young University Mentored Research
-Grant awarded to J. R. Hill and S. G. Baird. \confirm{The funder
+Grant awarded to J. R. Hill and S. G. Baird. The funder
 had no role in the design of the study, in the collection, analysis, or
-interpretation of data, or in the writing of the manuscript. [Jeff or
-Sterling: confirm.]}
+interpretation of data, or in the writing of the manuscript.
 
 \subsection*{Conflicts of interest}
 All authors declared that there are no conflicts of interest.
