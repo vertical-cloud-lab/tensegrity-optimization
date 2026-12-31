@@ -135,8 +135,8 @@ uses the true fallback text in `submission/fallbacks.md`)
   Supplementary replicate record.
 - **Justin:** confirm your roles (evidence in `submission/credit-draft.md`);
   send your ORCID iD and e-mail; say whether you met F. A. Santos or J. E.
-  Florez-Coronel; check Sections 2.3, 3.6 and 3.7 and Supplementary Note 8
-  against your report, and its "even energy generation" (p. 5) against the
+  Florez-Coronel; check the video passages (Sections 2.3, 3.6 and 3.9 and
+  Supplementary Note 8) against your report, and its "even energy generation" (p. 5) against the
   largest filmed speed ratio, 0.39.
 - **Jeff:** confirm the ORCID iD 0000-0001-8427-0494; your roles
   (conceptualization, resources, supervision); that the funder had no role
