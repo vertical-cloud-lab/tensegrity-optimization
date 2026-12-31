@@ -62,6 +62,15 @@ Materials Informatics* special topic on metamaterials on **Thursday
    are violet drafts: methodology, validation and formal analysis of the
    high-speed video, and review and editing. Supplementary Materials 2 now
    also gives the team's posts on GitHub.
+11. *Marcus's review of the draft (PR #76, 2026-12-31; PR #152).* The top
+   sensor is held with wax inside its pocket and taped around the outside,
+   and the cord tension was not recorded (both now plain text). The main
+   text has fewer dates and less detail on the plate-1 faults (the full
+   record stays in Supplementary Note 11), and no longer mentions felt.
+   Methods says why the rebound fraction is squared and that no printed
+   batch was chosen with the squared form, why timing was used rather than
+   integration, and Path Forward names integration as the next step.
+   A violet draft says why the materials are not a design variable.
 
 **What each of you needs to confirm** (violet text in the PDF marks drafts)
 
@@ -74,10 +83,12 @@ Materials Informatics* special topic on metamaterials on **Thursday
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
   five, Audrey two, Sterling one, and the review quoted in Sterling's
   prompt S823).
-- **Marcus:** whether the IDETC 2026 extended abstract is in the
-  proceedings; two violet drafts: the sensor mounting (top sensor waxed in
-  its pocket, entrance taped, cable tied off; base sensor taped, as the
-  run notes say) and that the cord tension was not measured.
+- **Marcus:** whether the IDETC 2026 extended abstract was presented and
+  is in the ASME proceedings (its paper number or DOI if so); two violet
+  drafts: the rest of the sensor mounting (cable tied off to the fixture,
+  base sensor taped to the base plate, as the run notes say) and the reason
+  the materials are not a design variable; ask Jinkwan to weigh amdjwm
+  when he is next on campus.
 - **Audrey:** two violet drafts: the TPU nozzle before the High Flow kit
   of 2026-08-17 (0.6 mm in every slicer project and in Marcus's memory)
   and the 240 °C TPU temperature; your ORCID iD and BYU e-mail; the
