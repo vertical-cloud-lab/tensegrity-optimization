@@ -72,6 +72,15 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   (commit `dff8299`) and are recomputed by `results-check/video.sh`; the
   first tracking (`4e4c0c2`) followed the wrong vertex and is no longer
   cited.
+- The rebound measure (added 2026-12-31): an integration re-analysis on
+  issue 134 (`bf42428`), made after the campaign, recomputed every
+  specimen's rebound fraction from the top accelerometer. It keeps only
+  corny7 and drran5 of the final front and gives a hypervolume gain of
+  about 13% instead of 56%. Supplementary Note 17 gives the method, the
+  fronts, the rank agreement, the gains and the weak points (checked by
+  `results-check/integral.py`); the main text adds a sentence to the
+  hypervolume paragraph and to the limitations and keeps the campaign on
+  the index it optimized.
 - The re-processing with the SAE J211 filter corner and a wider rebound
   window was not possible: the raw captures are on Box rather than in the
   repository, batch 2 lacks manifests for seven of its nine sessions, and

@@ -50,6 +50,8 @@ and reproduce the committed outputs.
 | Supplementary Figure 6 | `fig:si-logocv` | Fig. S6 | `analysis/bo-review/plot_fixes.py`, PR 76 @ `7fce855`; top-row data copied from `analysis/cv-signal-audit/data/full-nuts-rerun/` @ `1e17c3e` | `make figure-si-surrogate` |
 | Supplementary Table 9 | `tab:si-sim-campaign` | Table S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 | Supplementary Figure 7 | `fig:si-sim-campaign` | Fig. S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
+| Supplementary Table 10 | `tab:si-integral` | (new) | Hand-typed from `jmi/results-check/integral.txt`, which `integral.py` computes from `analysis/issue-134-video-velocity/results/round8_*.csv` @ `bf42428` | `python3 jmi/results-check/integral.py > jmi/results-check/integral.txt` |
+| Supplementary Figure 8 | `fig:si-integral` | (new) | `jmi/results-check/integral.py` (writes `jmi/figures/si-integral-fronts.pdf`) @ `6e4786f`, from `bf42428` | same command |
 
 The video check (Sections 2.3, 3.6 and 3.7 and Supplementary Note 8) has no
 figure or table. `jmi/results-check/video.sh` recomputes its numbers from

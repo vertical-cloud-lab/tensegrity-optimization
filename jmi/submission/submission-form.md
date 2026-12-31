@@ -124,6 +124,8 @@ The code and data behind this paper are public in the GitHub repository <https:/
 
 - the video tracking behind the rebound check (the instrumented top vertex as re-tracked on 2026-12-05, its rebound speed as the peak and, for comparison, as a 20 ms mean, and the center-of-mass analysis): commit [`dff8299`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c), with the numbers quoted here recomputed from it by `jmi/results-check/video.sh` at commit [`846eb6b`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/846eb6b2c4bf0945360062b5babcd8a2e3d75459);
 
+- the integration re-analysis of the rebound fraction, made after the campaign (Supplementary Note 17): commit [`bf42428`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/bf4242895431df8c964019767347c3d37b919acb), with the numbers quoted here recomputed from it by `jmi/results-check/integral.py` at commit [`6e4786f`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/6e4786fcfde90f216663ccde1b8a8b1fa4937f78);
+
 - the joint-design study: commit [`2a644f5`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666);
 
 - the history of the AI prompts, posted outputs and technical discussion (Supplementary Materials 2), built from the Zenodo archive of the repository's GitHub conversations (<https://doi.org/10.5281/zenodo.25544642>) by the scripts beside it: directory `jmi/ai-history/` at commit [`4523a3f`](https://github.com/vertical-cloud-lab/tensegrity-optimization/tree/4523a3f5cbbe09604ef3212a26d97c65be90e377).
@@ -282,5 +284,5 @@ Left off on purpose:
 | [`cover-letter.pdf`](cover-letter.pdf) (or [`cover-letter.docx`](cover-letter.docx)) | Cover letter, one page |
 | figure files, if asked | `jmi/figures/overview-loop.pdf`, `figures/design-space.pdf`, `figures/analysis/transmissibility-trace-57vqhX-drop50.pdf`, `figures/bo/t3-prism-bo-front-evolution.pdf`, `figures/bo/t3-prism-bo-round4-predicted-vs-actual.pdf`, `figures/analysis/round3-three-print.png` |
 
-Counts: 6 figures and 6 tables in the main text, 7 figures and 9 tables in
+Counts: 6 figures and 6 tables in the main text, 8 figures and 10 tables in
 the Supplementary Materials, 81 references in the main reference list. Supplementary Materials 2: 400 pages, 8 tables and 2 figures, with a companion HTML file.

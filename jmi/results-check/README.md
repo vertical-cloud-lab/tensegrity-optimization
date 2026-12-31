@@ -5,7 +5,8 @@ claim. Every number below is recomputed from the committed snapshot in
 [`manuscript/data/`](../../manuscript/data/) by [`run.sh`](run.sh) (gawk only), and its output is
 [`results.txt`](results.txt). The video numbers of section 2 are recomputed by
 [`video.sh`](video.sh) from the issue 134 tracking at `dff8299` (output
-[`video.txt`](video.txt)). The replicate records are on the drop-test branch,
+[`video.txt`](video.txt)), and the check of the integration re-analysis of 2026-12-31 by
+[`integral.py`](integral.py) from `bf42428` (output [`integral.txt`](integral.txt)). The replicate records are on the drop-test branch,
 `copilot/add-drop-test-protocol-again` at `f6471ad`, in `data/drop-tests/1sne-checkin/`
 (`README.md` and `ch5-fault-and-replicates.md`).
 
@@ -136,6 +137,23 @@ treats the video as suggestive. What the paper says:
   front's growth (batch 2 almost entirely, on the $I_\mathrm{reb}$ axis) may have rewarded stiff,
   shock-amplifying specimens. Five of the nine batch-4 prints went to the tall corner the model
   predicted would rebound least; all five amplify.
+- **The front and the hypervolume gain depend on how rebound is measured** (Supplementary
+  Note 17, added 2026-12-31). Round 8 on issue 134 (`bf42428`) recomputed $e$ for every specimen
+  by integrating the top accelerometer (CH4, first peak after impact, from the video arrival
+  speed). [`integral.py`](integral.py) reproduces its fronts and gains from the committed CSVs.
+  Of the five final members only corny7 and drran5 stay; the gain is 13.4% (13.2% with one
+  arrival speed for every specimen) at (1.35, 3500 mg), against 56%. The integral ranks the 18
+  filmed first prints like the video ($\rho = 0.84$; 0.69 without the four 80° designs), the
+  campaign's index does not (0.39). Its weak points: 17 specimens take an assumed 4.62 m/s, and
+  0.1 m/s of arrival speed moves $e$ by 0.028; the filmed arrival speeds vary 0.10 m/s between
+  specimens but 0.014 m/s between clips and do not follow the base $\Delta v$; with every
+  arrival speed uncertain by 0.10 m/s only corny7 and 6lhxfy stay on the front in nearly every
+  draw and the gain spans 6.8 to 31.7%; the integral drifts (+2.9 G after the shock), so the
+  first-peak rule decides which maximum counts (515 of 630 drops have a larger one within
+  50 ms); the channels are AC-coupled, so the 1 G subtraction is uncertain (without it: ten
+  members, 21.6%); corny9 ties corny7 (2970 ± 38 against 2972 ± 36 mg). The paper keeps the
+  campaign on the index it optimized and adds one sentence each to the hypervolume paragraph
+  and the limitations.
 - **Marcus's open questions** (center of mass, $e > 1$, the integrated velocity at $r = 0.88$)
   are answered on issue 134; none of them rescues $I_\mathrm{reb}$ as an energy measure. The
   discussion there is still open, so the paper reports the index as run and keeps the limitation

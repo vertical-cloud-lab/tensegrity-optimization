@@ -28,7 +28,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
    Supplementary table of every session).
 3. *Hypervolume.* The 56% gain is 35 to 38% with corny7 at its copy readings,
    and 35% without it (new Table 4). The percentage also depends strongly on
-   the reference point (Supplementary table).
+   the reference point (Supplementary table) and on the rebound measure: integrating the top
+   accelerometer (issue 134) gives about 13% (new Supplementary Note 17).
 4. *Rebound index.* From the corrected video tracking of issue 134, video of
    27 specimens (three drops each) suggests that a low m·e² mostly marks a
    stiff specimen, not one that absorbs more energy. The campaign's rebound
@@ -88,11 +89,9 @@ Materials Informatics* special topic on metamaterials on **Thursday
   Florez-Coronel; check Sections 2.3, 3.6 and 3.7 and Supplementary Note 8
   against your report, and its "even energy generation" (p. 5) against the
   largest filmed speed ratio, 0.39.
-- **Jeff:** confirm the ORCID iD now in the form, 0000-0001-8427-0494
-  (taken from your public ORCID record); your roles (conceptualization, resources,
-  supervision, funding); the Mentored Research Grant award number and any
+- **Jeff:** confirm the ORCID iD 0000-0001-8427-0494; your roles
+  (conceptualization, resources, supervision, funding); the Mentored Research Grant award number and any
   other funding; agreement to JMI as co-corresponding author.
 - **Sterling:** submit now, or wait for a corny7 re-test; a Zenodo version
-  holding every cited commit; Justin's advice not to use the video ratio
-  (the paper calls the video suggestive); ChemRxiv only after arXiv
-  confirms the withdrawal.
+  holding every cited commit; Justin's advice not to use the video ratio; ChemRxiv only after arXiv
+  confirms the withdrawal; the proposed abstract wording.

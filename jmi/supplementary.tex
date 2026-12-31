@@ -571,7 +571,8 @@ surrogate with a proportionally larger standard error. The three prints
 of batch 3 later showed that seating and print variation limit what one
 session can claim far more than session length does, so we reserve the
 freed tower time for re-seats and repeat prints. From batch 3 on, we
-recorded three high-speed video clips (\SI{959}{fps}) per specimen; the
+recorded three high-speed video clips per specimen (\SI{959}{fps}, Sony
+RX100~IV in its high-frame-rate mode); the
 seed batch and batch 2 were not filmed. From batch 4 on, we film drops
 1, 10, and 20 so that clips pair deterministically with captures. The
 camera cannot resolve the millisecond-scale impact pulse (one to two
@@ -1442,7 +1443,7 @@ structure, and the presence of the repeat data.
 
 % -----------------------------------------------------------------------------
 \section{Simulation-Only Campaign}
-\label{si:sim-campaign}\label{si:last}
+\label{si:sim-campaign}
 % -----------------------------------------------------------------------------
 This section gives the simulator, search space, objective-pair
 selection, optimizer, baselines, and scoring behind the simulated
@@ -1614,7 +1615,194 @@ proposed the best-known denominator and the exact tests used here.
   \label{fig:si-sim-campaign}
 \end{figure}
 
+% -----------------------------------------------------------------------------
+\section{Rebound Fraction from the Integrated Accelerometer}
+\label{si:integral}\label{si:last}
+% -----------------------------------------------------------------------------
+This note reports a check made on 2026-12-31, after the campaign: the
+rebound fraction of every drop-tested specimen recomputed from the top
+accelerometer, as M.~E. Madsen asked on issue~\#134, with the method
+that J. Bal's analysis of the high-speed video settled on (commit
+\href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{bf42428}).
+The campaign chose its batches on the ballistic $e_{\mathrm{reb}}$ of
+Eq.~(\ref{ms-eq:objectives}) of the main text, which reports it as run.
+No surrogate was refit and no batch recommended on the measure here.
+
+\paragraph{Method.} For each drop, the vertical channel of the top
+accelerometer (CH4; CH3 on r2d2c9, whose sensor sat a quarter turn
+round), resampled from \SI{1.25}{MHz} to \SI{50}{kHz} without filtering
+and less \SI{1}{G}, is integrated from the first sample of the record,
+about \SI{2.8}{ms} before impact. The starting velocity is $-v_0$,
+carried forward by free fall from \SI{15}{ms} before impact, where the
+video measures it. The velocity is smoothed with a centered \SI{3.1}{ms}
+moving mean (three video frames), and the rebound speed $v_f$ is its
+first local maximum within \SI{50}{ms} after impact that is upward and
+stands at least \SI{0.02}{m/s} above the dips on either side. Then
+$e_{\mathrm{int}} = v_f/v_0$, averaged over drops 3 to 20 of each
+session, and $I_{\mathrm{int}} = m\,e_{\mathrm{int}}^2$ with the weighed
+mass, as for $I_{\mathrm{reb}}$. For the 18 filmed first prints of
+batches 3 and 4, $v_0$ is the specimen's own mean video arrival speed
+(4.49 to \SI{4.86}{m/s}). The 17 seed and batch-2 specimens have no
+tracked video and take the mean of the 27 filmed specimens,
+\SI{4.62}{m/s}. A second version uses \SI{4.62}{m/s} for every
+specimen. $t_{180}$ and the masses are the campaign's. The fronts and
+hypervolumes use the campaign's own code, which reproduces the
+published front and hypervolumes exactly from $e_{\mathrm{reb}}$. The
+plate-1 copies are left out, because the fault on the base channel left
+most of their captures without an impact
+(Supplementary Note~\ref{si:rankstability}).
+
+\paragraph{Results.} $e_{\mathrm{int}}$ is 0.19 to 0.42, a median 12
+times $e_{\mathrm{reb}}$ (0.014 to 0.063), so $I_{\mathrm{int}}$ is 697
+to \SI{3475}{mg}. Supplementary Table~\ref{tab:si-integral} and
+Supplementary Figure~\ref{fig:si-integral} give the front after batch 4
+under each measure. Of the campaign's five final members, only corny7,
+which has the lowest $t_{180}$ and so is on every front, and drran5 are
+on both integrated fronts; corny6 has the highest $e_{\mathrm{int}}$ of
+the 35. The ranks of $I_{\mathrm{int}}$ and $I_{\mathrm{reb}}$ agree
+only loosely (Spearman $\rho = 0.38$, $p = 0.024$, $n = 35$; 0.32,
+$p = 0.08$, without the four $80^\circ$ designs), and 27 of the 35
+specimens change Pareto layer. $e_{\mathrm{int}}$ falls as $t_{180}$
+rises ($\rho = -0.66$; $-0.52$ without the $80^\circ$ designs) more
+clearly than $e_{\mathrm{reb}}$ does ($\rho = -0.38$), so on this
+measure the two objectives conflict more strongly. On the 18 filmed
+first prints, $I_{\mathrm{int}}$ ranks the specimens like the video's
+$m\,(v_{\mathrm{peak}}/v_0)^2$ (Supplementary Note~\ref{si:rebound}) at
+$\rho = 0.84$, and at $\rho = 0.86$ with one $v_0$, which takes nothing
+from the video; without the four $80^\circ$ designs the values are 0.69
+and 0.74 ($n = 14$). The campaign's $I_{\mathrm{reb}}$ does not
+($\rho = 0.39$, $p = 0.11$; 0.18 without them). On the three prints of
+batch~3, the design accounts for 65\% of the variance of
+$e_{\mathrm{int}}$ (54\% with one $v_0$) and for 10\% of that of
+$e_{\mathrm{reb}}$. At a reference of $(1.35, \SI{3500}{mg})$, just
+beyond the largest $I_{\mathrm{int}}$, the hypervolume of the integrated
+front grows by 1.0, 1.7, and 10.4\% after batches 2, 3, and 4, 13.4\% in
+all (13.2\% with one $v_0$), against 15.3, 0.9, and 34.4\%, 56\% in all,
+for $I_{\mathrm{reb}}$ at $(1.35, \SI{50}{mg})$. The campaign's rule for
+its reference, just beyond the worst specimen through batch 2, puts the
+rebound coordinate at \SI{2797}{mg} and gives 12.7 and 10.3\%. The two
+hypervolumes are on different scales, so only their percentage gains
+compare, and those depend on the reference
+(Supplementary Note~\ref{si:hv} and Supplementary Table~\ref{tab:si-integral}).
+
+\begin{table}[ht]
+  \centering
+  \caption{Front after batch 4 and hypervolume (HV) gains of the 35
+    first-print specimens under three rebound measures. Members are
+    listed in order of $t_{180}$. Gains are relative to the front after
+    the previous batch, and the total is relative to the seed front.
+    ``Own $v_0$'' uses each filmed specimen's video arrival speed and
+    \SI{4.62}{m/s} for the 17 unfilmed specimens; ``one $v_0$'' uses
+    \SI{4.62}{m/s} for every specimen. The lower rows give the total
+    gain of the integrated fronts at other references.}
+  \label{tab:si-integral}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}c>{\raggedright\arraybackslash\hyphenpenalty=10000}p{5.4cm}cc@{}}
+    \toprule
+    Rebound measure & Reference & Front after batch 4 & Gains (\%) & Total (\%) \\
+    \midrule
+    $I_{\mathrm{reb}}$, as run & (1.35, 50) & corny7, corny6, drran5, drran3, r2d2c6 & 15.3, 0.9, 34.4 & 56.4 \\
+    $I_{\mathrm{int}}$, own $v_0$ & (1.35, 3500) & corny7, corny9, 6lhxfy, ajhby6, drran2, drran5, corny2 & 1.0, 1.7, 10.4 & 13.4 \\
+    $I_{\mathrm{int}}$, one $v_0$ & (1.35, 3500) & corny7, 6lhxfy, ajhby6, drran1, drran2, drran5 & 1.0, 3.6, 8.2 & 13.2 \\
+    $I_{\mathrm{int}}$, own $v_0$, \SI{1}{G} not subtracted & (1.35, 3500) & the own-$v_0$ front with r2d2c7, drran8, and r2d2c1 & 11.5, 2.2, 6.8 & 21.6 \\
+    \midrule
+    $I_{\mathrm{int}}$, own / one $v_0$ & (1.35, 2797) & & & 12.7 / 10.3 \\
+    & (1.35, 5000) & & & 15.9 / 15.8 \\
+    & (1.10, 3500) & & & 17.0 / 27.6 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize References are $(t_{180}, I)$ with $I$ in mg.
+\end{table}
+
+\paragraph{Limits.} Each of the following weakens the integrated
+fronts.
+\begin{itemize}
+\item \emph{Arrival speed.} $v_f$ falls one for one as $v_0$ rises, so
+  $e_{\mathrm{int}}$ moves by about 0.028 for each \SI{0.1}{m/s} of
+  $v_0$, as much as the spread between the nine batch-3 design means
+  (standard deviation 0.033). The 17 unfilmed specimens take an assumed
+  \SI{4.62}{m/s}. The filmed specimens' arrival speeds differ by
+  \SI{0.10}{m/s} (standard deviation) between specimens but by
+  \SI{0.014}{m/s} between a specimen's three clips, and they do not
+  follow the base accelerometer's $\Delta v$ ($\rho = -0.23$,
+  $p = 0.24$), so much of their spread may come from each specimen's
+  video scale rather than from the drop. corny2 is on the front with
+  its own $v_0$ only because its video arrival speed, \SI{4.86}{m/s}, is
+  the highest of the 27; at \SI{4.62}{m/s} its $I_{\mathrm{int}}$ is
+  \SI{1243}{mg} and it is off. If every specimen's arrival speed is
+  uncertain by \SI{0.10}{m/s}, only corny7 and 6lhxfy are on the front
+  in nearly every one of 2000 random draws (100 and 98\%); drran5,
+  drran2, corny2, corny9, and ajhby6 are on it in 48 to 73\%, and the
+  total gain spans 6.8 to 31.7\% (90\% interval).
+\item \emph{Shared arrival speed.} The comparison with the video shares
+  $v_0$ with $e_{\mathrm{int}}$. The version with one $v_0$ removes
+  that, and it agrees with the video as closely (above).
+\item \emph{First peak and drift.} The integrated velocity drifts
+  upward after the shock: 80 to \SI{100}{ms} after impact, when the
+  specimen is nearly at rest, it reads $+2.50 \pm \SI{0.42}{m/s}$, an
+  average offset of \SI{+2.9}{G} that is not constant and so cannot be
+  removed (commit \href{\repo/tree/dff8299}{dff8299}). The method reads
+  the first peak because it comes before most of that drift. That peak
+  lies more than \SI{0.02}{m/s} below the largest velocity within
+  \SI{50}{ms} on 515 of the 630 drops of the 35 specimens, so the rule
+  decides which local maximum counts: reading the largest velocity
+  instead gives the front corny7, corny9, 6lhxfy, bag26v, and corny2,
+  and on bag26v, corny3, and corny5 the rule alternates between two
+  candidate peaks. On the 18 filmed specimens the integrated peak exceeds
+  the video's by $0.28 \pm \SI{0.12}{m/s}$ (37\% on the $40^\circ$
+  designs, 15\% on the $80^\circ$ designs), which raises
+  $e_{\mathrm{int}}$ by 0.06.
+\item \emph{The \SI{1}{G} baseline.} The channels are AC-coupled and
+  IEPE-powered (Supplementary Note~\ref{si:drop}), so they do not
+  register the static \SI{1}{G} that the method subtracts, and each
+  record starts only \SI{2}{ms} before the trigger, with no quiet stretch
+  from which to set a baseline. Without the subtraction the front has
+  ten members and the total gain is 21.6\%. The late peaks, 23 to
+  \SI{38}{ms} after impact on the $80^\circ$ designs and 6lhxfy, move
+  most.
+\item \emph{A tie.} corny9 is on the front with its own $v_0$ by
+  \SI{1}{mg}: $2970 \pm \SI{38}{mg}$ against corny7's
+  $2972 \pm \SI{36}{mg}$ (standard errors over 18 drops).
+\item \emph{What is measured.} A more accurate rebound speed of the top
+  vertex, by integral or by video, would still mostly reflect stiffness
+  on this rig, because the carriage's rebound off the mat drives the
+  vertex (Supplementary Note~\ref{si:rebound}).
+\end{itemize}
+
+\paragraph{What this shows.} The final front and the hypervolume gain
+depend on how rebound is measured. On the integrated measure, which
+ranks the filmed specimens like the video and repeats from print to
+print, the batches the model recommended raised the hypervolume by about
+13\% rather than 56\%, and only corny7 and drran5 are on all three
+fronts. That measure has its own unchecked assumptions, the arrival
+speed and the peak rule above all, and the campaign did not optimize it,
+so what the optimizer would have recommended on it is unknown. The
+per-specimen and per-drop values are in
+\texttt{results/\allowbreak round8\_*.csv} under
+\texttt{analysis/\allowbreak issue-134-video-velocity/} at commit
+\href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{bf42428}, and
+\texttt{jmi/\allowbreak results-check/\allowbreak integral.py} recomputes
+every number in this note and draws Supplementary
+Figure~\ref{fig:si-integral} from them.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/si-integral-fronts.pdf}
+  \caption{The 35 first-print specimens and the front after batch 4
+    under three rebound measures. (a) The campaign's index, as run
+    (main text, Fig.~\ref{ms-fig:front-evolution}). (b) The integrated
+    index with each filmed specimen's video arrival speed and
+    \SI{4.62}{m/s} for the 17 unfilmed specimens. (c) The integrated
+    index with \SI{4.62}{m/s} for every specimen. Light line: the seed
+    front; dark line: the front after batch 4. Each title gives the
+    total hypervolume gain over the seed front at its reference. The
+    integrated values are about 12 times the campaign's in $e$ and are
+    plotted on their own scale.}
+  \label{fig:si-integral}
+\end{figure}
+
 \clearpage
+\enlargethispage{3\baselineskip}
 
 \printbibliography[title=References]
 

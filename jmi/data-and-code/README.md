@@ -27,7 +27,7 @@ it:
 | Simulators and the simulation-only campaign | `copilot/explore-simulations-for-tensegrity` @ `94e53a8` | No |
 | Video tracking behind the rebound check (issue 134, the instrumented vertex re-tracked in December 2026; the first tracking at `4e4c0c2` followed the wrong vertex and is no longer cited) | `dff8299` (no PR) | No |
 | Joint study (Supplementary Figure 1) | `copilot/explore-joint-design-for-petg-tpu` @ `2a644f5` | No |
-| JMI results check, redrawn Figure 1 panel, graphical abstract | this branch @ `6dcaa96`; the video check (`results-check/video.sh`) @ `846eb6b` | No |
+| JMI results check, redrawn Figure 1 panel, graphical abstract | this branch @ `6dcaa96`; the video check (`results-check/video.sh`) @ `846eb6b`; the integration check (`results-check/integral.py`) @ `6e4786f`, from `bf42428` | No |
 | Raw accelerometer captures (about 17 GB) | public BYU Box folders, listed in `box-ids.json` manifests @ `f6471ad` | No |
 | High-speed videos (about 56 GB) | BYU Box | No |
 

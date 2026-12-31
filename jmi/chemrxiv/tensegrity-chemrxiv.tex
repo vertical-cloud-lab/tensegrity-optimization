@@ -1103,7 +1103,17 @@ coordinate of the reference at 1.20 instead of 1.35, the gain as
 measured is 91\% (53\% without corny7), and at 1.10 it is 170\% (96\%)
 (Supplementary Table~\siref{tab:si-hv-reference}). We therefore give absolute
 hypervolumes at a stated reference and read them as a description of
-this campaign's front, not as a measure of optimizer efficiency.
+this campaign's front, not as a measure of optimizer efficiency. The
+front and the gain also depend on how rebound is measured. In a check
+made after the campaign, recomputing every specimen's rebound fraction
+by integrating the top accelerometer kept only corny7 and drran5 of the
+five final members, and on that measure the hypervolume grew about 13\%
+over the seed front rather than 56\%
+(Supplementary Note~\siref{si:integral}). The integrated measure ranks
+the filmed specimens more like the video does than the campaign's index,
+but it rests on an assumed arrival speed for the 17 unfilmed specimens
+and on a peak read from a drifting integral, so we report the campaign
+on the index it optimized.
 
 \begin{table*}[!tbp]
   \centering
@@ -1683,7 +1693,12 @@ of 27 specimens, three drops each, suggests that on this rig the index
 mainly tracks stiffness. The front's rebound axis is therefore not a
 measure of energy absorbed by the specimen, and the campaign did not
 optimize energy absorption. The video sample is too small to establish
-what the index does measure. The elastic cords that held each specimen
+what the index does measure. The front and its hypervolume gain also
+depend on how rebound is measured: a re-analysis after the campaign
+that integrated the top accelerometer moved three of the five final
+members and gave a gain of about 13\% instead of 56\%, and that measure
+rests on assumptions of its own that we could not check
+(Supplementary Note~\siref{si:integral}). The elastic cords that held each specimen
 on the base plate wrap around its bottom vertices and the lower ends of
 the diagonal tendons, so the way they were tied may add to the
 seating-to-seating scatter and shift the timing of the second
@@ -1837,6 +1852,12 @@ can be browsed at \texttt{\repo/tree/}\textit{commit}:
     with the numbers quoted here recomputed from it by
     \texttt{jmi/\allowbreak results-check/\allowbreak video.sh} at commit
     \href{\repo/tree/846eb6b2c4bf0945360062b5babcd8a2e3d75459}{\texttt{846eb6b}};
+  \item the integration re-analysis of the rebound fraction, made after
+    the campaign (Supplementary Note~\siref{si:integral}): commit
+    \href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{\texttt{bf42428}},
+    with the numbers quoted here recomputed from it by
+    \texttt{jmi/\allowbreak results-check/\allowbreak integral.py} at commit
+    \href{\repo/tree/6e4786fcfde90f216663ccde1b8a8b1fa4937f78}{\texttt{6e4786f}};
   \item the joint-design study: commit
     \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}};
   \item the history of the AI prompts, posted outputs and technical
