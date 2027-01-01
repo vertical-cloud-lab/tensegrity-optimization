@@ -56,9 +56,12 @@ Initials", which is the form the manuscript uses.
    on PR #76 (2026-12-30). Madsen had named `ctrhjk` as Jinkwan on PR #76
    (2026-12-29), and the drop-tower SOP commit `be4fbdd` carries the trailer
    "Jinkwan Han" with that account.
-2. Equal contributions: the author line keeps the two groups of the
-   November 2026 draft (Madsen, Christiansen and Han; Hill and Baird). Keep
-   them? Justin Bal, an author since 2026-12-30, is in neither.
+2. Equal contributions: the November 2026 draft marked two groups
+   (Madsen, Christiansen and Han; Hill and Baird). Sterling removed the
+   marker for Hill and Baird on PR #151 (comment 8274959976, 2027-01-01), so
+   the author line now marks only Madsen, Christiansen and Han as equal
+   contributors, and Hill and Baird remain the corresponding authors.
+   Justin Bal, an author since 2026-12-30, is not in the group.
 3. Should the student who did the video analysis of the rebound
    ([#134](https://github.com/vertical-cloud-lab/tensegrity-optimization/issues/134))
    be named? Sterling first decided on PR #151 (2026-12-30) to thank

@@ -48,9 +48,9 @@ Provo, UT 84602, USA.
 | 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 | equal contribution (1 to 3) |
 | 2 | Audrey K. Christiansen | yerdua95@byu.edu | 0009-0000-3334-5441 | equal contribution (1 to 3) |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 | equal contribution (1 to 3) |
-| 4 | Justin Bal | his BYU e-mail (Sterling has it) | 0009-0001-4300-1535 | not in either equal-contribution group |
-| 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 | equal contribution (5 and 6); corresponding author |
-| 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 | equal contribution (5 and 6); corresponding author; submitting author |
+| 4 | Justin Bal | his BYU e-mail (Sterling has it) | 0009-0001-4300-1535 | not in the equal-contribution group |
+| 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 | corresponding author |
+| 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 | corresponding author; submitting author |
 
 Marcus Madsen gave the e-mail and ORCID in row 1 on PR #76 (2026-12-29); the ORCID’s
 check digit is valid. Jinkwan Han gave the e-mail and ORCID in row 3 on

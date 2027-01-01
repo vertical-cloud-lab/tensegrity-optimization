@@ -72,8 +72,8 @@ AUTHORS = [  # (name, marks before the affiliation number)
     ("Audrey K. Christiansen", "*"),
     ("Jinkwan Han", "*"),
     ("Justin Bal", ""),
-    ("Jeffrey R. Hill", r"\dag,\ddag"),
-    ("Sterling G. Baird", r"\dag,\ddag"),
+    ("Jeffrey R. Hill", r"\dag"),
+    ("Sterling G. Baird", r"\dag"),
 ]
 AFFIL = "Department of Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA"
 CORRESPONDING = [  # (name, e-mail, ORCID iD)

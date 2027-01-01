@@ -96,8 +96,8 @@ In a human-in-the-loop Bayesian optimization of 3D-printed tensegrity-inspired p
 ## Authors
 
 In this order, all at the Department of Mechanical Engineering, Brigham Young University,
-Provo, UT 84602, USA. Marcus, Audrey and Jinkwan contributed equally, as did Jeff and
-Sterling; Jeff and Sterling are the corresponding authors. ChemRxiv needs an ORCID iD only for
+Provo, UT 84602, USA. Marcus, Audrey and Jinkwan contributed equally; Jeff and Sterling are
+the corresponding authors. ChemRxiv needs an ORCID iD only for
 the person who submits; it invites the others to link theirs.
 
 | # | Name | E-mail | ORCID |
