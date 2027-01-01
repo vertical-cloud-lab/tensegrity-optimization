@@ -146,9 +146,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
 **What each of you needs to confirm** (the 4 pm fallbacks in
 `submission/fallbacks.md` are applied, and no violet text is left)
 
-- **Everyone:** read the PDF and say you approve submission (the cover letter
-  says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
-  your roles; answer what you can of the reviewer questions at the end of
+- **Everyone:** read the PDF and say you approve submission and a ChemRxiv
+  preprint under CC BY 4.0; check your roles; answer what you can of the reviewer questions at the end of
   `submission/reviewer-read.md`. So far Sterling, Jinkwan, Marcus and
   Justin have approved the submission in writing (PR #151); Audrey is still
   editing, and Jeff has not approved it.
@@ -180,9 +179,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
   roles (conceptualization, resources, supervision, funding acquisition);
   agreement to JMI as co-corresponding author. Sterling confirmed the
   funder sentence.
-- **Sterling:** whether to wait for Audrey's and Jeff's approvals (the
-  cover letter says all authors approved); Audrey's question on the
-  abstract's corny7 caveat; submit now, or wait for a corny7 re-test; a
+- **Sterling:** whether to wait for Audrey's and Jeff's approvals;
+  Audrey's question on the abstract's corny7 caveat; submit now, or wait for a corny7 re-test; a
   Zenodo version holding every cited commit; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form;
   Xavier Zaitzeff's agreement to be named in the Acknowledgments, if he has

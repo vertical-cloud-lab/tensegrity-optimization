@@ -74,10 +74,10 @@ cutoff on 2026-12-31).
 Correspondence: Jeffrey R. Hill and Sterling G. Baird, Department of
 Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 
-*Not to paste:* the cover letter says that all authors have approved this
-submission. In this repository, Sterling Baird (PR #151, comment
+*Not to paste:* the cover letter makes no statement about the authors'
+approval. In this repository, Sterling Baird (PR #151, comment
 8259298080), Jinkwan Han (PR #151, comment 8266441126) and Marcus Madsen
-(PR #151, comment 8267154486) approved it in writing on 2026-12-31, and
+(PR #151, comment 8267154486) approved the submission in writing on 2026-12-31, and
 Justin Bal (PR #151, comment 8271219738) on 2027-01-01, in the words "I
 approve the manuscript." Jinkwan's and Marcus's approvals name the JMI
 submission; none of the three mentions the ChemRxiv preprint. Audrey

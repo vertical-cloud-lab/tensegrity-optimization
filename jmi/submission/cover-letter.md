@@ -59,7 +59,7 @@ An extended abstract of early campaign results (IDETC2026-196415) was
 presented on 25 August 2026 at the ASME IDETC-CIE 2026 conference in Houston,
 Texas, USA; it was a presentation-only submission and is not in the
 conference proceedings. The manuscript is not under consideration
-elsewhere, and all authors have approved this submission. AI tools were
+elsewhere. AI tools were
 integral to how this work was done. Under our direction, coding agents wrote
 most of the analysis and figure code and drafted text, and we checked their
 output. We disclose this under the journal's policy on methodological use of
