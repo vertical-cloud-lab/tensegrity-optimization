@@ -137,7 +137,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
    name Sterling confirmed that evening. The other fallbacks are applied:
    Justin's and Audrey's roles are plain text, the form gives Justin's BYU
    e-mail and no ORCID iD, and Jeff's iD as his public record gives it.
-19. *Audrey's edits (PR #151, 2027-01-01).* Her 41 comments on pp. 1 to 8
+19. *Audrey's edits (PR #151, 2027-01-01).* All 41 comments on pp. 1 to 8
    are in, with three corrections: PLA and TPU do not adhere well (the
    joint holds the cables), both nozzles were 0.6 mm because they must
    match, and bubbles appear in all tendons. "Make" is now "Fabricate".
@@ -178,7 +178,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
   agreement to JMI as co-corresponding author. Sterling confirmed the
   funder sentence.
 - **Sterling:** whether to wait for Audrey's approval (the cover letter
-  says all authors approved); her question on the abstract's corny7
+  says all authors approved); Audrey's question on the abstract's corny7
   caveat (PR #151); submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form;
