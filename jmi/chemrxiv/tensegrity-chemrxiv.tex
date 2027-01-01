@@ -112,7 +112,7 @@ suspended within a continuous network of tension members. Their defining
 trait is that no two rigid members contact one another, yielding lightweight assemblies with
 high strength-to-weight ratios and tunable nonlinear mechanical
 responses~\citep{skelton2009tensegrity, sultan2009tensegrity}. These
-properties have made tensegrity attractive from
+properties have made tensegrity attractive for uses ranging from
 metamaterial unit cells~\citep{amendola2014experimental,
 zhang2018tensegrity, fraternali2015tensegrity} to compliant impact-absorbing
 robots developed for planetary landing~\citep{agogino2018superball,
@@ -123,7 +123,7 @@ under drop-weight impact~\citep{pajunen2019design}. Throughout this paper,
 we use \emph{tensegrity-inspired} to refer to printable cells that borrow
 the geometry of traditional tensegrity structures without the defining
 mechanical conditions of pretensioned members, or cables, associated
-with classical tensegrity. In our specimens, the 3D printed cables are
+with classical tensegrity. In our specimens, the 3D-printed cables are
 not tensioned as in a true tensegrity structure. Additionally, the
 flexible cables share a junction within the vertices of each rigid
 strut. Therefore, we do not claim our specimens to be classical
@@ -146,7 +146,7 @@ lattice is future work (Section~\ref{sec:discussion:forward}).
 
 Multi-material fused-deposition modeling (FDM) can be used to pair a
 rigid polymer and a soft elastomer within the same part. It has been
-used to fabricate energy absorbers which consist of both soft and rigid
+used to fabricate energy absorbers that consist of both soft and rigid
 portions, including thick-panel origami composites composed of
 polylactic acid (PLA) panels and thermoplastic polyurethane (TPU)
 hinges~\citep{ye2023multimaterial}, as well as honeycombs of
@@ -386,7 +386,7 @@ and PLA because it is light and inexpensive to use and to prototype
 with. PLA and TPU do not adhere well to each other, so the TPU cables
 that meet at a vertex are joined to one another and held in place by the
 PLA strut end (Section~\ref{sec:methods:fabrication}).
-From batch 3 the search varies how the two materials print,
+From batch 3, the search varies how the two materials print,
 through the infill densities and filament settings below, but not the
 materials themselves.
 
@@ -429,7 +429,7 @@ thin TPU cables print near solid, this did not hold printed grams
 constant. The tested seed specimens weighed \SIrange{18.50}{22.04}{g}
 (coefficient of variation, CV, 5.5\%) and the batch-2 specimens weighed
 \SIrange{17.91}{23.47}{g} (CV 8.7\%), so the surrogate carries each
-specimen's weighed mass (Section~\ref{sec:methods:bo}). From batch 3 a
+specimen's weighed mass (Section~\ref{sec:methods:bo}). From batch 3, a
 calibrated printed-mass model (Supplementary Note~\siref{si:mass}) let the
 projection hold \emph{printed} mass at \SI{20.23}{g}, the mass of the
 printed reference specimen. Batches 3 and 4 came in 0.2 to \SI{0.6}{g}
@@ -555,7 +555,7 @@ experiment over three candidate mat arrangements, and it did not
 measurably compact over 100-drop sessions. We monitored
 rig health through the impact velocity change $\Delta v$ recovered from
 the base accelerometer. Over an uninterrupted 100-drop session (one
-specimen's consecutive drops in a single seating) its
+specimen's consecutive drops in a single seating), its
 coefficient of variation was 0.54\% with no drift, and we checked every
 campaign session against this baseline (Supplementary Note~\siref{si:drop}).
 
@@ -689,7 +689,7 @@ The pipeline searches for the second contact between 15 and
 \SI{0.7}{ms} of the start of that window (r2d2c6, drran3, and corny4,
 which hold the three lowest $I_{\mathrm{reb}}$ values, 3.9 to
 \SI{4.1}{mg}), and one sits within \SI{0.9}{ms} of its end (drran1).
-For these four sessions the rebound fraction is bounded by the search
+For these four sessions, the rebound fraction is bounded by the search
 window rather than measured.
 
 \paragraph{Session diagnostics and replication} The within-session
@@ -729,7 +729,7 @@ recoverable from them; a planned quasi-static campaign will supply them
 
 The loop maintains a Gaussian-process surrogate over the design space of
 Section~\ref{sec:methods:parameterization}. After each round of
-experiments we refit it and maximize an acquisition function to
+experiments, we refit it and maximize an acquisition function to
 recommend the next batch. The loop is closed by people, not by
 automation: the model recommends each batch, and we lay out and print
 the plate, remove the supports, weigh and label each specimen, seat it
@@ -770,10 +770,10 @@ hyperparameters tends to improve uncertainty quantification at the small
 sample sizes of physical campaigns, and we make no claim that it
 outperforms a point-estimated GP here (Section~\ref{sec:results:audits}).
 Inputs are normalized to the unit cube and outputs standardized. We
-supply each observation's noise as a fixed variance. For $t_{180}$ it is
+supply each observation's noise as a fixed variance. For $t_{180}$, it is
 the squared standard error of the stabilized mean,
 $\sigma_t^2 = s_{\mathrm{drop}}^2 / n_{\mathrm{drops}}$. For
-$I_{\mathrm{reb}}$ it adds two relative errors in quadrature,
+$I_{\mathrm{reb}}$, it adds two relative errors in quadrature,
 $(\sigma_I/I_{\mathrm{reb}})^2 = (2\sigma_e/e_{\mathrm{reb}})^2 +
 (\sigma_m/m)^2$, where $\sigma_e$ is the standard error of the session's
 mean rebound fraction and $\sigma_m = \SI{0.457}{g}$, the standard
@@ -790,7 +790,7 @@ observed design and sampling a new one under heteroscedastic
 noise~\citep{vanbeek2021batchnoise}; in this campaign a fixed replication
 rule made it.
 Because the variances are supplied as known, no inferred noise term
-absorbs replicate disagreement and the fit must explain it through the
+absorbs replicate disagreement, and the fit must explain it through the
 inputs. Section~\ref{sec:results:audits} shows what that cost in
 held-out skill. The third print of batch 3 was tested after the last
 refit reported here and has not entered the fit.
@@ -818,7 +818,7 @@ independent random draws. Optimization then proceeds in batches of
 $q = 9$ prints, one build plate per batch. We report three
 model-recommended batches (trials 10 to 18, 28 to 36, and 37 to 45;
 trials 19 to 27 were a draft of batch 3 that we regenerated before
-printing). From batch 3 the four
+printing). From batch 3, the four
 filament settings take one quasi-random point per batch, so they are
 confounded with batch and we report them as unidentified. We archive
 the random seeds, the full experiment state, and the recommendation
@@ -1165,7 +1165,7 @@ sessions leaves 21 of the 27. One mean per design plus one offset per
 print fits them with a residual standard deviation of 0.0087 in
 $t_{180}$ (10 degrees of freedom), an order of magnitude above the
 within-session standard errors the surrogate ingests (median 0.0006).
-Over the screened sessions the intraclass correlation of $t_{180}$, the
+Over the screened sessions, the intraclass correlation of $t_{180}$, the
 share of its variance that lies between designs, is 0.58, against 0.06
 with every session included. Most of that design signal comes from trial
 35. The other eight design means, adjusted for the print offsets, span
@@ -1176,7 +1176,7 @@ agree poorly (Spearman $\rho$ of 0.08, 0.67, and 0.20 between pairs of
 prints). The frozen batch-3 predictions rank the nine design means with
 $\rho = 0.75$ ($p = 0.02$) after adjusting each mean for the print
 offsets and $\rho = 0.55$ ($p = 0.12$) without that adjustment.
-$I_{\mathrm{reb}}$ repeats far less well. For each design the largest of
+$I_{\mathrm{reb}}$ repeats far less well. For each design, the largest of
 its three values is 1.9 to 8.3 times the smallest, the rank correlations
 between prints are $-0.18$, 0.25, and 0.33, and the scatter between
 prints (standard deviation \SI{17.0}{mg}) exceeds the spread of the
@@ -1230,11 +1230,11 @@ intend: black rather than white PLA, 0.5 to \SI{0.9}{g} more mass (the
 corny7 copies weigh 20.23 to \SI{20.27}{g} against \SI{19.62}{g}), and
 a test day five weeks later. We tested the nine plate-1 copies in one
 evening (Table~\ref{tab:copies}), and two instrument faults affected
-it. For one hour an intermittent connection in the base accelerometer's
+it. For one hour, an intermittent connection in the base accelerometer's
 cable mistimed most captures, which left two valid drops each for two
 of the corny7 copies. Separately, every session on the six corny7 and
 corny8 copies showed a knocking top-vertex sensor, which reads the
-transmissibility high and fails the seat gauge. Within those sessions
+transmissibility high and fails the seat gauge. Within those sessions,
 $t_{180}$ rises with the per-drop gauge, by 0.092 per unit of gauge.
 The cable then failed, and drop testing stopped with plates 2 and 3
 untested. We will test them as soon as the drop tower is approved for
@@ -1296,7 +1296,7 @@ first print in PLA color, mass, and
 test day, and the first print was never dropped again beside them. The
 replicate plan, written before any copy was printed, sends a specimen
 more than three print-to-print standard deviations from its design
-median back for a re-seat. On plate 1 that specimen is the first print
+median back for a re-seat. On plate 1, that specimen is the first print
 of corny7, 0.09 to 0.14 below the design-level readings of its copies
 (0.895 to 0.940, Table~\ref{tab:copies}). If those readings hold, it
 is the third single-print extreme in this campaign to move toward the
@@ -1330,7 +1330,7 @@ pair of batch-3 prints held out together, at the full NUTS budget). The
 $t_{180}$ MAPE is 4.8\% with Spearman $\rho_s = +0.32$ (two-sided
 permutation $p = 0.036$), but the held-out predictions stay near the
 pooled mean, with about a third of the measured spread
-(Supplementary Figure~\siref{fig:si-logocv}). For $E_{\mathrm{reb}}$ the MAPE is 38.8\%
+(Supplementary Figure~\siref{fig:si-logocv}). For $E_{\mathrm{reb}}$, the MAPE is 38.8\%
 and $\rho_s = -0.40$ ($p = 0.008$). These rank correlations need a
 reference: a predictor that returns each fold's training mean scores
 $\rho_s = -0.87$ for $t_{180}$ and $-0.79$ for $E_{\mathrm{reb}}$ on the
@@ -1353,7 +1353,7 @@ batch 4 before they were tested
 from the noise model rather than from a lack of signal. The campaign
 fits take each specimen's within-session standard error as a known noise
 variance, while prints of one design differ by an order of magnitude
-more. To explain those differences the fit leans on the one input that
+more. To explain those differences, the fit leans on the one input that
 differs between reprint twins, their weighed mass. Fitted to all 44
 specimens, it gives printed mass the largest share of the model
 sensitivity, at a length scale of 0.04 of the unit cube for $t_{180}$
@@ -1384,7 +1384,7 @@ Table~\ref{tab:batch-results} reports.
 transmissibility fell from $r = 0.82$ over the eight mapped seed
 specimens to $0.12$ over all 53 specimens with a weighed mass ($r^2 = 0.01$), so the
 seed correlation did not persist once printed mass was held near
-constant. Within batch 4 the two correlate strongly
+constant. Within batch 4, the two correlate strongly
 ($r = 0.85$), but there the wide, high-twist family printed at 19.45 to
 \SI{19.64}{g} and the tall, low-twist family at 20.15 to
 \SI{20.58}{g}, so printed mass follows the design family.
@@ -1449,7 +1449,7 @@ means span 0.803 to 1.334, far beyond the within-session scatter, and
 the three prints of batch 3 put the standard deviation of a single
 specimen at about 0.009 between clean seatings
 of different prints.
-At this scale and rate most printed prisms
+At this scale and rate, most printed prisms
 \emph{amplify} the peak shock reaching their top vertex (26 of the 36
 first-print specimens), so the useful question became which corner of
 the design space crosses into attenuation. Batch 4 answered it with four
@@ -1521,7 +1521,7 @@ should replace the timing-based index before the next batch.
 Integrating the top accelerometer, as in the re-analysis of
 Supplementary Note~\siref{si:integral}, is the nearest candidate,
 because it follows the video more closely than the timing index. Before
-it replaces that index it needs the arrival speed measured on every drop
+it replaces that index, it needs the arrival speed measured on every drop
 rather than assumed, a bound on the drift of the integral, and a check
 against video of whether a correction factor is needed. The next
 step toward a metamaterial is to tile the best cells into small
@@ -1594,7 +1594,7 @@ without that print, and the percentage depends strongly on the
 reference point and on how rebound is measured: with a rebound fraction
 integrated from the top accelerometer after the campaign, it is about
 13\% (Supplementary Note~\siref{si:integral}). In high-speed video of 27
-specimens the top vertex never made the free-flight hop that the second
+specimens, the top vertex never made the free-flight hop that the second
 objective, a rebound index, assumes, so that index is not a validated
 measure of the energy a specimen absorbs.
 
@@ -1659,7 +1659,7 @@ captures are on public Brigham Young University Box folders, listed in
 the manifests committed with each session (batch~2
 has manifests for two of its nine sessions); the videos are available
 from the corresponding authors on request.
-Before publication we will archive on Zenodo a version that includes all
+Before publication, we will archive on Zenodo a version that includes all
 of the cited commits, and the raw captures as a separate dataset.
 
 \subsection*{AI and AI-assisted tools statement (Declaration of Generative AI Use)}
@@ -1673,7 +1673,7 @@ reviewed their output at every step. Claude Code (Anthropic) ran mostly
 as a GitHub Action, from
 June to December 2026, and in local command-line sessions from September
 to December 2026, with the models Claude Opus 4.8, Opus 5, Opus 5.5,
-Fable 5, Fable 5.1, and Fable 5.2. In December 2026 it also recomputed the
+Fable 5, Fable 5.1, and Fable 5.2. In December 2026, it also recomputed the
 hypervolume, ranking, and replicate numbers reported here from the
 archived data, audited the manuscript, and drafted the text revisions
 made in December 2026

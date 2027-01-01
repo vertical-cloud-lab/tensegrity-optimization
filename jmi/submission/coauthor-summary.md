@@ -10,7 +10,7 @@ header-includes:
 
 # Tensegrity paper for JMI: what changed and what you need to confirm
 
-Prepared 2026-12-29, updated 2026-12-31, for submission to the *Journal of
+Prepared 2026-12-29, updated 2027-01-01, for submission to the *Journal of
 Materials Informatics* special topic on metamaterials on **Thursday
 2026-12-31**. Files: `jmi/` on the branch `claude/jmi-ai-history-20261229`
 (PR #151): `manuscript.pdf`, `supplementary.pdf`, `submission/cover-letter.pdf`.
@@ -110,9 +110,9 @@ Materials Informatics* special topic on metamaterials on **Thursday
    under Funding acquisition.
 15. *Marcus's answers (PR #151, 2026-12-31 evening).* The top sensor's
    cable was draped over a lever box on the wall for consistent slack, not
-   tied off. PLA and TPU were chosen because they adhere well to each
-   other, TPU 85A over the harder 90A and 95A for its material properties,
-   and PLA because it is light and inexpensive. The TPU nozzle was 0.6 mm
+   tied off. TPU 85A was chosen over the harder 90A and 95A for its
+   material properties, and PLA because it is light and inexpensive
+   (adhesion: see item 19). The TPU nozzle was 0.6 mm
    before and after the High Flow kit. All three are plain text now. The
    cover letter gives the IDETC talk (IDETC2026-196415, Houston, on
    25 August 2026) and says it is not in the proceedings, which a check
@@ -137,6 +137,10 @@ Materials Informatics* special topic on metamaterials on **Thursday
    name Sterling confirmed that evening. The other fallbacks are applied:
    Justin's and Audrey's roles are plain text, the form gives Justin's BYU
    e-mail and no ORCID iD, and Jeff's iD as his public record gives it.
+19. *Audrey's edits (PR #151, 2027-01-01).* Her 41 comments on pp. 1 to 8
+   are in, with three corrections: PLA and TPU do not adhere well (the
+   joint holds the cables), both nozzles were 0.6 mm because they must
+   match, and bubbles appear in all tendons. "Make" is now "Fabricate".
 
 **What each of you needs to confirm** (the 4 pm fallbacks in
 `submission/fallbacks.md` are applied, and no violet text is left)
@@ -153,10 +157,11 @@ Materials Informatics* special topic on metamaterials on **Thursday
   five, Audrey two, Sterling one, and the review quoted in Sterling's
   prompt S823).
 - **Marcus:** your answers are all in (item 15), and you approved the
-  submission. Not blocking: say whether you also approve the ChemRxiv
+  submission. Check the materials sentence in Section 2.1 (item 19).
+  Not blocking: say whether you also approve the ChemRxiv
   preprint, and ask Jinkwan to weigh amdjwm when he is next on campus.
-- **Audrey:** your temperature, nozzle, e-mail and ORCID answers are in
-  (item 17). Still open: send your edits and approve the submission. Your
+- **Audrey:** your answers (item 17) and your edits to pp. 1 to 8 (item
+  19) are in. Still open: any further edits, and your approval. Your
   Validation role (you printed the replicate plates) is plain text under
   the fallback; say if it is wrong.
 - **Jinkwan:** your answers are all in (item 16), and you approved the
@@ -172,8 +177,9 @@ Materials Informatics* special topic on metamaterials on **Thursday
   roles (conceptualization, resources, supervision, funding acquisition);
   agreement to JMI as co-corresponding author. Sterling confirmed the
   funder sentence.
-- **Sterling:** whether to wait for Audrey's edits and approval (the cover
-  letter says all authors approved); submit now, or wait for a corny7 re-test; a Zenodo version
+- **Sterling:** whether to wait for Audrey's approval (the cover letter
+  says all authors approved); her question on the abstract's corny7
+  caveat (PR #151); submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form;
   Xavier Zaitzeff's agreement to be named in the Acknowledgments, if he has
