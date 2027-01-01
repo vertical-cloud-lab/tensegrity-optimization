@@ -1,0 +1,159 @@
+# amdjwm: t180 = 0.9804953200642735, e_reb = 0.029617813670512614, no weighed mass
+# I_reb = 1000 m e^2 = 0.8772 mg per gram of mass
+# weighed seed specimens: 8, 18.50 to 22.04 g
+
+## amdjwm left out (as in the paper)
+front after batch 1: 6lhxfy 6nheas bpx68c ajhby6
+front after batch 4: r2d2c6 drran3 drran5 corny6 corny7
+### (t180, I_reb) reference (1.35, 50 mg)
+after batch 1: n=8 HV=14.7204 gain_vs_seed=+0.0%
+after batch 2: n=17 HV=16.9765 gain_vs_seed=+15.3%
+after batch 3: n=26 HV=17.1333 gain_vs_seed=+16.4%
+after batch 4: n=35 HV=23.0199 gain_vs_seed=+56.4%
+without corny7: after batch 4: n=34 HV=19.8506 gain_vs_seed=+34.9%
+without corny7 and corny6: after batch 4: n=33 HV=17.1333 gain_vs_seed=+16.4%
+corny7 at 0.895: after batch 4: n=35 HV=20.2708 gain_vs_seed=+37.7%
+corny7 at 0.904: after batch 4: n=35 HV=20.0284 gain_vs_seed=+36.1%
+corny7 at 0.910: after batch 4: n=35 HV=19.8668 gain_vs_seed=+35.0%
+corny7 at 0.940: after batch 4: n=35 HV=19.8506 gain_vs_seed=+34.9%
+### (t180, E_reb) reference (1.35, 15 mJ)
+after batch 1: n=8 HV=3.1548 gain_vs_seed=+0.0%
+after batch 4: n=35 HV=5.1954 gain_vs_seed=+64.7%
+without corny7: after batch 4: n=34 HV=4.6086 gain_vs_seed=+46.1%
+### Other t180 coordinates of the reference (50 mg): as measured / without corny7 / corny7 at 0.904
+t180 1.00: after batch 1: n=8 HV=0.3614 gain_vs_seed=+0.0% after batch 4: n=35 HV=7.0179 gain_vs_seed=+1842.1% 
+          after batch 4: n=34 HV=3.8487 gain_vs_seed=+965.1% / after batch 4: n=35 HV=4.0264 gain_vs_seed=+1014.3%
+t180 1.10: after batch 1: n=8 HV=4.2488 gain_vs_seed=+0.0% after batch 4: n=35 HV=11.4884 gain_vs_seed=+170.4% 
+          after batch 4: n=34 HV=8.3191 gain_vs_seed=+95.8% / after batch 4: n=35 HV=8.4969 gain_vs_seed=+100.0%
+t180 1.20: after batch 1: n=8 HV=8.4374 gain_vs_seed=+0.0% after batch 4: n=35 HV=16.1010 gain_vs_seed=+90.8% 
+          after batch 4: n=34 HV=12.9317 gain_vs_seed=+53.3% / after batch 4: n=35 HV=13.1095 gain_vs_seed=+55.4%
+
+## amdjwm at 17.91 g: I_reb 15.71 mg
+front after batch 1: 6lhxfy bpx68c ajhby6 amdjwm
+front after batch 4: r2d2c6 drran3 drran5 corny6 corny7
+### (t180, I_reb) reference (1.35, 50 mg)
+after batch 1: n=9 HV=15.5108 gain_vs_seed=+0.0%
+after batch 2: n=18 HV=17.2508 gain_vs_seed=+11.2%
+after batch 3: n=27 HV=17.3172 gain_vs_seed=+11.6%
+after batch 4: n=36 HV=23.0199 gain_vs_seed=+48.4%
+without corny7: after batch 4: n=35 HV=19.8506 gain_vs_seed=+28.0%
+without corny7 and corny6: after batch 4: n=34 HV=17.3172 gain_vs_seed=+11.6%
+corny7 at 0.895: after batch 4: n=36 HV=20.2708 gain_vs_seed=+30.7%
+corny7 at 0.904: after batch 4: n=36 HV=20.0284 gain_vs_seed=+29.1%
+corny7 at 0.910: after batch 4: n=36 HV=19.8668 gain_vs_seed=+28.1%
+corny7 at 0.940: after batch 4: n=36 HV=19.8506 gain_vs_seed=+28.0%
+### (t180, E_reb) reference (1.35, 15 mJ)
+after batch 1: n=9 HV=3.3263 gain_vs_seed=+0.0%
+after batch 4: n=36 HV=5.1954 gain_vs_seed=+56.2%
+without corny7: after batch 4: n=35 HV=4.6086 gain_vs_seed=+38.5%
+### Other t180 coordinates of the reference (50 mg): as measured / without corny7 / corny7 at 0.904
+t180 1.00: after batch 1: n=9 HV=0.9355 gain_vs_seed=+0.0% after batch 4: n=36 HV=7.0179 gain_vs_seed=+650.2% 
+          after batch 4: n=35 HV=3.8487 gain_vs_seed=+311.4% / after batch 4: n=36 HV=4.0264 gain_vs_seed=+330.4%
+t180 1.10: after batch 1: n=9 HV=5.0393 gain_vs_seed=+0.0% after batch 4: n=36 HV=11.4884 gain_vs_seed=+128.0% 
+          after batch 4: n=35 HV=8.3191 gain_vs_seed=+65.1% / after batch 4: n=36 HV=8.4969 gain_vs_seed=+68.6%
+t180 1.20: after batch 1: n=9 HV=9.2279 gain_vs_seed=+0.0% after batch 4: n=36 HV=16.1010 gain_vs_seed=+74.5% 
+          after batch 4: n=35 HV=12.9317 gain_vs_seed=+40.1% / after batch 4: n=36 HV=13.1095 gain_vs_seed=+42.1%
+
+## amdjwm at 18.50 g: I_reb 16.23 mg
+front after batch 1: 6lhxfy bpx68c ajhby6 amdjwm
+front after batch 4: r2d2c6 drran3 drran5 corny6 corny7
+### (t180, I_reb) reference (1.35, 50 mg)
+after batch 1: n=9 HV=15.4950 gain_vs_seed=+0.0%
+after batch 2: n=18 HV=17.2438 gain_vs_seed=+11.3%
+after batch 3: n=27 HV=17.3101 gain_vs_seed=+11.7%
+after batch 4: n=36 HV=23.0199 gain_vs_seed=+48.6%
+without corny7: after batch 4: n=35 HV=19.8506 gain_vs_seed=+28.1%
+without corny7 and corny6: after batch 4: n=34 HV=17.3101 gain_vs_seed=+11.7%
+corny7 at 0.895: after batch 4: n=36 HV=20.2708 gain_vs_seed=+30.8%
+corny7 at 0.904: after batch 4: n=36 HV=20.0284 gain_vs_seed=+29.3%
+corny7 at 0.910: after batch 4: n=36 HV=19.8668 gain_vs_seed=+28.2%
+corny7 at 0.940: after batch 4: n=36 HV=19.8506 gain_vs_seed=+28.1%
+### (t180, E_reb) reference (1.35, 15 mJ)
+after batch 1: n=9 HV=3.3183 gain_vs_seed=+0.0%
+after batch 4: n=36 HV=5.1954 gain_vs_seed=+56.6%
+without corny7: after batch 4: n=35 HV=4.6086 gain_vs_seed=+38.9%
+### Other t180 coordinates of the reference (50 mg): as measured / without corny7 / corny7 at 0.904
+t180 1.00: after batch 1: n=9 HV=0.9254 gain_vs_seed=+0.0% after batch 4: n=36 HV=7.0179 gain_vs_seed=+658.4% 
+          after batch 4: n=35 HV=3.8487 gain_vs_seed=+315.9% / after batch 4: n=36 HV=4.0264 gain_vs_seed=+335.1%
+t180 1.10: after batch 1: n=9 HV=5.0234 gain_vs_seed=+0.0% after batch 4: n=36 HV=11.4884 gain_vs_seed=+128.7% 
+          after batch 4: n=35 HV=8.3191 gain_vs_seed=+65.6% / after batch 4: n=36 HV=8.4969 gain_vs_seed=+69.1%
+t180 1.20: after batch 1: n=9 HV=9.2120 gain_vs_seed=+0.0% after batch 4: n=36 HV=16.1010 gain_vs_seed=+74.8% 
+          after batch 4: n=35 HV=12.9317 gain_vs_seed=+40.4% / after batch 4: n=36 HV=13.1095 gain_vs_seed=+42.3%
+
+## amdjwm at 20.23 g: I_reb 17.75 mg
+front after batch 1: 6lhxfy bpx68c ajhby6 amdjwm
+front after batch 4: r2d2c6 drran3 drran5 corny6 corny7
+### (t180, I_reb) reference (1.35, 50 mg)
+after batch 1: n=9 HV=15.4485 gain_vs_seed=+0.0%
+after batch 2: n=18 HV=17.2231 gain_vs_seed=+11.5%
+after batch 3: n=27 HV=17.2894 gain_vs_seed=+11.9%
+after batch 4: n=36 HV=23.0199 gain_vs_seed=+49.0%
+without corny7: after batch 4: n=35 HV=19.8506 gain_vs_seed=+28.5%
+without corny7 and corny6: after batch 4: n=34 HV=17.2894 gain_vs_seed=+11.9%
+corny7 at 0.895: after batch 4: n=36 HV=20.2708 gain_vs_seed=+31.2%
+corny7 at 0.904: after batch 4: n=36 HV=20.0284 gain_vs_seed=+29.6%
+corny7 at 0.910: after batch 4: n=36 HV=19.8668 gain_vs_seed=+28.6%
+corny7 at 0.940: after batch 4: n=36 HV=19.8506 gain_vs_seed=+28.5%
+### (t180, E_reb) reference (1.35, 15 mJ)
+after batch 1: n=9 HV=3.2949 gain_vs_seed=+0.0%
+after batch 4: n=36 HV=5.1954 gain_vs_seed=+57.7%
+without corny7: after batch 4: n=35 HV=4.6086 gain_vs_seed=+39.9%
+### Other t180 coordinates of the reference (50 mg): as measured / without corny7 / corny7 at 0.904
+t180 1.00: after batch 1: n=9 HV=0.8958 gain_vs_seed=+0.0% after batch 4: n=36 HV=7.0179 gain_vs_seed=+683.4% 
+          after batch 4: n=35 HV=3.8487 gain_vs_seed=+329.6% / after batch 4: n=36 HV=4.0264 gain_vs_seed=+349.5%
+t180 1.10: after batch 1: n=9 HV=4.9770 gain_vs_seed=+0.0% after batch 4: n=36 HV=11.4884 gain_vs_seed=+130.8% 
+          after batch 4: n=35 HV=8.3191 gain_vs_seed=+67.2% / after batch 4: n=36 HV=8.4969 gain_vs_seed=+70.7%
+t180 1.20: after batch 1: n=9 HV=9.1656 gain_vs_seed=+0.0% after batch 4: n=36 HV=16.1010 gain_vs_seed=+75.7% 
+          after batch 4: n=35 HV=12.9317 gain_vs_seed=+41.1% / after batch 4: n=36 HV=13.1095 gain_vs_seed=+43.0%
+
+## amdjwm at 22.04 g: I_reb 19.33 mg
+front after batch 1: 6lhxfy bpx68c ajhby6 amdjwm
+front after batch 4: r2d2c6 drran3 drran5 corny6 corny7
+### (t180, I_reb) reference (1.35, 50 mg)
+after batch 1: n=9 HV=15.3999 gain_vs_seed=+0.0%
+after batch 2: n=18 HV=17.2014 gain_vs_seed=+11.7%
+after batch 3: n=27 HV=17.2677 gain_vs_seed=+12.1%
+after batch 4: n=36 HV=23.0199 gain_vs_seed=+49.5%
+without corny7: after batch 4: n=35 HV=19.8506 gain_vs_seed=+28.9%
+without corny7 and corny6: after batch 4: n=34 HV=17.2677 gain_vs_seed=+12.1%
+corny7 at 0.895: after batch 4: n=36 HV=20.2708 gain_vs_seed=+31.6%
+corny7 at 0.904: after batch 4: n=36 HV=20.0284 gain_vs_seed=+30.1%
+corny7 at 0.910: after batch 4: n=36 HV=19.8668 gain_vs_seed=+29.0%
+corny7 at 0.940: after batch 4: n=36 HV=19.8506 gain_vs_seed=+28.9%
+### (t180, E_reb) reference (1.35, 15 mJ)
+after batch 1: n=9 HV=3.2704 gain_vs_seed=+0.0%
+after batch 4: n=36 HV=5.1954 gain_vs_seed=+58.9%
+without corny7: after batch 4: n=35 HV=4.6086 gain_vs_seed=+40.9%
+### Other t180 coordinates of the reference (50 mg): as measured / without corny7 / corny7 at 0.904
+t180 1.00: after batch 1: n=9 HV=0.8648 gain_vs_seed=+0.0% after batch 4: n=36 HV=7.0179 gain_vs_seed=+711.5% 
+          after batch 4: n=35 HV=3.8487 gain_vs_seed=+345.0% / after batch 4: n=36 HV=4.0264 gain_vs_seed=+365.6%
+t180 1.10: after batch 1: n=9 HV=4.9284 gain_vs_seed=+0.0% after batch 4: n=36 HV=11.4884 gain_vs_seed=+133.1% 
+          after batch 4: n=35 HV=8.3191 gain_vs_seed=+68.8% / after batch 4: n=36 HV=8.4969 gain_vs_seed=+72.4%
+t180 1.20: after batch 1: n=9 HV=9.1170 gain_vs_seed=+0.0% after batch 4: n=36 HV=16.1010 gain_vs_seed=+76.6% 
+          after batch 4: n=35 HV=12.9317 gain_vs_seed=+41.8% / after batch 4: n=36 HV=13.1095 gain_vs_seed=+43.8%
+
+## amdjwm at 23.47 g: I_reb 20.59 mg
+front after batch 1: 6lhxfy bpx68c ajhby6 amdjwm
+front after batch 4: r2d2c6 drran3 drran5 corny6 corny7
+### (t180, I_reb) reference (1.35, 50 mg)
+after batch 1: n=9 HV=15.3615 gain_vs_seed=+0.0%
+after batch 2: n=18 HV=17.1842 gain_vs_seed=+11.9%
+after batch 3: n=27 HV=17.2506 gain_vs_seed=+12.3%
+after batch 4: n=36 HV=23.0199 gain_vs_seed=+49.9%
+without corny7: after batch 4: n=35 HV=19.8506 gain_vs_seed=+29.2%
+without corny7 and corny6: after batch 4: n=34 HV=17.2506 gain_vs_seed=+12.3%
+corny7 at 0.895: after batch 4: n=36 HV=20.2708 gain_vs_seed=+32.0%
+corny7 at 0.904: after batch 4: n=36 HV=20.0284 gain_vs_seed=+30.4%
+corny7 at 0.910: after batch 4: n=36 HV=19.8668 gain_vs_seed=+29.3%
+corny7 at 0.940: after batch 4: n=36 HV=19.8506 gain_vs_seed=+29.2%
+### (t180, E_reb) reference (1.35, 15 mJ)
+after batch 1: n=9 HV=3.2510 gain_vs_seed=+0.0%
+after batch 4: n=36 HV=5.1954 gain_vs_seed=+59.8%
+without corny7: after batch 4: n=35 HV=4.6086 gain_vs_seed=+41.8%
+### Other t180 coordinates of the reference (50 mg): as measured / without corny7 / corny7 at 0.904
+t180 1.00: after batch 1: n=9 HV=0.8404 gain_vs_seed=+0.0% after batch 4: n=36 HV=7.0179 gain_vs_seed=+735.1% 
+          after batch 4: n=35 HV=3.8487 gain_vs_seed=+358.0% / after batch 4: n=36 HV=4.0264 gain_vs_seed=+379.1%
+t180 1.10: after batch 1: n=9 HV=4.8900 gain_vs_seed=+0.0% after batch 4: n=36 HV=11.4884 gain_vs_seed=+134.9% 
+          after batch 4: n=35 HV=8.3191 gain_vs_seed=+70.1% / after batch 4: n=36 HV=8.4969 gain_vs_seed=+73.8%
+t180 1.20: after batch 1: n=9 HV=9.0786 gain_vs_seed=+0.0% after batch 4: n=36 HV=16.1010 gain_vs_seed=+77.4% 
+          after batch 4: n=35 HV=12.9317 gain_vs_seed=+42.4% / after batch 4: n=36 HV=13.1095 gain_vs_seed=+44.4%

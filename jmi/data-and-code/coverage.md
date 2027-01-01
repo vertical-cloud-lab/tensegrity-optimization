@@ -1,7 +1,8 @@
 # Code and data coverage of the paper
 
 Written 2026-12-29 for the Journal of Materials Informatics (JMI) adaptation
-of the arXiv version (`arxiv/main.tex`) and its Supplementary Information
+of the arXiv draft (`arxiv/main.tex`; submitted 2026-11-28, never announced,
+withdrawal requested 2026-12-30) and its Supplementary Information
 (`manuscript/supplementary.tex`). For each code or data location the paper
 depends on: where it lives, its size, whether Zenodo v0.1.0 holds it, and
 whether a LICENSE file covers it. The figure-by-figure view is in
@@ -46,11 +47,12 @@ root MIT license cannot license.
 ## Locations the paper depends on
 
 "Cited" means the Data Availability Statement of `arxiv/main.tex` names the
-commit.
+commit. In the JMI version the commits are listed in Supplementary Note 18
+(Data and Code Map), to which its Data Availability Statement points.
 
 | Content | Path | Branch @ commit | Size | Cited | In Zenodo v0.1.0 | LICENSE at commit |
 |---|---|---|---|---|---|---|
-| Data snapshot behind every table and figure | `manuscript/data/` | `copilot/vertical-cloud-labtensegrity-optimization` (PR 76) @ `7fce855` | 198 files, 4.9 MB (of which `sim/` 151 files, 2.7 MB; `video-check/` 4 files) | Yes | No (only `57vqhX_Signal50.csv`, at the root) | No |
+| Data snapshot behind every table and figure | `manuscript/data/` | `copilot/vertical-cloud-labtensegrity-optimization` (PR 76) @ `7fce855` | 198 files, 4.9 MB (of which `sim/` 151 files, 2.7 MB; `video-check/` 4 files, from the first video tracking, which followed the wrong vertex; since 2026-12-30 the paper uses `dff8299` instead) | Yes | No (only `57vqhX_Signal50.csv`, at the root) | No |
 | Generated LaTeX tables | `manuscript/tables/` | PR 76 @ `7fce855` | 3 files, 5.8 kB | Yes | No | No |
 | Figure and table scripts | `scripts/figures/`, `scripts/analysis/`, `Makefile` figure targets | PR 76 @ `7fce855` | 21 files, 0.19 MB; 2 files, 0.05 MB | Yes | No (main's `Makefile` builds only the proposal) | No |
 | Surrogate re-analysis and LOGO-CV baselines (SI Figs. S5, S6) | `analysis/bo-review/`, `analysis/logocv-baselines/` | PR 76 @ `7fce855` | 701 files, 9.4 MB; 408 files, 32.1 MB | Yes | No (PNG copies of the two figures only) | No |
@@ -60,7 +62,7 @@ commit.
 | Manuscript and SI sources | `manuscript/*.tex`, `manuscript/references.bib` | PR 76 @ `7fce855` | `manuscript/` total 219 files, 28.3 MB | Yes | No | No |
 | arXiv build | `arxiv/` | PR 76 tip @ `7df1f9f` (not at `7fce855`) | 17 files, 10.3 MB | No | No | No |
 | BO campaign: code, experiment state per round, suggestions, archived predictions, print keys, per-drop metrics | `bo/` (11 `.py` files, 0.42 MB; 75 top-level CSV, JSON and MD files, 2.2 MB) | `claude/issue-98-20260821-0103` (PR 102) @ `65ff978` | 274 files, 201.4 MB | Yes | No | No |
-| Slicer projects of each printed batch | `bo/slices/*.3mf`, `bo/replicate-study/*.3mf` | PR 102 @ `65ff978` | 5 files, 27.5 MB; 2 files, 10.0 MB | Yes | No | No |
+| Slicer projects: the seed batch and batch 2 as printed; batches 3 and 4, the third batch-3 print and the replicate plates as generated (their projects as printed were not archived) | `bo/slices/*.3mf`, `bo/replicate-study/*.3mf` | PR 102 @ `65ff978` | 5 files, 27.5 MB; 2 files, 10.0 MB | Yes | No | No |
 | Per-specimen print geometry | `bo/per-specimen-stls/` | PR 102 @ `65ff978` | 54 files, 63.3 MB | Yes | No | No |
 | Campaign figures (round by round) | `bo/figures/` | PR 102 @ `65ff978` | 87 files, 69.7 MB | Yes | No | No |
 | Parametric CAD of the T3 prism | `cad/t3-prism/` | PR 102 @ `65ff978` | 3 files, 54 kB | Yes | No | No |
@@ -70,8 +72,8 @@ commit.
 | Rig characterization and pre-campaign drop studies (SI drop-tower section, Fig. 3 specimen) | rest of `data/drop-tests/` (largest: `500drops-nobot/` 948 MB, `500drops/` 782 MB, `print-defects/` 273 MB) | PR 86 @ `f6471ad` | `data/drop-tests/` total 2,287 files, 5,019.8 MB | Yes (same commit) | No (seven July 2026 zips and the 57vqhX signals at the root are related raw captures) | No |
 | Simulators and the simulation-only campaign | `simulations/` (39 `.py` files, 0.64 MB; `outputs/bo_contrast/` 104 files, 4.8 MB) | `copilot/explore-simulations-for-tensegrity` (PR 33) @ `94e53a8` | 980 files, 97.7 MB | Yes | No | No |
 | LOGO-CV full-NUTS rerun (top row of SI Fig. S6) and its driver | `analysis/cv-signal-audit/` (`data/full-nuts-rerun/` 5 files, 0.85 MB) | `claude/cv-signal-audit-20260922` (PR 111) @ `1e17c3e` (tip `6964ac2`) | 28 files, 1.6 MB | No | No | No |
-| Video tracking behind the rebound check | `analysis/issue-134-video-velocity/` (7 `.py` files, 70 kB; `results/` 0.6 MB) | `claude/issue-134-20261116-1959` (no PR) @ `4e4c0c2` | 264 files, 5.1 MB | Yes | No | No at `4e4c0c2`; yes on the descendants `claude/issue-134-20261215-2311` and `claude/issue-134-20261228-2039`, which merged main |
-| Second video analysis (round 7, center of mass), used only by the JMI SI | `analysis/issue-134-video-velocity/` (18 `.py` files, 0.25 MB) | `claude/issue-134-20261228-2039` (no PR) @ `dff8299` (contains `4e4c0c2`) | 539 files, 48.4 MB | No (the JMI draft also cites only `4e4c0c2`) | No | Yes |
+| First video tracking (rounds 1 to 3, 2026-11-16; followed the wrong vertex, no longer cited since 2026-12-30) | `analysis/issue-134-video-velocity/` (7 `.py` files, 70 kB; `results/` 0.6 MB) | `claude/issue-134-20261116-1959` (no PR) @ `4e4c0c2` | 264 files, 5.1 MB | No (cited until 2026-12-30) | No | No at `4e4c0c2`; yes on the descendants `claude/issue-134-20261215-2311` and `claude/issue-134-20261228-2039`, which merged main |
+| Video tracking behind the rebound check (rounds 4 to 7: the instrumented vertex re-tracked on 2026-12-05, its peak rebound speed, the center of mass); `jmi/results-check/video.sh` recomputes the quoted numbers | `analysis/issue-134-video-velocity/` (18 `.py` files, 0.25 MB) | `claude/issue-134-20261228-2039` (no PR) @ `dff8299` (contains `4e4c0c2`) | 539 files, 48.4 MB | Yes (since 2026-12-30) | No | Yes |
 | Joint-design study and the SI Fig. S1 generator | `cad/joint-design/` (41 `.scad` and `.sh` files, 58 kB) | `copilot/explore-joint-design-for-petg-tpu` (PR 39) @ `2a644f5` | 115 files, 26.3 MB | Yes | No | No |
 | Fig. 3 raw capture | `57vqhX_Signal50.csv` (root) | main (added 2026-07-30, `5f59e18`) | 1.9 MB | Indirectly (copy in `manuscript/data/`) | Yes | Yes (main) |
 | arXiv Fig. 1 BO panel source (replaced in the JMI draft) | `figures/overview-updated.png` | main, added `e50d1b8`, last changed `fe1ba28` (both 2026-03-14) | 5.3 MB | No | Yes | Yes (main) |
@@ -88,10 +90,13 @@ commit.
 | Full-size photographs (Fig. 2c, SI Fig. S4, Fig. 1 panels) | Attachments of issue 98, PR 35 and PR 102 comments; slide 23 of the group IDETC deck | not measured | No (downscaled Fig. 1 and 2 sources are in `figures/photos/overview-src/` @ `7fce855`) |
 | Requests, agent replies and reviews that `AI-USE.md` indexes | GitHub issue and PR threads | 1,685 conversation comments | No |
 
-The Data Availability Statement names the videos as not public, but not the
-raw accelerometer captures: the per-drop records it cites at `f6471ad` are
-the series tables and metrics, while the waveforms they were computed from
-are only on Box.
+The arXiv draft's Data Availability Statement names the videos as not
+public, but not the raw accelerometer captures: the per-drop records it
+cites at `f6471ad` are the series tables and metrics, while the waveforms
+they were computed from are only on Box. The JMI statement names both (the
+public Box folders for the captures, the videos on request), and
+Supplementary Note 18 cites the per-drop records and the Box manifests at
+`f6471ad`.
 
 ## License coverage
 
@@ -106,7 +111,12 @@ are only on Box.
   code and data with no stated terms.
 - MIT is a software license. Whether it is meant to cover the measurement
   data, photographs and videos as well is for the authors to decide and state;
-  the arXiv preprint itself is CC BY 4.0.
+  the arXiv draft was submitted under CC BY 4.0.
+- **Decided on 2026-12-30** (PR #151): MIT for code, CC BY 4.0 for data and
+  figures. `LICENSE`, `LICENSE-data` and `LICENSES.md` were added at the root
+  of the JMI AI-history branch, and the JMI Data Availability Statement says
+  the terms apply to every commit the paper cites (the commits are listed in
+  Supplementary Note 18).
 
 ## Statements to revisit
 
@@ -123,7 +133,8 @@ states the license scope and proposes CC BY 4.0 for data, pins
 `jmi/results-check/` and `jmi/figures/` at `6dcaa96`, cites `dff8299`
 and `1e17c3e`, and points to the public Box folders for the raw
 captures; the JMI Methods now say Ax 0.5.0 for every fit. The arXiv
-files are left as submitted.
+files are left as submitted. **Since 2026-12-31** the commit list is
+Supplementary Note 18 (Data and Code Map), and the statement points to it.
 
 In "Availability of data and materials" of the JMI draft
 (`jmi/manuscript.tex` L1719 to L1759 @ `2097cbb`):
@@ -134,7 +145,9 @@ In "Availability of data and materials" of the JMI draft
 - `jmi/results-check/` is cited by branch name; `b608e40` (unchanged at
   `2097cbb`) would pin it.
 - The SI's second video analysis rests on `dff8299`, which the list does not
-  cite (it cites `4e4c0c2`).
+  cite (it cites `4e4c0c2`). **Done on 2026-12-30:** every video number now
+  comes from `dff8299`, the only video commit cited, and
+  `jmi/results-check/video.sh` recomputes them.
 - The raw drop-tower waveforms are "available from the corresponding authors
   on request", while the repository's manifests point to public BYU Box
   shares; the statement and the manifests should agree.
@@ -160,15 +173,15 @@ it).
    for SI Fig. S1, and for the JMI version `jmi/figures/` (the redrawn BO
    panel and its gawk and pgfplots code) and `jmi/results-check/` from
    `2097cbb`.
-2. **The code and records the statement cites on other branches:** `bo/` and
+2. **The code and records that Supplementary Note 18 cites on other branches:** `bo/` and
    `cad/t3-prism/` from `65ff978` (201 MB; or `f66c363`, which adds the I_reb
    objective); the drop-test pipeline and the seven campaign check-in folders
    from `f6471ad` (40 MB); `simulations/` from `94e53a8` (98 MB, or about
    6 MB for the code, the write-ups and `outputs/bo_contrast/`);
-   `analysis/issue-134-video-velocity/` from `4e4c0c2` (5 MB), or from
-   `dff8299` (48 MB) if the JMI SI keeps its second video analysis;
-   `analysis/cv-signal-audit/` from `1e17c3e` (1.6 MB), which the statement
-   does not cite but SI Fig. S6 depends on; `edison-trajectories/bo-objectives-review/`
+   `analysis/issue-134-video-velocity/` from `dff8299` (48 MB; the first
+   tracking at `4e4c0c2` is no longer cited);
+   `analysis/cv-signal-audit/` from `1e17c3e` (1.6 MB), which SI Fig. S6
+   depends on and Supplementary Note 18 cites; `edison-trajectories/bo-objectives-review/`
    and `manuscript/AI-USE.md`.
 3. **A decision on the rest of `data/drop-tests/` (5.0 GB):** needed only to
    reproduce the rig characterization in the SI; large for a code archive.
@@ -186,6 +199,6 @@ it).
    photographs, and the nine third-party article PDFs in `literature/` left
    out of the archive (for example with `export-ignore` in `.gitattributes`,
    if the workflow archives GitHub's source zip).
-7. **The paper:** a Data Availability Statement that cites the new version DOI
-   (and the concept DOI) instead of six commits, and that names where the raw
+7. **The paper:** a Data Availability Statement and a Supplementary Note 18
+   that cite the new version DOI (and the concept DOI) instead of the commits, and that names where the raw
    captures and videos are.

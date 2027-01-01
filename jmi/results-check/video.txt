@@ -1,0 +1,48 @@
+# Video check of the rebound fraction (issue #134 tracking at dff8299)
+
+specimens: 27 (4 with theta = 80 deg, 23 with 40 deg); filmed drops: 81 (3 to 3 per specimen)
+arrival speed of the vertex (per-specimen means): 4.49 to 4.86 m/s, mean 4.62 m/s
+peak upward speed after impact: 0.68 to 1.28 m/s (40 deg), 1.41 to 1.75 m/s (80 deg)
+video ratio peak/arrival: 0.142 to 0.387 (all), 0.142 to 0.277 (40 deg), 0.312 to 0.387 (80 deg)
+largest SD of the video ratio over the drops of one specimen: 0.025; largest ratio of any filmed drop: 0.3945
+
+## Ballistic reading against the video
+campaign e_reb of these specimens: 0.014 to 0.063
+ballistic hop speed g t_second / 2: 0.075 to 0.339 m/s; hop height 0.3 to 5.9 mm
+video peak speed over ballistic hop speed: median 6.2 (range 2.7 to 15.8)
+campaign e_reb over video ratio: median 0.14 (range 0.06 to 0.32)
+ballistic ratio with the video arrival speed over video ratio: median 0.16 (range 0.06 to 0.38)
+campaign e_reb vs video ratio: Spearman rho = 0.374, two-sided p = 0.055, n = 27
+ballistic ratio (video arrival speed) vs video ratio: Spearman rho = 0.421, two-sided p = 0.029, n = 27
+
+## Video ratio against t180 (campaign stabilized means)
+video ratio vs t180, all: Spearman rho = -0.654, two-sided p = 0.00021, n = 27
+video ratio vs t180, 40 deg only: Spearman rho = -0.441, two-sided p = 0.035, n = 23
+campaign e_reb vs t180, the same specimens: Spearman rho = -0.519, two-sided p = 0.0055, n = 27
+t180 of the 80 deg designs: corny6 0.911, corny7 0.803, corny8 0.954, corny9 0.877
+
+## The interim measure (round 4): mean velocity over 5 to 25 ms after impact
+interim video ratio, vertical velocities: 0.080 to 0.168; ratio of speeds: 0.088 to 0.178
+campaign e_reb vs interim video ratio (vertical, as reported on issue #134): Spearman rho = 0.120, two-sided p = 0.55, n = 27
+campaign e_reb vs interim video ratio of speeds: Spearman rho = 0.366, two-sided p = 0.06, n = 27
+interim video ratio of speeds vs t180 (as reported on issue #134): Spearman rho = -0.479, two-sided p = 0.011, n = 27
+interim video ratio (vertical) vs t180: Spearman rho = -0.370, two-sided p = 0.057, n = 27
+interim video ratio of speeds vs t180, 40 deg only: Spearman rho = -0.436, two-sided p = 0.038, n = 23
+interim video ratio (vertical) vs t180, 40 deg only: Spearman rho = -0.497, two-sided p = 0.016, n = 23
+
+## Motion after impact
+rise of the vertex within 75 ms of impact, per filmed drop: 13.3 to 28.5 mm (40 deg), 17.1 to 24.0 mm (80 deg); median 18.5 mm (all)
+rise after the velocity peak, per filmed drop: 13.0 to 27.2 mm (40 deg), 7.6 to 11.5 mm (80 deg); free flight from the peak would give 23 to 87 mm and 93 to 162 mm
+time of the vertex peak after impact, per filmed drop: 1.6 to 8.8 ms (40 deg), 26.1 to 38.2 ms (80 deg)
+vertex peak minus carriage peak (specimen means): mean +0.13 m/s over the 40 deg specimens; 0.77 to 1.09 m/s on the 80 deg specimens, 22 to 32 ms after the carriage peak
+
+## Carriage and base delta v
+carriage peak upward speed (per-specimen means): 0.62 to 0.88 m/s
+base delta v: 5.10 to 5.41 m/s; delta v - (carriage arrival + carriage peak) = -0.09 +/- 0.18 m/s
+delta v - vertex arrival speed: mean +0.63 m/s
+
+## Center of mass (round 7)
+e_com (per-specimen means): 0.145 to 0.220
+e_com vs t180, all: Spearman rho = -0.716, two-sided p = 2.7e-05, n = 27
+e_com vs t180, 40 deg only: Spearman rho = -0.573, two-sided p = 0.0043, n = 23
+carriage share of the center-of-mass peak speed: 92% (40 deg), 27% (80 deg)

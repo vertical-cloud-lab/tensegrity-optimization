@@ -4,7 +4,7 @@ Each figure and table of [`../manuscript.tex`](../manuscript.tex) and
 [`../supplementary.tex`](../supplementary.tex), in JMI numbering, with the
 code that makes it. Commits are on this repository; "PR 76 @ `7fce855`" is
 the branch `copilot/vertical-cloud-labtensegrity-optimization` at the commit
-the Data Availability Statement cites, and `make` targets are in that
+that Supplementary Note 18 (Data and Code Map) cites, and `make` targets are in that
 commit's `Makefile`. The software versions are in
 [`environment.yml`](environment.yml).
 
@@ -17,7 +17,7 @@ and reproduce the committed outputs.
 
 | JMI | Label | arXiv | Generator | How to run |
 |---|---|---|---|---|
-| Figure 1 | `fig:overview` | Fig. 1 | Layout `jmi/figures/overview-loop.tex`; Design panel `jmi/figures/bo-panel.awk` (gawk, synthetic GP and expected improvement) and `bo-panel.tex` (pgfplots), this branch @ `6dcaa96`. Photo crops: `scripts/figures/build_overview_photos.py`, PR 76 @ `7fce855` | `cd jmi/figures && gawk -f bo-panel.awk && pdflatex bo-panel && pdflatex overview-loop` |
+| Figure 1 | `fig:overview` | Fig. 1 | Layout `jmi/figures/overview-loop.tex`; Design panel `jmi/figures/bo-panel.awk` (gawk, synthetic GP and expected improvement) and `bo-panel.tex` (pgfplots), this branch @ `6a2e11c`. Photo crops: `scripts/figures/build_overview_photos.py`, PR 76 @ `7fce855` | `cd jmi/figures && gawk -f bo-panel.awk && pdflatex bo-panel && pdflatex overview-loop` |
 | Figure 2 | `fig:design-space` | Fig. 2 | `scripts/figures/build_design_space_figure.py`, PR 76 @ `7fce855` | `make figure-design-space` |
 | Figure 3 | `fig:transmissibility-trace` | Fig. 3 | `scripts/figures/build_transmissibility_trace_figure.py`, PR 76 @ `7fce855` | run the script (no `make` target) |
 | Figure 4 | `fig:front-evolution` | Fig. 4 | `scripts/figures/build_front_evolution_figure.py`, PR 76 @ `7fce855` | `make figure-front-evolution` |
@@ -26,7 +26,7 @@ and reproduce the committed outputs.
 | Table 1 | `tab:design-vars` | Table 1 | Hand-typed; check against `SHAPE_PARAMETERS` and `PROCESS_SPECS` in `bo/t3_prism_bo_campaign.py` @ `65ff978` | none |
 | Table 2 | `tab:seed-results` | Table 2 | Hand-typed; check against `manuscript/data/t3-prism-bo-batch-drop-results.csv`, `t3-prism-bo-batch-print-key.csv` and `t3-prism-rebound-index-numbers.json` @ `7fce855` | none |
 | Table 3 | `tab:batch-results` | Table 3 | `scripts/figures/build_batch_results_table.py` (standard library only), PR 76 @ `7fce855`; writes `manuscript/tables/batch-results.tex` | run the script |
-| Table 4 | `tab:hv` | new | `jmi/results-check/run.sh` (gawk: `hv.awk`, `hv_scenarios.awk`) on `manuscript/data/pareto_rebound_index_variants_articles.csv`, this branch @ `6dcaa96`; the LaTeX is typed from `results.txt` | `jmi/results-check/run.sh > jmi/results-check/results.txt` |
+| Table 4 | `tab:hv` | new | `jmi/results-check/run.sh` (gawk: `hv.awk`, `hv_scenarios.awk`) on `manuscript/data/pareto_rebound_index_variants_articles.csv`, this branch @ `6a2e11c`; the LaTeX is typed from `results.txt` | `jmi/results-check/run.sh > jmi/results-check/results.txt` |
 | Table 5 | `tab:copies` | new | Hand-typed from `data/drop-tests/1sne-checkin/` (`README.md`, `ch5-fault-and-replicates.md`) @ `f6471ad`, written there by `scripts/analysis/drop_test_1sne_checkin_analysis.py` and `drop_test_1sne_ch5_replicates_analysis.py`; the 0.895 and 0.904 readings and the hypervolume columns are in `jmi/results-check/` | none |
 | Table 6 | `tab:sim-campaign` | Table 4 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855`, from `manuscript/data/sim/` (copies of `simulations/outputs/` @ `94e53a8`) | `make sim` |
 
@@ -44,17 +44,21 @@ and reproduce the committed outputs.
 | Supplementary Table 5 | `tab:si-processing` | Table S5 | Hand-typed from the constants of `scripts/analysis/drop_test_campaign_analysis.py` @ `f6471ad` | none |
 | Supplementary Table 6 | `tab:si-plate1` | new | Hand-typed from `data/drop-tests/1sne-checkin/` @ `f6471ad` (as Table 5) | none |
 | Supplementary Figure 4 | `fig:si-replicate-specimens` | Fig. S4 | `scripts/figures/build_replicate_photo_panel.py`, PR 76 @ `7fce855` (fetches the issue 98 photos with `gh api`) | run the script with `python -P` |
-| Supplementary Table 7 | `tab:si-hv-reference` | new | `jmi/results-check/run.sh` @ `6dcaa96` (reference-point section of `results.txt`) | as Table 3 |
+| Supplementary Table 7 | `tab:si-hv-reference` | new | `jmi/results-check/run.sh` @ `6a2e11c` (reference-point section of `results.txt`) | as Table 3 |
 | Supplementary Table 8 | `tab:si-round3-repeatability` | Table S6 | Hand-typed from `manuscript/data/t3-prism-bo-round3-three-print.csv` and `-stats.json` (written by the Figure 6 script) | none |
 | Supplementary Figure 5 | `fig:si-importance` | Fig. S5 | `analysis/bo-review/plot_fixes.py`, PR 76 @ `7fce855`; fits in the second environment of `environment.yml` (BoTorch 0.18.1) | `make figure-si-surrogate` |
 | Supplementary Figure 6 | `fig:si-logocv` | Fig. S6 | `analysis/bo-review/plot_fixes.py`, PR 76 @ `7fce855`; top-row data copied from `analysis/cv-signal-audit/data/full-nuts-rerun/` @ `1e17c3e` | `make figure-si-surrogate` |
 | Supplementary Table 9 | `tab:si-sim-campaign` | Table S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
 | Supplementary Figure 7 | `fig:si-sim-campaign` | Fig. S7 | `scripts/figures/sim_campaign_tables.py`, PR 76 @ `7fce855` | `make sim` |
+| Supplementary Table 10 | `tab:si-integral` | (new) | Hand-typed from `jmi/results-check/integral.txt`, which `integral.py` computes from `analysis/issue-134-video-velocity/results/round8_*.csv` @ `bf42428` | `python3 jmi/results-check/integral.py > jmi/results-check/integral.txt` |
+| Supplementary Figure 8 | `fig:si-integral` | (new) | `jmi/results-check/integral.py` (writes `jmi/figures/si-integral-fronts.pdf`) @ `6a2e11c`, from `bf42428` | same command |
 
-The SI paragraph "Second video analysis: what the rebound index ranks" has
-no figure or table; its numbers are in
-`analysis/issue-134-video-velocity/README_round7_center_of_mass.md` and
-`README.md` @ `dff8299`.
+The video check (Sections 2.3, 3.6 and 3.7 and Supplementary Note 8) has no
+figure or table. `jmi/results-check/video.sh` recomputes its numbers from
+`analysis/issue-134-video-velocity/results/round6_*.csv`,
+`tip_rise_after_impact_per_clip.csv`, `round7_com_per_clip.csv` and, for the
+interim 20 ms-window measure, `round4_window_5_25ms/specimen_summary.csv` @
+`dff8299`; the output is `jmi/results-check/video.txt`.
 
 ## Graphical abstract and the Word copy
 
@@ -77,7 +81,7 @@ Supplementary Tables 8 and 9; the figures keep their numbers.
 
 - **PR 76 branch** is `copilot/vertical-cloud-labtensegrity-optimization`.
   Every figure and table generator in the paper except the joint montages sits
-  on it at `7fce855`, the commit the Data Availability Statement cites.
+  on it at `7fce855`, the commit Supplementary Note 18 cites.
   Nothing under `scripts/`, `analysis/`, `figures/`, `manuscript/data/` or
   `manuscript/tables/` changes between `7fce855` and the branch tip `7df1f9f`,
   or on `claude/jmi-submission-20261229` (tip `2097cbb`), so the same files
@@ -127,9 +131,9 @@ The Nomenclature `longtable` in `main.tex` is a symbol list, not a data table.
 | Table S1 | `tab:si-novelty` | "Positioning of this work against selected prior efforts" | inline tabular | none (hand-typed literature comparison) | Cited works in `manuscript/references.bib`; no data | No |
 | Fig. S1 | `fig:si-joints` | "Five candidate strut-to-cable joint geometries" | `figures/joints/all_iso_montage.png`, `figures/joints/all_section_montage.png` | `cad/joint-design/render.sh` (OpenSCAD renders, then ImageMagick `montage`) on `copilot/explore-joint-design-for-petg-tpu` (PR 39) @ `2a644f5` (script and montages last changed `ef6bb2e`, 2026-05-12). The `figures/joints/` copies are the same blobs as `cad/joint-design/renders/all_{iso,section}_montage.png` @ `2a644f5`, copied onto the PR 76 line in `1669178` | `cad/joint-design/{A_anchor_bulb,B_dovetail,C_tpu_sleeve_overmold,D_eyelet_loop,E_tpu_rebar}.scad` and their `_section_Y.scad` variants @ `2a644f5` | No (neither images nor generator) |
 | Fig. S2 | `fig:si-print-timelapse` | "Three frames from the build-chamber camera timelapse of plate 1" | `figures/photos/print-timelapse-plate1.jpg` | `scripts/figures/build_print_timelapse_figure.py` (`532461f`), PR 76 @ `7fce855` (needs ffmpeg; yt-dlp for `--download`) | YouTube `EmCLms7-Bd8` (frames at 0.75, 7.0 and 15.5 s); the video is not in git, only the frames in `figures/photos/timelapse/` | JPG rendering only |
-| Table S2 | `tab:si-print-params` | "Multi-material print parameters on the Bambu Lab H2D" | inline tabular | none (transcribed by hand) | `bo/slices/t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables.as-printed.3mf` @ `65ff978`; `manuscript/data/t3-prism-slicer-process-settings.csv` (read out of the seed and batch-2 projects by `bo/t3_prism_slicer_settings.py` @ `65ff978`); batch 3 and 4 settings from `t3-prism-bo-round{3,4}-designs.csv` | No |
+| Table S2 | `tab:si-print-params` | "Multi-material print parameters on the Bambu Lab H2D" | inline tabular | none (transcribed by hand) | `bo/slices/t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables.as-printed.3mf` @ `65ff978`; `manuscript/data/t3-prism-slicer-process-settings.csv` (read out of the seed and batch-2 projects by `bo/t3_prism_slicer_settings.py` @ `65ff978`); the planned batch-3 and batch-4 settings from `t3-prism-bo-round{3,4}-designs.csv` (their projects as printed were not archived); the replicate jobs' slice settings and the seed and batch-2 G-code check from vertical-cloud-lab/byu-vcl issue 623 (`bambu/evidence/2027-01-01-issue-623/findings.json` @ `57de4a1`) | No |
 | Fig. S3 | `fig:si-seed-designs` | "The nine Sobol seed designs at their commanded geometry" | `figures/bo/fig-seed-designs.pdf` | `scripts/figures/build_seed_designs_figure.py` (`5017746`) with `t3_prism_render.py` and `campaign_data.py`, PR 76 @ `7fce855`; `make figure-seed-designs` | `manuscript/data/t3-prism-bo-batch-print-key.csv`, `t3-prism-bo-batch-drop-results.csv` | PNG rendering only |
-| Table S3 | `tab:si-printkey` | "Print key for the seed campaign" | inline tabular | none (hand-typed) | `manuscript/data/t3-prism-bo-batch-print-key.csv` (from `bo/` @ `3ad4dd6`), `t3-prism-article-print-covariates.csv` (written by `scripts/figures/print_covariate_audit.py`, `0be44cc`) | No |
+| Table S3 | `tab:si-printkey` | "Print key for the seed campaign" | inline tabular | none (hand-typed) | `manuscript/data/t3-prism-bo-batch-print-key.csv` (from `bo/` @ `3ad4dd6`), `t3-prism-article-print-covariates.csv` (written by `scripts/figures/print_covariate_audit.py`, `0be44cc`; its `tpu_nozzle_mm` of 0.4 marks the articles printed before the TPU High Flow kit, not a diameter, as `manuscript/data/README.md` says at HEAD) | No |
 | Table S4 | `tab:si-printkey-r2` | "Print key for the model-recommended batches, first prints only." | inline tabular | none (hand-typed) | `manuscript/data/t3-prism-bo-round{1,3,4}-print-key.csv` | No |
 | Table S5 | `tab:si-processing` | "Operational analysis parameters of the drop-tower pipeline" | inline tabular | none (hand-typed) | Constants in `scripts/analysis/drop_test_campaign_analysis.py` (`analyze_capture`, `t_drift_watch`) @ `f6471ad` (`copilot/add-drop-test-protocol-again`, PR 86) | No |
 | Fig. S4 | `fig:si-replicate-specimens` | "Specimens of the three replicate-study designs" | `figures/photos/replicate-specimens-panel.jpg` | `scripts/figures/build_replicate_photo_panel.py` (`ebc7116`), PR 76 @ `7fce855` (run with `python -P`; fetches comments with `gh api`) | Photos and masses parsed at run time from issue 98 comments 5637649574, 6240858848, 6241852209 and 6241963239 (full-size photos not committed); IDs per `bo/replicate-study/t3-prism-replicate-print-key.csv` @ `65ff978` | JPG rendering only |
@@ -185,8 +189,11 @@ that the arXiv version does not have:
   `analysis/issue-134-video-velocity/README_round7_center_of_mass.md`, and
   ρ = 0.37 (p = 0.055) and 0.42 (p = 0.03) in `README.md` L194 to L196 of
   the same folder, @ `dff8299` on `claude/issue-134-20261228-2039` (no PR), a
-  descendant of the cited `4e4c0c2`. The JMI Data Availability Statement
-  still cites only `4e4c0c2`.
+  descendant of `4e4c0c2`, which the paper cited until 2026-12-30. **Since
+  2026-12-30** Supplementary Note 8 is rewritten from the corrected tracking
+  alone, the paper cites `dff8299` in place of `4e4c0c2` (since 2026-12-31
+  in Supplementary Note 18), and `jmi/results-check/video.sh` recomputes
+  every number.
 
 ### What was searched
 

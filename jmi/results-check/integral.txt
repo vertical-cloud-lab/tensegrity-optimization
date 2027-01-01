@@ -1,0 +1,90 @@
+# Integration re-analysis of the rebound fraction: checks of bf42428
+
+## 1. Aggregation
+largest |e_int - mean of the per-drop e, drops 3 to 20|: 0.00006
+largest |e_int_v0all - mean|: 0.00006; |e_int_nog - mean|: 0.00006
+largest |I_reb_int - 1000 m e_int^2|: 0.77 mg (e is stored to 4 decimals)
+articles: 35 ({1: 8, 2: 9, 3: 9, 4: 9})
+e_int 0.186 to 0.423; e_reb 0.0140 to 0.0627; median ratio 11.7
+I_int 697 to 3475 mg; I_reb 3.9 to 75.9 mg
+
+## 2. Fronts and hypervolume (campaign code)
+- campaign e_reb (as run), reference (1.35, 50.0):
+    after batch 1: HV 14.720; front 6lhxfy 6nheas bpx68c ajhby6
+    after batch 2: HV 16.975; front 6lhxfy r2d2c7 r2d2c1 ajhby6 r2d2c2 r2d2c6
+    after batch 3: HV 17.132; front 6lhxfy r2d2c7 drran8 r2d2c1 ajhby6 drran5 drran3 r2d2c6
+    after batch 4: HV 23.020; front corny7 corny6 drran5 drran3 r2d2c6
+    gains: +15.3, +0.9, +34.4 %; total 56.4 %
+    matches the published front table (t3-prism-bo-front-evolution-me2.csv): True
+- integral, own video v0, reference (1.35, 3500.0):
+    after batch 1: HV 1032.883; front 6lhxfy ajhby6 bag26v
+    after batch 2: HV 1042.783; front 6lhxfy ajhby6 r2d2c2 r2d2c6
+    after batch 3: HV 1060.967; front 6lhxfy ajhby6 drran2 drran5
+    after batch 4: HV 1171.187; front corny7 corny9 6lhxfy ajhby6 drran2 drran5 corny2
+    gains: +1.0, +1.7, +10.4 %; total 13.4 %
+- integral, one v0 (4.62 m/s), reference (1.35, 3500.0):
+    after batch 1: HV 1032.883; front 6lhxfy ajhby6 bag26v
+    after batch 2: HV 1042.783; front 6lhxfy ajhby6 r2d2c2 r2d2c6
+    after batch 3: HV 1080.212; front 6lhxfy ajhby6 drran1 drran2 drran5
+    after batch 4: HV 1169.101; front corny7 6lhxfy ajhby6 drran1 drran2 drran5
+    gains: +1.0, +3.6, +8.2 %; total 13.2 %
+- integral, no 1 G subtraction, reference (1.35, 3500.0):
+    after batch 1: HV 830.229; front 6lhxfy bpx68c ajhby6 bag26v
+    after batch 2: HV 925.407; front 6lhxfy r2d2c7 r2d2c1 ajhby6 r2d2c2 r2d2c6
+    after batch 3: HV 945.755; front 6lhxfy r2d2c7 drran8 r2d2c1 ajhby6 drran2 drran5
+    after batch 4: HV 1009.919; front corny7 corny9 6lhxfy r2d2c7 drran8 r2d2c1 ajhby6 drran2 drran5 corny2
+    gains: +11.5, +2.2, +6.8 %; total 21.6 %
+  reference sensitivity, own v0, (1.35, 2797 mg): +1.4, +2.5, +8.5; total 12.7 %
+  reference sensitivity, own v0, (1.35, 4000 mg): +0.8, +1.4, +12.0; total 14.5 %
+  reference sensitivity, own v0, (1.35, 5000 mg): +0.6, +1.1, +14.0; total 15.9 %
+  reference sensitivity, own v0, (1.20, 3500 mg): +1.3, +1.9, +11.1; total 14.7 %
+  reference sensitivity, own v0, (1.10, 3500 mg): +2.0, +2.2, +12.2; total 17.0 %
+  reference sensitivity, one v0, (1.35, 2797 mg): +1.4, +5.2, +3.4; total 10.3 %
+  reference sensitivity, one v0, (1.35, 4000 mg): +0.8, +2.9, +10.2; total 14.4 %
+  reference sensitivity, one v0, (1.35, 5000 mg): +0.6, +2.2, +12.7; total 15.8 %
+  reference sensitivity, one v0, (1.20, 3500 mg): +1.3, +3.5, +12.9; total 18.5 %
+  reference sensitivity, one v0, (1.10, 3500 mg): +2.0, +3.4, +21.0; total 27.6 %
+  (2797 mg is just beyond the worst specimen through batch 2, the campaign's rule for 50 mg)
+on all three final fronts: corny7 drran5
+
+## 3. Ranks and layers (35 articles)
+I_int vs I_reb: rho 0.38 (p 0.024); without the four 80-degree designs rho 0.32 (p 0.084)
+I_int (one v0) vs I_reb: rho 0.43
+Pareto layer changes: own v0 27 of 35, one v0 25 of 35
+e_int vs t180: rho -0.66 (p 1.8e-05); without 80-degree designs -0.52 (p 0.0027)
+e_int_v0all vs t180: rho -0.59 (p 0.00019); without 80-degree designs -0.43 (p 0.017)
+e_ball vs t180: rho -0.38 (p 0.024); without 80-degree designs -0.29 (p 0.12)
+
+## 4. Against the video (18 filmed first prints of batches 3 and 4)
+integral, own v0 vs video m*(v_peak/v0)^2: rho 0.84 (p 1.5e-05, n 18); without the 80-degree designs 0.69 (p 0.0065, n 14)
+integral, one v0 vs video m*(v_peak/v0)^2: rho 0.86 (p 4.8e-06, n 18); without the 80-degree designs 0.74 (p 0.0024, n 14)
+campaign I_reb vs video m*(v_peak/v0)^2: rho 0.39 (p 0.11, n 18); without the 80-degree designs 0.18 (p 0.53, n 14)
+integral first peak minus video peak: 0.28 +- 0.12 m/s; e_int - video e: 0.062 +- 0.026
+integral / video peak: 80-degree 1.15, 40-degree 1.37
+
+## 5. Weak points
+### Arrival speed
+filmed: 18 own v0 (4.49 to 4.86 m/s); unfilmed: 17 at 4.62 m/s
+27 filmed specimens: v0 sd between specimens 0.100 m/s; median sd between a specimen's clips 0.0136 m/s
+video v0 vs base-accelerometer dv: Spearman -0.23 (p 0.24)
+de/dv0 = -(1 + e)/v0: median -0.279 per m/s, so 0.1 m/s moves e by 0.028
+check of the linear v0 shift against the one-v0 column: largest |error| 0.0001
+corny2 at 4.62 m/s: e 0.248, I 1243 mg
+Monte Carlo, every v0 uncertain by 0.10 m/s (sd), 2000 draws: share of draws on the final front:
+  corny7 100%, 6lhxfy 98%, drran5 73%, drran2 52%, corny2 50%, corny9 50%, ajhby6 48%, r2d2c7 40%, drran3 30%, drran1 25%, r2d2c6 22%, drran6 21%, r2d2c1 21%, drran8 21%, nvxsrv 20%, drran4 20%, corny3 18%, bag26v 18%, corny4 17%, bpx68c 13%, corny5 9%, 9hhbkp 7%, r2d2c2 7%, drran9 6%
+  total HV gain: median 17.2 %, 90% interval 6.8 to 31.7 %; batch-4 gain median 8.9 %
+### First-peak rule and drift
+drops (35 articles, drops 3 to 20): 630; first peak more than 0.02 m/s below the largest velocity within 50 ms: 515
+  mean gap on those specimens: 0.06 to 0.69 m/s
+  with the largest velocity within 50 ms instead: front 6lhxfy bag26v corny2 corny7 corny9; rho with the first-peak I 0.61
+  e drop-to-drop sd (35 articles): 0.002 to 0.037, median 0.005
+  first-peak time: 3.2 to 37.8 ms; 80-degree designs and 6lhxfy 23.3 to 37.8 ms
+  round 7 (dff8299, README_round7_center_of_mass.md): 80 to 100 ms after impact the CH4 integral reads +2.50 +- 0.42 m/s (average +2.9 G)
+### corny7 and corny9
+corny7: I_int 2972 +- 36 mg (standard error over 18 drops)
+corny9: I_int 2970 +- 38 mg (standard error over 18 drops)
+
+## 6. Three prints of batch 3
+e_int: sd within a design 0.023; sd of the design means 0.033; ICC(1) 0.65
+e_int_v0all: sd within a design 0.024; sd of the design means 0.030; ICC(1) 0.54
+e_ball: sd within a design 0.012; sd of the design means 0.008; ICC(1) 0.10

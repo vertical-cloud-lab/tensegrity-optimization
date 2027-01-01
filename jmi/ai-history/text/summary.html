@@ -1,0 +1,24 @@
+<h2 id="sec-summary">1. Summary and history</h2>
+
+<h3>1.1 Counts from the record</h3>
+<p>Every number in this section is computed from the records by <code>build_history.py</code> and stored in <code>data/counts.json</code>. Table 2 lists the tools and access routes; Table 3 the models; Table 4 the sessions per month; Table 5 who asked. Figures 1 and 2 plot Tables 4 and 5.</p>
+
+<p class="small"><b>Table 2.</b> Sessions by tool and access route. "With commits" counts sessions that made at least one commit; "commits kept" counts those with at least one commit in the history of the main, manuscript (PR #76) or JMI (PR #150) branch. Claude Code ran as the GitHub Action <code>anthropics/claude-code-action@v1</code>, started by an <code>@claude</code> comment (version 2.1.312 of Claude Code on the runner of 2026-10-27, per <code>manuscript/AI-USE.md</code>); Edison ran the jobs <code>job-futurehouse-data-analysis-crow-high</code> and <code>job-futurehouse-paperqa3-high</code>.</p>
+{{table_tools}}
+
+<p class="small"><b>Table 3.</b> Sessions by model, as the record gives it (see the session table's notes on "Tool, model"). A Claude Code model comes from the trailers of the session's own commits; a Copilot model from the <code>@copilot+model</code> selector in the prompt.</p>
+{{table_models}}
+
+<figure><img src="../figures/sessions-by-month.svg" alt="Stacked bars of AI sessions per month by tool, March to December 2026">
+<figcaption><b>Figure 1.</b> Sessions per month, by tool (data in Table 4). Copilot did almost all the work from March to June 2026; Claude Code from July on.</figcaption></figure>
+
+<p class="small"><b>Table 4.</b> Sessions per month (UTC), by tool.</p>
+{{table_months}}
+
+<figure><img src="../figures/sessions-by-person.svg" alt="Horizontal stacked bars of AI sessions per person by tool">
+<figcaption><b>Figure 2.</b> Sessions by the person who asked, by tool (data in Table 5). An Edison task counts for the person who asked the session it was submitted during; "not recorded" holds the Edison tasks for which the record shows no such session, and sessions whose request is not in the record.</figcaption></figure>
+
+<p class="small"><b>Table 5.</b> Sessions by the person who asked, with the GitHub handles behind each name and the sessions per handle (for local sessions known only from commits, the commit author's name). The handles sgbaird, sgbaird-alt and sgbaird-yolo are counted together because the repository's record of collaborators lists "sgbaird (three accounts)"; ctrhjk is Jinkwan Han and JustinBal-Vulp is Justin Bal, by the names on their commits.</p>
+{{table_people}}
+
+{{history}}

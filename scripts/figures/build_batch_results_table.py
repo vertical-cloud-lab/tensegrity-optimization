@@ -9,8 +9,10 @@ Every value is recomputed from the committed snapshots in manuscript/data/
 
     t3-prism-bo-round{1,3,4}-print-key.csv     trial <-> specimen, weighed mass
     t3-prism-bo-round{1,3,4}-drop-results.csv  stabilized t180, sd, e, drift flag
-    t3-prism-bo-round{1,3,4}-designs.csv       post-projection (as-printed) geometry
-                                               and infill, batch filament settings
+    t3-prism-bo-round{1,3,4}-designs.csv       post-projection (commanded) geometry
+                                               and infill, planned batch filament
+                                               settings (the batch-3 and batch-4
+                                               projects as printed were not archived)
     t3-prism-bo-round{1,3,4}-predictions.csv   posterior-mean t180 archived at
                                                recommendation time
     t3-prism-slicer-process-settings.csv       batch-2 filament settings, read back
@@ -156,9 +158,15 @@ def fmt_num(x):
     return f"{x:g}"
 
 
-def group_line(batch, basis, fil, ncol):
-    text = (f"Batch {batch}, {basis}. PLA at {fmt_num(fil['pla_T'])}\\,\\si{{\\celsius}} "
-            f"and \\SI{{{fmt_num(fil['pla_Q'])}}}{{mm^3/s}}, TPU at "
+def group_line(batch, basis, fil, ncol, planned=False):
+    # Batches 3 and 4 give the planned filament settings of the design record:
+    # their slicer projects as printed were not archived (Supplementary Note 5,
+    # Table 2, footnote b). Batch 2's come from its archived slicer project.
+    # The planned lines drop "at" so that they fit the table width.
+    at = "" if planned else " at"
+    lead = "Planned: PLA" if planned else "PLA"
+    text = (f"Batch {batch}, {basis}. {lead}{at} {fmt_num(fil['pla_T'])}\\,\\si{{\\celsius}} "
+            f"and \\SI{{{fmt_num(fil['pla_Q'])}}}{{mm^3/s}}, TPU{at} "
             f"{fmt_num(fil['tpu_T'])}\\,\\si{{\\celsius}} and "
             f"\\SI{{{fmt_num(fil['tpu_Q'])}}}{{mm^3/s}}.")
     return f"    \\multicolumn{{{ncol}}}{{@{{}}l}}{{\\textit{{{text}}}}} \\\\"
@@ -198,7 +206,7 @@ def build():
         rows, fil = load_batch(batch, tag)
         all_rows.extend(rows)
         lines.append("  \\midrule")
-        lines.append(group_line(batch, basis, fil, NCOL))
+        lines.append(group_line(batch, basis, fil, NCOL, planned=(tag != "round1")))
         lines.extend(table_row(r) for r in rows)
     lines.append("  \\bottomrule")
     lines.append("\\end{tabular}")

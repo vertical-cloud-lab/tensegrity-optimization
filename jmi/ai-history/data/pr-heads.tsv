@@ -1,0 +1,86 @@
+number	head	base	user	created_at	merged_at
+2	copilot/get-started-on-mrg-proposal	main	Copilot	2026-03-09T23:36:21Z	2026-03-12T17:56:29Z
+4	copilot/increase-experimentation-mentoring	main	Copilot	2026-03-12T17:58:43Z	2026-03-12T20:24:28Z
+5	copilot/increase-experimentation-mentoring	main	sgbaird	2026-03-12T21:44:38Z	2026-03-12T21:44:46Z
+6	overleaf-2026-03-12-2145	main	sgbaird	2026-03-12T21:48:44Z	2026-03-12T21:50:39Z
+8	copilot/conduct-mock-reviews	main	Copilot	2026-03-12T22:28:46Z	2026-03-14T21:43:33Z
+10	copilot/final-updates-bio-sketches	main	Copilot	2026-03-16T17:10:50Z	2026-03-16T20:56:23Z
+12	copilot/write-draft-abstract	main	Copilot	2026-04-13T17:04:59Z	2026-05-09T03:55:37Z
+14	copilot/create-latex-template-proposal	main	Copilot	2026-05-07T21:31:52Z	
+16	copilot/run-literature-searches-nasa-priorities	main	Copilot	2026-05-07T21:37:43Z	
+18	copilot/explore-impact-absorption-crutches	main	Copilot	2026-05-08T16:44:02Z	
+20	copilot/create-manuscript-template	main	Copilot	2026-05-08T16:55:20Z	
+22	copilot/fetch-designs-for-tensegrity-structures	main	Copilot	2026-05-08T16:59:11Z	
+24	copilot/explore-tpu-petg-variables	main	Copilot	2026-05-08T17:00:30Z	
+26	copilot/create-repo-project-name	main	Copilot	2026-05-08T17:01:53Z	
+28	copilot/add-drop-tower-picture	main	Copilot	2026-05-08T17:02:32Z	
+30	copilot/scaffold-bayesian-optimization-script	main	Copilot	2026-05-08T17:05:18Z	
+33	copilot/explore-simulations-for-tensegrity	main	Copilot	2026-05-08T17:13:17Z	
+35	copilot/get-bambu-sliced-print-t3-prism	main	Copilot	2026-05-08T17:20:20Z	
+39	copilot/explore-joint-design-for-petg-tpu	main	Copilot	2026-05-08T18:44:26Z	
+41	copilot/who-is-the-target-audience	main	Copilot	2026-05-09T03:50:09Z	
+43	copilot/search-funding-opportunities	main	Copilot	2026-05-09T03:54:43Z	
+45	copilot/research-strut-material-options	main	Copilot	2026-05-09T12:20:57Z	
+47	copilot/explore-egg-drop-idea	main	Copilot	2026-05-09T12:51:14Z	
+48	copilot/sub-pr-35	copilot/get-bambu-sliced-print-t3-prism	Copilot	2026-05-12T04:07:22Z	
+50	copilot/run-initial-instron-tests	main	Copilot	2026-05-15T17:09:50Z	
+52	copilot/design-array-of-prints-anchor-bulb	main	Copilot	2026-05-15T17:16:37Z	
+54	copilot/explore-strut-curvature-impacts	main	Copilot	2026-05-15T17:30:47Z	
+56	copilot/suggest-tensegrity-kits	main	Copilot	2026-05-15T18:12:55Z	
+58	copilot/analyze-dynamic-analysis-structures	main	Copilot	2026-05-20T15:59:44Z	
+60	copilot/explore-objective-functions	main	Copilot	2026-05-21T14:44:04Z	
+62	copilot/explore-tendon-cable-printing-angles	main	Copilot	2026-05-22T01:40:50Z	
+64	copilot/fix-multi-part-assignment-issue	main	Copilot	2026-05-22T02:46:59Z	
+66	copilot/add-manual-supports	main	Copilot	2026-05-22T17:51:58Z	
+67	copilot/get-video-drop-test-data	main	Copilot	2026-05-26T16:11:52Z	
+70	copilot/who-to-contact-at-byu	main	Copilot	2026-06-03T04:26:47Z	
+73	copilot/create-abstract-for-tms-2027	main	Copilot	2026-06-04T22:15:49Z	
+74	copilot/tune-accelerometers-drop-tower	main	Copilot	2026-06-04T22:58:06Z	
+76	copilot/vertical-cloud-labtensegrity-optimization	main	Copilot	2026-06-12T16:02:30Z	
+77	add-claude-github-actions-1782769721754	main	sgbaird	2026-06-29T21:48:49Z	2026-06-29T21:49:18Z
+79	claude/issue-78-20260701-2202	main	sgbaird	2026-07-01T22:16:11Z	
+81	80-claude-ping-test	main	sgbaird	2026-07-13T23:03:08Z	
+82	copilot/add-drop-test-protocol	copilot/get-video-drop-test-data	Copilot	2026-07-13T23:08:27Z	
+84	claude/issue-83-20260715-2018	main	me-madsen	2026-07-16T19:38:27Z	
+86	copilot/add-drop-test-protocol-again	copilot/add-drop-test-protocol	Copilot	2026-07-20T23:31:14Z	
+97	claude/issue-94-20260806-2349	main	sgbaird	2026-08-07T02:50:44Z	
+100	claude/issue-94-20260817-1700	main	sgbaird	2026-08-17T22:37:43Z	
+102	claude/issue-98-20260821-0103	main	sgbaird	2026-08-21T03:00:44Z	
+104	claude/issue-103-20260824-2135	main	sgbaird	2026-08-24T21:44:10Z	
+107	claude/issue-106-20260825-0428	main	sgbaird	2026-08-25T22:27:40Z	2026-08-25T22:28:09Z
+111	claude/cv-signal-audit-20260922	main	claude[bot]	2026-09-22T22:51:16Z	
+112	claude/token-refresh-and-opus-alias	main	sgbaird	2026-09-26T11:56:42Z	2026-09-26T14:59:48Z
+113	claude/fix-bare-claude-model	main	sgbaird	2026-09-26T17:15:21Z	2026-09-26T17:15:24Z
+116	claude/part2-review-edits-20261010	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-10-10T20:09:31Z	2026-10-11T05:02:30Z
+117	claude/bambu-print-approval	main	sgbaird	2026-10-15T16:23:46Z	2026-10-15T16:24:34Z
+118	claude/nozzle-diameter-check	main	sgbaird	2026-10-27T19:29:11Z	2026-10-27T22:24:44Z
+119	claude/request-d-replicate-figures-20261027	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-10-27T22:57:43Z	2026-11-05T03:58:17Z
+120	claude/request-b-figures-20261027	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-10-27T23:00:23Z	2026-11-05T03:58:18Z
+121	claude/request-c-tables-logocv-ai-20261027	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-10-27T23:03:50Z	2026-11-26T05:44:59Z
+122	claude/request-a-objective-naming-20261027	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-10-27T23:05:10Z	2026-11-05T04:00:22Z
+123	claude/sim-campaign-section-20261027	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-10-27T23:16:30Z	2026-11-05T03:58:17Z
+124	claude/plate-wait-90s	main	sgbaird	2026-10-28T02:45:23Z	2026-10-28T02:53:39Z
+125	claude/me2-objective-manuscript-20261029	claude/request-a-objective-naming-20261027	claude[bot]	2026-10-29T23:43:51Z	
+126	claude/me2-objective-figures-20261029	claude/request-b-figures-20261027	claude[bot]	2026-10-29T23:43:53Z	
+127	claude/me2-objective-table-20261029	claude/request-c-tables-logocv-ai-20261027	claude[bot]	2026-10-29T23:43:56Z	
+128	claude/me2-objective-bo-20261029	claude/issue-98-20260821-0103	claude[bot]	2026-10-29T23:45:22Z	
+129	claude-print-timeout-360	main	sgbaird	2026-11-03T00:03:11Z	2026-11-03T00:03:14Z
+131	claude/claude-print-rotation-list	main	sgbaird	2026-11-09T22:57:16Z	2026-11-09T23:07:41Z
+132	claude/onshape-browser-login	main	sgbaird	2026-11-10T04:58:18Z	2026-11-10T05:09:15Z
+133	claude/onshape-cleanup-notes	main	sgbaird	2026-11-10T05:30:23Z	2026-11-10T05:30:26Z
+136	claude/restrict-untrusted-prs-bot	main	sgbaird	2026-11-14T00:51:04Z	2026-11-17T22:25:41Z
+137	claude/timeout-360	main	sgbaird	2026-11-20T17:06:39Z	2026-11-20T17:17:41Z
+139	claude/issue-138-20261124-1927	main	claude[bot]	2026-11-24T20:00:04Z	2026-11-24T21:41:23Z
+140	claude/push-new-branch	main	sgbaird	2026-11-24T21:40:27Z	2026-11-24T22:35:56Z
+142	claude/readme-project-page	main	sgbaird	2026-11-24T21:43:34Z	2026-11-25T06:39:00Z
+143	claude/issue-138-20261126-0541	main	claude[bot]	2026-11-26T05:50:36Z	2026-11-26T05:53:24Z
+144	claude/seat-pool	main	sgbaird	2026-11-27T19:06:29Z	2026-11-27T20:01:56Z
+145	claude/encrypt-transcript-artifacts	main	sgbaird	2026-12-06T06:38:37Z	2026-12-07T23:54:54Z
+146	add-mit-license	main	sgbaird	2026-12-09T08:34:15Z	2026-12-09T14:56:45Z
+147	zenodo-release-archive	main	sgbaird	2026-12-09T15:19:47Z	2026-12-11T02:50:38Z
+148	claude/pool-add-5-premium	main	sgbaird	2026-12-17T15:52:26Z	2026-12-17T15:56:20Z
+149	claude/standard-seats	main	sgbaird	2026-12-28T19:49:10Z	2026-12-28T20:03:08Z
+150	claude/jmi-submission-20261229	copilot/vertical-cloud-labtensegrity-optimization	claude[bot]	2026-12-29T19:10:03Z	
+151	claude/jmi-ai-history-20261229	claude/jmi-submission-20261229	claude[bot]	2026-12-29T20:04:20Z	
+152	claude/jmi-madsen-review-20261231	claude/jmi-ai-history-20261229	claude[bot]	2026-12-31T04:41:54Z	2026-12-31T12:56:35Z
+153	claude/jmi-shorter-20261231	claude/jmi-ai-history-20261229	claude[bot]	2026-12-31T15:18:24Z	2026-12-31T16:15:33Z

@@ -46,7 +46,7 @@
 \node[stage] (design) at (5.2,5.7)
   {\textbf{Design}\\Gaussian process,\\batch acquisition};
 \node[stage, anchor=north] (make) at (6.35,4.55)
-  {\photo{height=1.2cm}{overview/make-h2d-midprint.jpg}\\[-1pt]\textbf{Make}: print};
+  {\photo{height=1.2cm}{overview/make-h2d-midprint.jpg}\\[-1pt]\textbf{Fabricate}: print};
 \node[stage, anchor=north] (test) at (4.05,4.55)
   {\photo{height=1.2cm}{overview/test-taped-batch.jpg}\\[-1pt]\textbf{Test}: drop};
 \draw[flow] (design.east) to[out=0, in=90] (make.north);
@@ -89,7 +89,7 @@
 \fill[band] (0,0) rectangle (12,0.78);
 \node[anchor=west, align=left, text width=11.75cm,
   font=\fontsize{7.2}{8.8}\selectfont] at (0.12,0.39)
-  {\hyphenpenalty=10000 Predicted and measured ranks of batch 4 agreed ($\rho = 0.82$). The best single print (0.803)
-  did not reproduce: its copies read 0.91 to 0.97. The rebound objective ranked stiffness, not absorption.};
+  {\hyphenpenalty=10000 Predicted and measured ranks of batch 4 agreed ($\rho = 0.82$). The best print (0.803)
+  is \mbox{unconfirmed}: its copies read 0.91 to 0.97.};
 \end{tikzpicture}
 \end{document}

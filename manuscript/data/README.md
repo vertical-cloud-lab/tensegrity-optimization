@@ -53,7 +53,13 @@ that commit; the corresponding LOGO figure snapshot is
   TPU events are reconstructed from the GitHub record; see the script
   docstring for sources and caveats (seed windows are approximate, and no
   TPU spool swap is documented after 2026-07-13, so spool age assumes the
-  same spool stayed loaded).
+  same spool stayed loaded). Its `tpu_nozzle_mm` value of 0.4 for bag26v
+  and bpx68c, the two articles printed before the TPU High Flow kit went
+  in on 2026-08-17 (issue #96), is the script's assumption, not a record.
+  Every archived slicer project sets 0.6 mm nozzles on both extruders, and
+  Marcus Madsen (PR #76 and PR #151) and Audrey Christiansen (PR #151)
+  confirmed a 0.6 mm standard nozzle before the kit, both on 2026-12-31. Read the column as before or after the kit,
+  not as a diameter.
 
 ## Third print of the batch-3 designs (added 2026-10-11)
 
@@ -91,11 +97,22 @@ above, which predate it.
 Four files are verbatim copies from the campaign branch
 `claude/issue-98-20260821-0103` at commit `65ff978` (directory `bo/`):
 `t3-prism-bo-round1-designs.csv`, `t3-prism-bo-round3-designs.csv` and
-`t3-prism-bo-round4-designs.csv` (post-projection, as-printed geometry and
-infill per Ax trial, and for batches 3 and 4 the batch-level filament
-settings), and `t3-prism-slicer-process-settings.csv` (process and filament
-settings read back out of the seed and batch-2 Bambu Studio projects by
-`bo/t3_prism_slicer_settings.py`). The drop-results, print-key and
+`t3-prism-bo-round4-designs.csv` (post-projection geometry and infill per
+Ax trial as commanded, and for batches 3 and 4 the planned batch-level
+filament settings), and `t3-prism-slicer-process-settings.csv` (process and
+filament settings read back out of the seed and batch-2 Bambu Studio
+projects by `bo/t3_prism_slicer_settings.py`). The filament settings of
+batches 3 and 4 are planned values: the slicer projects in `bo/slices/` for
+those batches are the generated ones (supports off), the projects as printed
+were not archived, and Audrey Christiansen, who printed the plates, recalls
+never setting TPU above 240 C (PR #151, 2026-12-31 and 2027-01-01), against the 244 C that the generated batch-3 project sets. Neither value is
+confirmed. The replicate plates are different: the slice settings of their
+print jobs, as kept in Bambu's cloud, give PLA at 220 C and TPU at 235 C on
+the TPU High Flow nozzle, not the planned batch-4 226 C and 236 C of the
+generated project in `bo/replicate-study/` (vertical-cloud-lab/byu-vcl issue
+623, 2027-01-01). In the seed and batch-2 G-code still on the printer, TPU
+starts at layer 5 or 6 and prints at 240 C, so the projects' 235 C
+first-layer value never applies. The drop-results, print-key and
 predictions CSVs the table also reads were already here and are identical
 at `65ff978`, except the round-3 print key, which at `65ff978` also lists
 the third-print rows (`dran31` to `dran39`). Those rows live in

@@ -1,0 +1,450 @@
+% !TeX encoding = UTF-8
+% !TeX spellcheck = en_US
+
+
+\documentclass[type=submission,name=JMI]{oae}
+% type = submission / final
+
+% name = 
+% JSS    default
+% CS
+% SW
+% JCA
+% IJS
+% CES
+% IR
+% JMI
+
+\usepackage{siunitx}
+\usepackage{booktabs}
+
+\documentsetup{
+  % No empty lines in the setup
+  title = {Title: concisely convey the main topic(s) of the research},
+  % Suggestions: No more than 16 words.
+  % No abbreviations except for standardized ones.
+  authors = {
+    author1 = {
+      name         = {Forename Surname},
+      affiliations = {affil1},
+    },
+    author2 = {
+      name         = {Forename Surname},
+      affiliations = {affil1,affil2},
+    },
+    author3 = {
+      name         = {Forename Surname},
+      affiliations = {affil3},
+    },
+    author4 = {
+      name         = {Forename Surname},
+      affiliations = {affil4},
+    },
+  },
+  affiliations = {
+    affil1 = {
+      Department, Institution, City Postcode, Country.
+    },
+    affil2 = {
+      Department, Institution, City, State Postcode, Country.
+    },
+    affil3 = {
+      Department, Institution, City Postcode, Province, Country.
+    },
+affil4 = {
+      Department, Institution, City Postcode, Province, Country.
+    },
+  },
+  correspondence-to = {
+    Prof./Dr. Forename Surname, Department, Institution, Detailed Address, City Postcode, Country. E-mail: xxxx@xxxx.xxx; ORCID: xxxx
+  },
+  short-author      = {xxx \textit{et al}.},
+  journal           = {Journal of  \\ Materials Informatics},
+  short-journal     = {J. Mater. Inf.},
+  how-to-cite       = {},
+  received          = {date month year},  % [e.g., 1 Jan 2020]
+  first-decision    = {},
+  revised           = {},
+  accepted          = {},
+  published         = {},
+  academic-editor   = {},
+  copy-editor       = {},
+  production-editor = {},
+  doi               = {10.20517/jmi.xxxx.xx},
+  year              = {\textbf{2025}},
+  volume            = {\textit{5}},
+  end-page          = {xx},
+}
+
+% hyperref is always at the end of preamble
+\usepackage{hyperref}
+
+
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+  \hint{Suggestions: No more than 250 words. No citations. Define abbreviations at their first mention.}
+
+  \paragraph{Aim:} The purpose of this study, i.e., the reason why authors write this manuscript.
+
+  \paragraph{Methods:} The detailed methods applied to this study, including description of patients, materials, software, experimental apparatus, experiment object (human or animals), etc.
+
+  \paragraph{Results:} The main findings of this study, including conclusive description, analysis, and comparison with other related research results, etc.
+
+  \paragraph{Conclusion:} The conclusion of this study. We suggest that authors may highlight its significance, emphasize the value of this study and state expectation on future studies that may need to be carried out.
+
+  \paragraph{Keywords:} Data mining, cryptographic protocols, data anonymization, resilience, deep learning, cost function, clould computing
+
+  \hint{Please suggest 3-8 keywords which can be used for describing the content of the manuscript and will enable the full text of the manuscript to be searchable online.}
+\end{abstract}
+
+
+
+\section{1. Introduction}
+
+The introduction is a beginning section of a manuscript which states the purpose of the study, overviews or summarizes previous findings and progress related to this study, and indicates its significance in this research field. It is generally followed by the body and discussion.
+
+
+
+\section{2. Methods}
+
+In this section, we suggest that authors may set headings and provide all the details of how you conducted your study and what you did for it. In detail, it may contain description of participants selection, materials, software, experimental apparatus (state the manufacturer’s name and address in parentheses), experiment object (human or animals), methods, procedures, technical information, necessary statistics, etc. All the information should be given in sufficient detail so that other scholars are able to reproduce the results.
+
+\subsection{2.1. Level 2 heading}
+
+\hint{e.g., Statistical analyses}
+
+\subsubsection{2.1.1 Level 3 heading}
+
+\hint{e.g., Data distributions, outliers and linear regression}
+
+
+\section{3. Results}
+
+This section shows the main findings of your study. It may contain conclusive description, analysis, and comparison with other related research results, etc.
+Authors may set headings to separate the results of different experiments in this section. \autoref{tab:paramerters} (other forms: {\color{ref}Tables 1 and 2}; {\color{ref}Tables 1-3}), \autoref{eq:example} [other forms: {\color{ref}Equations (2) and (3)}; {\color{ref}Equations (4-6)}] and \autoref{fig:example} (other forms: {\color{ref}Figure 1A and B}; {\color{ref}Figure 2A-C}; {\color{ref}Figures 1 and 2A}; {\color{ref}Figures 1, 2A and 3-5}) show the examples of diagrams.
+All the tables, equations and figures should be cited in sequence in the main content near to the first time they appear.
+For supplementary material, authors may cite table, equation and figure like {\color{ref}Supplementary Table 1}, {\color{ref}Supplementary Equation (1)} and {\color{ref}Supplementary Figure 1}. For details, you may refer to
+\href{https://jsssjournal.com/files/tpl/jsss/Template_for_Supplementary_Material_jsss.docx}{Supplementary Material Template}.
+
+\begin{tips}
+  \item	Results should be presented in a logical sequence;
+  \item	Avoid redundant explanations to all the data from the tables or illustrations.
+\end{tips}
+
+
+\begin{table}[htb]
+  \centering
+  \caption{This is a table caption. A summary description of this table should be written here\cite{weaver2011effect}}
+  \label{tab:paramerters}
+  \begin{tabular}{llllllll}
+    \toprule
+    Tag type & NDEF & Secure messaging & SDM & Random ID & Digital Sig. & Authentication & Memory access protection \\
+    \midrule
+    NT4H2421Gx & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+    NTAG21x    & \checkmark & & & & \checkmark & & \checkmark \\
+    NTAG210 &  & & & & \checkmark & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{tips}[Table notes]
+  \item	Tables should be cited in numeric order and placed after the paragraph where it is first cited;
+    It is recommended to use \cs{autoref} command referring the label produced by \cs{label} of the table.
+  \item	The table caption should be placed above the table and labeled sequentially (e.g., \autoref{tab:paramerters}, {\color{ref}Table 2});
+  \item	Tables should be provided in editable form (picture is not allowed);
+  \item	Abbreviations and symbols used in table should be explained in footnote;
+  \item	Explanatory matter should also be placed in footnotes;
+  \item	Non-English words should be avoided;
+  \item	Permission for use of copyrighted materials from other sources, including re-published, adapted, modified, or partial tables from the internet, must be obtained. It is authors’ responsibility to acquire the licenses, to follow any citation instruction requested by third-party rights holders, and cover any supplementary charges.
+\end{tips}
+
+
+\begin{equation}
+  S_i = \sum_{j=1}^n W_j X_j
+  \label{eq:example}
+\end{equation}
+
+\begin{tips}[Equation notes]
+  \item	Equations should be provided in editable form (image file format is not allowed).
+  \item	In-text mathematical symbols or equations should be enclosed with dollar mark (\$).
+  \item The math fonts are processed with \textsf{newtx} package. See its documentation for more details.
+  \item The \texttt{siunitx} package is recommended for formatting quan­tities and units (e.g., \SI{3000}{\ohm}, \si{\micro\meter}).
+\end{tips}
+
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.45\textwidth]{template-image.jpg}\hspace{1mm}%
+  \includegraphics[width=0.45\textwidth]{template-image.jpg}\\[0.7mm]%
+  \includegraphics[width=0.45\textwidth]{template-image.jpg}\hspace{1mm}%
+  \includegraphics[width=0.45\textwidth]{template-image.jpg}
+  \caption{We present examples of a Reliability Block Diagram of Air XXX airplane crash in Figure 1A-C. A: description of what the Figure 1A is; B: description of what the Figure 1B is; C: description of what the Figure 1C is. This figure is quoted with permission from XX \textit{et al}.\cite{diabetes2002hypertension}}
+  \label{fig:example}
+\end{figure}
+
+\begin{tips}[Figure notes]
+  \item	Figures should be cited in numeric order (e.g., \autoref{fig:example}, {\color{ref}Figure 2}) and placed after the paragraph where it is first cited;
+  \item	Figures can be submitted in format of psd, AI or jpeg, with resolution of 300-600 dpi;
+  \item Use vector formats (.pdf) for plots, lossless bitmap formats (.png) for raster graphics with sharp lines, and
+  jpeg for photo-like images;
+  \item	Diagrams with describing words (including, flow chart, coordinate diagram, bar chart, line chart, and scatter diagram, etc.) should be editable in word, excel or powerpoint format. Non-English information should be avoided;
+  \item	Labels, numbers, letters, arrows, and symbols in figure should be clear, of uniform size, and contrast with the background;
+  \item	Symbols, arrows, numbers, or letters used to identify parts of the illustrations must be identified and explained in the legend;
+  \item	Internal scale (magnification) should be explained and the staining method in photomicrographs should be identified;
+  \item	All non-standard abbreviations should be explained in the legend;
+  \item	Authors should pay attention to the protection of patients’ rights, such as privacy and portrait, and obtain signed patient consent from authors before using any personal information of patients. The patient’s portrait with full characters and his/her real name is not allowed for use;
+  \item	Permission for use of copyrighted materials from other sources, including re-published, adapted, modified, or partial figures and images from the internet, must be obtained. It is authors’ responsibility to acquire the licenses, to follow any citation instruction requested by third-party rights holders, and cover any supplementary charges.
+
+\end{tips}
+
+
+
+\section{4. Discussion}
+
+In this part, authors should discuss the significance of the study, emphasize its value and state expectation on future studies that may need to be carried out. In details, it may include summary of key findings, strengths and limitations of the study, controversies raised by this study, and future research directions, etc.
+
+\begin{tips}
+  \item Avoid redundant explanations to data or other materials given in the Introduction or the Results section;
+  \item Contributors should avoid making statements on economic benefits and costs except for economic data and analyses that serve as an integral part of the manuscript.
+\end{tips}
+
+
+\section{5. Conclusions}
+
+This section is not mandatory, but can be added to the manuscript if the discussion is unusually long or complex.
+
+
+\section{6. Patents}
+
+This section is not mandatory, but may be added if there are patents resulting from the work reported in this manuscript.
+
+
+
+\section{Declarations}
+
+\subsection{Acknowledgments}
+
+Anyone who contributed towards the article but does not meet
+\href{http://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html}{the criteria}
+for authorship, including those who provided professional writing services or materials, should be acknowledged. Authors should obtain permission to acknowledge from all those mentioned in the Acknowledgments section. This section is not added if the author does not have anyone to acknowledge.
+
+
+\subsection{Authors’ contributions}
+
+Single author: \\
+The author contributed solely to the article.
+
+Two or more authors: \\
+Made substantial contributions to conception and design of the study and performed data analysis and interpretation: Salas H, Castaneda WV;
+
+Performed data acquisition, as well as provided administrative, technical, and material support: Castillo N, Young V
+
+
+
+\subsection{Availability of data and materials}
+
+Authors should declare where the data supporting their findings can be found. Data can be deposited into data repositories or published as supplementary information in the journal. Authors who cannot share their data should state that the data will not be shared and explain it.
+
+If a manuscript does not involve such issue, please state “Not applicable.” in this section.
+
+
+
+\subsection{Financial support and sponsorship}
+
+If there are sources of funding for the study reported, any relevant grant numbers and the link of funder’s website should be provided if any. The role of the funding body in the experiment design, collection, analysis and interpretation of data, and writing of the manuscript should be declared: \\
+This work was supported by Grant name XX (No. XXXX; No. XXX)...
+
+If there is no grant: \\
+None.
+
+
+
+\subsection{Conflicts of interest}
+
+If there are any potential conflicts of interest that may be perceived as inappropriately influencing the representation or interpretation of reported research results, please declare here.
+
+If not, please write as “All authors declared that there are no conflicts of interest.”.
+
+Some authors may be bound by confidentiality agreements. In such cases, in place of itemized disclosures, we will require authors to state “All authors declare that they are bound by confidentiality agreements that prevent them from disclosing their conflicts of interest in this work.”.
+
+If authors are unsure whether conflicts of interest exist, please refer to the “Conflicts of Interest” of OAE
+\href{https://oaepublish.com/index.php/jsss/pages/view/editorial_policies}{Editorial Policies}
+for a full explanation.
+
+
+
+\subsection{Ethical approval and consent to participate}
+
+Research involving human subjects, human material or human data must be performed in accordance with the
+\href{https://www.wma.net/policies-post/wma-declaration-of-helsinki-ethical-principles-for-medical-research-involving-human-subjects/}{Declaration of Helsinki}
+and approved by an appropriate ethics committee. An informed consent to participate in the study should also be obtained from participants, or their parents or legal guardians for children under 16. A statement detailing the name of the ethics committee (including the reference number where appropriate) and the informed consent obtained must appear in the manuscripts reporting such research.
+
+If the manuscript does not involve such issue, please state “Not applicable.” in this section.
+
+
+
+\subsection{Consent for publication}
+
+Manuscripts containing individual details, images or videos, must obtain consent for publication from that person, or in the case of children, their parents or legal guardians. If the person has died, consent for publication must be obtained from the next of kin of the participant. Manuscripts must include a statement that a written informed consent for publication was obtained. Authors do not have to submit such content accompanying the manuscript. However, these documents must be available if requested.
+
+If the manuscript does not involve this issue, state “Not applicable.” in this section.
+
+
+
+\subsection{Copyright}
+
+© The Author(s) 2025.
+
+
+\section{Citations}
+
+Authors should cite references in sequence throughout the manuscript with \cs{cite} commands and indicate them in a superscript square bracket with one citation number\cite{weaver2011the}, two separate citation numbers\cite{name2002the,vallancien2003the} or several consecutive citation numbers\cite{zhang2012the,odibo2018the,sherlock1993book}.
+
+The bibliography can be generated using BibTeX with \texttt{oae.bst} style.
+The capital letters of names and abbreviations in titles should be protected in the .bib file, e.g., \texttt{title = \{Lectures on \{Riemann\} Surfaces\}}.
+When submitting, the contents of the generated .bbl file (a \texttt{thebibliography} environment) should be manually copied into the document and replace the \cs{bibliography} command.
+
+\nocite{*}
+
+\begin{tips}
+  \item	We suggest that authors should cite appropriate, traceable and latest references be within recent 5 years;
+  \item	Each reference should have a corresponding DOI number/website link;
+  \item	All authors’ names should be listed in the references;
+  \item	The names of journals should be abbreviated according to the style used in Index Medicus (\url{http://www2.bg.am.poznan.pl/czasopisma/medicus.php?lang=eng}).
+\item	 This style follows the general guidelines for publications of the American Chemical Society (ACS style). 
+\end{tips}
+
+Examples of references are shown below.
+
+
+
+\bibliographystyle{oae}
+% \bibliography{template}
+
+
+\begin{thebibliography}{10}
+%Journal articles by individual authors
+  \bibitem[()]{weaver2011the}
+Weaver, D. L.; Ashikaga, T.; Krag, D. N. 
+  \newblock  Effect of occult metastases on survival in node-negative breast cancer.
+  \newblock \textit{ N. Engl. J. Med.} \textbf{2011}, \textit{364}, 412-421. [DOI: xxxxxx]
+
+%Organization as author
+  \bibitem[()]{name2002the}
+  {Diabetes Prevention Program Research Group}.
+  \newblock  Hypertension, insulin, and proinsulin in participants with impaired glucose tolerance.
+  \newblock \textit{ Hypertension} \textbf{2022}, \textit{40}, 679-686. [DOI: xxxxxx]
+
+%Both personal authors and organization as author
+  \bibitem[()]{vallancien2003the}
+Vallancien, G.; Emberton, M.; Harving, N.; van Moorselaar, R. J.; Alf-One Study Group.
+ \newblock  Sexual dysfunction in 1,274 European men suffering from lower urinary tract symptoms.
+  \newblock \textit{J. Urol.} \textbf{2003}, \textit{169}, 2257-2261. [DOI: xxxxxx]
+
+%Journal articles not in English
+  \bibitem[()]{zhang2012the}
+Zhang, X.; Xiong H.; Ji, T. Y.; Zhang, Y. H.; Wang, Y.
+ \newblock  Case report of anti-N-methyl-D-aspartate receptor encephalitis in child. 
+  \newblock \textit{J. Appl. Clin. Pediatr.} \textbf{2012}, \textit{27}, 1903-1907. (in Chinese) [DOI: xxxxxx]
+
+%Journal articles ahead of print
+  \bibitem[()]{odibo2018the}
+ Odibo, A. O.
+  \newblock Falling stillbirth and neonatal mortality rates in twin gestation: not a reason for complacency.
+  \newblock \textit{BJOG.} \textbf{2018}, Epub ahead of print. [DOI: xxxxxx]
+
+%ebook
+  \bibitem[()]{sherlock1993book}
+  Hammond, C.
+  \newblock \textit{The Basics of Crystallography and Diffraction}, 4th ed.; 
+  \newblock Oxford University Press, 2015.
+
+%Book in print
+ \bibitem[()]{sherlock1993book2}
+ Frankel, F.
+  \newblock \textit{Picturing Science and Engineering};
+  \newblock MIT Press, 2018.
+
+%ebook chapter
+ \bibitem[()]{sherlock1993book3}
+  Hammond, C.
+  \newblock Crystal Symmetry. 
+  \newblock  In \textit{The Basics of Crystallography and Diffraction}, 4th ed.; International Union of Crystallography Texts on Crystallography, Vol. 21; Oxford University Press, 2015; pp 99−134. [DOI: xxxxxx]
+
+%ebook with editors
+ \bibitem[()]{sherlock1993book4}
+ 
+  \newblock \textit{Mom the Chemistry Professor: Personal Accounts and Advice from Chemistry Professors Who Are Mothers}, 2nd ed.;
+  \newblock Woznack, K.; Charlebois, A.; Cole, R. S.; Marzabadi, C. H.; Webster, G., Eds. Springer, 2018.
+
+%ebook series
+ \bibitem[()]{sherlock1993book5}
+  Gaede, H. C. Professional Development for REU Students.
+  \newblock In \textit{Best Practices for Chemistry REU Programs}; 
+  \newblock Griep, M. A; Watkins, L., Eds. ACS Symposium Series, Vol. 1295; American Chemical Society, 2018; pp 33−44.
+
+%Thesis or dissertation
+ \bibitem[()]{sherlock1993book6}
+ Cable, M. L.
+  \newblock Life in Extreme Environments: Lanthanide-Based Detection of Bacterial Spores and Other Sensor Design Pursuits. Ph.D. Dissertation, California Institute of Technology, Pasadena, CA, 2010.
+  \newblock \url{http://resolver.caltech.edu/CaltechTHESIS:05102010-145436548} (accessed 2019-09-10).
+
+%Thesis or dissertation in print
+ \bibitem[()]{sherlock1993book7}
+  Enander, R. T.
+  \newblock Lead particulate and methylene chloride risks in automotive refinishing. 
+  \newblock Ph.D. Thesis, Tufts University, Medford, MA, 2001 
+
+%Website
+ \bibitem[()]{sherlock1993book8}
+
+  \newblock \textit{World Health Organization Home Page.}
+  \newblock \url{https://www.who.int/} (accessed 2019-02-21).
+
+%Newspaper
+ \bibitem[()]{sherlock1993book9}
+  Beauge, J.
+  \newblock School district sued over burns girl suffered during chemistry class demonstration.
+  \newblock \textit{PennLive (Harrisburg, PA)}, November 17, 2018, updated November 17, 2018. \url{https://www.pennlive.com/news/2018/11/school\_district\_sued\_over\_burn.html} (accessed 2019-02-22).
+
+%Conference abstract
+ \bibitem[()]{sherlock1993book10}
+  Okita, J.; Iwamoto, T.; Kira, M.
+  \newblock  Novel synthetic route for hydrosilyllithiums.
+  \newblock In \textit{Book of Abstracts, 2000 International Chemical Congress of Pacific Basin Societies (PACIFICHEM 2000)}, Honolulu, HI; Paper INOR 216.
+
+%Conference proceedings
+ \bibitem[()]{sherlock1993book11}
+  Nilsson, A.; Petersson, F.; Persson, H. W.; Jönsson, H.; Laurell, T.
+  \newblock Manipulation of suspended particles in a laminar flow. In \textit{Micro Total Analysis Systems 2002, Proceedings of the μTAS 2002 Symposium}, Nara, Japan, November 3−7, 2002; Baba, Y., Shoji, S., van den Berg, A., Eds.;
+  \newblock Kluwer Academic Publishers: Dordrecht, The Netherlands, 2002; Vol. 2, pp 751−753.
+
+%Database
+  \bibitem[()]{meltzer2002book12}
+  
+  \newblock \textit{SpectraBase}.
+  \newblock Bio-Rad Laboratories. \url{https://spectrabase.com/} (accessed 2020-01-05).
+
+%Patent
+  \bibitem[()]{meltzer2002book13}
+  Stern, M. K.; Cheng, B. K. M.
+  \newblock Process for preparing N-(p-nitroaryl)amides via reaction of nitrobenzene with nitriles.
+  \newblock US 5380946, 1995.
+
+%Preprint
+  \bibitem[()]{meltzer2002book14}
+  Yamamoto T. S.; Inui R.; Tada Y.; Yokoyama S.
+  \newblock Prospects of detection of subsolar mass primordial black hole and white dwarf binary mergers.
+  \newblock \textit{arXiv} \textbf{2004}, arXiv:2401.00044. Available online: \url{https://arxiv.org/abs/2401.00044} (accessed 2019-02-22).
+
+
+
+  \end{thebibliography}
+
+
+\end{document}

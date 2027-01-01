@@ -1,0 +1,10 @@
+record_id	row	block	replacement
+6772622592	S823	1	[Paraphrased: from here the post quotes, one point at a time, a review by J. E. Florez-Coronel, from outside the team, sent by e-mail, with S. G. Baird's reply after each point. The review's own words are not given here; the full post is on GitHub at https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/121#issuecomment-6772622592. The review questioned standard errors supplied as fixed noise, the missing objective thresholds, filament settings replaced after the optimization and confounded with batches, the lack of a standard Gaussian-process baseline, and the feature importances and sampler settings. Point 1: standard errors supplied as fixed noise.]
+6772622592	S823	2	[Paraphrased, point 2: the missing objective thresholds.]
+6772622592	S823	3	[Paraphrased, point 3: filament settings replaced after the optimization.]
+6772622592	S823	4	[Paraphrased, point 4: filament settings confounded with batches.]
+6772622592	S823	5	[Paraphrased, point 5: the lack of a standard Gaussian-process baseline.]
+6772622592	S823	6	[Paraphrased, point 6: the feature importances.]
+6772622592	S823	7	[Paraphrased, point 7: feature importances for the 12-parameter model.]
+6772622592	S823	8	[Paraphrased, point 8: the sampler settings.]
+6772622592	S823	9	[Paraphrased: the review ends with an offer to discuss the points, and the reviewer's name and affiliation.]

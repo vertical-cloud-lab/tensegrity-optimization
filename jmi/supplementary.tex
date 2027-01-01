@@ -4,8 +4,10 @@
 %
 % Started on 2026-12-29 from manuscript/supplementary.tex. Changes: JMI
 % numbering (Supplementary Note/Figure/Table N), the interim replicate-study
-% record of 2026-10-17 in place of the withheld paragraph, the second video
-% analysis of the rebound index, and the hypervolume reference-point table.
+% record of 2026-10-17 in place of the withheld paragraph, the video check
+% of the rebound index from the corrected issue #134 tracking (commit
+% dff8299; numbers recomputed by results-check/video.sh), and the
+% hypervolume reference-point table.
 %
 % Build (from jmi/): pdflatex supplementary; biber supplementary;
 %   pdflatex supplementary; pdflatex supplementary
@@ -51,7 +53,7 @@
                of the Impact Response of Multi-Material 3D-Printed
                Tensegrity-Inspired Structures},
   pdfauthor = {Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han,
-               Jeffrey R. Hill, and Sterling G. Baird}}
+               Justin Bal, Jeffrey R. Hill, and Sterling G. Baird}}
 % Main-text labels, read from manuscript.aux (build the main text first).
 \externaldocument[ms-]{manuscript}
 % Let TeX loosen a line rather than push a long file path into the margin.
@@ -66,6 +68,10 @@
 % any stand-in value is typeset in violet. None remain as of 2026-09-15.
 \definecolor{dummydata}{RGB}{142,68,173}
 \newcommand{\dummy}[1]{\textcolor{dummydata}{#1}}
+% Drafts that an author still has to confirm, in the same violet as the
+% main text's \confirm (added 2026-12-31).
+\definecolor{toconfirm}{RGB}{142,68,173}
+\newcommand{\confirm}[1]{\textcolor{toconfirm}{#1}}
 
 % JMI numbering: Supplementary Note 1, Supplementary Figure 1,
 % Supplementary Table 1. Equations keep an S prefix.
@@ -81,7 +87,7 @@
 \title{Supplementary Materials:\\
   Experiment-Driven Bayesian Optimization of the Impact Response\\
   of Multi-Material 3D-Printed Tensegrity-Inspired Structures}
-\author{Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han,\\ Jeffrey R. Hill, and Sterling G. Baird\\
+\author{Marcus E. Madsen, Audrey K. Christiansen, Jinkwan Han, Justin Bal,\\ Jeffrey R. Hill, and Sterling G. Baird\\
   {\small Department of Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA}}
 \date{}
 
@@ -92,8 +98,11 @@ These Supplementary Materials give the design, fabrication, test, and
 analysis details behind the main text, with the Supplementary Notes,
 Figures, and Tables that it cites. Where a detail is recorded in the
 project repository (\href{\repo}{\repo}), we link the pull request (PR)
-or issue that holds it; the Availability of Data and Materials statement
-of the main text lists the repository's contents. Citations use the
+or issue that holds it; Supplementary
+Note~\ref{si:datamap} lists the repository's contents by commit. A second file,
+Supplementary Materials~2 (\texttt{ai-history.pdf}), gives the history
+of the AI prompts, posted outputs and technical discussion behind this
+study. Citations use the
 reference list at the end of this document, which is numbered
 independently of the main text. Abbreviations follow the main text: PLA
 (polylactic acid), TPU (thermoplastic polyurethane), FDM
@@ -106,9 +115,10 @@ hypercube sampling), RH (relative humidity), and CV (coefficient of
 variation). The two objectives are the transmissibility $t_{180}$ and the
 mass-weighted rebound index $I_{\mathrm{reb}} = m\,e_{\mathrm{reb}}^2$;
 the optimizer that recommended batches 2 to 4 minimized the first-power
-form $E_{\mathrm{reb}} = e_{\mathrm{reb}}\,m\,g\,h$ instead. On this rig
-a low rebound index mostly marks a stiff specimen rather than one that
-absorbs more energy (Supplementary Note~\ref{si:rebound}).
+form $E_{\mathrm{reb}} = e_{\mathrm{reb}}\,m\,g\,h$ instead. In high-speed
+video of 27 specimens the top vertex never made the free-flight hop that
+the rebound index assumes, so the index is not a validated measure of
+absorbed energy (Supplementary Note~\ref{si:rebound}).
 
 % -----------------------------------------------------------------------------
 \section{Positioning Against Prior Work}
@@ -127,10 +137,10 @@ architecture with an experiment-driven optimization loop.
   \caption{Positioning of this work against selected prior efforts
     spanning the elements combined here. The present campaign uses
     physical drop measurements of the transmissibility ($t_{180}$)
-    and the mass-weighted rebound index
-    ($I_{\mathrm{reb}}$, Eq.~(1) of the main text, whose first-power
-    form $E_{\mathrm{reb}}$ recommended batches 2 to 4)
-    as its BO responses. It does not optimize specific energy
+    and of a mass-weighted rebound index as its BO responses; batches
+    2 to 4 were recommended under the index's first-power form
+    $E_{\mathrm{reb}}$, and the paper reports its squared form
+    $I_{\mathrm{reb}}$ (Eq.~(1) of the main text). It does not optimize specific energy
     absorption or crush energy.}
   \label{tab:si-novelty}
   \footnotesize
@@ -158,7 +168,7 @@ architecture with an experiment-driven optimization loop.
       & rigid-flexible metamat. & dual-material & & & validation \\[2pt]
     \textbf{This work}
       & Tensegrity-inspired & Multi-material & Experiment-driven & $t_{180}$; $E_{\mathrm{reb}}$ & Physical \\
-      & $T_3$-prism cell (PLA/TPU) & FDM (PLA + TPU) & BO (SAASBO/qNEHVI) & (reported as $I_{\mathrm{reb}}$) & experiment \\
+      & $T_3$-prism cell (PLA+TPU) & FDM (PLA + TPU) & BO (SAASBO/qNEHVI) & (reported as $I_{\mathrm{reb}}$) & experiment \\
     \bottomrule
   \end{tabular}}
 \end{table}
@@ -223,8 +233,8 @@ per-print flow offset rather than random scatter.
 We developed the strut-to-cable junction through an OpenSCAD study of five
 candidate joints (Supplementary Figure~\ref{fig:si-joints}; Designs~A to E: anchor-bulb, dovetail, TPU-sleeve overmold,
 eyelet-loop, and TPU-rebar), followed by a sixth, captive-core design
-(Design~F). Every campaign specimen uses Design~F, a captive TPU core inside
-a PLA shell. At each strut end the tendons meet in a TPU core that is too
+(Design~F). Every campaign specimen uses Design~F, a ball of TPU held
+captive inside a PLA shell. At each strut end the tendons meet in a TPU core that is too
 large to pass back out through the shell's tendon bores. The joint therefore
 holds mechanically even though PLA and TPU bond weakly, and the shell keeps
 the soft tendon away from layer-line failure at the transition. The campaign CAD
@@ -247,7 +257,7 @@ Full results, renders, and the design reviews are documented in
     material pair under which the joint family was first developed.
     The campaign specimens use none of these five. They use the later
     captive-core joint (Design~F), a TPU core inside a PLA shell, with
-    the PLA/TPU pair of the main text.}
+    the PLA+TPU pair of the main text.}
   \label{fig:si-joints}
 \end{figure}
 
@@ -264,7 +274,7 @@ tightened the support-to-object XY clearance from \SI{0.35}{mm} to
 \SI{0.2}{mm} during tuning on the S0 reference prism
 (\href{\repo/issues/98}{issue~\#98}). The most frequent cosmetic defects
 that we log per specimen in the print key (Supplementary Note~\ref{si:printkey}) are
-TPU stringing and small bubbles in diagonal tendons. On five specimens
+TPU stringing and small bubbles in the tendons. On five specimens
 (two seed and three batch-2) a TPU strand did not fuse to its tendon and
 came away from it, and the print key attributes two of these to support
 removal.
@@ -285,7 +295,7 @@ in \href{\repo/pull/64}{PR~\#64}.
   \includegraphics[width=\linewidth]{../figures/photos/print-timelapse-plate1.jpg}
   \caption{Three frames from the build-chamber camera timelapse of
     plate~1 of the replicate study (Supplementary Note~\ref{si:rankstability}),
-    printed in black PLA with the batch-4 settings, on the Bambu Lab~H2D
+    printed in black PLA on the Bambu Lab~H2D
     (\url{https://youtu.be/EmCLms7-Bd8}). The nine specimens print
     upright, with the prism axis normal to the build plate, beside a
     prime tower. (a)~First layers, with the bottom TPU tendons and
@@ -305,16 +315,66 @@ geometry is described in Supplementary Note~\ref{si:joints} and the support stra
 Supplementary Note~\ref{si:supports}.
 
 \paragraph{Moisture and nozzle management.} TPU is hygroscopic, so we
-fed the soft filament from a heated dry box whose relative humidity we
-logged per print: \SI{8}{\percent} for the seed batch, \SI{11}{\percent} for batches 2 and 3, and \SI{7}{\percent} for batch 4. Midway through the seed batch the
-TPU extruder developed a progressive drop in flow (a partial clog,
-compounded by a stray PLA fragment found inside the extruder). We
-resolved it by performing a cold pull and moving the TPU to a dedicated
-high-flow \SI{0.6}{mm} nozzle, after which print quality was restored.
-We identify the affected and post-fix specimens in the print key so
-that any nozzle-related covariate can be checked against the measured
-objectives.
+kept the TPU spool in a heated Bambu Lab AMS~HT unit, which houses and
+dries the filament, and logged its relative humidity per print:
+\SI{8}{\percent} for the seed batch, \SI{11}{\percent} for batches 2 and 3, and \SI{7}{\percent} for batch 4.
+From the spool the TPU passed through Bambu's external TPU assist
+module, in use from 2026-07-08, to the extruder. Every archived slicer
+project sets \SI{0.6}{mm} nozzles on both extruders. Midway through the
+seed batch the TPU extruder developed a progressive drop in flow (a
+partial clog, compounded by a stray PLA fragment found inside the
+extruder). On 2026-08-17 we performed a cold pull, removed the
+fragment, and installed Bambu's TPU High Flow hotend kit with a
+\SI{0.6}{mm} nozzle (the kit's \SI{0.4}{mm} nozzle is rated only for
+TPU 90A and 95A, not the TPU 85A used here), after which TPU printed
+with far fewer problems. Before the change the TPU printed through a
+standard \SI{0.6}{mm} nozzle.
+The ``0.4 nozzle'' in the name of the TPU filament preset of the seed
+and batch-2 projects (Bambu TPU 85A @BBL H2D 0.4 nozzle) is the name of
+Bambu's preset; the printer profile of the same projects is for a
+\SI{0.6}{mm} nozzle.
+% The 0.6 mm standard TPU nozzle before 2026-08-17 is in every archived
+% slicer project, and Marcus Madsen confirmed it on PR #151 (comment
+% 8265194247 of 2026-12-31:
+% 0.6 mm for TPU before and after the High Flow kit, since TPU 85A does
+% not generally print through 0.4 mm or smaller nozzles). Audrey
+% Christiansen confirmed it too (PR #151, comment 8268174079 of
+% 2026-12-31: "just a regular 0.6mm nozzle"). The paper does
+% not state the nozzle's material: Marcus recalls possibly stainless
+% steel (PR #76, 2026-12-31), and the projects record "hardened_steel".
+We identify the specimens printed before and after the change in the
+print key so that any nozzle-related covariate can be checked against
+the measured objectives.
 
+% TPU nozzle temperature (seed and batch-2 plates): Audrey Christiansen
+% confirmed it on PR #151 (comment 8268174079 of 2026-12-31): while
+% printing she narrowed the TPU temperature range from its wider default
+% and printed at 235 to 240 C. The seed and batch-2 slicer
+% projects (bo/slices/ at 65ff978) record exactly that: recommended range
+% 235 to 240 C (the stock TPU 85A preset of the later projects has 200 to
+% 250 C), 240 C, and 235 C on the first layer. Batches 3 and 4: only the
+% generated projects are archived (bo/slices/ at 65ff978, supports off,
+% and the batch-3 one still names a standard TPU nozzle), and the print
+% logs on issue #98 give no project or temperature. Sterling asked on
+% 2027-01-01 (PR #151) that the paper call these settings planned:
+% Audrey recalls never printing TPU above 240 C, and the printer's stored
+% jobs could not at first be read (byu-vcl issue 623). Do not state 240 C as the batch-3 value: it is not confirmed
+% either (footnote b). The read-only lookup of 2027-01-01
+% is final (byu-vcl issue 623, comment 8270158542; values in
+% bambu/evidence/2027-01-01-issue-623/findings.json at byu-vcl 57de4a1).
+% Bambu's cloud deleted the job records and files of batches 3 and 4 (and
+% of the third print of batch 3) about 90 days after each print, and the
+% printer does not hold them. The slice settings of the replicate jobs
+% (1sne, the 1sne81 redo, 2sne, 3sne), kept in Bambu's cloud, give PLA
+% 220 C and 30 mm3/s and TPU 235 C and 4.8 mm3/s on the TPU High Flow
+% nozzle (Audrey's preset keeps Bambu's 235 C for that nozzle type); the
+% cloud does not serve G-code. The August files still on the printer
+% (the batch-2 plate, and the seed project's ebdna8 and plate_10 attempts)
+% set TPU to 240 C and PLA to 220 C in their G-code, and TPU starts at
+% layer 5 or 6 in every one of them, so the 235 C first-layer value never
+% applies. Sterling asked on 2027-01-01 (PR #151) to put the replicate
+% values in footnote b and Supplementary Note 11, and to keep batches 3
+% and 4 as planned.
 \begin{table}[ht]
   \centering
   \caption{Multi-material print parameters on the Bambu Lab~H2D,
@@ -330,38 +390,57 @@ objectives.
     \toprule
     Parameter & PLA (struts) & TPU 85A (tendons) \\
     \midrule
-    Nozzle                             & \SI{0.6}{mm} & 0.4 then \SI{0.6}{mm} HF\textsuperscript{a} \\
+    Nozzle                             & \SI{0.6}{mm} & \SI{0.6}{mm} standard, then \SI{0.6}{mm} HF\textsuperscript{a} \\
     Nozzle temperature (\textdegree C) & 220\textsuperscript{b} & 240\textsuperscript{b} \\
     Max volumetric speed (mm\textsuperscript{3}/s) & 30\textsuperscript{b} & 2.5\textsuperscript{b} \\
     Bed temperature, profile (\textdegree C) & 55 & 35 \\
     Layer height / line width (mm)     & \multicolumn{2}{c}{0.30 / 0.62} \\
     Infill                             & 15\% grid, 2 walls & near-solid \\
     Outer / inner wall speed (mm/s)    & \multicolumn{2}{c}{200 / 300 (profile)} \\
-    Filament drying                    & n/a & dry box, 7 to 11\% RH (logged per print) \\
+    Filament drying                    & n/a & AMS~HT, 7 to 11\% RH (logged per print) \\
     Build-plate type                   & \multicolumn{2}{c}{Textured PEI} \\
     Build orientation                  & \multicolumn{2}{c}{Upright (Supplementary Figure~\ref{fig:si-print-timelapse})} \\
     Supports                           & \multicolumn{2}{c}{Tree (manual), PLA, only where painted\textsuperscript{c}} \\
     \bottomrule
   \end{tabular}\par\vspace{2pt}
-  {\footnotesize\raggedright \textsuperscript{a}The TPU side ran a standard
-  \SI{0.4}{mm} nozzle until the mid-batch clog, then a dedicated
-  high-flow (HF) \SI{0.6}{mm} nozzle. Affected specimens are flagged in
-  the print key.
+  {\footnotesize\raggedright \textsuperscript{a}Every archived slicer
+  project sets \SI{0.6}{mm} nozzles on both extruders. The TPU side ran a
+  standard \SI{0.6}{mm} nozzle until the
+  clog midway through the seed batch, then Bambu's TPU High Flow (HF)
+  hotend with a \SI{0.6}{mm} nozzle from 2026-08-17. Specimens printed
+  before the change are flagged in the print key.
   \textsuperscript{b}Seed and batch-2 plates, as recorded in their
-  archived slicer projects (first TPU layer at \SI{235}{\celsius}).
-  Batch 3 printed PLA at \SI{217}{\celsius} and \SI{20.5}{mm^3/s} and
-  TPU at \SI{244}{\celsius} and \SI{3.6}{mm^3/s}. Batch 4 used
-  \SI{226}{\celsius} and \SI{29.5}{mm^3/s} for PLA and
-  \SI{236}{\celsius} and \SI{2.6}{mm^3/s} for TPU (main text, batch lines of
-  the model-recommended batch-results table). The wall speeds ask for
-  more flow than either limit allows, so the volumetric limit sets the
-  extrusion rate of both materials.
+  archived slicer projects, which set \SI{235}{\celsius} for the first
+  layer of TPU. In every job whose G-code could be read, the TPU starts
+  only at layer 5 or 6, so that setting never applies: the G-code of the
+  batch-2 plate, and of two seed plates whose printer files survive from
+  attempts that did not finish, sets TPU to \SI{240}{\celsius} and PLA to
+  \SI{220}{\celsius} (read from the printer's storage on 2027-01-01; \href{https://github.com/vertical-cloud-lab/byu-vcl/issues/623}{byu-vcl issue 623}).
+  For batches 3 and 4 we know only the planned settings. The slicer
+  project we generated for batch 3, a quasi-random draw, set PLA to
+  \SI{217}{\celsius} and \SI{20.5}{mm^3/s} and TPU to \SI{244}{\celsius}
+  and \SI{3.6}{mm^3/s}, and the one for batch 4 set PLA to
+  \SI{226}{\celsius} and \SI{29.5}{mm^3/s} and TPU to \SI{236}{\celsius}
+  and \SI{2.6}{mm^3/s} (main text, batch lines of the model-recommended
+  batch-results table). The project generated for the third print of batch 3 carries batch 3's
+  values. The projects as printed were not archived, Bambu's cloud no
+  longer holds the job records of these batches, and the operator who
+  printed them recalls never setting TPU above \SI{240}{\celsius}. For
+  the replicate plates, the project we generated carried the planned
+  batch-4 values, but the slice settings of their print jobs, as kept in
+  Bambu's cloud, give PLA at \SI{220}{\celsius} and \SI{30}{mm^3/s} and
+  TPU at \SI{235}{\celsius} and \SI{4.8}{mm^3/s}, on the TPU High Flow
+  nozzle. These are job settings, not values read from G-code or
+  measured (\href{https://github.com/vertical-cloud-lab/byu-vcl/issues/623}{byu-vcl issue 623}). The
+  wall speeds ask for more flow than either limit allows, so the
+  volumetric limit sets the extrusion rate of both materials.
   \textsuperscript{c}Bambu Studio's ``Tree (manual)'' support type
   grows tree supports only from regions painted with the support tool.
   We painted them along the edge of each tendon
   (Supplementary Note~\ref{si:supports}). The batch-3 and batch-4 slicer projects
-  archived with the campaign code record supports as off, so the
-  supports of those batches rest on the print log.\par}
+  archived with the campaign code are the generated ones (footnote b)
+  and record supports as off, so the supports of those batches rest on
+  the print log.\par}
 \end{table}
 
 % -----------------------------------------------------------------------------
@@ -402,13 +481,13 @@ surrogate fit until identified.
 \begin{table}[ht]
   \centering
   \caption{Print key for the seed campaign (nine Sobol designs plus the S0
-    reference). Masses weighed on a \SI{0.01}{g} scale. TPU fed from a heated
-    dry box at 8\% relative humidity where logged. The first five specimens
-    (printed before the TPU nozzle fix) used the standard \SI{0.4}{mm} TPU
-    nozzle, and the rest used the high-flow \SI{0.6}{mm} nozzle. Of the
-    drop-tested specimens, bag26v and the reference bpx68c were printed
-    with the \SI{0.4}{mm} nozzle
-    (\texttt{t3-prism-article-print-covariates.csv}).}
+    reference). Masses weighed on a \SI{0.01}{g} scale. TPU fed from the
+    heated AMS~HT unit at 8\% relative humidity where logged. The first
+    five specimens were printed on the standard \SI{0.6}{mm} TPU nozzle,
+    before the change to the TPU High Flow
+    hotend on 2026-08-17 (Supplementary Note~\ref{si:process}), and the
+    rest on its \SI{0.6}{mm} nozzle. Of the drop-tested specimens, bag26v and the
+    reference bpx68c were printed before the change.}
   \label{tab:si-printkey}
   \small
   \begin{tabular}{@{}llS[table-format=2.2]l@{}}
@@ -433,7 +512,7 @@ surrogate fit until identified.
 
 Supplementary Table~\ref{tab:si-printkey-r2} is the corresponding logged key for
 the three model-recommended batches. Every batch-2 and batch-3
-specimen printed at about 11\% dry-box relative humidity and every
+specimen printed at about 11\% AMS~HT relative humidity and every
 batch-4 specimen at about 7\%. The batch-3 plate was printed three
 times. The second-print specimens (2dran1 to 2dran9) weighed 19.48 to
 \SI{20.32}{g}, on average \SI{0.27}{g} heavier than the matching
@@ -510,7 +589,9 @@ Partner~4 data-acquisition console. This section gives the protocol and
 rig details behind Section~\ref{ms-sec:methods:testing} of the main text.
 
 \paragraph{Protocol.} The drop height is \SI{60}{in}, with the specimen
-upright on the carriage plate. We discard the first 2 drops of each
+upright on the acrylic base plate bolted to the carriage and tied down
+with three elastic cords (main text,
+Section~\ref{ms-sec:methods:testing}). We discard the first 2 drops of each
 session as seating warm-up. Session length differs by batch. Seed
 sessions recorded 101 drops per specimen (103 for autv5r), batch-2
 sessions 21 or 22, and batch-3 and batch-4 sessions 20. After the
@@ -540,7 +621,8 @@ surrogate with a proportionally larger standard error. The three prints
 of batch 3 later showed that seating and print variation limit what one
 session can claim far more than session length does, so we reserve the
 freed tower time for re-seats and repeat prints. From batch 3 on, we
-recorded three high-speed video clips (\SI{959}{fps}) per specimen; the
+recorded three high-speed video clips per specimen (\SI{959}{fps}, Sony
+RX100~IV in its high-frame-rate mode); the
 seed batch and batch 2 were not filmed. From batch 4 on, we film drops
 1, 10, and 20 so that clips pair deterministically with captures. The
 camera cannot resolve the millisecond-scale impact pulse (one to two
@@ -574,10 +656,48 @@ stack, the selected mat does not measurably compact over 100-drop
 sessions.
 
 \paragraph{Sensors and calibration.} Base input: single-axis piezoelectric
-accelerometer on the carriage plate (\SI{1.059}{mV/G}, full scale
-\SI{9443}{G}). Top response: Dytran 3133A4 triaxial accelerometer
-(X/Y/Z 0.690/0.667/\SI{0.734}{mV/G}) seated in a printed pocket at the top
-vertex, mounted per ISO~5348. We retired an earlier single-axis channel
+shock accelerometer on the acrylic base plate, a PCB 350C04 (\SI{1.059}{mV/G}
+as calibrated; rated range \SI{5000}{G}, overload \SI{50000}{G}, mass
+\SI{5.4}{g}, per its data sheet). The laboratory calls it the
+\SI{10000}{G} accelerometer: the recorder's full scale for this channel,
+\SI{9443}{G}, is its \SI{10}{V} input range divided by the sensitivity,
+not the sensor's rating. Top response: Dytran 3133A4 triaxial accelerometer
+(X/Y/Z 0.690/0.667/\SI{0.734}{mV/G}; rated range \SI{5000}{G}) seated in a
+printed pocket at the top vertex, mounted per ISO~5348. The specimen CAD
+prints a PLA pocket, sized to the sensor, on each of the three top
+vertices, so the pockets are part of each weighed mass. We secured the
+top sensor by placing wax inside one pocket, pressing the sensor in
+against the wax, and wrapping tape around the outside of the pocket in
+the same way each time. We attached the base sensor to the acrylic base
+plate with wax and taped over it. In the campaign the top sensor's
+cable was not tied off: it ran up from the specimen and over a lever box
+on the wall, which kept its slack consistent, to the recorder. Run notes
+from drop tests before the campaign describe it as tied off to an iron
+rod instead.
+Three elastic cords
+held each specimen on the base plate, one at each bottom vertex. Each
+cord wrapped around the PLA strut end and the lower end of the TPU
+tendon rising diagonally from it, and looped onto one of the bolts that
+fasten the base plate to the carriage (main text, Fig.~\ref{ms-fig:overview},
+Test panel, which shows the cords on the pre-campaign specimen mdt6ja).
+We did not measure the cord tension.
+% Marcus Madsen confirmed the top-sensor mounting (wax inside the pocket,
+% sensor pressed against it, tape around the outside applied consistently;
+% PR #76, 2026-12-31 review comment, and again on PR #151, comment
+% 8263565346 of 2026-12-31), the base sensor held with wax and tape placed
+% over it, and that the cord tension was never measured (both on PR #151,
+% comment 8263565346). The pre-campaign run notes are
+% data/drop-tests/drift-calibration2/README.md at commit f6471ad (cable tied off to the iron
+% rod) and the 100drops and 200drops READMEs (base sensor taped). For the
+% campaign, Marcus Madsen wrote on PR #151 (comment 8265194247 of
+% 2026-12-31) that the cable was
+% draped over a lever (a lever box on the wall, acting as a hook) to give
+% it consistent slack, was not tied off, and ran on to the recorder.
+% TODO (lab): still to confirm: the top sensor's mass (listed at about
+% 0.03 oz, roughly 1 g). The cord tie-down is Marcus Madsen's account on
+% PR #76 (2026-12-31); the carriage photo of 2026-08-06 shows cords at each
+% bottom vertex (one vertex tied to two bolts).
+We retired an earlier single-axis channel
 after range clipping. We cross-calibrated the two base-capable channels in
 place over 15 co-located drops. The ratio was $0.953 \pm 0.001$ at
 CFC-180 (per-drop $0.952 \pm 0.004$) and stable across drop heights
@@ -718,7 +838,13 @@ transmissibility. It reads 1.00 to 1.07 on most sessions, and we
 treat a session whose gauge reaches 1.145 (1.15 to two decimals; the
 analysis code's cut) as a re-seat candidate. The
 third print is the first replicate data collected after the gauge was
-defined (\mbox{2026-09-12}). Its one gross outlier (dran35, 10.1\% above its design's
+defined (\mbox{2026-09-12}). Batch 4 was tested on \mbox{2026-09-12}
+(corny1 to corny3) and \mbox{2026-09-14} (corny4 to corny9), the dates
+in the recorder's file headers, and its check-in of \mbox{2026-09-15}
+asked for six re-seats (corny7 first, then corny9, corny5, corny6, and
+the two sessions that failed the gauge, corny1 and corny3), none of
+which was run before drop testing
+stopped on \mbox{2026-10-19}. The third print's one gross outlier (dran35, 10.1\% above its design's
 median over the three prints) read 2.43, and its other eight sessions
 read 1.01 to 1.06. Over all 27 batch-3 sessions, the four at or above
 the threshold were each their design's highest value, and the gauge
@@ -742,20 +868,26 @@ deferred to a load-frame campaign. The optimizer recommended batches 2 to
 adopted the mass-weighted rebound index $I_{\mathrm{reb}}$, built on the
 square of the rebound fraction, which the paper reports and any later
 batch minimizes. We specified in advance an
-adversarial review of the objective choices, run with the Edison
+adversarial, data-first review of the objective choices, run with the Edison
 Scientific analysis agent (task \texttt{3e398131}, archived in the
-repository). It
+repository); the review had to commit to its own objective set from the
+raw campaign files before reading ours. It found that the rebound
+fraction rests on an unvalidated ballistic reading of the second
+contact, that the apparent seed-batch trade-off depends on the single
+strongest attenuator (main text, Section~\ref{ms-sec:results:seed}), and
+that per-drop standard errors understate design-level uncertainty. It
 recommended accounting for specimen-level rather than per-drop noise, treating
 the rebound fraction as a candidate constraint pending a
 restrained-versus-unrestrained validation with synchronized video,
-and reserving print capacity for replicate specimens. The main text
-records how the campaign responded to these recommendations. We
+and reserving print capacity for replicate specimens. The campaign
+responded as follows. We
 printed and tested the batch-3 plate three times, which measured
 the print-to-print scatter directly and produced the between-seat
-replication rule. The video check of Supplementary Note~\ref{si:rebound} showed that
-the ballistic reading does not give the rebound speed but ranks
-specimens similarly to the tracked rebound, so the rebound fraction
-remains a ranking index and a candidate constraint. The campaign
+replication rule. In the video check of Supplementary Note~\ref{si:rebound}
+the ballistic reading neither gives the rebound speed nor clearly ranks
+the 27 filmed specimens like the tracked rebound, so the rebound fraction
+remains the index the campaign optimized and a candidate constraint, not
+a validated measure. The campaign
 surrogate ingested per-session standard errors throughout, with the
 replication evidence carried as an interpretation bound rather than as
 an inflated noise term; the learned-noise re-analysis of
@@ -769,74 +901,160 @@ print-to-print and seating variation. Its drop tests are not complete.
 \section{Rebound Index: Video Check and First Power Versus Square}
 \label{si:rebound}
 % -----------------------------------------------------------------------------
-\paragraph{Video check of the rebound fraction.} We tracked the
-accelerometer-bearing top vertex in the \SI{959}{fps} clips of the 27
-specimens of batch 4 and the first two prints of batch 3, three filmed
-drops each (\href{\repo/issues/134}{issue~\#134}). The seed batch and
-batch 2 have no video, and the third-print and replicate specimens were
-filmed too far out to identify the instrumented vertex. Velocity is the
+\paragraph{Video check of the rebound fraction.} We compared the
+campaign's rebound fraction with high-speed video (\SI{959}{fps}) of the
+27 specimens of batch 4 and the first two prints of batch 3, three filmed
+drops each (81 drops; \href{\repo/issues/134}{issue~\#134}). The seed
+batch and batch 2 have no video, and the clips of the third print and
+the replicate specimens, filmed zoomed out, have not been tracked. We
+tracked the top vertex that the accelerometer
+cable enters. A first tracking of the same clips (November 2026)
+followed a neighboring top vertex; every number here comes from the
+re-tracked instrumented vertex (December 2026). Velocity is the vertical
 frame-to-frame displacement scaled by the specimen's printed overall
-height over its apparent height in pixels, averaged over \SI{20}{ms}
-windows that end \SI{5}{ms} before impact and begin \SI{5}{ms} after it.
-The vertex arrives at 4.48 to \SI{4.92}{m/s} and leaves at 0.42 to
-\SI{0.73}{m/s}, so its ratio of rebound to arrival speed (vertical
-components) is 0.088 to 0.154. The ballistic rebound fraction
-$e_{\mathrm{reb}}$ of the same specimens is 0.014 to 0.063, a median of
-0.24 times the video ratio (range 0.12 to 0.50), and the two rank the
-specimens similarly but loosely (Spearman $\rho = 0.52$, $p = 0.005$,
-$n = 27$). The ballistic reading assumes a free-flight hop of 0.3 to
-\SI{5.9}{mm} that starts at impact, whereas the video shows the vertex
-rising 12.5 to \SI{28.4}{mm} (median \SI{18.9}{mm}) back toward its
-resting height, mostly without leaving the carriage. The base $\Delta v$
-agrees with the video's total velocity change of the vertex (arrival
-plus rebound) to 1.4\% on average, an independent check of the video
-scale. A separate check of seven batch-4 drops measured the carriage
-bouncing back off the mat at 0.56 to \SI{0.64}{m/s}
-(\href{\repo/pull/97}{PR~\#97}), so the measured $\Delta v$ of 5.1 to
-\SI{5.4}{m/s} is the arrival speed plus that bounce. The video ratio
-falls as $t_{180}$ rises (Spearman $\rho = -0.59$, $p = 0.001$,
-$n = 27$): the attenuating designs return a larger share of their arrival
-speed. The second analysis below traces this to stiffness.
-The per-specimen values and statistics are archived with the manuscript
-data (\texttt{video-check/}); the tracking code and figures are at commit
-\href{\repo/tree/4e4c0c2}{4e4c0c2} (issue~\#134).
+height over its height in pixels. The arrival speed is the mean over the
+\SI{20}{ms} that end \SI{5}{ms} before impact, and the rebound speed is
+the largest upward velocity, averaged over three frames (\SI{3.1}{ms}),
+within \SI{50}{ms} after impact.
 
-\paragraph{Second video analysis: what the rebound index ranks.} A second
-analysis of the same clips, carried out in December 2026 and discussed
-on \href{\repo/issues/134}{issue~\#134}, tracked the top vertex and the
-specimen's center of mass separately and compared both with the
-carriage. It changes how the rebound index should be read. The
-specimen's base rides the carriage, so the motion the top vertex returns
-is the sum of the carriage's bounce off the mat and the specimen's own
-spring-back. For the tall, low-twist designs ($\theta = 40^\circ$) the
-carriage accounts for about 92\% of the center-of-mass peak rebound
-speed; for the wide, high-twist designs ($\theta \approx 80^\circ$) it
-accounts for about 27\%, and the rest is the specimen's own
-spring-back. A stiff specimen therefore rides the carriage back up
-while the mat absorbs the impact and scores a low rebound fraction
-without absorbing much energy itself, and a compliant specimen deforms,
-isolates its top vertex (a low $t_{180}$), and springs back, so it scores
-high. Across the 27 filmed specimens the video ratio of rebound to
-arrival speed falls as $t_{180}$ rises (Spearman $\rho = -0.65$ for the
-top vertex and $-0.72$ for the center of mass, whose ratios span 0.145
-to 0.220), and no ratio exceeds 0.39, so nothing in the video implies a
-rebound faster than the arrival. In this analysis the campaign's
-ballistic $e_{\mathrm{reb}}$ ranks the specimens like the video ratio
-only at $\rho = 0.37$ ($p = 0.055$) when normalized by the base
-$\Delta v$ and $\rho = 0.42$ ($p = 0.03$) when normalized by the video's
-arrival speed. On this rig the index is thus mainly a stiffness index,
-and the anticorrelation of the two objectives is one property seen
-twice rather than a trade-off between two mechanisms. The main text
-reports the campaign as it ran, on the index it optimized, and does not
-read a low $I_{\mathrm{reb}}$ as better energy absorption.
+The vertex arrives at 4.49 to \SI{4.86}{m/s}. This is 82 to 89\% of
+the \SI{5.47}{m/s} of a frictionless fall from \SI{1.524}{m}. The base
+accelerometer agrees with the video rather than with free fall: its
+$\Delta v$ (below) is under \SI{5.47}{m/s} although it includes the
+carriage's rebound, and less the filmed rebound it gives \SI{4.54}{m/s}
+on average. We did not establish whether the difference is friction in
+the tower's guides or the height setting. On the way back up it
+peaks at 0.68 to \SI{1.28}{m/s} on 23 of the specimens
+($\theta = 40^\circ$, except the two prints of trial 35 at
+$61.5^\circ$; ``the $40^\circ$ designs'' below), 1.6 to \SI{8.8}{ms}
+after impact, and at 1.41 to
+\SI{1.75}{m/s} on the other four, the wide, high-twist designs
+($\theta = 80^\circ$, corny6 to corny9), 26 to \SI{38}{ms} after impact.
+Its ratio of rebound to arrival speed is 0.14 to 0.28 on the first group
+and 0.31 to 0.39 on the second, and the three drops of a specimen agree
+closely (largest standard deviation 0.025). The ballistic reading does
+not describe this motion. It assumes a free-flight hop of 0.3 to
+\SI{5.9}{mm} that starts at impact at 0.08 to \SI{0.34}{m/s}, whereas
+the vertex's peak speed is a median 6.2 times larger (range 2.7 to 15.8),
+and after the peak the vertex, held by the structure and riding the
+carriage, rises only 13 to \SI{27}{mm} on the $40^\circ$ designs and 8
+to \SI{12}{mm} on the $80^\circ$ designs, against 23 to \SI{87}{mm} and
+93 to \SI{162}{mm} in free flight from the peak. The campaign's
+$e_{\mathrm{reb}}$ of the same specimens is 0.014 to 0.063, a median of
+0.14 times the video ratio (range 0.06 to 0.32), and it does not rank
+the specimens like the video does (Spearman $\rho = 0.37$, $p = 0.055$,
+$n = 27$; $\rho = 0.42$, $p = 0.03$, with the video's arrival speed in
+place of $\Delta v$). The base $\Delta v$ of 5.10 to \SI{5.41}{m/s} is
+the carriage's whole change of velocity: it differs from the carriage's
+tracked arrival speed plus its peak rebound speed (0.62 to
+\SI{0.88}{m/s}) by $-0.09 \pm \SI{0.18}{m/s}$ (mean and standard
+deviation over specimens), an independent check of the video scale, and
+exceeds the vertex's arrival speed by \SI{0.63}{m/s} on average. It
+varies little between specimens, so it inflates the denominator of
+$e_{\mathrm{reb}}$ by a similar amount for every design. The video ratio
+falls as $t_{180}$ rises (Spearman $\rho = -0.65$, $p = 0.0002$,
+$n = 27$). The 27 specimens are 18 designs, nine of them filmed as two
+prints, and over the designs $\rho = -0.70$ ($p = 0.001$). We observe
+that the ratio follows the twist angle: it is 0.14 to 0.23 on the 13
+designs at $40^\circ$, 0.24 and 0.28 on the two prints of the design at
+$61.5^\circ$, and 0.31 to 0.39 on the four $80^\circ$ designs, which
+are near copies of one another (twist 79 to $80^\circ$, $H$ of 65 to
+\SI{68}{mm}). Those five designs carry the trend. Among the other 23
+specimens $\rho = -0.44$ ($p = 0.035$), but over their 14 designs it is
+$-0.36$ ($p = 0.20$), or $-0.71$ ($p = 0.005$) without the session of
+drran7, whose $t_{180}$ of 1.251 failed the seat gauge; over the 13
+designs at $40^\circ$ the same two values are $-0.20$ ($p = 0.51$) and
+$-0.63$ ($p = 0.02$). The video ratio repeats from print to print: over
+the nine batch-3 designs the two filmed prints agree with Pearson
+$r = 0.98$, where the campaign's rebound fraction gives $r = -0.24$.
+The campaign's own rebound fraction also falls as $t_{180}$ rises on these
+specimens ($\rho = -0.52$, $p = 0.006$), but over the 18 designs only
+$\rho = -0.32$ ($p = 0.19$).
+
+\paragraph{How the comparison depends on the rebound-speed measure.} An
+interim analysis of the same re-tracked vertex (issue~\#134, 2026-12-05,
+commit
+\href{\repo/tree/d86dd4ece4da5a4fc93a235819a04bc21473cd43}{d86dd4e})
+took the rebound speed as the mean velocity over the \SI{20}{ms} from 5
+to \SI{25}{ms} after impact. With that measure the campaign's rebound
+fraction ranked the specimens like the video's ratio of vertical
+velocities at only $\rho = 0.12$ ($p = 0.55$, $n = 27$), and the video
+ratio fell as $t_{180}$ rose with $\rho = -0.48$ ($p = 0.011$), a value
+that analysis computed from the ratio of speeds, sideways motion
+included; the ratio of vertical velocities used throughout this note
+gives $\rho = -0.37$ ($p = 0.057$). The peak measure used here gives
+$\rho = 0.37$ ($p = 0.055$) and $\rho = -0.65$ ($p = 0.0002$). The
+analysis moved to the peak for two reasons recorded in the issue~\#134
+thread (2026-12-07 and 2026-12-15): many specimens were still
+compressed, and so still rebounding, during the window, and the largest
+upward velocity is the closest the video comes to the model behind the
+rebound fraction, in which the vertex travels upward ballistically after
+impact and the structure does no further work on it. Neither measure
+shows a clear match with the campaign's rebound fraction, and the
+strength of the trend with $t_{180}$ depends on the measure. The interim
+values are kept, unchanged, in
+\texttt{results/\allowbreak round4\_window\_5\_25ms/} at commit
+\href{\repo/tree/dff8299}{dff8299}, from which
+\texttt{jmi/\allowbreak results-check/\allowbreak video.sh} recomputes
+them.
+
+\paragraph{The vertex and the carriage.} The same tracks, compared with
+the carriage's, show where the vertex's rebound comes from. The cords
+hold the specimen's feet on the base plate, so its base rides the
+carriage, and the motion the top vertex returns is the sum of the
+carriage's bounce off the mat and the vertex's motion relative to the
+carriage. On the $40^\circ$ designs the vertex peaks together with the
+carriage and only \SI{0.13}{m/s} faster on average, and at the peak of
+the specimen's center of mass (taken as the mean of the vertex and
+carriage velocities) the carriage supplies about 92\% of the speed. On
+the $80^\circ$ designs the vertex peaks 0.77 to \SI{1.09}{m/s} above the
+carriage, 22 to \SI{32}{ms} after it, and the carriage supplies about
+27\% of the center-of-mass peak. The center-of-mass ratio (0.145 to
+0.220) falls as $t_{180}$ rises slightly more clearly than the vertex
+ratio (Spearman $\rho = -0.72$, $p = 3 \times 10^{-5}$; among the
+$40^\circ$ designs $\rho = -0.57$, $p = 0.004$; $-0.44$, $p = 0.047$,
+without the two prints at $61.5^\circ$). No filmed drop returns more
+than 0.39 of its arrival speed, so nothing in the video implies a
+rebound faster than the arrival. Replicate copies of two wide designs
+(corny7 and corny8), filmed for the replicate study, fold on impact and
+snap upright 40 to \SI{55}{ms} later with their feet still on the plate,
+where the cords hold them (\href{\repo/pull/97}{PR~\#97}), which may be
+the second contact that sets $t_{\mathrm{second}}$.
+
+These observations rest on 27 specimens of 18 designs, filmed three
+times each, and only the four $80^\circ$ designs visibly deform: the
+vertex closes on the carriage by 6 to \SI{16}{mm} on them and by less
+than \SI{2}{mm} on the others. The issue~\#134 analysis advises against
+using the video as justification, because too few specimens were
+filmed. We therefore rely on the video only for what every filmed drop
+shows, that the vertex makes no free-flight hop, so the rebound index is
+not a validated measure of the energy a specimen absorbs; we report the
+correlations above as observations, not as evidence of what the index
+measures. The main text reports the campaign as it ran, on the
+timing-based rebound fraction that its batches were chosen with, and
+does not read a low $I_{\mathrm{reb}}$ as better energy absorption. The
+per-specimen and per-drop values are in
+\texttt{results/\allowbreak round6\_*.csv} and
+\texttt{results/\allowbreak round7\_*.csv} under
+\texttt{analysis/\allowbreak issue-134-video-velocity/} at commit
+\href{\repo/tree/dff8299}{dff8299}, and
+\texttt{jmi/\allowbreak results-check/\allowbreak video.sh} and
+\texttt{video\_design.py} recompute every number in this note from them.
+
+\paragraph{Velocity loss index.} As a dimensionless descriptor of
+rebound, the velocity loss index
+$\mathrm{VLI} = 1 - e_{\mathrm{reb}}$ spans 0.937 to 0.986 across the 54
+campaign specimens (first prints and batch-3 re-prints). The batch-4
+attenuators corny8 and corny9 have the lowest values of their batch
+(0.940 and 0.938).
 
 \paragraph{First power versus square.} Returned kinetic energy scales
 with the \emph{square} of a velocity ratio, so $I_{\mathrm{reb}}$ weights
 rebound the way an energy-based score would. It is still not an energy.
 Multiplied by $g h$, it would give the kinetic energy of the whole
 specimen at the hop speed, but only the top-vertex subassembly moves,
-and the video check above shows that the ballistic reading of the
-second contact does not give the hop speed. Squaring also halves the
+and in the video check above the vertex does not make the ballistic hop
+that the reading of the second contact assumes. Squaring also halves the
 leverage of mass, because ranking by $m\,e_{\mathrm{reb}}^2$ is the same
 as ranking by $\sqrt{m}\,e_{\mathrm{reb}}$. The change of form moves the
 record only at the margins. Because $g h$ is the same for every drop,
@@ -950,10 +1168,16 @@ lowest transmissibility measured in the campaign. Trial~39 (corny8) is its
 near twin, differing mainly in TPU infill (34 against 21\%). Trial~38
 (corny2) comes from the tall, low-twist family at the far end of the
 batch-4 ranking. All three come from one batch, so one set of filament
-settings (PLA at \SI{226}{\celsius}, TPU at \SI{236}{\celsius})
-reproduces each design's batch-4 filament settings on a single plate
-(the replicate struts are black rather than white PLA, and the copies weigh
-more; see below). Each
+settings covers each design on a single plate. The slicer project we generated for the plates carries the planned
+batch-4 values (PLA at \SI{226}{\celsius}, TPU at \SI{236}{\celsius}),
+but the slice settings of the plates' print jobs, as kept in Bambu's
+cloud, give PLA at \SI{220}{\celsius} and TPU at \SI{235}{\celsius}, on
+the TPU High Flow nozzle. These are job settings, not values read from
+G-code or measured (Supplementary Table~\ref{tab:si-print-params},
+footnote b). Batch 4's own settings as printed were not archived, so we
+cannot say whether the copies and the first prints were printed with the
+same filament settings. The replicate struts are black rather than white PLA, and the
+copies weigh more (see below). Each
 plate holds three copies of each design in a $3 \times 3$ layout, and all
 three plates print the same G-code file. A specimen ID joins the plate
 number, the letters ``sne'', the last digit of the design's batch-4 ID,
@@ -974,25 +1198,32 @@ printed in black PLA and the batch-4 struts in white PLA.
 
 We drop-tested the nine plate-1 specimens on 2026-10-17, in one evening
 of 20-drop sessions under the standard protocol, and two faults affected
-the recording. From 17:18 to 18:17, an intermittent fault on the
-base-input channel (CH5), which also triggers the acquisition, set off
-the trigger away from the impact. Of the 70 captures in that hour, 56
-are mistimed and contain no impact. The channel was healthy before and
-after that hour. Separately, every session on the six corny7 and corny8
+the recording. From 17:18 to 18:17, the cable of the base accelerometer
+(channel CH5), which also triggers the acquisition, kept losing and
+regaining contact and set off the trigger away from the impact. Of the
+70 captures in that hour, 56 are mistimed and contain no impact. The
+failures grew more frequent toward the end of the hour and stopped
+between 18:17 and 18:23, while the specimen was being changed. Before
+and after that hour the channel's peaks agree with the recorder's own
+peak detection (median difference about 0.1\%). Separately, every session on the six corny7 and corny8
 copies showed a knocking top-vertex sensor. The knock is a spike of
 about \SI{0.1}{ms} at impact onset, up to \SI{3500}{G}, that reads the
 transmissibility high and fails the seat gauge of Supplementary Note~\ref{si:drop}.
-In the three corny2 sessions the knock appeared on only two drops. On 2026-10-19 the
-input-channel instrumentation failed and drop testing stopped, with
-plates~2 and~3 printed and weighed but untested. The laboratory records
-disagree on which part failed: the drop-tower issue (\#115) reports the
-single-axis base accelerometer, and the plate-1 check-in reports the
-cable of that channel (CH5). No repair had been recorded by 2026-12-29.
+In the three corny2 sessions the knock appeared on only two drops. On
+2026-10-19 the same cable broke, at the connector that joins it to the
+extension cable running to the recorder, and drop testing stopped, with
+plates~2 and~3 printed and weighed but untested. The operators doubt
+that any of the plate-1 record is usable, because the cable was probably
+losing contact for some time before it broke; in the recording its
+failures are confined to the hour above. No repair had been recorded by
+2026-12-29.
 
 The main text reports the plate-1 record (Table~\ref{ms-tab:copies} there, with the
 first prints of the same designs). We report it, rather than withhold
 it, because it is the only replicate evidence for the batch's best
-single print, corny7. Supplementary Table~\ref{tab:si-plate1} gives the
+single print, corny7. As there, we read the copies as indications
+rather than as measurements of the designs, so corny7's value remains
+unconfirmed. Supplementary Table~\ref{tab:si-plate1} gives the
 per-session detail. Three readings bracket the knock: all valid drops
 (the standard pipeline), only the drops whose own gauge is below 1.145,
 and every drop corrected to a gauge of 1.03 with the slope pooled over
@@ -1052,8 +1283,9 @@ detector sits at its \SI{15}{ms} floor, or finds several candidates, in
 all six corny7 and corny8 sessions: the knock rings for longer than the
 start of the search window. High-speed video of these sessions shows the
 wide corny7 and corny8 cells folding and snapping upright 40 to
-\SI{55}{ms} after impact, so on these designs the later burst in the
-top-vertex signal is the tendons re-tensioning rather than a landing.
+\SI{55}{ms} after impact, which suggests that on these designs the later
+burst in the top-vertex signal is the tendons re-tensioning rather than
+a landing.
 The corny2 copies give $E_{\mathrm{reb}}$ of 9.81, 7.02, and
 \SI{9.06}{mJ} against \SI{9.22}{mJ} for the first print.
 
@@ -1133,13 +1365,45 @@ committed data snapshot and with gawk only, are in
   \end{tabular}
 \end{table}
 
+At the main text's reference, corny7 on its own supplies 38\% of the
+total gain as measured, and corny7 and corny6 together 71\%
+(Table~\ref{ms-tab:hv} of the main text).
+
+\paragraph{The unweighed seed specimen.} Specimen amdjwm completed a
+seed session ($t_{180} = 0.9805$, $e_{\mathrm{reb}} = 0.0296$;
+Table~\ref{ms-tab:seed-results} of the main text) but was never weighed,
+so it is in no front or hypervolume of the paper. Its $I_{\mathrm{reb}}$
+would be \SI{0.877}{mg} per gram of its mass, 16.2 to \SI{19.3}{mg} over
+the masses of the weighed seed specimens (\SIrange{18.50}{22.04}{g}). At
+any of these masses it dominates 6nheas ($t_{180} = 0.997$,
+$I_{\mathrm{reb}} = \SI{35.2}{mg}$) and takes its place on the seed
+front, while corny6 (0.911, \SI{7.5}{mg}) dominates it, so the front
+after batch 4 does not change. The hypervolume after batch 4 stays 23.02
+(19.85 without corny7), but the seed hypervolume is 15.40 to 15.50
+instead of 14.72 (15.45 at \SI{20.23}{g}), so every gain falls. At the
+main text's reference, $(1.35, \SI{50}{mg})$, the total gain is 48.6 to
+49.5\% instead of 56.4\%, 28.1 to 28.9\% instead of 34.9\% without
+corny7, 28 to 32\% instead of 35 to 38\% with corny7 at its copy
+readings, and 11.7 to 12.1\% instead of 16.4\% without corny7 and
+corny6. On the $E_{\mathrm{reb}}$ axis, at $(1.35, \SI{15}{mJ})$, it is
+56.6 to 58.9\% instead of 64.7\%. Because amdjwm attenuates, the change
+grows as the reference moves toward $t_{180} = 1$
+(Supplementary Table~\ref{tab:si-hv-reference}): the gain as measured is
+75 to 77\% instead of 91\% at 1.20, 129 to 133\% instead of 170\% at
+1.10, and 658 to 712\% instead of 1842\% at 1.00. A mass alone would not
+let amdjwm into the surrogate fit; its design must also be identified
+(Supplementary Note~\ref{si:printkey}).
+\texttt{jmi/\allowbreak results-check/\allowbreak amdjwm.sh} recomputes
+these values with the gawk code of the other hypervolumes, with amdjwm
+added to the seed batch at each mass.
+
 % -----------------------------------------------------------------------------
 \section{Planned Metal-Analog Comparison}
 \label{si:metal-validation}
 % -----------------------------------------------------------------------------
 A planned comparison will rebuild a subset of the $T_3$-prism
 designs as metal analogs, using the same $R$, $H$, $\theta$, and
-member-diameter parameterization as the printed PLA/TPU specimens. The
+member-diameter parameterization as the printed PLA+TPU specimens. The
 analogs will use hollow aluminum rods for the compression members and
 stainless-steel threaded cables for the tension members. To probe transfer
 across material systems rather than only confirming the optimum, the
@@ -1150,7 +1414,7 @@ characterized under the identical drop protocol of
 Supplementary Note~\ref{si:drop}. We treat this as a planned, exploratory comparison
 rather than a formal validation. The deformation modes, joint
 compliance, friction, pretension behavior, and strain-rate sensitivity all
-differ between the PLA/TPU and aluminum/steel systems, so agreement is not
+differ between the PLA+TPU and aluminum/steel systems, so agreement is not
 expected a priori. The protocol details that would let the comparison
 distinguish geometric rank transfer from material-system and mass confounds
 remain to be fixed and will be tabulated before any metal specimen is built.
@@ -1257,7 +1521,10 @@ re-audit of the main text replaced this trajectory once replicates
 entered the record, because plain LOOCV leaks a held-out print's twin
 into training. The comparison between the two is descriptive rather than
 a controlled ablation, since the states differ in specimen count, fold
-structure, and the presence of the repeat data.
+structure, and the presence of the repeat data. The fits that generated
+the batches ran in Ax~0.5.0 with BoTorch~0.13 (main text,
+Section~\ref{ms-sec:methods:bo}); the seed batch's Sobol draw does not
+record its Ax version.
 
 \begin{figure}[ht]
   \centering
@@ -1323,7 +1590,7 @@ structure, and the presence of the repeat data.
 
 % -----------------------------------------------------------------------------
 \section{Simulation-Only Campaign}
-\label{si:sim-campaign}\label{si:last}
+\label{si:sim-campaign}
 % -----------------------------------------------------------------------------
 This section gives the simulator, search space, objective-pair
 selection, optimizer, baselines, and scoring behind the simulated
@@ -1361,8 +1628,8 @@ stands for the accelerometer. Each drop starts at \SI{5.30}{m/s}, the
 mean base velocity change $\Delta v$ of the campaign sessions. By the
 video check of Supplementary Note~\ref{si:rebound}, $\Delta v$ includes the
 carriage's bounce off the mat, so this start speed is about
-\SI{0.6}{m/s} above the measured arrival speed (4.48 to
-\SI{4.92}{m/s}). Each drop runs for
+\SI{0.7}{m/s} above the mean arrival speed of the filmed top vertex
+(\SI{4.62}{m/s}; range 4.49 to \SI{4.86}{m/s}). Each drop runs for
 \SI{40}{ms} at a \SI{20}{\micro s} time step. The simulator reports
 $t_{180}$ as the ratio of the CFC-180-filtered peak accelerations at
 the top vertex and the base, using the SAE~J211/1 Appendix~C recipe
@@ -1495,7 +1762,277 @@ proposed the best-known denominator and the exact tests used here.
   \label{fig:si-sim-campaign}
 \end{figure}
 
+% -----------------------------------------------------------------------------
+\section{Rebound Fraction from the Integrated Accelerometer}
+\label{si:integral}
+% -----------------------------------------------------------------------------
+This note reports a check made on 2026-12-31, after the campaign: the
+rebound fraction of every drop-tested specimen recomputed from the top
+accelerometer, as M.~E. Madsen asked on issue~\#134, with the method
+that J. Bal's analysis of the high-speed video settled on (commit
+\href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{bf42428}).
+The campaign chose its batches on the ballistic $e_{\mathrm{reb}}$ of
+Eq.~(\ref{ms-eq:objectives}) of the main text, which reports it as run.
+No surrogate was refit and no batch recommended on the measure here.
+
+\paragraph{Method.} For each drop, the vertical channel of the top
+accelerometer (CH4; CH3 on r2d2c9, whose sensor sat a quarter turn
+round), resampled from \SI{1.25}{MHz} to \SI{50}{kHz} without filtering
+and less \SI{1}{G}, is integrated from the first sample of the record,
+about \SI{2.8}{ms} before impact. The starting velocity is $-v_0$,
+carried forward by free fall from \SI{15}{ms} before impact, where the
+video measures it. The velocity is smoothed with a centered \SI{3.1}{ms}
+moving mean (three video frames), and the rebound speed $v_f$ is its
+first local maximum within \SI{50}{ms} after impact that is upward and
+stands at least \SI{0.02}{m/s} above the dips on either side. Then
+$e_{\mathrm{int}} = v_f/v_0$, averaged over drops 3 to 20 of each
+session, and $I_{\mathrm{int}} = m\,e_{\mathrm{int}}^2$ with the weighed
+mass, as for $I_{\mathrm{reb}}$. For the 18 filmed first prints of
+batches 3 and 4, $v_0$ is the specimen's own mean video arrival speed
+(4.49 to \SI{4.86}{m/s}). The 17 seed and batch-2 specimens have no
+tracked video and take the mean of the 27 filmed specimens,
+\SI{4.62}{m/s}. A second version uses \SI{4.62}{m/s} for every
+specimen. $t_{180}$ and the masses are the campaign's. The fronts and
+hypervolumes use the campaign's own code, which reproduces the
+published front and hypervolumes exactly from $e_{\mathrm{reb}}$. The
+plate-1 copies are left out, because the fault on the base channel left
+most of their captures without an impact
+(Supplementary Note~\ref{si:rankstability}).
+
+\paragraph{Results.} $e_{\mathrm{int}}$ is 0.19 to 0.42, a median 12
+times $e_{\mathrm{reb}}$ (0.014 to 0.063), so $I_{\mathrm{int}}$ is 697
+to \SI{3475}{mg}. Supplementary Table~\ref{tab:si-integral} and
+Supplementary Figure~\ref{fig:si-integral} give the front after batch 4
+under each measure. Of the campaign's five final members, only corny7,
+which has the lowest $t_{180}$ and so is on every front, and drran5 are
+on both integrated fronts; corny6 has the highest $e_{\mathrm{int}}$ of
+the 35. The ranks of $I_{\mathrm{int}}$ and $I_{\mathrm{reb}}$ agree
+only loosely (Spearman $\rho = 0.38$, $p = 0.024$, $n = 35$; 0.32,
+$p = 0.08$, without the four $80^\circ$ designs), and 27 of the 35
+specimens change Pareto layer. $e_{\mathrm{int}}$ falls as $t_{180}$
+rises ($\rho = -0.66$; $-0.52$ without the $80^\circ$ designs) more
+clearly than $e_{\mathrm{reb}}$ does ($\rho = -0.38$), so on this
+measure the two objectives conflict more strongly. On the 18 filmed
+first prints, $I_{\mathrm{int}}$ ranks the specimens like the video's
+$m\,(v_{\mathrm{peak}}/v_0)^2$ (Supplementary Note~\ref{si:rebound}) at
+$\rho = 0.84$, and at $\rho = 0.86$ with one $v_0$, which takes nothing
+from the video; without the four $80^\circ$ designs the values are 0.69
+and 0.74 ($n = 14$). $I_{\mathrm{reb}}$ does not
+($\rho = 0.39$, $p = 0.11$; 0.18 without them). On the three prints of
+batch~3, the design accounts for 65\% of the variance of
+$e_{\mathrm{int}}$ (54\% with one $v_0$) and for 10\% of that of
+$e_{\mathrm{reb}}$. At a reference of $(1.35, \SI{3500}{mg})$, just
+beyond the largest $I_{\mathrm{int}}$, the hypervolume of the integrated
+front grows by 1.0, 1.7, and 10.4\% after batches 2, 3, and 4, 13.4\% in
+all (13.2\% with one $v_0$), against 15.3, 0.9, and 34.4\%, 56\% in all,
+for $I_{\mathrm{reb}}$ at $(1.35, \SI{50}{mg})$. The campaign's rule for
+its reference, just beyond the worst specimen through batch 2, puts the
+rebound coordinate at \SI{2797}{mg} and gives 12.7 and 10.3\%. The two
+hypervolumes are on different scales, so only their percentage gains
+compare, and those depend on the reference
+(Supplementary Note~\ref{si:hv} and Supplementary Table~\ref{tab:si-integral}).
+
+\begin{table}[ht]
+  \centering
+  \caption{Front after batch 4 and hypervolume (HV) gains of the 35
+    first-print specimens under three rebound measures. Members are
+    listed in order of $t_{180}$. Gains are relative to the front after
+    the previous batch, and the total is relative to the seed front.
+    ``Own $v_0$'' uses each filmed specimen's video arrival speed and
+    \SI{4.62}{m/s} for the 17 unfilmed specimens; ``one $v_0$'' uses
+    \SI{4.62}{m/s} for every specimen. The lower rows give the total
+    gain of the integrated fronts at other references.}
+  \label{tab:si-integral}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}c>{\raggedright\arraybackslash\hyphenpenalty=10000}p{5.4cm}cc@{}}
+    \toprule
+    Rebound measure & Reference & Front after batch 4 & Gains (\%) & Total (\%) \\
+    \midrule
+    $I_{\mathrm{reb}}$, as reported & (1.35, 50) & corny7, corny6, drran5, drran3, r2d2c6 & 15.3, 0.9, 34.4 & 56.4 \\
+    $I_{\mathrm{int}}$, own $v_0$ & (1.35, 3500) & corny7, corny9, 6lhxfy, ajhby6, drran2, drran5, corny2 & 1.0, 1.7, 10.4 & 13.4 \\
+    $I_{\mathrm{int}}$, one $v_0$ & (1.35, 3500) & corny7, 6lhxfy, ajhby6, drran1, drran2, drran5 & 1.0, 3.6, 8.2 & 13.2 \\
+    $I_{\mathrm{int}}$, own $v_0$, \SI{1}{G} not subtracted & (1.35, 3500) & the own-$v_0$ front with r2d2c7, drran8, and r2d2c1 & 11.5, 2.2, 6.8 & 21.6 \\
+    \midrule
+    $I_{\mathrm{int}}$, own / one $v_0$ & (1.35, 2797) & & & 12.7 / 10.3 \\
+    & (1.35, 5000) & & & 15.9 / 15.8 \\
+    & (1.10, 3500) & & & 17.0 / 27.6 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize References are $(t_{180}, I)$ with $I$ in mg.
+\end{table}
+
+\paragraph{Limits.} Each of the following weakens the integrated
+fronts.
+\begin{itemize}
+\item \emph{Arrival speed.} $v_f$ falls one for one as $v_0$ rises, so
+  $e_{\mathrm{int}}$ moves by about 0.028 for each \SI{0.1}{m/s} of
+  $v_0$, as much as the spread between the nine batch-3 design means
+  (standard deviation 0.033). The 17 unfilmed specimens take an assumed
+  \SI{4.62}{m/s}. The filmed specimens' arrival speeds differ by
+  \SI{0.10}{m/s} (standard deviation) between specimens but by
+  \SI{0.014}{m/s} between a specimen's three clips, and they do not
+  follow the base accelerometer's $\Delta v$ ($\rho = -0.23$,
+  $p = 0.24$), so much of their spread may come from each specimen's
+  video scale rather than from the drop. corny2 is on the front with
+  its own $v_0$ only because its video arrival speed, \SI{4.86}{m/s}, is
+  the highest of the 27; at \SI{4.62}{m/s} its $I_{\mathrm{int}}$ is
+  \SI{1243}{mg} and it is off. If every specimen's arrival speed is
+  uncertain by \SI{0.10}{m/s}, only corny7 and 6lhxfy are on the front
+  in nearly every one of 2000 random draws (100 and 98\%); drran5,
+  drran2, corny2, corny9, and ajhby6 are on it in 48 to 73\%, and the
+  total gain spans 6.8 to 31.7\% (90\% interval). With one arrival
+  speed for every specimen, the final front is the same six specimens
+  at any value from 4.4 to \SI{5.47}{m/s}, the speed of a frictionless
+  fall from the drop height, and the total gain runs from 10 to 18\%,
+  so the size of the gain does not rest on the video's arrival speed
+  (\texttt{jmi/\allowbreak results-check/\allowbreak video\_design.py}).
+\item \emph{Shared arrival speed.} The comparison with the video shares
+  $v_0$ with $e_{\mathrm{int}}$. The version with one $v_0$ removes
+  that, and it agrees with the video as closely (above).
+\item \emph{First peak and drift.} The integrated velocity drifts
+  upward after the shock: 80 to \SI{100}{ms} after impact, when the
+  specimen is nearly at rest, it reads $+2.50 \pm \SI{0.42}{m/s}$, an
+  average offset of \SI{+2.9}{G} that is not constant and so cannot be
+  removed (commit \href{\repo/tree/dff8299}{dff8299}). The method reads
+  the first peak because it comes before most of that drift. That peak
+  lies more than \SI{0.02}{m/s} below the largest velocity within
+  \SI{50}{ms} on 515 of the 630 drops of the 35 specimens, so the rule
+  decides which local maximum counts: reading the largest velocity
+  instead gives the front corny7, corny9, 6lhxfy, bag26v, and corny2,
+  and on bag26v, corny3, and corny5 the rule alternates between two
+  candidate peaks. On the 18 filmed specimens the integrated peak exceeds
+  the video's by $0.28 \pm \SI{0.12}{m/s}$ (37\% on the $40^\circ$
+  designs, 15\% on the $80^\circ$ designs), which raises
+  $e_{\mathrm{int}}$ by 0.06.
+\item \emph{The \SI{1}{G} baseline.} The channels are AC-coupled and
+  IEPE-powered (Supplementary Note~\ref{si:drop}), so they do not
+  register the static \SI{1}{G} that the method subtracts, and each
+  record starts only \SI{2}{ms} before the trigger, with no quiet stretch
+  from which to set a baseline. Without the subtraction the front has
+  ten members and the total gain is 21.6\%. The late peaks, 23 to
+  \SI{38}{ms} after impact on the $80^\circ$ designs and 6lhxfy, move
+  most.
+\item \emph{A tie.} corny9 is on the front with its own $v_0$ only
+  because its $I_{\mathrm{int}}$ is slightly below corny7's,
+  $2970 \pm \SI{38}{mg}$ against $2972 \pm \SI{36}{mg}$ (standard
+  errors over 18 drops), a difference well inside the scatter.
+\item \emph{What is measured.} The integrated measure, like the video,
+  reads the rebound of the top vertex, which on this rig includes the
+  carriage's rebound off the mat (Supplementary Note~\ref{si:rebound}).
+\end{itemize}
+
+\paragraph{What this shows.} The final front and the hypervolume gain
+depend on how rebound is measured. On the integrated measure, which
+ranks the filmed specimens like the video and repeats from print to
+print, the batches the model recommended raised the hypervolume by about
+13\% rather than 56\%, and only corny7 and drran5 are on all three
+fronts. That measure has its own unchecked assumptions, the arrival
+speed and the peak rule above all, and the campaign did not optimize it,
+so what the optimizer would have recommended on it is unknown. The
+per-specimen and per-drop values are in
+\texttt{results/\allowbreak round8\_*.csv} under
+\texttt{analysis/\allowbreak issue-134-video-velocity/} at commit
+\href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{bf42428}, and
+\texttt{jmi/\allowbreak results-check/\allowbreak integral.py} recomputes
+every number in this note and draws Supplementary
+Figure~\ref{fig:si-integral} from them.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/si-integral-fronts.pdf}
+  \caption{The 35 first-print specimens and the front after batch 4
+    under three rebound measures. (a) $I_{\mathrm{reb}}$, the
+    timing-based index that the main text reports (main text,
+    Fig.~\ref{ms-fig:front-evolution}). (b) The integrated
+    index with each filmed specimen's video arrival speed and
+    \SI{4.62}{m/s} for the 17 unfilmed specimens. (c) The integrated
+    index with \SI{4.62}{m/s} for every specimen. Light line: the seed
+    front; dark line: the front after batch 4. Each title gives the
+    total hypervolume gain over the seed front at its reference. The
+    integrated values are about 12 times the campaign's in $e$ and are
+    plotted on their own scale.}
+  \label{fig:si-integral}
+\end{figure}
+
 \clearpage
+% -----------------------------------------------------------------------------
+\section{Data and Code Map}
+\label{si:datamap}\label{si:last}
+% -----------------------------------------------------------------------------
+\enlargethispage{3\baselineskip}
+This note maps each table, figure, and analysis of the paper to the
+commit of the project repository (\url{\repo}) that holds it; the
+Availability of Data and Materials statement of the main text gives the
+license terms and the location of the raw captures and videos. Version
+v0.1.0 of the repository is archived on Zenodo
+(\url{https://doi.org/10.5281/zenodo.25076912}), but it holds only the
+repository's main branch, and the campaign code and data live on other
+branches. We therefore cite each part by the commit that holds it; each
+can be browsed at \texttt{\repo/tree/}\textit{commit}:
+\begin{itemize}
+  \item the data snapshot behind the campaign's tables and figures, with
+    the scripts that regenerate them, the cross-validation fold records, the surrogate
+    re-analysis, and the inventory of AI-tool use
+    (\texttt{manuscript/AI-USE.md}): commit
+    \href{\repo/tree/7fce855563f6aa372911d6562cbebe8124553ea3}{\texttt{7fce855}};
+  \item the scripts that recompute, from the archived data, the numbers
+    that this paper adds to the campaign record, with their outputs: the
+    hypervolume, ranking, and replicate numbers of
+    Tables~\ref{ms-tab:hv} and~\ref{ms-tab:copies} of the main text
+    (\texttt{run.sh}), the ranking of each batch (\texttt{batchrho.sh}),
+    the acquisition's reference point (\texttt{refpoint.py}), the
+    unweighed seed specimen (\texttt{amdjwm.sh}), and the video and
+    integration checks below (\texttt{video.sh} and \texttt{integral.py}),
+    all in \texttt{jmi/\allowbreak results-check/}; and the plotting code of
+    the optimization panel of Fig.~\ref{ms-fig:overview} of the main text
+    (\texttt{jmi/figures/}): commit
+    \href{\repo/tree/6a2e11c70625a8cb79c0163a96a891c76310d5e3}{\texttt{6a2e11c}};
+  \item the Bayesian-optimization campaign code, with the experiment
+    state, recommendations, and archived predictions of each round, the
+    slicer project of each printed batch (for batches 3 and 4, as
+    generated), and the parametric CAD model of the $T_3$ prism: commit
+    \href{\repo/tree/65ff9788a363025746463a463f10d3da7456ac11}{\texttt{65ff978}};
+  \item the drop-test processing pipeline, the per-drop records of the
+    campaign sessions, and the replicate-study records of 2026-10-17:
+    commit
+    \href{\repo/tree/f6471adb34cb5f2d0eba571d5005f4e250241fec}{\texttt{f6471ad}};
+  \item the exploratory simulation study and the simulation-only campaign:
+    commit
+    \href{\repo/tree/94e53a8efa331bb53855f971d998d95e5ef89b14}{\texttt{94e53a8}};
+  \item the full-sampler rerun of the leave-one-design-out cross-validation
+    (top row of Supplementary Figure~\ref{fig:si-logocv}): commit
+    \href{\repo/tree/1e17c3e1c0a19b4ac692500e29301f473fe78e24}{\texttt{1e17c3e}};
+  \item the video tracking behind the rebound check (the instrumented
+    top vertex as re-tracked on 2026-12-05, its rebound speed as the peak
+    and, for comparison, as a \SI{20}{ms} mean, and the center-of-mass
+    analysis): commit
+    \href{\repo/tree/dff8299d44ae8dd2e7ddbbacfb39cf4857d3a23c}{\texttt{dff8299}},
+    with the numbers quoted in the paper recomputed from it by
+    \texttt{video.sh} (above) and by \texttt{video\_design.py} at commit
+    \href{\repo/tree/c6b023dc3f785f33fca6938ec648f1bea5f38cb6}{\texttt{c6b023d}};
+  \item the integration re-analysis of the rebound fraction, made after
+    the campaign (Supplementary Note~\ref{si:integral}): commit
+    \href{\repo/tree/bf4242895431df8c964019767347c3d37b919acb}{\texttt{bf42428}},
+    with the numbers quoted in the paper recomputed from it, and
+    Supplementary Figure~\ref{fig:si-integral} drawn, by
+    \texttt{integral.py} (above);
+  \item the joint-design study: commit
+    \href{\repo/tree/2a644f5844d9fe9460a2bcf641ca5e99e0fe3666}{\texttt{2a644f5}};
+  \item the history of the AI prompts, posted outputs and technical
+    discussion (Supplementary Materials~2), built from the Zenodo archive of the
+    repository's GitHub conversations
+    (\url{https://doi.org/10.5281/zenodo.25544642})
+    by the scripts beside it, with records fetched from GitHub up to
+    16:24~UTC on 2026-12-31: directory \texttt{jmi/ai-history/} at commit
+    \href{\repo/tree/6a2e11c70625a8cb79c0163a96a891c76310d5e3}{\texttt{6a2e11c}}.
+\end{itemize}
+The manifests that list the Box folders of the raw drop-tower captures
+are committed with each session at \texttt{f6471ad}. Before publication
+we will archive on Zenodo a version that includes all of the commits
+above.
+
+\clearpage
+\enlargethispage{3\baselineskip}
 
 \printbibliography[title=References]
 
