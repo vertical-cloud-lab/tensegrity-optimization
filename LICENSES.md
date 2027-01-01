@@ -25,6 +25,7 @@ its own terms.
 | `jmi/tools/jmi.csl` | Citation style adapted from the American Chemical Society style of the Zotero Style Repository (Julian Onions and others) | CC BY-SA 3.0, as the file states; the adapted file keeps that license |
 | `sterling-cv/resume.cls` | LaTeX résumé class by Trey Hunner, modified by LaTeXTemplates.com | the permission notice in the file |
 | `literature/*.pdf` (nine files) | Published articles by other authors, kept for reference | their publishers' and authors' terms |
+| `jmi/template/oae/` (and the copies of its files in `jmi/template/manuscript-jmi-latex.zip`) | JMI's LaTeX template from OAE Publishing (downloaded 2027-01-01 from https://www.oaepublish.com/jmi/manuscript_templates): the class `oae.cls` (copyright 2020 Zeping Lee), the style `oae.bst`, the template's images and its sample file, unchanged | the publisher's terms for authors preparing manuscripts; not licensed here |
 | `MRG_Dillon_Hill_2023.pdf` | A 2023 BYU Mentored Research Grant proposal for another project, by Christopher R. Dillon and Jeffrey R. Hill, kept as an example | its authors' terms; not licensed here |
 
 This list comes from a search on 2026-12-30 of the file names and file

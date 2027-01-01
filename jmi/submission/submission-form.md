@@ -289,14 +289,18 @@ Left off on purpose:
 
 | File | What it is |
 |---|---|
-| [`../manuscript.docx`](../manuscript.docx) | Manuscript, Word (JMI asks for DOC or DOCX with editable equations and tables) |
-| [`../manuscript.pdf`](../manuscript.pdf) | Manuscript, PDF, for reviewers |
+| [`../template/manuscript-jmi.pdf`](../template/manuscript-jmi.pdf) | Manuscript, PDF, in JMI's LaTeX template (23 pages) |
+| [`../template/manuscript-jmi-latex.zip`](../template/manuscript-jmi-latex.zip) | Manuscript source, LaTeX in JMI's template: one zip with `manuscript.tex`, `manuscript.bbl`, `references.bib`, the template's `oae.cls`, `oae.bst` and images, and the figures (`figure1.pdf` to `figure6.png`). It compiles by itself with `xelatex manuscript`, run twice |
 | [`../supplementary.pdf`](../supplementary.pdf) | Supplementary Materials |
 | [`../ai-history/ai-history.pdf`](../ai-history/ai-history.pdf) | Supplementary Materials 2: History of the AI prompts, posted outputs and technical discussion behind this study (410 pages, 13.2 MB) |
 | [`../ai-history/ai-history-outputs.html`](../ai-history/ai-history-outputs.html) | Its companion file: every posted output in full (Part 1) and every post by a person, thread by thread (Part 2) (10.7 MB): upload it if the system takes an HTML supplementary file, otherwise as a zip, or point to it in the repository |
 | [`../graphical-abstract/graphical-abstract.png`](../graphical-abstract/graphical-abstract.png) | Graphical abstract, 1418 x 827 px (JMI minimum 1228 x 730 px) |
 | [`cover-letter.pdf`](cover-letter.pdf) (or [`cover-letter.docx`](cover-letter.docx)) | Cover letter, one page |
-| figure files, if asked | `jmi/figures/overview-loop.pdf`, `figures/design-space.pdf`, `figures/analysis/transmissibility-trace-57vqhX-drop50.pdf`, `figures/bo/t3-prism-bo-front-evolution.pdf`, `figures/bo/t3-prism-bo-round4-predicted-vs-actual.pdf`, `figures/analysis/round3-three-print.png` |
+| figure files, if asked | `figure1.pdf` to `figure6.png` in the LaTeX zip, which are `jmi/figures/overview-loop.pdf`, `figures/design-space.pdf`, `figures/analysis/transmissibility-trace-57vqhX-drop50.pdf`, `figures/bo/t3-prism-bo-front-evolution.pdf`, `figures/bo/t3-prism-bo-round4-predicted-vs-actual.pdf`, `figures/analysis/round3-three-print.png` |
+
+Backup, only if the submission system refuses LaTeX: [`../manuscript.docx`](../manuscript.docx),
+the Word copy (JMI also takes DOC or DOCX with editable equations and
+tables), with [`../manuscript.pdf`](../manuscript.pdf) as its PDF.
 
 Counts: 6 figures and 6 tables in the main text, 8 figures and 10 tables in
 the Supplementary Materials, 73 references in the main reference list. Supplementary Materials 2: 410 pages, 8 tables and 2 figures, with a companion HTML file.

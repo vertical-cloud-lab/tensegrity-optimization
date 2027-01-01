@@ -13,7 +13,7 @@ header-includes:
 Prepared 2026-12-29, updated 2027-01-01, for submission to the *Journal of
 Materials Informatics* special topic on metamaterials on **Thursday
 2026-12-31**. Files: `jmi/` on the branch `claude/jmi-ai-history-20261229`
-(PR #151): `manuscript.pdf`, `supplementary.pdf`, `submission/cover-letter.pdf`.
+(PR #151): `template/manuscript-jmi.pdf`, `supplementary.pdf`, the cover letter.
 
 **Changes since the version you last read** (your group review of 2026-11-05)
 
@@ -151,6 +151,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
    give PLA 220 °C and TPU 235 °C, not the planned 226 and 236 °C
    (Supplementary Note 11, Table 2; byu-vcl issue 623); batch 4's own
    settings were not archived, so they may differ.
+21. *JMI's LaTeX template (2027-01-01).* Same text, in the journal's template.
 
 
 

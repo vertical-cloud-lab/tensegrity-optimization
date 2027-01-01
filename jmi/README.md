@@ -14,7 +14,8 @@ submitted. A preprint is planned on ChemRxiv instead ([`chemrxiv/`](chemrxiv/)).
 | Path | What it is |
 |---|---|
 | [`manuscript.tex`](manuscript.tex), [`manuscript.pdf`](manuscript.pdf) | The manuscript |
-| [`manuscript.docx`](manuscript.docx) | Word copy for the submission system (JMI asks for DOC or DOCX with editable equations and tables) |
+| [`template/`](template/) | The manuscript in JMI's LaTeX template, for upload: [`manuscript-jmi.pdf`](template/manuscript-jmi.pdf) and the source zip [`manuscript-jmi-latex.zip`](template/manuscript-jmi-latex.zip), built from `manuscript.tex` by `make_template.py`; the template's files, unchanged, are in `template/oae/` |
+| [`manuscript.docx`](manuscript.docx) | Word copy, a backup in case the submission system refuses LaTeX |
 | [`supplementary.tex`](supplementary.tex), [`supplementary.pdf`](supplementary.pdf) | Supplementary Materials |
 | [`ai-history/`](ai-history/) | Supplementary Materials 2: the history of the AI prompts, posted outputs and technical discussion, its companion file, and the scripts that build and check them |
 | [`chemrxiv/`](chemrxiv/) | The planned ChemRxiv preprint: a plain one-column PDF built from `manuscript.tex` by `make_chemrxiv.py`, and the form fields ([`CHEMRXIV-SUBMISSION.md`](chemrxiv/CHEMRXIV-SUBMISSION.md)) |
@@ -47,7 +48,11 @@ The two documents refer to each other through `xr-hyper`, so each needs the
 other's `.aux` file; the order above settles both. Then, from the
 repository root, `jmi/tools/build_docx.sh` writes the Word copy (pandoc 3,
 gawk, poppler). The figures and the graphical abstract have their own
-one-line builds in their source headers. After editing
+one-line builds in their source headers. After the two documents are
+built, `python3 jmi/template/make_template.py` (from the repository root;
+XeLaTeX and BibTeX) writes the JMI-template PDF and its source zip, and
+compiles the zip in an empty folder to check it; `python3
+jmi/chemrxiv/make_chemrxiv.py` writes the ChemRxiv copy. After editing
 `../manuscript/references.bib` or `tools/new-refs.bib`, regenerate the
 bibliography with the command in the header of `tools/make_bib.awk`.
 
