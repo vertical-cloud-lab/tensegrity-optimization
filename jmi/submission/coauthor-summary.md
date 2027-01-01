@@ -41,7 +41,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
    without lattice claims, and compares the work with self-driving labs; 23
    new references, each checked against Crossref.
 6. *Format.* JMI's section order (Discussion is now part of Results and
-   Discussion), a 165-word abstract, a Declarations block with draft author
+   Discussion), a 206-word abstract, a Declarations block with draft author
    contributions, a graphical abstract, and a Word copy. Fig. 1's
    optimization panel was redrawn from plotting code.
 7. *A correction found while checking.* Methods now says Ax 0.5.0 ran every
@@ -152,6 +152,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
    (Supplementary Note 11, Table 2; byu-vcl issue 623); batch 4's own
    settings were not archived, so they may differ.
 21. *JMI's LaTeX template (2027-01-01).* Same text, in the journal's template.
+22. *The abstract sent to JMI (Sterling, 2026-12-31).* It now opens with the lander and links the
+   repository.
 
 
 
@@ -192,9 +194,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
   roles (conceptualization, resources, supervision, funding acquisition);
   agreement to JMI as co-corresponding author. Sterling confirmed the
   funder sentence.
-- **Sterling:** whether to wait for Audrey's and Jeff's approvals;
-  submit now, or wait for a corny7 re-test; a
+- **Sterling:** a
   Zenodo version holding every cited commit; ChemRxiv only after arXiv
-  confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form;
+  confirms the withdrawal;
   Xavier Zaitzeff's agreement to be named in the Acknowledgments, if he has
   not given it yet (JMI asks for it).

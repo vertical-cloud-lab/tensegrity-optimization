@@ -78,7 +78,7 @@ abstract below still match `manuscript.tex` and reports how many violet drafts r
 | Funding | Brigham Young University (Crossref Funder ID 10.13039/100006756), Mentored Research Grant awarded to J. R. Hill and S. G. Baird; the award notice gives no award number, so leave that field empty |
 | Ethics approvals | Not applicable: no human participants, human data or animals |
 | Supplementary weblinks | The repository, <https://github.com/vertical-cloud-lab/tensegrity-optimization>; the archive of its GitHub conversations, <https://doi.org/10.5281/zenodo.25544642>; the software archive, <https://doi.org/10.5281/zenodo.25076912> (v0.1.0, which holds only the main branch) |
-| Journal | Submitted to the *Journal of Materials Informatics* **[if it has been, give the date]** |
+| Journal | Submitted to the *Journal of Materials Informatics* on 2026-12-31 |
 
 **Title** (14 words; the same as `manuscript.tex`):
 
@@ -86,11 +86,11 @@ abstract below still match `manuscript.tex` and reports how many violet drafts r
 Experiment-Driven Bayesian Optimization of the Impact Response of Multi-Material 3D-Printed Tensegrity-Inspired Structures
 ```
 
-**Abstract** (165 words, under ChemRxiv's limit of 500; the same text as `manuscript.tex`,
+**Abstract** (206 words, under ChemRxiv's limit of 500; the same text as `manuscript.tex`,
 with TeX removed; `make_chemrxiv.py` checks that it still matches):
 
 ```
-In a human-in-the-loop Bayesian optimization of 3D-printed tensegrity-inspired prisms, candidate unit cells for impact-absorbing architected materials, a Gaussian-process model ranked its third and final batch of nine designs before testing with a Spearman correlation of 0.82. Each evaluation was a drop test of a prism printed in one piece from polylactic acid and thermoplastic polyurethane, scored by transmissibility (a ratio of filtered peak accelerations) and a mass-weighted, timing-based rebound index. Most specimens amplified the peak shock. The final batch’s best print reached a transmissibility of 0.803, which later copies did not confirm. The dominated hypervolume grew 56% over the seed batch with that print and 35% without it. The gain depends strongly on the reference point and on how rebound is measured: it is about 13% with an integrated rebound fraction computed after the campaign. Three prints of one batch put print-to-print scatter in transmissibility near 1% once sessions failing a seating or drift check were set aside, and those sessions held every large deviation.
+A planetary lander has to protect its payload from the shock of touchdown, and every gram of protection takes the place of payload. Lightweight structures of stiff struts and soft cables are promising shock absorbers, but a poorly chosen geometry can amplify a shock instead of reducing it, and their impact response is difficult to model. We therefore searched for good designs through physical experiments, using human-in-the-loop Bayesian optimization of 3D-printed tensegrity-inspired prisms. In each of three cycles, a Gaussian-process model recommended nine designs, and we printed them in polylactic acid and thermoplastic polyurethane, drop-tested them, and returned the results to the model. The model balanced two objectives: transmissibility, which is the peak acceleration at the top of the prism relative to that at its base, and a mass-weighted rebound index. For the final batch, the model correctly predicted, before printing, which four of the nine designs would reduce the shock. All four are wide, high-twist prisms with thin cables, and the best single print cut the peak acceleration by 20% (a transmissibility of 0.803). The full provenance of the research is public at https://github.com/vertical-cloud-lab/tensegrity-optimization, including the code, data, AI prompts, and team discussions, with each figure and table traced to the commit that holds it.
 ```
 
 ## Authors
@@ -115,5 +115,5 @@ the person who submits; it invites the others to link theirs.
 - [ ] All six authors agree to posting and to the CC BY 4.0 license.
 - [ ] The violet drafts in the paper are resolved and the PDFs rebuilt.
   `make_chemrxiv.py` reports how many remain.
-- [ ] Sterling decides whether to post before or after the JMI submission. Either way, the
-  cover letter tells JMI about the plan, and JMI needs the DOI and license once assigned.
+- [x] The paper went to JMI on 2026-12-31, before any preprint was posted. The cover letter
+  tells JMI about the plan, and JMI needs the DOI and license once assigned.

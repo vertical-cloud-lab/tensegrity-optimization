@@ -95,7 +95,8 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   `results-check/integral.py`); the main text adds two sentences to the
   hypervolume paragraph and one to the limitations and keeps the campaign on
   the timing-based rebound fraction that its batches were chosen with. The
-  abstract and the conclusions give the 13% too (Sterling, 2026-12-31).
+  conclusions give the 13% too (Sterling, 2026-12-31); the abstract sent to
+  JMI leaves the hypervolume to the body.
 - The acquisition and the ranking of every batch (final audits,
   2026-12-31): Methods now says that the acquisition was the log form of
   qNEHVI and gives the reference point Ax inferred for each batch,
@@ -140,11 +141,14 @@ Text and format:
 - JMI's section order (Introduction; Materials and Methods; Results and
   Discussion; Conclusions). The old Background is now Introduction 1.1 to
   1.3, and the Discussion is part of Results and Discussion.
-- A 165-word abstract that leads with the results, as Marcus's review of
-  2026-12-31 asked (its comment 1; Sterling approved the text on
-  2026-12-31, later that day removed its last sentence, on the video, and
-  on 2027-01-01 shortened its corny7 sentence, as Audrey asked), and six
-  keywords.
+- The abstract sent to JMI on 2026-12-31 (206 words), which Sterling
+  wrote in place of the earlier one (that one led with the results, as
+  Marcus's review of 2026-12-31 asked in its comment 1). It opens with the
+  lander and its payload, says that the model predicted the final batch's
+  four attenuators before printing, gives the best print's 20% cut in peak
+  acceleration, and links the repository for the full provenance; the
+  correlation, the hypervolume numbers and the replicate results stay in
+  the body. Six keywords.
 - The prism is presented as a candidate unit cell, without lattice claims;
   the loop is called human-in-the-loop, not autonomous; the work is set
   against self-driving-lab studies, the Brown group's included. Every new

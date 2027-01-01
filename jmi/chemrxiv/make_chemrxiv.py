@@ -73,7 +73,8 @@ def replace_once(text, old, new):
 
 def plain(tex):
     """The abstract or title as the form takes it: TeX removed, one line."""
-    s = tex.replace("\\%", "%").replace("'", "\u2019").replace("~", " ")
+    s = re.sub(r"\\url\{([^}]*)\}", r"\1", tex)
+    s = s.replace("\\%", "%").replace("'", "\u2019").replace("~", " ")
     return " ".join(s.split())
 
 
