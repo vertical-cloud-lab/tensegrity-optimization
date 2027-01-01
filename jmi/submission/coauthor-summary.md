@@ -125,8 +125,9 @@ Materials Informatics* special topic on metamaterials on **Thursday
    Validation role is plain text now, and he approved the submission.
 17. *Audrey's answers (PR #151, 2026-12-31 evening).* While printing, Audrey
    narrowed the TPU temperature range and printed at 235 to 240 °C, which
-   is what the seed and batch-2 slicer projects record (240 °C, 235 °C on
-   the first layer), so Supplementary Table 2's 240 °C is plain text now.
+   is what the seed and batch-2 slicer projects record (240 °C; their
+   235 °C first-layer value never applies, because the TPU starts at
+   layer 5 or 6), so Supplementary Table 2's 240 °C is plain text now.
    She confirmed that the TPU nozzle before the High Flow kit was a regular
    0.6 mm nozzle. Her e-mail and ORCID iD are in. She is still working on
    edits and has not yet approved the submission.

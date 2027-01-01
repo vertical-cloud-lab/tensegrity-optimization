@@ -122,7 +122,13 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   Section 2.4, Supplementary Table 2). Both nozzles were 0.6 mm because the
   Bambu Studio versions we used required the same diameter on both
   extruders; Bambu Studio 2.9.2 (2026-11-24) allows mixed diameters on the
-  H2D.
+  H2D. A read-only lookup of the printer and the lab's Bambu account
+  (vertical-cloud-lab/byu-vcl issue 623, 2027-01-01) found the batch-3
+  and batch-4 job records deleted. The replicate plates' jobs were sliced
+  with PLA at 220 °C and TPU at 235 °C, not the planned 226 and 236 °C,
+  which Supplementary Note 11 and Supplementary Table 2 now give as job
+  settings; and in the seed and batch-2 G-code the TPU starts at layer 5
+  or 6 at 240 °C, so the table no longer gives a 235 °C first layer.
 
 Text and format:
 
