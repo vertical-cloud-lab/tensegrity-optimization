@@ -41,7 +41,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
    without lattice claims, and compares the work with self-driving labs; 23
    new references, each checked against Crossref.
 6. *Format.* JMI's section order (Discussion is now part of Results and
-   Discussion), a 179-word abstract, a Declarations block with draft author
+   Discussion), a 165-word abstract, a Declarations block with draft author
    contributions, a graphical abstract, and a Word copy. Fig. 1's
    optimization panel was redrawn from plotting code.
 7. *A correction found while checking.* Methods now says Ax 0.5.0 ran every

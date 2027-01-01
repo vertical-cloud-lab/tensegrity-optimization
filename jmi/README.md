@@ -129,10 +129,11 @@ Text and format:
 - JMI's section order (Introduction; Materials and Methods; Results and
   Discussion; Conclusions). The old Background is now Introduction 1.1 to
   1.3, and the Discussion is part of Results and Discussion.
-- A 179-word abstract that leads with the results, as Marcus's review of
+- A 165-word abstract that leads with the results, as Marcus's review of
   2026-12-31 asked (its comment 1; Sterling approved the text on
-  2026-12-31 and later that day removed its last sentence, on the video),
-  and six keywords.
+  2026-12-31, later that day removed its last sentence, on the video, and
+  on 2027-01-01 shortened its corny7 sentence, as Audrey asked), and six
+  keywords.
 - The prism is presented as a candidate unit cell, without lattice claims;
   the loop is called human-in-the-loop, not autonomous; the work is set
   against self-driving-lab studies, the Brown group's included. Every new
