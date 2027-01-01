@@ -139,8 +139,9 @@ Materials Informatics* special topic on metamaterials on **Thursday
    e-mail and no ORCID iD, and Jeff's iD as his public record gives it.
 19. *Audrey's edits (PR #151, 2027-01-01).* All 41 comments on pp. 1 to 8
    are in, with three corrections: PLA and TPU do not adhere well (the
-   joint holds the cables), both nozzles were 0.6 mm because they must
-   match, and bubbles appear in all tendons. "Make" is now "Fabricate".
+   joint holds the cables), both nozzles were 0.6 mm (as our slicer
+   required), and bubbles appear in all tendons. "Make" is now "Fabricate".
+   Batch 3 and 4 filament settings are now planned values.
 
 **What each of you needs to confirm** (the 4 pm fallbacks in
 `submission/fallbacks.md` are applied, and no violet text is left)
@@ -165,8 +166,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
   Validation role (you printed the replicate plates) is plain text under
   the fallback; say if it is wrong.
 - **Jinkwan:** your answers are all in (item 16), and you approved the
-  submission. Not blocking: say whether you also approve the ChemRxiv
-  preprint, and weigh amdjwm when you are next on campus.
+  submission. Not blocking: batch 3's Bambu Studio project (item 19), the
+  ChemRxiv preprint, weighing amdjwm.
 - **Justin:** approve the submission. Your roles are plain text under the
   fallback (evidence in `submission/credit-draft.md`); say if any is wrong,
   and send your ORCID iD. The video is now only in Section 2.3 (no

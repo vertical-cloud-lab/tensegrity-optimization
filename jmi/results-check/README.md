@@ -51,7 +51,9 @@ dropped on 2026-10-17. Two recording faults hit that evening:
 - They can't fix corny7's design value. Every corny7 session failed the seat gauge, and two of
   the three copies have 2 drops each.
 - They can't say why the first print read low. The copies differ from it in PLA spool (black
-  instead of white), mass (+0.6 g, +3 %), print job and test day. The print files are identical.
+  instead of white), mass (+0.6 g, +3 %), print job and test day. The generated print files
+  are identical, but the projects as printed were not archived for either, so the filament
+  settings of both as printed are not confirmed.
 - The first print itself was never re-dropped. Plates 2 and 3 were printed but never dropped:
   testing stopped on 2026-10-19 when the base accelerometer's cable broke at the connector to its
   extension cable (issue 115; Marcus Madsen on PR #76, 2026-12-29), and no repair is

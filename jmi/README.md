@@ -114,6 +114,15 @@ Results (details and scripts in [`results-check/README.md`](results-check/README
   confirmed this on PR #151, 2026-12-31). Methods and the SI now describe the three elastic cords that held
   each specimen on the base plate, and the AMS HT unit and TPU assist
   module that fed the TPU.
+- Filament settings and nozzles (Sterling, PR #151, 2027-01-01): batch 3's
+  TPU at 244 °C came from the slicer project we generated, a quasi-random
+  draw. The projects as printed for batches 3 and 4 were not archived, and
+  Audrey recalls never printing TPU above 240 °C, so the paper now gives
+  the filament settings of batches 3 and 4 as planned values (Table 3,
+  Section 2.4, Supplementary Table 2). Both nozzles were 0.6 mm because the
+  Bambu Studio versions we used required the same diameter on both
+  extruders; Bambu Studio 2.9.2 (2026-11-24) allows mixed diameters on the
+  H2D.
 
 Text and format:
 

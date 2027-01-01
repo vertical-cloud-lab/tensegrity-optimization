@@ -559,8 +559,9 @@ specimens lost tendon strands during support removal
 heated Bambu Lab AMS~HT unit that kept it dry (7 to \SI{11}{\percent}
 relative humidity, logged per print) and was fed to the extruder
 through Bambu's external TPU assist module. Both nozzles were
-\SI{0.6}{mm}, because the two nozzles of the dual extruder must match for
-multi-material printing. On 2026-08-17, during the seed batch, we
+\SI{0.6}{mm}, because the slicer versions we used (Bambu Studio, all
+older than 2.9.2) required the same nozzle diameter on both extruders. On
+2026-08-17, during the seed batch, we
 replaced the standard TPU nozzle with Bambu's TPU High Flow hotend, also
 with a \SI{0.6}{mm} nozzle. TPU printed with far fewer problems
 afterwards, and only from then on could we print full plates of nine
@@ -855,7 +856,9 @@ model-recommended batches (trials 10 to 18, 28 to 36, and 37 to 45;
 trials 19 to 27 were a draft of batch 3 that we regenerated before
 printing). From batch 3, the four
 filament settings take one quasi-random point per batch, so they are
-confounded with batch and we report them as unidentified. We archive
+confounded with batch and we report them as unidentified; the model
+takes them at their planned values (Supplementary
+Note~\siref{si:process}). We archive
 the random seeds, the full experiment state, and the recommendation
 tables of every round with the campaign code (Supplementary
 Note~\siref{si:datamap}).
@@ -1054,9 +1057,10 @@ measure of optimizer efficiency.
     ascending order, under the protocol and reporting conventions of
     Table~\ref{tab:seed-results} (CFC-180, stabilized means $\pm$ one
     standard deviation). The italic line above each batch gives its
-    mass basis and the filament settings of its print job, read from the
-    archived slicer project for batch 2 and from the design record for
-    batches 3 and 4. Columns $R$ to $d_t$ and the two infill densities
+    mass basis and filament settings: for batch 2, those of its archived
+    slicer project, and for batches 3 and 4, the planned values of the
+    design record, because their projects as printed were not archived
+    (Supplementary Note~\siref{si:process}). Columns $R$ to $d_t$ and the two infill densities
     are the commanded values after the constant-mass projection, and
     batch 2 did not vary infill. Each specimen received 18 to 20
     stabilized drops against the seed batch's 99, and the archived per-drop
@@ -1263,8 +1267,7 @@ Before any copy was printed, we chose three batch-4
 designs for a replicate study: corny7 (trial 37), its near twin corny8
 (trial 39, which differs mainly in TPU infill, 34 against 21\%), and
 corny2 (trial 38) from the tall corner. Each of three plates holds three
-copies of each design, printed from one file with the batch-4 filament
-settings. The copies differ from the first prints in ways we did not
+copies of each design, printed from one file. The copies differ from the first prints in ways we did not
 intend: black rather than white PLA, 0.5 to \SI{0.9}{g} more mass (the
 corny7 copies weigh 20.23 to \SI{20.27}{g} against \SI{19.62}{g}), and
 a test day five weeks later. We tested the nine plate-1 copies in one

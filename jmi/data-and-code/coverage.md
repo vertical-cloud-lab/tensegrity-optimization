@@ -62,7 +62,7 @@ commit. In the JMI version the commits are listed in Supplementary Note 18
 | Manuscript and SI sources | `manuscript/*.tex`, `manuscript/references.bib` | PR 76 @ `7fce855` | `manuscript/` total 219 files, 28.3 MB | Yes | No | No |
 | arXiv build | `arxiv/` | PR 76 tip @ `7df1f9f` (not at `7fce855`) | 17 files, 10.3 MB | No | No | No |
 | BO campaign: code, experiment state per round, suggestions, archived predictions, print keys, per-drop metrics | `bo/` (11 `.py` files, 0.42 MB; 75 top-level CSV, JSON and MD files, 2.2 MB) | `claude/issue-98-20260821-0103` (PR 102) @ `65ff978` | 274 files, 201.4 MB | Yes | No | No |
-| Slicer projects of each printed batch | `bo/slices/*.3mf`, `bo/replicate-study/*.3mf` | PR 102 @ `65ff978` | 5 files, 27.5 MB; 2 files, 10.0 MB | Yes | No | No |
+| Slicer projects: the seed batch and batch 2 as printed; batches 3 and 4, the third batch-3 print and the replicate plates as generated (their projects as printed were not archived) | `bo/slices/*.3mf`, `bo/replicate-study/*.3mf` | PR 102 @ `65ff978` | 5 files, 27.5 MB; 2 files, 10.0 MB | Yes | No | No |
 | Per-specimen print geometry | `bo/per-specimen-stls/` | PR 102 @ `65ff978` | 54 files, 63.3 MB | Yes | No | No |
 | Campaign figures (round by round) | `bo/figures/` | PR 102 @ `65ff978` | 87 files, 69.7 MB | Yes | No | No |
 | Parametric CAD of the T3 prism | `cad/t3-prism/` | PR 102 @ `65ff978` | 3 files, 54 kB | Yes | No | No |

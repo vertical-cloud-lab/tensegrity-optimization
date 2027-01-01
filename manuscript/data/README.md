@@ -97,11 +97,17 @@ above, which predate it.
 Four files are verbatim copies from the campaign branch
 `claude/issue-98-20260821-0103` at commit `65ff978` (directory `bo/`):
 `t3-prism-bo-round1-designs.csv`, `t3-prism-bo-round3-designs.csv` and
-`t3-prism-bo-round4-designs.csv` (post-projection, as-printed geometry and
-infill per Ax trial, and for batches 3 and 4 the batch-level filament
-settings), and `t3-prism-slicer-process-settings.csv` (process and filament
-settings read back out of the seed and batch-2 Bambu Studio projects by
-`bo/t3_prism_slicer_settings.py`). The drop-results, print-key and
+`t3-prism-bo-round4-designs.csv` (post-projection geometry and infill per
+Ax trial as commanded, and for batches 3 and 4 the planned batch-level
+filament settings), and `t3-prism-slicer-process-settings.csv` (process and
+filament settings read back out of the seed and batch-2 Bambu Studio
+projects by `bo/t3_prism_slicer_settings.py`). The filament settings of
+batches 3 and 4 are planned values: the slicer projects in `bo/slices/` for
+those batches are the generated ones (supports off), the projects as printed
+were not archived, and Audrey Christiansen, who printed the plates, recalls
+never setting TPU above 240 C (PR #151, 2026-12-31 and 2027-01-01), against
+the 244 C that the generated batch-3 project sets. Neither value is
+confirmed. The drop-results, print-key and
 predictions CSVs the table also reads were already here and are identical
 at `65ff978`, except the round-3 print key, which at `65ff978` also lists
 the third-print rows (`dran31` to `dran39`). Those rows live in
