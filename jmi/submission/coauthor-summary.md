@@ -133,14 +133,13 @@ Materials Informatics* special topic on metamaterials on **Thursday
 18. *Sterling's decisions (PR #151, 2026-12-31, after the 4 pm cutoff).* The
    video sentence is out of the abstract, the cover letter and the graphical
    abstract. The funder sentence is final, and the Mentored Research Grant
-   is the only funding. The Acknowledgments thank Xavier Zaitzeff, in violet
-   until an author confirms the name. The other fallbacks are applied:
+   is the only funding. The Acknowledgments thank Xavier Zaitzeff, whose
+   name Sterling confirmed that evening. The other fallbacks are applied:
    Justin's and Audrey's roles are plain text, the form gives Justin's BYU
    e-mail and no ORCID iD, and Jeff's iD as his public record gives it.
 
 **What each of you needs to confirm** (the 4 pm fallbacks in
-`submission/fallbacks.md` are applied; the only violet text left is the
-name in the Acknowledgments)
+`submission/fallbacks.md` are applied, and no violet text is left)
 
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
@@ -154,9 +153,7 @@ name in the Acknowledgments)
   five, Audrey two, Sterling one, and the review quoted in Sterling's
   prompt S823).
 - **Marcus:** your answers are all in (item 15), and you approved the
-  submission. Please confirm that the graduate student who explained
-  Bayesian optimization to you, Audrey and Jinkwan was Xavier Zaitzeff
-  (the Acknowledgments name him in violet). Not blocking: say whether you also approve the ChemRxiv
+  submission. Not blocking: say whether you also approve the ChemRxiv
   preprint, and ask Jinkwan to weigh amdjwm when he is next on campus.
 - **Audrey:** your temperature, nozzle, e-mail and ORCID answers are in
   (item 17). Still open: send your edits and approve the submission. Your
@@ -178,6 +175,6 @@ name in the Acknowledgments)
 - **Sterling:** whether to wait for Audrey's edits and approval (the cover
   letter says all authors approved); submit now, or wait for a corny7 re-test; a Zenodo version
   holding every cited commit; ChemRxiv only after arXiv
-  confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form; the
-  Acknowledgments: delete them if no author confirms Xavier Zaitzeff's name,
-  and check that he agrees to be named (`submission/fallbacks.md`, item 23).
+  confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form;
+  Xavier Zaitzeff's agreement to be named in the Acknowledgments, if he has
+  not given it yet (JMI asks for it).

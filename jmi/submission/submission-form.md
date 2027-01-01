@@ -113,8 +113,7 @@ that day, so her approval is still to come.
 
 ## Declarations (as in the manuscript)
 
-**Acknowledgments** **[confirm: Marcus or another author confirms the
-name on PR #151; if no one does, leave this section out]**
+**Acknowledgments**
 
 The authors thank Xavier Zaitzeff for explaining Bayesian optimization to
 the student authors and for advice on data analysis.

@@ -9,8 +9,9 @@ The cutoff passed, and on Sterling's request (PR #151, comment
 8268308552) the fallbacks of items 4, 5, 16, 17 and 21 were applied; items
 7 and 20 were resolved by Sterling instead. Items 1 to 3, 6, 8 to 15, 18
 and 19 had been answered before. Every item is kept, marked applied or
-resolved, so that the numbers stay the same. The only violet text left is
-item 23, the Acknowledgments, added after the cutoff.
+resolved, so that the numbers stay the same. Item 23, the Acknowledgments,
+was added after the cutoff and resolved by Sterling (PR #151, comment
+8268907296), so no violet text is left.
 After applying any of the fallbacks, rebuild
 as in [`../README.md`](../README.md) and check that no violet text is left
 in the files that go to the journal (`grep -n 'confirm{' ../manuscript.tex
@@ -50,7 +51,7 @@ in the files that go to the journal (`grep -n 'confirm{' ../manuscript.tex
 | # | Who | Open now | Fallback |
 |---|---|---|---|
 | 15 | resolved | e-mail and ORCID iD | Resolved by Audrey on PR #151 (comment 8268174079, 2026-12-31): yerdua95@byu.edu and ORCID 0009-0000-3334-5441 (check digit valid), now in row 2 of the form, the ChemRxiv guide, the Word front page and `CITATION.cff`. |
-| 16 | applied | e-mail and ORCID iD | Applied after the cutoff: the form and the ChemRxiv guide give his BYU e-mail, which Sterling has, and leave the ORCID field empty. |
+| 16 | applied | e-mail and ORCID iD | Applied after the cutoff: the form and the ChemRxiv guide give his BYU e-mail, which Sterling has, and leave the ORCID field empty. The Word copy's front page (`../tools/docx-front.tex`) leaves out his e-mail and ORCID iD instead of printing "[to add]" (applied on PR #151, comment 8268907296): the repository does not hold his address, so type it into the system's author fields, or add it to the front page's list of e-mail addresses before uploading. |
 | 17 | applied | ORCID iD 0000-0001-8427-0494, taken from his public ORCID record | Applied after the cutoff: the form gives the iD as his public record does (it carries his name and his 2026 paper in *Machines*, and Crossref gives the same iD); Jeff has not confirmed it in this repository. Leave the field empty instead if Sterling prefers. |
 | 18 | resolved | Conference line (IDETC-CIE 2026) | Resolved, as item 14: the form gives the paper number, place and dates. |
 | 19 | resolved | award number | Resolved, as item 6: the award notice gives no award number, so leave any award-number field empty. The funder is Brigham Young University (Crossref Funder ID 10.13039/100006756). |
@@ -72,4 +73,4 @@ the withdrawal, so it is not part of the 2026-12-31 submission.
 
 | # | Where | Who | Violet now | Fallback |
 |---|---|---|---|---|
-| 23 | Acknowledgments (`../manuscript.tex`, before Authors' contributions; the form has the same text) | Marcus, or another author | "The authors thank Xavier Zaitzeff for explaining Bayesian optimization to the student authors and for advice on data analysis. [Marcus or another author: confirm the name.]" | If an author confirms the name on PR #151, print the sentence in black and delete the bracket. If no one does, delete the whole Acknowledgments section (the heading and the sentence) from the manuscript and the form. Then rebuild the manuscript, the Word copy and the ChemRxiv copy. JMI asks that anyone acknowledged agree to be named. |
+| 23 | Acknowledgments (`../manuscript.tex`, before Authors' contributions; the form has the same text) | resolved | none | Resolved by Sterling on PR #151 (comment 8268907296, 2026-12-31, 5:20 pm MST), who confirmed the name and is fine with naming Xavier Zaitzeff. The sentence is plain text, without the bracket, in the manuscript, the Word copy, the ChemRxiv copy and the form: "The authors thank Xavier Zaitzeff for explaining Bayesian optimization to the student authors and for advice on data analysis." |
