@@ -1,5 +1,5 @@
 ---
-geometry: margin=0.7in
+geometry: margin=0.55in
 fontsize: 10pt
 pagestyle: empty
 header-includes:
@@ -142,7 +142,17 @@ Materials Informatics* special topic on metamaterials on **Thursday
    are in, with three corrections: PLA and TPU do not adhere well (the
    joint holds the cables), both nozzles were 0.6 mm (as our slicer
    required), and bubbles appear in all tendons. "Make" is now "Fabricate".
-   Batch 3 and 4 filament settings are now planned values.
+      Batch 3 and 4 filament settings are now planned values.
+20. *Last editing run (Sterling, 2027-01-01).* Writing fixes from the audit
+   (shorter sentences, "cables or tendons", a definition of
+   "tensegrity-inspired"); no number, result or caveat changed, and
+   references 34 to 38 are renumbered. The abstract's corny7 sentence is
+   shorter (165 words). The replicate plates' job settings in Bambu's cloud
+   give PLA 220 °C and TPU 235 °C, not the planned 226 and 236 °C
+   (Supplementary Note 11, Table 2; byu-vcl issue 623); batch 4's own
+   settings were not archived, so they may differ.
+
+
 
 **What each of you needs to confirm** (the 4 pm fallbacks in
 `submission/fallbacks.md` are applied, and no violet text is left)
@@ -162,7 +172,8 @@ Materials Informatics* special topic on metamaterials on **Thursday
   Not blocking: say whether you also approve the ChemRxiv
   preprint, and ask Jinkwan to weigh amdjwm when he is next on campus.
 - **Audrey:** your answers (item 17) and your edits to pp. 1 to 8 (item 19)
-  are in. Still open: any further edits, and your approval. Your
+  are in, and the corny7 sentence you asked about is shorter (item 20).
+  Still open: your approval (Sterling has frozen the text). Your
   Validation role (you printed the replicate plates) is plain text under
   the fallback; say if it is wrong.
 - **Jinkwan:** your answers are all in (item 16), and you approved the
@@ -181,7 +192,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
   agreement to JMI as co-corresponding author. Sterling confirmed the
   funder sentence.
 - **Sterling:** whether to wait for Audrey's and Jeff's approvals;
-  Audrey's question on the abstract's corny7 caveat; submit now, or wait for a corny7 re-test; a
+  submit now, or wait for a corny7 re-test; a
   Zenodo version holding every cited commit; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form;
   Xavier Zaitzeff's agreement to be named in the Acknowledgments, if he has
