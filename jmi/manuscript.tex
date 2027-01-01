@@ -141,9 +141,9 @@ attenuation
 \label{sec:introduction}
 
 Tensegrity structures are assemblies of rigid compression members
-suspended within a continuous network of tension members. Their defining
-trait is that no two rigid members contact one another, yielding lightweight assemblies with
-high strength-to-weight ratios and tunable nonlinear mechanical
+suspended within a continuous network of tension members. Their defining trait is that no two rigid members touch one another. The
+assemblies are lightweight, with high strength-to-weight ratios and
+tunable nonlinear mechanical
 responses~\citep{skelton2009tensegrity, sultan2009tensegrity}. These
 properties have made tensegrity attractive for uses ranging from
 metamaterial unit cells~\citep{amendola2014experimental,
@@ -152,43 +152,36 @@ robots developed for planetary landing~\citep{agogino2018superball,
 caluwaerts2014superball, sabelhaus2015system, vespignani2018design,
 deitrich2022titan}. Recent work has shown that \emph{tensegrity-inspired}
 unit cells can be directly 3D-printed and exhibit load-limiting plateaus
-under drop-weight impact~\citep{pajunen2019design}. Throughout this paper,
-we use \emph{tensegrity-inspired} to refer to printable cells that borrow
-the geometry of traditional tensegrity structures without the defining
-mechanical conditions of pretensioned members, or cables, associated
-with classical tensegrity. In our specimens, the 3D-printed cables are
-not tensioned as in a true tensegrity structure. Additionally, the
-flexible cables share a junction within the vertices of each rigid
-strut. Therefore, we do not claim our specimens to be classical
-tensegrity structures.
+under drop-weight impact~\citep{pajunen2019design}. Throughout this paper, we use \emph{tensegrity-inspired} for printable
+cells that borrow the geometry of a tensegrity structure but not its
+pretension. In our specimens, the printed cables are not pretensioned,
+and the cables that meet at the end of a strut are joined to one another
+there. We therefore do not call our specimens tensegrity structures.
 
-A single printed cell is not a metamaterial. A mechanical
-metamaterial takes its effective properties from the arrangement of
-many cells, and this paper tests one cell at a time. We study the
-printed prism as a \emph{candidate unit cell}. Lattices built from
+A mechanical metamaterial takes its effective properties from the
+arrangement of many cells. This paper tests one cell at a time, so we
+study the printed prism as a \emph{candidate unit cell} and not as a
+metamaterial. Lattices built from
 tensegrity cells delocalize deformation and resist catastrophic
 failure~\citep{bauer2021tensegrity}, and lattices of printed
 tensegrity-inspired cells have prestrain-tunable band
-gaps~\citep{pajunen2021prestrain}. Such responses depend on
-the cell being repeated, whose own axial response can sharply soften or
+gaps~\citep{pajunen2021prestrain}. These lattice responses depend on the repeated cell, whose own axial
+response can sharply soften or
 stiffen~\citep{fraternali2015tensegrity, amendola2014experimental}. This
-paper addresses choosing that cell by physical experiment, rather than
-with a model whose contact and damping behavior has not been calibrated.
+paper is about choosing that cell by physical experiment instead of with
+a model whose contact and damping behavior has not been calibrated.
 Tiling the cells and testing whether a cell-level ranking survives in a
 lattice is future work (Section~\ref{sec:discussion:forward}).
 
-Multi-material fused-deposition modeling (FDM) can be used to pair a
-rigid polymer and a soft elastomer within the same part. It has been
-used to fabricate energy absorbers that consist of both soft and rigid
-portions, including thick-panel origami composites composed of
-polylactic acid (PLA) panels and thermoplastic polyurethane (TPU)
-hinges~\citep{ye2023multimaterial}, as well as honeycombs of
-acrylonitrile butadiene styrene (ABS) interspersed in layers with
-TPU~\citep{khatri2024energy}. This rigid-soft multi-material printing
-capability makes it possible to fabricate diverse tensegrity-inspired
-geometries as well. Although extruded TPU does not behave as an ideal
-inextensible cable, its rate-dependent damping is a desirable property
-for impact-absorption applications.
+Multi-material fused-deposition modeling (FDM) can print a rigid
+polymer and a soft elastomer in the same part. It has been used to make
+energy absorbers with soft and rigid portions, such as thick-panel
+origami with polylactic acid (PLA) panels and thermoplastic polyurethane
+(TPU) hinges~\citep{ye2023multimaterial} and honeycombs of acrylonitrile
+butadiene styrene (ABS) layered with TPU~\citep{khatri2024energy}. The
+same approach makes it possible to print tensegrity-inspired geometries.
+Extruded TPU is not an ideal inextensible cable, but its rate-dependent
+damping is useful for absorbing impact.
 
 Choosing such a structure for impact protection is a
 design-of-experiments problem. Strut geometry, cable
@@ -199,12 +192,14 @@ because the scatter between drops and between prints can be as large as
 the differences between designs. The two relevant impact-performance
 metrics (the shock transmitted across the structure and the velocity it
 gives back to the protected payload) also partly conflict, so a design
-that improves one can worsen the other. Since the impact of changing
-variables is influential in so many different ways, Bayesian
-optimization (BO) suits this regime. It chooses each next experiment
-from a probabilistic model fitted to every result so far, accounting for
-measurement noise and trading off between two objectives. BO is an
-increasingly popular option to guide physical experiments in materials research, from sustainable
+that improves one can worsen the other. Because changing any one variable affects
+the result in several ways, Bayesian optimization (BO) suits this kind
+of problem. It chooses the next experiments from a probabilistic model
+fitted to all the results so far, and it can account for measurement
+noise and trade off two objectives.
+
+BO is an increasingly popular way to guide physical experiments in
+materials research, from sustainable
 concrete~\citep{ament2023sustainable} to organic laser
 emitters~\citep{striethkalthoff2024delocalized}, and it is the planning
 step of most self-driving laboratories, which automate the cycle of
@@ -219,28 +214,24 @@ and periodically changing the campaign, that system ran more than
 25,000 compression experiments and found a printed shell with an
 energy-absorbing efficiency of 75.2\%~\citep{snapp2024superlative,
 snapp2023drivingschool}. Our experiment uses a human team, rather than
-autonomous machinery, to collect data. The model recommends each batch,
-then people print it, remove the supports, weigh, seat, drop-test each
-specimen, and judge whether each session is valid. While
-human-in-the-loop testing slows each cycle, a dual-material printer
-helps to speed the testing process by printing nine specimens per plate.
-The gap this paper addresses is the combination of these two ideas:
-multi-material printing of tensegrity-inspired structures, and BO
-through physical experimentation.
+autonomous machinery, to collect data. The model recommends each batch, and then people print it, remove the
+supports, weigh, seat, and drop-test each specimen, and judge whether
+each session is valid. Having people in the loop slows each cycle, but
+the dual-nozzle printer saves time by printing nine specimens per plate.
+
+This paper brings together two ideas: multi-material printing of
+tensegrity-inspired structures, and BO driven by physical experiments.
 Pajunen et~al.~\cite{pajunen2019design} printed tensegrity-inspired
 cells under a single fabrication condition with no optimization loop,
 and Mo et~al.~\cite{mo2023accelerated} closed a multifidelity BO loop
 entirely in simulation. To our knowledge, no earlier study has run a BO campaign on
 co-printed multi-material tensegrity-inspired cells with physical
-impact tests as its evaluations. In the campaign reported
-here, we completed three cycles of procuring recommendations for each
-specimen, fabricating the recommended batches, testing each batch to
-obtain measurements, and updating the optimization campaign with our
-results (Fig.~\ref{fig:overview}). We trained the surrogate on a seed
-batch (batch 1) drawn from a Sobol sequence, and each of three
-successive model-recommended batches was fabricated, tested under the
-identical protocol, and folded back into the refit that produced the
-next recommended batch of designs.
+impact tests as its evaluations. In the campaign reported here, we completed three cycles of
+recommending, printing, testing, and updating (Fig.~\ref{fig:overview}).
+We trained the model on a seed batch (batch 1) drawn from a Sobol
+sequence. In each cycle, the model recommended a batch of nine designs,
+we printed and tested them under the same protocol, and we added the
+results to the model before the next recommendation.
 
 Our motivating application is protecting the payload inside a planetary
 lander, where mass is costly. An absorber on the lander should limit the
@@ -252,7 +243,7 @@ base. The mass-weighted rebound index $I_{\mathrm{reb}}$ grows with the
 specimen's mass and with a timing-based index of the motion it returns
 (Section~\ref{sec:methods:testing}). The mass budget sets a third
 condition, that we print every candidate at a common mass. The
-printed PLA+TPU three-strut tensegrity prism ($T_3$) studied here is a testbed for developing
+printed PLA+TPU three-strut tensegrity-inspired prism ($T_3$) studied here is a testbed for developing
 and validating the closed-loop workflow.
 
 In this paper, we describe a family of printable PLA+TPU
@@ -261,12 +252,12 @@ tensegrity-inspired prisms, each scaled to a common mass before printing
 that scores each specimen by its transmissibility and by a mass-weighted
 rebound index (Section~\ref{sec:methods:testing}). A human-in-the-loop BO
 workflow recommended three batches of nine designs after a seed batch
-(Section~\ref{sec:methods:bo}). Printing one batch three times measured
-the consistency of the 3D-printed specimens
-(Section~\ref{sec:results:batches}), and copies of the best print were
-tested to check its value (Section~\ref{sec:results:copies}). High-speed
-video of the drops tested the free-flight rebound that the rebound index
-assumes (Section~\ref{sec:methods:testing}). A simulation-only benchmark compares
+(Section~\ref{sec:methods:bo}). We printed one batch three times to measure how consistent the
+3D-printed specimens are (Section~\ref{sec:results:batches}), and we
+tested copies of the best print to check its value
+(Section~\ref{sec:results:copies}). We used high-speed video of the drops
+to test the free-flight rebound that the rebound index assumes
+(Section~\ref{sec:methods:testing}). A simulation-only benchmark compares
 the optimizer with space-filling samplers and a compass search at the
 same budget (Section~\ref{sec:results:sim}).
 
@@ -330,21 +321,18 @@ other prior studies.
 
 Ye et~al.~\cite{ye2023multimaterial} encapsulate rigid cores
 in continuous soft skins to reduce interface delamination under cyclic
-loading, which informed our junction design. Additive manufacturing also
-produces tensegrity-inspired architectures with tunable response:
+loading, which informed our junction design. Layered
+PLA+TPU composites~\citep{arifvianto2022mechanicalpropertiesof} bound
+the stiffness, strength, and energy absorption of the same material
+pair. Additive manufacturing also produces tensegrity-inspired architectures with tunable response:
 metamaterials that delocalize deformation to resist catastrophic
 failure~\cite{bauer2021tensegrity}, lattices whose bandgaps are tuned
 by prestrain~\cite{pajunen2021prestrain}, simplex-based
-metamaterials~\cite{sabounizawadzka2024experimental}, high-strain-rate
-and dynamic characterizations~\cite{almeida2025highstrainrate,
-davami2025dynamicanalysis}, and an integrated fabrication-and-validation
+metamaterials~\cite{sabounizawadzka2024experimental}, structures characterized at high strain rate and under dynamic
+loading~\cite{almeida2025highstrainrate, davami2025dynamicanalysis}, and an integrated fabrication-and-validation
 workflow for rigid-flexible tensegrity
 metamaterials~\cite{wang2026integrated}. None of these studies combines
-multi-material FDM with an experiment-driven optimization loop, which is
-where our research stands to fill the knowledge gap. Layered
-PLA+TPU composites~\citep{arifvianto2022mechanicalpropertiesof} bound
-the stiffness, strength, and energy absorption of the same material
-pair.
+multi-material FDM with an experiment-driven optimization loop, which is the gap this paper addresses.
 
 \subsection{Bayesian Optimization and Self-Driving Laboratories for Architected Materials}
 \label{sec:background:bo}
@@ -408,7 +396,8 @@ of Section~\ref{sec:methods:bo}.
 
 We describe the family of tensegrity-inspired unit cells by four groups
 of design variables: the PLA compression members (strut diameter $d_s$),
-the TPU tension elements (cable diameter $d_t$), the connectivity
+the TPU tension elements, which we call cables or tendons (cable
+diameter $d_t$), the connectivity
 topology (a categorical choice among candidate cells such as
 truncated-tetrahedral, prism-based, and octahedral variants), and the
 unit-cell tiling (the number of cells $N_x \times N_y \times N_z$ and
@@ -444,14 +433,17 @@ batch 4, and four filament settings: the nozzle temperature and maximum
 volumetric speed of PLA and of TPU. Because a build plate carries one
 filament configuration, we draw these four settings as one quasi-random
 point per batch, so their effects cannot be separated from other
-differences between batches (Section~\ref{sec:methods:bo}). We fix the
-joint diameter $d_j$ at \SI{7.0}{mm} before the projection. The joint
-sets the strut-end cage that houses the cable anchors
-(Section~\ref{sec:methods:fabrication}), and fixing it this way lets it
-scale with the rest of the cell (5.4 to \SI{8.1}{mm} as printed in the
-seed batch) rather than adding a design variable.
+differences between batches (Section~\ref{sec:methods:bo}). We set the joint diameter $d_j$ to \SI{7.0}{mm} in every design before the
+constant-mass scaling described below. The joint sets the strut-end cage
+that houses the cable anchors (Section~\ref{sec:methods:fabrication}).
+Because the scaling applies to the whole cell, the printed joints are 5.4
+to \SI{8.1}{mm} in the seed batch, and the joint adds no design
+variable.
 Figure~\ref{fig:design-space} shows the variables on a mid-range prism,
 six tested specimens at one scale, and an as-printed specimen.
+Specimen names such as corny7 are the ID labels on the printed
+specimens; Supplementary Tables~\siref{tab:si-printkey}
+and~\siref{tab:si-printkey-r2} map them to designs.
 
 \paragraph{Constant-mass projection} Cell mass varies severalfold across
 the raw design box, so an unconstrained search would partly reward
@@ -548,14 +540,16 @@ internal pockets rather than at an exposed surface. It inverts the
 material roles of the wrapping strategy of Ye
 et~al.~\cite{ye2023multimaterial}, in which a soft skin covers a rigid
 core, so that work is a precedent for co-printing rather than a
-validation of this junction. Because near-vertical tendons are
-otherwise unsupported, we disabled automatic support generation and
-painted PLA edge supports along each tendon in the slicer
+validation of this junction. The near-vertical tendons need support while they print. We turned off
+automatic support generation and painted PLA supports by hand along the
+edge of each tendon in the slicer
 (Supplementary Note~\siref{si:supports}, with a timelapse of a full plate in
 Supplementary Figure~\siref{fig:si-print-timelapse}). The most frequent logged defects
 are TPU stringing and small bubbles in the tendons, and two seed
 specimens lost tendon strands during support removal
-(Supplementary Note~\siref{si:printkey}). The TPU filament sat in a
+(Supplementary Note~\siref{si:printkey}).
+
+The TPU filament sat in a
 heated Bambu Lab AMS~HT unit that kept it dry (7 to \SI{11}{\percent}
 relative humidity, logged per print) and was fed to the extruder
 through Bambu's external TPU assist module. Both nozzles were
@@ -600,14 +594,13 @@ piezoelectric shock accelerometer (PCB 350C04, rated range
 \SI{5000}{G}) on the base plate recorded the base input and
 triggered the acquisition, and a triaxial accelerometer (Dytran 3133A4)
 at the specimen's top vertex recorded the transmitted response.
-The specimen CAD prints a PLA pocket on each top vertex, so the
-pockets are included in the weighed mass. We secured the top sensor
+Each specimen is printed with a PLA pocket on each top vertex, so the
+weighed mass includes the pockets. We secured the top sensor
 (about \SI{1}{g}) by placing wax inside one pocket, pressing the sensor
 in against the wax, and wrapping tape around the outside of the pocket
 in the same way each time. We attached the base sensor to the base
-plate with wax and taped over it. The top sensor's cable was not tied
-off: it ran up from the specimen and over a lever box on the wall, which
-kept its slack consistent, to the recorder. We cross-calibrated the two
+plate with wax and taped over it. The top sensor's cable ran up from the specimen, over a lever box on
+the wall that kept its slack consistent, and on to the recorder. We cross-calibrated the two
 base-capable channels in place over 15 co-located drops (ratio
 $0.953 \pm 0.001$ at matched filtering). We sampled at \SI{1.25}{MHz}
 over a \SI{100}{ms} record with a \SI{2}{ms} pre-trigger and low-pass
@@ -705,11 +698,11 @@ $\rho = 0.990$ between the two orderings; Supplementary Note~\siref{si:rebound})
 
 
 \paragraph{What the rebound fraction measures} The rebound fraction is
-a timing index, not a coefficient of restitution. We filmed 27
-specimens of 18 designs, the nine of batch 4 and the first two prints of
-batch 3, in high-speed video (\SI{959}{fps}), three drops each (81
-drops), and tracked the top vertex that carries the accelerometer
-(Supplementary Note~\siref{si:rebound}). In none of the 81 drops did the
+a timing index, not a coefficient of restitution. We filmed 27 specimens in high-speed video (\SI{959}{fps}), three drops
+each (81 drops): the nine of batch 4 and the first two prints of the nine
+batch-3 designs, 18 designs in all. In each clip, we tracked the top
+vertex that carries the accelerometer (Supplementary
+Note~\siref{si:rebound}). In none of the 81 drops did the
 vertex make the free-flight hop that the timing reading assumes (0.3 to
 \SI{5.9}{mm} high, starting at impact): it moved with the specimen,
 which rode the carriage as the carriage rebounded off the mat. The
@@ -719,6 +712,7 @@ absorbs, and we do not read $e_{\mathrm{reb}}$ as a rebound speed or
 $I_{\mathrm{reb}}$ as an energy; we report both as the campaign measured
 them. Supplementary Note~\siref{si:rebound} gives the tracked speeds and
 compares them with the rebound fraction and with $t_{180}$.
+
 The pipeline searches for the second contact between 15 and
 \SI{70}{ms} after impact (Supplementary Table~\siref{tab:si-processing}). Three of the
 35 first-print sessions have a mean $t_{\mathrm{second}}$ within
@@ -741,17 +735,14 @@ sharp spikes, such as a loosely seated specimen or top sensor knocking
 against its seat, that CFC-180 smooths out. The gauge read 1.00 to 1.07
 on most sessions, and we flag a session whose gauge reaches 1.145 (1.15
 to two decimals) to be re-mounted and
-re-tested before its value drives a decision. The seed attenuator read
-within 0.14\% of its campaign value in a shorter seating on the
-previous day. Three prints of the
-batch-3 designs put the standard deviation between specimens and
-seatings at 0.009 in $t_{180}$ once sessions that fail the gauge or
-carry a drift flag (a stabilized $t_{180}$ trend steeper than 0.06\% per
-drop with $p < 0.01$, or a change of more than 2.5\% between the first
-and last five stabilized drops; Supplementary Note~\siref{si:drop}) are set aside,
-and the two largest deviations, 10
-and 20\% above their design medians, both failed the gauge
-(Section~\ref{sec:results:batches}). We therefore adopted a
+re-tested before its value drives a decision. A session carries a drift flag when its stabilized $t_{180}$ trend is
+steeper than 0.06\% per drop with $p < 0.01$, or when $t_{180}$ changes
+by more than 2.5\% between the first and last five stabilized drops
+(Supplementary Note~\siref{si:drop}). Once sessions that fail the gauge
+or carry a drift flag are set aside, three prints of the batch-3 designs
+put the standard deviation between specimens and seatings at 0.009 in
+$t_{180}$. The two largest deviations, 10 and 20\% above their design
+medians, both failed the gauge (Section~\ref{sec:results:batches}). We therefore adopted a
 between-seat replication rule: a single-seating value that would drive a
 decision (a batch extreme, a claimed attenuator, a front membership)
 needs confirmation on an independent re-seat before we treat it as a
@@ -821,10 +812,10 @@ tested specimen in its seating, not of a fresh print of the same design.
 We ingested the nine second-print specimens of batch 3 as distinct
 completed trials at identical coordinates, each with its own weighed mass
 and standard error, so later refits observe design-level replicates.
-Batch-sampling schemes can make the choice between replicating an
-observed design and sampling a new one under heteroscedastic
-noise~\citep{vanbeek2021batchnoise}; in this campaign a fixed replication
-rule made it.
+Some batch-sampling schemes decide, under heteroscedastic noise, whether
+to replicate an observed design or to sample a new
+one~\citep{vanbeek2021batchnoise}. In this campaign, we made that choice
+by a fixed replication rule.
 Because the variances are supplied as known, no inferred noise term
 absorbs replicate disagreement, and the fit must explain it through the
 inputs. Section~\ref{sec:results:audits} shows what that cost in
@@ -961,10 +952,7 @@ reference prism, and one specimen (amdjwm) whose design mapping is
 unconfirmed. Specs 03 and 06 were printed, but their sessions are
 absent from the campaign record, so they enter no fit or figure (the
 nine seed geometries are drawn in Supplementary Figure~\siref{fig:si-seed-designs}).
-Table~\ref{tab:seed-results} reports the stabilized objectives.
-Specimen names such as corny7 are the ID labels on the printed
-specimens; Supplementary Tables~\siref{tab:si-printkey}
-and~\siref{tab:si-printkey-r2} map them to designs. The
+Table~\ref{tab:seed-results} reports the stabilized objectives. The
 measured $t_{180}$ spans 0.893 to 1.062, and six of nine specimens
 \emph{amplify} the peak shock reaching the top vertex. The print of
 Sobol spec~01 (6lhxfy), the thick-strut, thin-cable, high-twist corner
@@ -1113,9 +1101,9 @@ measure of optimizer efficiency.
 After batch 4 every member of the front (corny7,
 corny6, drran5, drran3, r2d2c6) came from a model-recommended batch, and
 corny7 and corny6 displaced the last seed members, 6lhxfy and ajhby6.
-Because 27 of the 35 specimens came from those batches, though, a
-five-member front drawn at random from them would be all
-model-recommended about a quarter of the time. Scoring each batch-3
+But 27 of the 35 specimens came from those batches, so a five-member
+front drawn at random from the 35 would be all model-recommended about a
+quarter of the time. Scoring each batch-3
 design at the mean of its screened prints
 (Supplementary Table~\siref{tab:si-round3-repeatability}) removes drran5 and drran3
 from the final front, leaves corny7, corny6, corny4, and r2d2c6, and
@@ -1139,7 +1127,7 @@ Batch 3
 \SI{20.06}{g}) and the first with the infill and filament axes active,
 filled the knee of the front. Its MAPE of 3.8\% matched the training
 mean's 3.7\%, and its two first-print extremes did not hold up on later
-prints: the best-predicted design (trial 32, predicted 1.020) measured
+prints: the design predicted to be best (trial 32, predicted 1.020) measured
 1.251, and the drift-flagged drran8 (trial 35) measured 0.980.
 
 Batch 4
@@ -1155,14 +1143,14 @@ the design box, and trials 40 and 44 differ only in PLA infill (18 and
 $I_{\mathrm{reb}} = 15.6$ and \SI{4.1}{mg}, a fourfold difference between
 two nearly identical designs. Four of the nine
 specimens attenuate, all from the wide family. The first print of
-corny7, the batch's best-predicted design (trial 37, predicted
+corny7, the design predicted to be the batch's best (trial 37, predicted
 $0.934 \pm 0.13$), measured $t_{180} = 0.8031 \pm 0.0025$, 10\% below
 the best seed specimen and 21\% below the reference prism, with
 $I_{\mathrm{reb}} = \SI{20.0}{mg}$ (Fig.~\ref{fig:batch4-pred-vs-meas}).
 Three copies printed later read higher
-(Section~\ref{sec:results:copies}), so we treat 0.803 as one print's
-reading. The archived
-predictions ranked the nine specimens with Spearman $\rho = 0.82$
+(Section~\ref{sec:results:copies}), so we treat 0.803 as one print's reading.
+
+The archived predictions ranked the nine specimens with Spearman $\rho = 0.82$
 (exact two-sided permutation $p = 0.011$) and the four attenuators in
 the measured order, although the five amplifier predictions span only
 0.9\%, and the batch MAPE was 6.0\%, against 9.6\% for the training
@@ -1171,8 +1159,9 @@ mean. The same statistic was 0.12 ($p = 0.78$) for batch 2 and 0.20
 batch whose first prints the archived predictions ranked well. The
 batch-4 ranking does not depend much on corny7's reading: at its copy readings
 (0.895 to 0.940, Table~\ref{tab:copies}), $\rho$ is 0.77 to 0.80
-($p \le 0.021$). All
-four attenuators pass the seat gauge (0.98 to 1.06), but under the
+($p \le 0.021$).
+
+All four attenuators pass the seat gauge (0.98 to 1.06), but under the
 replication rule their values are single-seating measurements. One
 session (corny5) carries a drift flag, and corny6 was
 erratic (per-drop CV 2.0\%) but attenuates under any reading of its
@@ -1200,7 +1189,7 @@ The four sessions at or above the gauge threshold were each their design's highe
 value, 4.5 to 19.8\% above the design's median, while the 23 below the
 threshold sat a median 0.2\% from it (gauge versus deviation, Spearman
 $\rho = 0.52$, $p = 0.006$). The third print supplied one new outlier,
-the specimen of trial 28, at 1.168 with a gauge of 2.43 against 1.037
+the specimen of trial 28, which read 1.168 (gauge 2.43) against 1.037
 and 1.060 for that design's earlier prints; it was not re-seated before testing stopped.
 
 Setting aside the four gauge failures and the two drift-flagged
@@ -1325,21 +1314,20 @@ full record).
 No corny7 copy came near 0.803 on any of
 its 24 valid drops (0.884 to 0.998). The corny7 copies still attenuate, and the
 order corny7, corny8, corny2 holds under every reading in
-Table~\ref{tab:copies}. And the gap between corny7 and corny8 shrinks
-from 0.150 on the first prints to about 0.03, smaller than the spread
+Table~\ref{tab:copies}. The gap between corny7 and corny8 also shrinks, from 0.150 on the first prints to about 0.03, smaller than the spread
 among the corny8 copies (0.11). The three corny2 copies, two of which
 pass the seat gauge, agree within a standard deviation of 0.007, in line
 with the 0.009 measured across the three prints of batch 3.
 
-They do not establish corny7's design value. Every corny7 session
-failed the seat gauge, two of the three copies have two valid drops
-each, both recorded during the cable fault, the copies differ from the
-first print in PLA color, mass, and
-test day, and the first print was never dropped again beside them. The
+The copies do not establish corny7's design value. Every corny7 session
+failed the seat gauge. Two of the three copies have two valid drops
+each, both recorded during the cable fault. The copies differ from the
+first print in PLA color, mass, and test day, and the first print was
+never dropped again beside them. The
 replicate plan, written before any copy was printed, sends a specimen
 more than three print-to-print standard deviations from its design
-median back for a re-seat. On plate 1, that specimen is the first print
-of corny7, 0.09 to 0.14 below the design-level readings of its copies
+median back for a re-seat. Judged against the plate-1 copies, the first print of corny7 is such
+a specimen, 0.09 to 0.14 below the design-level readings of its copies
 (0.895 to 0.940, Table~\ref{tab:copies}). If those readings hold, it
 is the third single-print extreme in this campaign to move toward the
 rest of its design on re-test, after drran7 (1.251, then 1.029 and 1.045) and
@@ -1347,7 +1335,7 @@ drran8 (0.980, then 1.011 and 0.996). The copies are consistent with a
 corny7 transmissibility of about 0.90 to 0.94, level with the best seed
 specimen (6lhxfy, 0.893) and with the best other batch-4 print (corny9,
 0.877), but because every corny7 session failed the gauge they do not
-fix it more closely. Those two prints differ by 0.016, 1.3 times the print-to-print standard
+fix it more closely. The best seed specimen and corny9 differ by 0.016, 1.3 times the print-to-print standard
 deviation of a difference between two single prints (0.012), so the campaign
 has not shown a design that reproducibly beats the best seed specimen
 on transmissibility. The rebound of the corny7 and corny8 copies could
@@ -1487,26 +1475,24 @@ the optimizer only.
 \subsection{What the Campaign Establishes}
 \label{sec:discussion}
 The loop closed three times on physical hardware, with each refit's
-recommendations printed, measured, and fed back by people. The
-measurement separates the tested specimens, whose first-print $t_{180}$
-means span 0.803 to 1.334, far beyond the within-session scatter, and
-the three prints of batch 3 put the standard deviation of a single
+recommendations printed, measured, and fed back by people. The drop test tells the specimens apart: their first-print $t_{180}$
+means span 0.803 to 1.334, far beyond the within-session scatter. The
+three prints of batch 3 put the standard deviation of a single
 specimen at about 0.009 between clean seatings
 of different prints.
 At this scale and rate, most printed prisms
 \emph{amplify} the peak shock reaching their top vertex (26 of the 36
-first-print specimens), so the useful question became which corner of
-the design space crosses into attenuation. Batch 4 answered it with four
-attenuators from the wide, high-twist, thin-cable family, and the model
-ranked the nine batch-4 specimens before any was printed
-($\rho = 0.82$). The campaign did not deliver a confirmed improvement
+first-print specimens), so the practical question is which part of the design space
+attenuates. In batch 4, all four attenuators came from the wide,
+high-twist, thin-cable family. The attenuators also score high on the
+rebound index. The model ranked the nine batch-4 specimens before any
+was printed ($\rho = 0.82$). The campaign did not deliver a confirmed improvement
 over the best seed specimen. The best single print, corny7 at 0.803, is
 unconfirmed (Section~\ref{sec:results:copies}), and the next-best batch-4
 print, corny9 at 0.877, is within print-to-print scatter of the best
-seed specimen (0.893). The attenuators also score high on the rebound
-index. Supplementary Note~\siref{si:drop}
-describes a review of the objective choices that we specified in
-advance, and how the campaign responded to it.
+seed specimen (0.893). Supplementary Note~\siref{si:drop} describes the
+prespecified review of the objective choices and how the campaign
+responded to it.
 
 
 
@@ -1519,15 +1505,13 @@ loop reported here is small (36 first prints in four batches) and slow
 measured on a rig that was not built for automation, a measured error
 budget that shows how much of a single-print extreme survives
 re-printing, and a check of one objective against an independent
-measurement. All three matter
-more in an automated loop,
-where a faulty session or a misread objective would otherwise be
-folded into the model with no person to catch it. Relative
-to Pajunen et~al.~\cite{pajunen2019design}, we vary the geometry under an
-optimization loop rather than characterizing a single fabrication
-condition. Relative to Mo et~al.~\cite{mo2023accelerated} and Hertlein
-et~al.~\cite{hertlein2024latticeimpact}, whose objectives come from
-computational models, the loop's ground truth is physical measurement,
+measurement. The last two matter even more in an automated loop, where a faulty
+session or a misread objective would be folded into the model with no
+person to catch it. Pajunen et~al.~\cite{pajunen2019design} characterized a single
+fabrication condition; we vary the geometry under an optimization loop.
+Mo et~al.~\cite{mo2023accelerated} and Hertlein
+et~al.~\cite{hertlein2024latticeimpact} take their objectives from
+computational models; here, the ground truth is physical measurement,
 and no simulated number enters the objectives, the acquisition, or
 candidate priority. An exploratory
 multi-engine simulation study, from rigid-body through finite-element
@@ -1535,8 +1519,8 @@ fidelity (archived in the repository; Supplementary Note~\siref{si:datamap}),
 could not reproduce the amplification that dominates the measured
 record. Its rigid-strut models cap $t_{180}$ near unity, and its rebound
 predictions did not separate designs that the measurement separates.
-Simulation shaped the campaign through the constant-mass fairness
-constraint, and it supplies the budget-matched baseline comparison of
+Simulation shaped the campaign through the constant-mass constraint
+(Section~\ref{sec:methods:parameterization}), and it supplies the budget-matched baseline comparison of
 Section~\ref{sec:results:sim}, but it should show prospective predictive
 skill on unseen specimens before it takes a larger role. The near-unity
 transmission of most printed cells also cautions against reading the
@@ -1546,22 +1530,19 @@ printed tensegrity is an open direction outside this campaign.
 
 \subsection{Path Forward}
 \label{sec:discussion:forward}
-No joint failed during the repeated-drop
-sessions, which covered 1,614 stabilized captures across the 53 weighed
-campaign
-specimens, but those sessions were
-not designed as fatigue tests, so interface durability remains open, and
-pull-out and fatigue characterization of the internal-anchor joint is
-planned. The replicate study has two untested plates of corny7, corny8,
+No joint failed during the repeated-drop sessions, which covered 1,614
+stabilized captures across the 53 weighed campaign specimens. Those
+sessions were not designed as fatigue tests, so interface durability
+remains open, and we plan pull-out and fatigue tests of the captive-core
+joint. The replicate study has two untested plates of corny7, corny8,
 and corny2 copies (Section~\ref{sec:results:copies}). When the drop
 tower is approved for use again, the most direct test of corny7 is to
 drop its first print again in the same session as those plates, on a
-healthy seat and beside its copies. The objective needs the same
-attention as the hardware. A rebound measure that separates the
-specimen's own energy loss from the carriage's motion, for example from
-video of the specimen's center of mass or from a force and displacement
-record, and that is checked on more filmed specimens than the 27 here,
-should replace the timing-based index before the next batch.
+healthy seat and beside its copies. Before the next batch, the timing-based index should be replaced by a
+rebound measure that separates the specimen's own energy loss from the
+carriage's motion, for example from video of the specimen's center of
+mass or from a force and displacement record. The replacement should be
+checked on more filmed specimens than the 27 here.
 Integrating the top accelerometer, as in the re-analysis of
 Supplementary Note~\siref{si:integral}, is the nearest candidate,
 because it follows the video more closely than the timing index. Before
@@ -1621,10 +1602,10 @@ record (Supplementary Note~\siref{si:printkey}).
 % =============================================================================
 
 We ran a human-in-the-loop Bayesian optimization of the impact response
-of multi-material 3D-printed tensegrity-inspired prisms, candidate unit
-cells for impact-absorbing architected materials, through the
-recommend, fabricate, measure, and update cycle three times on physical
-hardware. Across four batches (36 first prints), single-print
+of multi-material 3D-printed tensegrity-inspired prisms, which are
+candidate unit cells for impact-absorbing architected materials. The
+cycle of recommending, fabricating, measuring, and updating ran three
+times on physical hardware. Across four batches (36 first prints), single-print
 transmissibility spanned 0.803 to 1.334, and most specimens amplified
 the peak shock. The model split the final batch between a wide,
 high-twist, thin-cable family, which gave all four of the batch's
@@ -1648,17 +1629,17 @@ Two findings apply to other closed loops on printed hardware. First, a
 single print is weak evidence. Printing one batch's nine designs three
 times put the print-to-print
 standard deviation of the transmissibility at 0.009, an order of
-magnitude above the standard error of a session mean; a broadband seat
-gauge flagged both of the largest single-print errors; and two
-single-print extremes moved toward the rest of their design on re-test,
-and the copies of the best one, read as indications, point the same
-way. A closed loop on printed hardware therefore
+magnitude above the standard error of a session mean. The seat gauge flagged both of
+the largest single-print errors. Two single-print extremes moved toward
+the rest of their design on re-test, and the copies of the campaign's
+best single print, read as indications, point the same way. A closed loop on printed hardware therefore
 needs replicates of any candidate that would change a decision.
 Second, an objective computed from a sensor signal should be checked
 against an independent measurement, on enough specimens to settle the
 question, before the campaign optimizes it; the video check here came
-only after the final batch and covers 27 specimens. In a
-simulation-only benchmark, BO collected 93\% of the best-known
+only after the final batch and covers 27 specimens.
+
+In a simulation-only benchmark, BO collected 93\% of the best-known
 hypervolume in 45 designs where three space-filling samplers and a
 compass search collected 76.5 to 79.1\%, but on a control objective
 pair that sampling alone covers well, BO did not separate from the

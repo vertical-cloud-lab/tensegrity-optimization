@@ -30,17 +30,16 @@ Metamaterials.
 
 The paper reports a closed loop between design, fabrication and testing in
 which every evaluation is a physical experiment. A Gaussian-process model
-chose three batches of nine designs of a three-strut tensegrity prism,
+chose three batches of nine designs of a three-strut tensegrity-inspired prism,
 printed in one piece from a hard and a soft polymer, and each batch's
 drop-test results went back to the model before the next batch was chosen.
 We present the prism as a candidate unit cell for impact-absorbing
-architected materials, without claiming lattice results. The work answers
-the special topic's call for closed-loop workflows in which real
-experimental data feed back into the algorithm, and it reports three things
-such a loop needs that simulation studies do not: a measured error budget
-from printing one batch three times, the replication rule that follows from
-it, and a check of whether a measured objective means what it was meant to
-mean.
+architected materials, without claiming lattice results. The work answers the special topic's call for closed-loop workflows in
+which real experimental data feed back into the algorithm. It also
+reports three things such a loop needs that simulation studies do not: a
+measured error budget from printing one batch three times, the
+replication rule that follows from it, and a check of one objective
+against an independent measurement.
 
 The model ranked
 its final batch before testing with a Spearman correlation of 0.82. The value
