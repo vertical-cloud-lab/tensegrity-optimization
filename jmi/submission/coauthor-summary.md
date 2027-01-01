@@ -136,7 +136,7 @@ Materials Informatics* special topic on metamaterials on **Thursday
    is the only funding. The Acknowledgments thank Xavier Zaitzeff, whose
    name Sterling confirmed that evening. The other fallbacks are applied:
    Justin's and Audrey's roles are plain text, the form gives Justin's BYU
-   e-mail and no ORCID iD, and Jeff's iD as his public record gives it.
+   e-mail, and Jeff's iD as his public record gives it.
 19. *Audrey's edits (PR #151, 2027-01-01).* All 41 comments on pp. 1 to 8
    are in, with three corrections: PLA and TPU do not adhere well (the
    joint holds the cables), both nozzles were 0.6 mm (as our slicer
@@ -149,9 +149,9 @@ Materials Informatics* special topic on metamaterials on **Thursday
 - **Everyone:** read the PDF and say you approve submission (the cover letter
   says all authors approved) and a ChemRxiv preprint under CC BY 4.0; check
   your roles; answer what you can of the reviewer questions at the end of
-  `submission/reviewer-read.md`. So far Sterling, Jinkwan and Marcus have
-  approved the submission in writing (PR #151); Audrey is still editing,
-  and Justin and Jeff have not approved it.
+  `submission/reviewer-read.md`. So far Sterling, Jinkwan, Marcus and
+  Justin have approved the submission in writing (PR #151); Audrey is still
+  editing, and Jeff has not approved it.
 - **Everyone, Supplementary Materials 2** (`ai-history/ai-history.pdf`): fill
   in your "not recorded" rows listed in `ai-history/README.md`, and check the
   paraphrases of your notes on outside feedback (its Section 4.4: Marcus
@@ -161,27 +161,29 @@ Materials Informatics* special topic on metamaterials on **Thursday
   submission. Check the materials sentence in Section 2.1 (item 19).
   Not blocking: say whether you also approve the ChemRxiv
   preprint, and ask Jinkwan to weigh amdjwm when he is next on campus.
-- **Audrey:** your answers (item 17) and your edits to pp. 1 to 8 (item
-  19) are in. Still open: any further edits, and your approval. Your
+- **Audrey:** your answers (item 17) and your edits to pp. 1 to 8 (item 19)
+  are in. Still open: any further edits, and your approval. Your
   Validation role (you printed the replicate plates) is plain text under
   the fallback; say if it is wrong.
 - **Jinkwan:** your answers are all in (item 16), and you approved the
   submission. Not blocking: batch 3's Bambu Studio project (item 19), the
   ChemRxiv preprint, weighing amdjwm.
-- **Justin:** approve the submission. Your roles are plain text under the
-  fallback (evidence in `submission/credit-draft.md`); say if any is wrong,
-  and send your ORCID iD. The video is now only in Section 2.3 (no
-  free-flight hop in 81 filmed drops) and Supplementary Note 8, with no
-  reading about stiffness, as your report advised.
+- **Justin:** you approved the manuscript (PR #151, 2027-01-01), and your
+  ORCID iD is now in the form, the ChemRxiv guide, the Word copy and
+  `CITATION.cff`. Not blocking: say if any of your roles (plain text under
+  the fallback; evidence in `submission/credit-draft.md`) is wrong, and
+  whether you also approve the ChemRxiv preprint. The video is now only in
+  Section 2.3 and Supplementary Note 8, with no reading about stiffness, as
+  your report advised.
 - **Jeff:** approve the submission; confirm the ORCID iD
   0000-0001-8427-0494 (the form gives it as your public record does); your
   roles (conceptualization, resources, supervision, funding acquisition);
   agreement to JMI as co-corresponding author. Sterling confirmed the
   funder sentence.
-- **Sterling:** whether to wait for Audrey's approval (the cover letter
-  says all authors approved); Audrey's question on the abstract's corny7
-  caveat (PR #151); submit now, or wait for a corny7 re-test; a Zenodo version
-  holding every cited commit; ChemRxiv only after arXiv
+- **Sterling:** whether to wait for Audrey's and Jeff's approvals (the
+  cover letter says all authors approved); Audrey's question on the
+  abstract's corny7 caveat; submit now, or wait for a corny7 re-test; a
+  Zenodo version holding every cited commit; ChemRxiv only after arXiv
   confirms the withdrawal; J. E. Florez-Coronel's e-mail for the form;
   Xavier Zaitzeff's agreement to be named in the Acknowledgments, if he has
   not given it yet (JMI asks for it).

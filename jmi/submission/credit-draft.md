@@ -25,6 +25,11 @@ Sterling's request (PR #151, comment 8268308552): the draft note is gone,
 and the roles of Christiansen AK and Bal J below are printed in black, as
 drafted from the evidence here. Either of them can still correct them.
 
+Justin Bal approved the manuscript on PR #151 (comment 8271219738,
+2027-01-01: "I approve the manuscript.") and gave his ORCID iD. He did not
+comment on his roles separately; the manuscript he approved gives them as
+drafted here.
+
 Roles follow the 14 CRediT roles. JMI prints them as "Role: Surname
 Initials", which is the form the manuscript uses.
 

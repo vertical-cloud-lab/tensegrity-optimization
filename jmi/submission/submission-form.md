@@ -48,7 +48,7 @@ Provo, UT 84602, USA.
 | 1 | Marcus E. Madsen | marcus02@byu.edu | 0009-0006-1823-1896 | equal contribution (1 to 3) |
 | 2 | Audrey K. Christiansen | yerdua95@byu.edu | 0009-0000-3334-5441 | equal contribution (1 to 3) |
 | 3 | Jinkwan Han | ctrhjk@byu.edu | 0009-0007-6630-0654 | equal contribution (1 to 3) |
-| 4 | Justin Bal | his BYU e-mail (Sterling has it) | leave empty | not in either equal-contribution group |
+| 4 | Justin Bal | his BYU e-mail (Sterling has it) | 0009-0001-4300-1535 | not in either equal-contribution group |
 | 5 | Jeffrey R. Hill | jeff.hill@byu.edu | 0000-0001-8427-0494 | equal contribution (5 and 6); corresponding author |
 | 6 | Sterling G. Baird | sterling.baird@byu.edu | 0000-0002-4491-6876 | equal contribution (5 and 6); corresponding author; submitting author |
 
@@ -64,11 +64,12 @@ and Crossref gives the same iD for him on his 2026 tensegrity paper
 confirmed it in this repository; it is used as the public record gives it. Audrey Christiansen gave the e-mail and ORCID in row 2
 on PR #151 (comment 8268174079, 2026-12-31); the ORCID’s check digit is
 valid. Justin Bal became an author
-on PR #151 (2026-12-30), fourth and outside the co-first group. He has
-not given an ORCID iD, so leave that field empty if the system allows it;
-his e-mail is his BYU address, which Sterling has (fallback 16 of
-[`fallbacks.md`](fallbacks.md), applied after the 4 pm cutoff on
-2026-12-31).
+on PR #151 (2026-12-30), fourth and outside the co-first group. He gave
+the ORCID in row 4 on PR #151 (comment 8271219738, 2027-01-01); its check
+digit is valid, and the public ORCID record carries his name and Brigham
+Young University. His e-mail is his BYU address, which Sterling has
+(fallback 16 of [`fallbacks.md`](fallbacks.md), applied after the 4 pm
+cutoff on 2026-12-31).
 
 Correspondence: Jeffrey R. Hill and Sterling G. Baird, Department of
 Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
@@ -76,11 +77,12 @@ Mechanical Engineering, Brigham Young University, Provo, UT 84602, USA.
 *Not to paste:* the cover letter says that all authors have approved this
 submission. In this repository, Sterling Baird (PR #151, comment
 8259298080), Jinkwan Han (PR #151, comment 8266441126) and Marcus Madsen
-(PR #151, comment 8267154486) have approved it in writing, all three on
-2026-12-31; Jinkwan's and Marcus's approvals name the JMI submission, not
-the ChemRxiv preprint. Audrey Christiansen, Justin Bal and Jeff Hill have
-not approved it here yet, and approvals given elsewhere, for example by
-e-mail, are not recorded here. Audrey wrote on PR #151 (comment
+(PR #151, comment 8267154486) approved it in writing on 2026-12-31, and
+Justin Bal (PR #151, comment 8271219738) on 2027-01-01, in the words "I
+approve the manuscript." Jinkwan's and Marcus's approvals name the JMI
+submission; none of the three mentions the ChemRxiv preprint. Audrey
+Christiansen and Jeff Hill have not approved it here yet, and approvals
+given elsewhere, for example by e-mail, are not recorded here. Audrey wrote on PR #151 (comment
 8268174079, 2026-12-31, 23:38 UTC) that she is still working on edits
 that day, so her approval is still to come.
 
