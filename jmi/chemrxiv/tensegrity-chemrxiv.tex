@@ -137,10 +137,10 @@ tensegrity cells delocalize deformation and resist catastrophic
 failure~\citep{bauer2021tensegrity}, and lattices of printed
 tensegrity-inspired cells have prestrain-tunable band
 gaps~\citep{pajunen2021prestrain}. Such responses depend on
-the cell being repeated, whose own axial response can soften or stiffen
-sharply~\citep{fraternali2015tensegrity, amendola2014experimental}. Choosing that cell by physical experiment, rather than with a
-model whose contact and damping behavior has not been calibrated, is
-the step this paper addresses.
+the cell being repeated, whose own axial response can sharply soften or
+stiffen~\citep{fraternali2015tensegrity, amendola2014experimental}. This
+paper addresses choosing that cell by physical experiment, rather than
+with a model whose contact and damping behavior has not been calibrated.
 Tiling the cells and testing whether a cell-level ranking survives in a
 lattice is future work (Section~\ref{sec:discussion:forward}).
 
@@ -166,11 +166,12 @@ because the scatter between drops and between prints can be as large as
 the differences between designs. The two relevant impact-performance
 metrics (the shock transmitted across the structure and the velocity it
 gives back to the protected payload) also partly conflict, so a design
-that improves one can worsen the other. Bayesian optimization (BO)
-suits this regime. It chooses each next experiment from a probabilistic
-model fitted to every result so far, it accounts for measurement noise,
-and it can trade off two objectives. BO is increasingly used to
-guide physical experiments in materials research, from sustainable
+that improves one can worsen the other. Since the impact of changing
+variables is influential in so many different ways, Bayesian
+optimization (BO) suits this regime. It chooses each next experiment
+from a probabilistic model fitted to every result so far, accounting for
+measurement noise and trading off between two objectives. BO is an
+increasingly popular option to guide physical experiments in materials research, from sustainable
 concrete~\citep{ament2023sustainable} to organic laser
 emitters~\citep{striethkalthoff2024delocalized}, and it is the planning
 step of most self-driving laboratories, which automate the cycle of
@@ -184,53 +185,55 @@ in each cycle~\citep{gongora2020bear}. With a human team monitoring it
 and periodically changing the campaign, that system ran more than
 25,000 compression experiments and found a printed shell with an
 energy-absorbing efficiency of 75.2\%~\citep{snapp2024superlative,
-snapp2023drivingschool}. Our loop is human-in-the-loop rather than
-autonomous. The model recommends each batch, and
-people print it, remove the supports, weigh, seat, and drop-test each
-specimen, and judge whether each session is valid. That slows each
-cycle, one nine-specimen plate at a time, but a dual-material printer
-and a drop tower help to speed the testing process.
+snapp2023drivingschool}. Our experiment uses a human team, rather than
+autonomous machinery, to collect data. The model recommends each batch,
+then people print it, remove the supports, weigh, seat, drop-test each
+specimen, and judge whether each session is valid. While
+human-in-the-loop testing slows each cycle, a dual-material printer
+helps to speed the testing process by printing nine specimens per plate.
 The gap this paper addresses is the combination of these two ideas:
 multi-material printing of tensegrity-inspired structures, and BO
-driven by physical experiments.
+through physical experimentation.
 Pajunen et~al.~\cite{pajunen2019design} printed tensegrity-inspired
 cells under a single fabrication condition with no optimization loop,
 and Mo et~al.~\cite{mo2023accelerated} closed a multifidelity BO loop
 entirely in simulation. To our knowledge, no earlier study has run a BO campaign on
 co-printed multi-material tensegrity-inspired cells with physical
 impact tests as its evaluations. In the campaign reported
-here, we close the recommend, fabricate, measure, and update cycle three
-times (Fig.~\ref{fig:overview}). We trained the surrogate on a seed
+here, we completed three cycles of procuring recommendations for each
+specimen, fabricating the recommended batches, testing each batch to
+obtain measurements, and updating the optimization campaign with our
+results (Fig.~\ref{fig:overview}). We trained the surrogate on a seed
 batch (batch 1) drawn from a Sobol sequence, and each of three
 successive model-recommended batches was fabricated, tested under the
 identical protocol, and folded back into the refit that produced the
-next.
+next recommended batch of designs.
 
-Our motivating application is protecting the payload of a planetary
-lander, where added mass is costly. An absorber there should limit the
+Our motivating application is protecting the payload inside a planetary
+lander, where mass is costly. An absorber on the lander should limit the
 peak shock delivered to the payload during touchdown and the motion it
-sends back into the payload afterward. These two needs set the two
+sends back into the payload afterward. These needs set the two
 objectives of this paper. The transmissibility $t_{180}$ compares the
 peak acceleration at the top of the structure with the peak at its
 base. The mass-weighted rebound index $I_{\mathrm{reb}}$ grows with the
 specimen's mass and with a timing-based index of the motion it returns
 (Section~\ref{sec:methods:testing}). The mass budget sets a third
 condition, that we print every candidate at a common mass. The
-printed PLA/TPU three-strut tensegrity prism ($T_3$) studied here is a testbed for developing
+printed PLA+TPU three-strut tensegrity prism ($T_3$) studied here is a testbed for developing
 and validating the closed-loop workflow.
 
-In this paper, we describe a family of printable PLA/TPU
+In this paper, we describe a family of printable PLA+TPU
 tensegrity-inspired prisms, each scaled to a common mass before printing
 (Section~\ref{sec:methods:parameterization}), and a drop-tower protocol
 that scores each specimen by its transmissibility and by a mass-weighted
 rebound index (Section~\ref{sec:methods:testing}). A human-in-the-loop BO
 workflow recommended three batches of nine designs after a seed batch
 (Section~\ref{sec:methods:bo}). Printing one batch three times measured
-how much of a single-print result survives a re-print
-(Section~\ref{sec:results:batches}), copies of the best print were tested
-to check its value (Section~\ref{sec:results:copies}), and high-speed
-video tested the hop that the rebound index assumes
-(Section~\ref{sec:methods:testing}). A simulation-only benchmark compares
+the consistency of the 3D-printed specimens
+(Section~\ref{sec:results:batches}), and copies of the best print were
+tested to check its value (Section~\ref{sec:results:copies}). High-speed
+video of the drops tested the free-flight rebound that the rebound index
+assumes (Section~\ref{sec:methods:testing}). A simulation-only benchmark compares
 the optimizer with space-filling samplers and a compass search at the
 same budget (Section~\ref{sec:results:sim}).
 
@@ -239,17 +242,17 @@ same budget (Section~\ref{sec:results:sim}).
 \begin{figure}[!tbp]
   \centering
   \includegraphics[width=0.52\textwidth]{figures/overview-loop.pdf}
-  \caption{Human-in-the-loop, experiment-driven design framework. Initialize and
-    Conclude run once, and the dashed arrow returns each tested batch to
-    the Design step. \emph{Design:} a Gaussian-process surrogate fitted
+  \caption{Human-in-the-loop, experiment-driven design framework. The
+    Initialize and Conclude steps run once, and the dashed arrow returns
+    each tested batch to the Design step. \emph{Design:} a Gaussian-process surrogate fitted
     to the measurements recommends the next batch. The panel is a
     one-dimensional illustration on a synthetic objective, with expected
     improvement as the acquisition; the campaign used the two-objective
-    batch acquisition of Section~\ref{sec:methods:bo}. \emph{Make:} we
+    batch acquisition of Section~\ref{sec:methods:bo}. \emph{Fabricate:} we
     scale each design to a common mass and print the plate in one
     dual-nozzle job (PLA from the left nozzle, TPU from the right) with
     hand-painted supports (Section~\ref{sec:methods:fabrication}).
-    \emph{Test:} we drop-test the labeled specimens one at a time
+    \emph{Test:} each specimen is drop-tested
     (Section~\ref{sec:methods:testing}). The photographs are examples:
     the plate render is batch 4, the mid-print frame a later replicate
     plate, the labeled specimens batch 2, and the specimen on the
@@ -290,7 +293,7 @@ closed-loop design optimization. Supplementary Table~\siref{tab:si-novelty}
 compares the present work with these and
 other prior studies.
 
-\subsection{Multi-Material 3D Printing of PLA/TPU Composites}
+\subsection{Multi-Material 3D Printing of PLA+TPU Structures}
 
 Ye et~al.~\cite{ye2023multimaterial} encapsulate rigid cores
 in continuous soft skins to reduce interface delamination under cyclic
@@ -304,8 +307,9 @@ and dynamic characterizations~\cite{almeida2025highstrainrate,
 davami2025dynamicanalysis}, and an integrated fabrication-and-validation
 workflow for rigid-flexible tensegrity
 metamaterials~\cite{wang2026integrated}. None of these studies combines
-multi-material FDM with an experiment-driven optimization loop. Layered
-PLA/TPU composites~\citep{arifvianto2022mechanicalpropertiesof} bound
+multi-material FDM with an experiment-driven optimization loop, which is
+where our research stands to fill the knowledge gap. Layered
+PLA+TPU composites~\citep{arifvianto2022mechanicalpropertiesof} bound
 the stiffness, strength, and energy absorption of the same material
 pair.
 
@@ -315,8 +319,8 @@ pair.
 Bayesian optimization is a sequential, model-based strategy for
 optimizing expensive black-box functions with a Gaussian-process (GP)
 surrogate~\citep{shahriari2016taking, frazier2018tutorial}.
-BoTorch~\citep{balandat2020botorch} and the Ax platform built on
-it~\citep{pmlr-v293-olson25a} support batched evaluations and noisy
+BoTorch~\citep{balandat2020botorch} and Ax~\citep{pmlr-v293-olson25a},
+a platform built on BoTorch, support batched evaluations and noisy
 expected hypervolume improvement (qNEHVI) for multi-objective
 problems~\citep{daulton2021nehvi}. BO has been applied to
 crashworthy multimaterial structures~\citep{liu2019crashworthinessbo},
@@ -354,8 +358,8 @@ foams~\citep{emery2024foams}. A neural network trained on thousands of
 its compression experiments supports both forward and inverse design of
 3D-printable shells~\citep{silverman2026shells}.
 Its operators found that occasional,
-asynchronous human interventions help such campaigns, and they set out
-how to make them~\citep{snapp2023drivingschool}. In active learning more
+asynchronous human interventions help such campaigns, and set out how
+to make them~\citep{snapp2023drivingschool}. In active learning more
 generally, the calibration of the surrogate's uncertainty changes which
 model a campaign selects and how well it
 optimizes~\citep{jiang2026uncertainty}, which bears on the noise model
@@ -376,41 +380,43 @@ unit-cell tiling (the number of cells $N_x \times N_y \times N_z$ and
 their orientation relative to the impact). This paper holds the last
 two groups fixed at a single three-strut $T_3$ prism, so every variable
 of the present search space is continuous. We also hold the
-material pair fixed, PLA struts and TPU 85A tendons. We chose PLA and
-TPU because the two adhere well to each other, TPU 85A rather than the
-harder 90A and 95A grades for its material properties, and PLA because
-it is light and inexpensive to use and to prototype with.
+material pair fixed, PLA struts and TPU 85A tendons. We chose TPU 85A
+rather than the harder 90A and 95A grades for its material properties,
+and PLA because it is light and inexpensive to use and to prototype
+with. PLA and TPU do not adhere well to each other, so the TPU cables
+that meet at a vertex are joined to one another and held in place by the
+PLA strut end (Section~\ref{sec:methods:fabrication}).
 From batch 3 the search varies how the two materials print,
 through the infill densities and filament settings below, but not the
 materials themselves.
 
 \paragraph{Design family and search-space evolution} The reference
 instance of this family is a three-strut $T_3$-prism-inspired cell with
-circumradius \SI{28.8}{mm} and height \SI{80.8}{mm}. In batches 1 and 2
-the search space has five continuous variables
+a circumradius of \SI{28.8}{mm} and a height of \SI{80.8}{mm}. In
+batches 1 and 2, the search space has five continuous variables
 (Table~\ref{tab:design-vars}): the circumradius $R$, the cell height
-$H$, the twist angle $\theta$, a single strut diameter $d_s$, and a
-single cable (tendon) diameter $d_t$. In a prestressed tensegrity prism,
+$H$, the twist angle $\theta$, the strut diameter $d_s$, and the cable
+(tendon) diameter $d_t$. In a prestressed tensegrity prism,
 self-equilibrium fixes the twist between the end
-faces~\citep{cao2024tensegrityprism}. Our cells carry no prestress, so
-the twist is a free variable. Under the prism's $D_3$ symmetry
-all struts are equivalent, and we also give all cables one diameter,
-leaving per-orbit (saddle, top, bottom) diameters to a later
-extension. From batch 3 the space also
-includes two per-specimen sparse-infill densities (strut and tendon),
-drawn from a Latin hypercube for batch 3 and chosen by the acquisition
-for batch 4, and four filament settings (PLA and TPU
-nozzle temperature and maximum volumetric speed). A build plate carries
-one filament configuration, so we draw these four as one quasi-random
-point per batch, and they stay confounded with batch
-(Section~\ref{sec:methods:bo}). We fix the joint diameter $d_j$ at
-\SI{7.0}{mm} before the projection, so the joint, which sets the
-strut-end cage that houses the cable anchors
-(Section~\ref{sec:methods:fabrication}), scales with the rest of the cell
-(5.4 to \SI{8.1}{mm} as printed in the seed batch) rather than adding a
-design variable. Figure~\ref{fig:design-space} shows the variables
-on a mid-range prism, six tested specimens at one scale, and an
-as-printed specimen.
+faces~\citep{cao2024tensegrityprism}, but our cells carry no prestress,
+so the twist is a free variable. All struts are equivalent under the
+prism's $D_3$ symmetry, so they share one diameter; we also give all
+cables one diameter and leave separate diameters for the saddle, top,
+and bottom cables to a later extension. From batch 3, the search space
+adds two sparse-infill densities per specimen (strut and tendon), drawn
+from a Latin hypercube for batch 3 and chosen by the acquisition for
+batch 4, and four filament settings: the nozzle temperature and maximum
+volumetric speed of PLA and of TPU. Because a build plate carries one
+filament configuration, we draw these four settings as one quasi-random
+point per batch, so their effects cannot be separated from other
+differences between batches (Section~\ref{sec:methods:bo}). We fix the
+joint diameter $d_j$ at \SI{7.0}{mm} before the projection. The joint
+sets the strut-end cage that houses the cable anchors
+(Section~\ref{sec:methods:fabrication}), and fixing it this way lets it
+scale with the rest of the cell (5.4 to \SI{8.1}{mm} as printed in the
+seed batch) rather than adding a design variable.
+Figure~\ref{fig:design-space} shows the variables on a mid-range prism,
+six tested specimens at one scale, and an as-printed specimen.
 
 \paragraph{Constant-mass projection} Cell mass varies severalfold across
 the raw design box, so an unconstrained search would partly reward
@@ -468,7 +474,7 @@ post-projection geometry (Supplementary Note~\siref{si:printability}).
   per-specimen.}
 \end{table}
 
-\begin{figure*}[!tbp]
+\begin{figure*}[!tb]
   \centering
   \includegraphics[width=\textwidth]{figures/design-space.pdf}
   \caption{Design space of the $T_3$-prism campaign. \emph{(a)} A mid-range
@@ -497,7 +503,7 @@ post-projection geometry (Supplementary Note~\siref{si:printability}).
 
 We printed every specimen in one dual-nozzle job on a Bambu Lab~H2D,
 with PLA struts and TPU tension elements, so the build needs no filament
-swap (Fig.~\ref{fig:overview}, Make panel). The TPU tendons are anchored
+swap (Fig.~\ref{fig:overview}, Fabricate panel). The TPU tendons are anchored
 \emph{inside} the ends of each PLA strut. The cables meeting at a strut
 end join in a ball of TPU held captive inside the PLA shell of the
 strut end (the captive-core joint, Design~F of the joint study in
@@ -512,18 +518,18 @@ otherwise unsupported, we disabled automatic support generation and
 painted PLA edge supports along each tendon in the slicer
 (Supplementary Note~\siref{si:supports}, with a timelapse of a full plate in
 Supplementary Figure~\siref{fig:si-print-timelapse}). The most frequent logged defects
-are TPU stringing and small bubbles in diagonal tendons, and two seed
+are TPU stringing and small bubbles in the tendons, and two seed
 specimens lost tendon strands during support removal
 (Supplementary Note~\siref{si:printkey}). The TPU filament sat in a
 heated Bambu Lab AMS~HT unit that kept it dry (7 to \SI{11}{\percent}
 relative humidity, logged per print) and was fed to the extruder
-through Bambu's external TPU assist module. The PLA nozzle was
-\SI{0.6}{mm}. Midway through the seed batch the TPU extruder partly
-clogged. A cold pull and the removal of a PLA fragment found inside the
-extruder cleared it, we fitted Bambu's TPU High Flow hotend with a
-\SI{0.6}{mm} nozzle at the same time, and TPU printed with far fewer
-problems afterwards. The standard TPU nozzle it replaced was
-also \SI{0.6}{mm}. The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
+through Bambu's external TPU assist module. Both nozzles were
+\SI{0.6}{mm}, because the two nozzles of the dual extruder must match for
+multi-material printing. On 2026-08-17, during the seed batch, we
+replaced the standard TPU nozzle with Bambu's TPU High Flow hotend, also
+with a \SI{0.6}{mm} nozzle. TPU printed with far fewer problems
+afterwards, and only from then on could we print full plates of nine
+specimens. The print key flags the specimens printed before the change. Supplementary Table~\siref{tab:si-print-params}
 lists the print parameters transcribed from the archived slicer
 projects (Supplementary Note~\siref{si:process}).
 
